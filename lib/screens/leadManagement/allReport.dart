@@ -1461,7 +1461,6 @@ class _AllReportState extends State<AllReport> {
                                       firstDate: DateTime(1995),
                                       lastDate: DateTime.now()
                                           .add(const Duration(days: 365)),
-                                      // This will add one year from current date
                                       validator: (value) {
                                         return null;
                                       },
@@ -1473,8 +1472,7 @@ class _AllReportState extends State<AllReport> {
                                           });
                                         }
                                       },
-                                      // We can also use onSaved
-                                      onSaved: (value) {
+                                       onSaved: (value) {
                                         if (value!.isNotEmpty) {
                                           todate =
                                               DateTime.parse(value).toString();

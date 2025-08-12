@@ -464,12 +464,58 @@ class _AddLeadsState extends State<AddLeads> {
                                                                   .height *
                                                               .8,
                                                           child:
-                                                              ListView.builder(
+                                                          //     ListView.builder(
+                                                          //   shrinkWrap: true,
+                                                          //   itemCount:
+                                                          //       commonDetails!
+                                                          //           .data
+                                                          //           .transferStaffs
+                                                          //           .length,
+                                                          //   itemBuilder:
+                                                          //       (context, ind) {
+                                                          //     return InkWell(
+                                                          //       onTap: () {
+                                                          //         setState(() {
+                                                          //           assignStaff = commonDetails!
+                                                          //               .data
+                                                          //               .transferStaffs[
+                                                          //                   ind]
+                                                          //               .tranStaffName
+                                                          //               .toString();
+                                                          //           assignStaffId = commonDetails!
+                                                          //               .data
+                                                          //               .transferStaffs[
+                                                          //                   ind]
+                                                          //               .tranStaffId
+                                                          //               .toString();
+                                                          //           Navigator.pop(
+                                                          //               context,
+                                                          //               true);
+                                                          //         });
+                                                          //       },
+                                                          //       child: SizedBox(
+                                                          //         height: 50,
+                                                          //         child: Text(
+                                                          //           commonDetails!
+                                                          //               .data
+                                                          //               .transferStaffs[
+                                                          //                   ind]
+                                                          //               .tranStaffName
+                                                          //               .toString(),
+                                                          //           style: const TextStyle(
+                                                          //               fontSize:
+                                                          //                   18),
+                                                          //         ),
+                                                          //       ),
+                                                          //     );
+                                                          //   },
+                                                          // ),
+                                                             ListView.builder(
                                                             shrinkWrap: true,
                                                             itemCount:
                                                                 commonDetails!
                                                                     .data
-                                                                    .transferStaffs
+                                                                    .staff
                                                                     .length,
                                                             itemBuilder:
                                                                 (context, ind) {
@@ -478,15 +524,15 @@ class _AddLeadsState extends State<AddLeads> {
                                                                   setState(() {
                                                                     assignStaff = commonDetails!
                                                                         .data
-                                                                        .transferStaffs[
+                                                                        .staff[
                                                                             ind]
-                                                                        .tranStaffName
+                                                                        .staffName
                                                                         .toString();
                                                                     assignStaffId = commonDetails!
                                                                         .data
-                                                                        .transferStaffs[
+                                                                        .staff[
                                                                             ind]
-                                                                        .tranStaffId
+                                                                        .userId
                                                                         .toString();
                                                                     Navigator.pop(
                                                                         context,
@@ -498,9 +544,9 @@ class _AddLeadsState extends State<AddLeads> {
                                                                   child: Text(
                                                                     commonDetails!
                                                                         .data
-                                                                        .transferStaffs[
+                                                                        .staff[
                                                                             ind]
-                                                                        .tranStaffName
+                                                                        .staffName
                                                                         .toString(),
                                                                     style: const TextStyle(
                                                                         fontSize:
@@ -526,7 +572,8 @@ class _AddLeadsState extends State<AddLeads> {
                                                           child: const SizedBox(
                                                             height: 50,
                                                             child: Text(
-                                                              'Un Assigned',
+                                                              // 'Un Assigned',
+                                                              '',
                                                               style: TextStyle(
                                                                   fontSize: 18),
                                                             ),
