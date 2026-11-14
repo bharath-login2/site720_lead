@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:login2/screens/accounts/clients/viewInvoice.dart';
 import 'package:login2/screens/officialWhatsapp/colorConst.dart';
 import 'package:lottie/lottie.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../core/common.dart';
 import '../../../models/clients/customerListModel.dart';
 import '../../../models/clients/deleteInvoiceModel.dart';
@@ -94,8 +95,7 @@ class _PendingInvoiceState extends State<PendingInvoice> {
                 padding:
                     EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(

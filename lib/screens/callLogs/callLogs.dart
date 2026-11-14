@@ -18,6 +18,7 @@ import 'package:lottie/lottie.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 // import 'package:sim_data/sim_data.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../core/common.dart';
 import '../../models/callLogUploadPermissionModel.dart';
 import '../../models/callLogs/callLogHistoryModel.dart';
@@ -1255,8 +1256,7 @@ class _CallLogsState extends State<CallLogs> {
           child: Container(
             padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                gradient: AppColors.primaryGradient,
             ),
             child: Padding(
               padding: const EdgeInsets.only(

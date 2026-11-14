@@ -9,6 +9,7 @@ import 'package:login2/screens/leadManagement/add_followup.dart';
 import 'package:lottie/lottie.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../core/common.dart';
 import '../../models/commonConfigureModel.dart';
 import '../../models/lead_management/addLeadCommonDataModel.dart';
@@ -36,21 +37,26 @@ class AllReport extends StatefulWidget {
   List? checkedAssignedStaffItemsName;
   List? checkedCreatedStaffItems;
   List? checkedCreatedStaffItemsName;
-  AllReport(this.token, this.editLead, this.deleteLead, this.cloudCall,
-      {this.pageName,
-      this.page,
-      this.pageSize,
-      this.checkedCategoryItems,
-      this.checkedCategoryItemsName,
-      this.checkedCallResultItems,
-      this.checkedCallResultItemsName,
-      this.checkedPriorityItems,
-      this.checkedPriorityItemsName,
-      this.checkedAssignedStaffItems,
-      this.checkedAssignedStaffItemsName,
-      this.checkedCreatedStaffItems,
-      this.checkedCreatedStaffItemsName,
-      super.key});
+  AllReport(
+    this.token,
+    this.editLead,
+    this.deleteLead,
+    this.cloudCall, {
+    this.pageName,
+    this.page,
+    this.pageSize,
+    this.checkedCategoryItems,
+    this.checkedCategoryItemsName,
+    this.checkedCallResultItems,
+    this.checkedCallResultItemsName,
+    this.checkedPriorityItems,
+    this.checkedPriorityItemsName,
+    this.checkedAssignedStaffItems,
+    this.checkedAssignedStaffItemsName,
+    this.checkedCreatedStaffItems,
+    this.checkedCreatedStaffItemsName,
+    super.key,
+  });
 
   @override
   State<AllReport> createState() => _AllReportState();
@@ -159,10 +165,12 @@ class _AllReportState extends State<AllReport> {
       multiBranch = await Common.getSharedPref("multiBranch");
       Map<String, dynamic> body = {
         "token": widget.token,
-        "fromDate":
-            fromdate != "" ? outputFormat.format(DateTime.parse(fromdate)) : "",
-        "toDate":
-            todate != "" ? outputFormat.format(DateTime.parse(todate)) : "",
+        "fromDate": fromdate != ""
+            ? outputFormat.format(DateTime.parse(fromdate))
+            : "",
+        "toDate": todate != ""
+            ? outputFormat.format(DateTime.parse(todate))
+            : "",
         "page": page,
         "pageSize": pageSize,
         "callResultId": checkedCallResultItems,
@@ -171,7 +179,7 @@ class _AllReportState extends State<AllReport> {
         "staffId": checkedAssignedStaffItems,
         "createdBy": checkedCreatedStaffItems,
         "branchId": branch,
-        "lead_source_id": checkedLeadSource
+        "lead_source_id": checkedLeadSource,
       };
       //print(body);
       viewLeads = await HttpService.allViewLeads(body);
@@ -199,17 +207,19 @@ class _AllReportState extends State<AllReport> {
     return Scaffold(
       backgroundColor: Colors.grey.shade200,
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.08,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 10,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -225,8 +235,9 @@ class _AllReportState extends State<AllReport> {
                         height: 25,
                         width: 25,
                         decoration: BoxDecoration(
-                            border: Border.all(color: Colors.white),
-                            shape: BoxShape.circle),
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
                         child: const Icon(
                           Icons.arrow_back_ios_outlined,
                           color: Colors.white,
@@ -234,9 +245,7 @@ class _AllReportState extends State<AllReport> {
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      width: 25,
-                    ),
+                    const SizedBox(width: 25),
                     const Text(
                       'All Report',
                       style: TextStyle(color: Colors.white, fontSize: 18),
@@ -253,14 +262,15 @@ class _AllReportState extends State<AllReport> {
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey),
-                        color: const Color(0xFFd5f5f4),
-                        borderRadius: BorderRadius.circular(5)),
+                      border: Border.all(color: Colors.grey),
+                      color: const Color(0xFFd5f5f4),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
                     child: Center(
-                        child:
-                            Image.asset("assets/icons/filter.png", width: 20)),
+                      child: Image.asset("assets/icons/filter.png", width: 20),
+                    ),
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -271,29 +281,44 @@ class _AllReportState extends State<AllReport> {
               children: [
                 if (fromdate != "" && todate != "")
                   Padding(
-                    padding:
-                        const EdgeInsets.only(left: 50, right: 50, top: 15),
+                    padding: const EdgeInsets.only(
+                      left: 50,
+                      right: 50,
+                      top: 15,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Date from ',
-                            style: TextStyle(fontSize: 14)),
-                        Text(outputFormat.format(DateTime.parse(fromdate)),
-                            style: const TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Date from ',
+                          style: TextStyle(fontSize: 14),
+                        ),
+                        Text(
+                          outputFormat.format(DateTime.parse(fromdate)),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         const Text(' to ', style: TextStyle(fontSize: 14)),
-                        Text(outputFormat.format(DateTime.parse(todate)),
-                            style: const TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.bold)),
+                        Text(
+                          outputFormat.format(DateTime.parse(todate)),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                Text('Total Leads : ${viewLeads!.data.totalLeads}',
-                    style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold)),
-                const SizedBox(
-                  height: 10,
+                Text(
+                  'Total Leads : ${viewLeads!.data.totalLeads}',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
+                const SizedBox(height: 10),
                 viewLeads!.data.details.isNotEmpty
                     ? Expanded(
                         child: ScrollablePositionedList.builder(
@@ -315,13 +340,8 @@ class _AllReportState extends State<AllReport> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: <Widget>[
-                                      SizedBox(
-                                        width: 20,
-                                      ),
-                                      Icon(
-                                        Icons.call,
-                                        color: Colors.white,
-                                      ),
+                                      SizedBox(width: 20),
+                                      Icon(Icons.call, color: Colors.white),
                                       Text(
                                         " Call",
                                         style: TextStyle(
@@ -341,10 +361,7 @@ class _AllReportState extends State<AllReport> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: <Widget>[
-                                      Icon(
-                                        Icons.add,
-                                        color: Colors.white,
-                                      ),
+                                      Icon(Icons.add, color: Colors.white),
                                       Text(
                                         "Add Followup",
                                         style: TextStyle(
@@ -353,9 +370,7 @@ class _AllReportState extends State<AllReport> {
                                         ),
                                         textAlign: TextAlign.right,
                                       ),
-                                      SizedBox(
-                                        width: 20,
-                                      ),
+                                      SizedBox(width: 20),
                                     ],
                                   ),
                                 ),
@@ -366,28 +381,26 @@ class _AllReportState extends State<AllReport> {
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => AddFollowup(
-                                                widget.token,
-                                                widget.editLead,
-                                                widget.deleteLead,
-                                                widget.cloudCall,
-                                                items[index].callMasterId,
-                                                pageName: widget.pageName,
-                                                leadType:
-                                                    items[index].leadCategory,
-                                                leadTypeId:
-                                                    items[index].leadCategoryId,
-                                                leadSubType: items[index]
-                                                    .leadSubCategory,
-                                                leadSubTypeId: items[index]
-                                                    .leadSubCategoryId,
-                                                priorityId:
-                                                    items[index].priority,
-                                                priority:
-                                                    items[index].priorityName,
-                                                cost: items[index].cost,
-                                                address: items[index].address,
-                                              )),
+                                        builder: (context) => AddFollowup(
+                                          widget.token,
+                                          widget.editLead,
+                                          widget.deleteLead,
+                                          widget.cloudCall,
+                                          items[index].callMasterId,
+                                          pageName: widget.pageName,
+                                          leadType: items[index].leadCategory,
+                                          leadTypeId:
+                                              items[index].leadCategoryId,
+                                          leadSubType:
+                                              items[index].leadSubCategory,
+                                          leadSubTypeId:
+                                              items[index].leadSubCategoryId,
+                                          priorityId: items[index].priority,
+                                          priority: items[index].priorityName,
+                                          cost: items[index].cost,
+                                          address: items[index].address,
+                                        ),
+                                      ),
                                     ).then((value) {
                                       items.clear();
                                       page = 1;
@@ -395,759 +408,871 @@ class _AllReportState extends State<AllReport> {
                                     });
                                   } else {
                                     Common.toastMessaage(
-                                        "You can't follow up on confirmed leads",
-                                        Colors.red);
+                                      "You can't follow up on confirmed leads",
+                                      Colors.red,
+                                    );
                                   }
                                 } else {
                                   if (widget.cloudCall == false) {
                                     showDialog(
-                                        context: context,
-                                        builder: (BuildContext ctx) {
-                                          return AlertDialog(
-                                            title: const Text('Alert !!!'),
-                                            content: const Text(""),
-                                            actions: [
-                                              TextButton(
-                                                  onPressed: () {
-                                                    Navigator.of(context).pop();
-                                                  },
-                                                  child: const Text('Close')),
-                                              TextButton(
-                                                  onPressed: () {
-                                                    Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              LeadDetails(
-                                                                widget.token!,
-                                                                widget.editLead,
-                                                                widget
-                                                                    .deleteLead,
-                                                                widget
-                                                                    .cloudCall,
-                                                                viewLeads!
-                                                                    .data
-                                                                    .details[
-                                                                        index]
-                                                                    .callMasterId
-                                                                    .toString(),
-                                                                pageName: widget
-                                                                    .pageName
-                                                                    .toString(),
-                                                                page: page,
-                                                                pageSize: page *
-                                                                    pageSize,
-                                                                fromDate: fromdate
-                                                                    .toString(),
-                                                                toDate: todate
-                                                                    .toString(),
-                                                              )),
-                                                    ).then((r) {
-                                                      items.clear();
-                                                      page = 1;
-                                                      getData();
-                                                    });
-                                                  },
-                                                  child:
-                                                      const Text('followup')),
-                                            ],
-                                          );
-                                        });
+                                      context: context,
+                                      builder: (BuildContext ctx) {
+                                        return AlertDialog(
+                                          title: const Text('Alert !!!'),
+                                          content: const Text(""),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () {
+                                                Navigator.of(context).pop();
+                                              },
+                                              child: const Text('Close'),
+                                            ),
+                                            TextButton(
+                                              onPressed: () {
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        LeadDetails(
+                                                          widget.token!,
+                                                          widget.editLead,
+                                                          widget.deleteLead,
+                                                          widget.cloudCall,
+                                                          viewLeads!
+                                                              .data
+                                                              .details[index]
+                                                              .callMasterId
+                                                              .toString(),
+                                                          pageName: widget
+                                                              .pageName
+                                                              .toString(),
+                                                          page: page,
+                                                          pageSize:
+                                                              page * pageSize,
+                                                          fromDate: fromdate
+                                                              .toString(),
+                                                          toDate: todate
+                                                              .toString(),
+                                                        ),
+                                                  ),
+                                                ).then((r) {
+                                                  items.clear();
+                                                  page = 1;
+                                                  getData();
+                                                });
+                                              },
+                                              child: const Text('followup'),
+                                            ),
+                                          ],
+                                        );
+                                      },
+                                    );
                                   } else {
                                     if (widget.cloudCall == true) {
                                       chooseCallDialog(context, index);
                                     } else {
                                       Common.dialPad(
-                                          items[index].contactNumber1);
+                                        items[index].contactNumber1,
+                                      );
                                     }
                                   }
                                 }
                                 return null;
                               },
                               child: InkWell(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => LeadDetails(
-                                                widget.token!,
-                                                widget.editLead,
-                                                widget.deleteLead,
-                                                widget.cloudCall,
-                                                items[index]
-                                                    .callMasterId
-                                                    .toString(),
-                                                pageName:
-                                                    widget.pageName.toString(),
-                                                page: page,
-                                                pageSize: page * pageSize,
-                                                fromDate: fromdate.toString(),
-                                                toDate: todate.toString(),
-                                              )),
-                                    ).then((r) {
-                                      items.clear();
-                                      page = 1;
-                                      getData();
-                                    });
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 10, right: 10, bottom: 10),
-                                    child: Container(
-                                      width:
-                                          MediaQuery.of(context).size.width * 1,
-                                      decoration: BoxDecoration(
-                                        color: items[index].isSelected == false
-                                            ? Colors.white
-                                            : Colors.blue.shade100,
-                                        boxShadow: const [
-                                          BoxShadow(
-                                            color: Colors.grey,
-                                            offset: Offset(2.0, 2.0),
-                                          )
-                                        ],
-                                        borderRadius: BorderRadius.circular(10),
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => LeadDetails(
+                                        widget.token!,
+                                        widget.editLead,
+                                        widget.deleteLead,
+                                        widget.cloudCall,
+                                        items[index].callMasterId.toString(),
+                                        pageName: widget.pageName.toString(),
+                                        page: page,
+                                        pageSize: page * pageSize,
+                                        fromDate: fromdate.toString(),
+                                        toDate: todate.toString(),
                                       ),
-                                      child: Column(
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                top: 10, right: 10, left: 10),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                SingleChildScrollView(
-                                                  scrollDirection:
-                                                      Axis.horizontal,
-                                                  child: SizedBox(
-                                                    width:
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .width *
-                                                            .88,
-                                                    child: Stack(
-                                                      children: [
-                                                        Row(
-                                                          children: [
-                                                            if (items[index]
-                                                                    .priority ==
-                                                                '1')
-                                                              Container(
-                                                                width: 10.0,
-                                                                height: 10.0,
-                                                                decoration:
-                                                                    const BoxDecoration(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  shape: BoxShape
-                                                                      .circle,
-                                                                ),
-                                                              ),
-                                                            if (items[index]
-                                                                    .priority ==
-                                                                '2')
-                                                              Container(
-                                                                width: 10.0,
-                                                                height: 10.0,
-                                                                decoration:
-                                                                    const BoxDecoration(
-                                                                  color: Colors
-                                                                      .green,
-                                                                  shape: BoxShape
-                                                                      .circle,
-                                                                ),
-                                                              ),
-                                                            if (items[index]
-                                                                    .priority ==
-                                                                '3')
-                                                              Container(
-                                                                width: 10.0,
-                                                                height: 10.0,
-                                                                decoration:
-                                                                    const BoxDecoration(
-                                                                  color: Colors
-                                                                      .red,
-                                                                  shape: BoxShape
-                                                                      .circle,
-                                                                ),
-                                                              ),
-                                                            if (items[index]
-                                                                    .priority ==
-                                                                '4')
-                                                              Container(
-                                                                width: 10.0,
-                                                                height: 10.0,
-                                                                decoration:
-                                                                    const BoxDecoration(
-                                                                  color: Colors
-                                                                      .black,
-                                                                  shape: BoxShape
-                                                                      .circle,
-                                                                ),
-                                                              ),
-                                                            const SizedBox(
-                                                              width: 5,
-                                                            ),
-                                                            SizedBox(
-                                                              width: MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .width *
-                                                                  .46,
-                                                              child: Text(
-                                                                items[index]
-                                                                    .clientName
-                                                                    .toString(),
-                                                                // items.length.toString(),
-                                                                style: TextStyle(
-                                                                    fontSize:
-                                                                        16,
-                                                                    decoration: items[index].priority ==
-                                                                            "4"
-                                                                        ? TextDecoration
-                                                                            .lineThrough
-                                                                        : null,
-                                                                    decorationThickness:
-                                                                        1.5,
-                                                                    decorationColor:
-                                                                        Colors
-                                                                            .red,
-                                                                    color: items[index]
-                                                                            .isCustomer
-                                                                        ? Colors
-                                                                            .green
-                                                                        : Colors
-                                                                            .black,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold),
-                                                                maxLines: 1,
-                                                                overflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
-                                                              ),
-                                                            ),
-                                                            Align(
-                                                              alignment:
-                                                                  Alignment
-                                                                      .topRight,
-                                                              child: Container(
-                                                                decoration: BoxDecoration(
+                                    ),
+                                  ).then((r) {
+                                    items.clear();
+                                    page = 1;
+                                    getData();
+                                  });
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                    left: 10,
+                                    right: 10,
+                                    bottom: 10,
+                                  ),
+                                  child: Container(
+                                    width:
+                                        MediaQuery.of(context).size.width * 1,
+                                    decoration: BoxDecoration(
+                                      color: items[index].isSelected == false
+                                          ? Colors.white
+                                          : Colors.blue.shade100,
+                                      boxShadow: const [
+                                        BoxShadow(
+                                          color: Colors.grey,
+                                          offset: Offset(2.0, 2.0),
+                                        ),
+                                      ],
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 10,
+                                            right: 10,
+                                            left: 10,
+                                          ),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              SingleChildScrollView(
+                                                scrollDirection:
+                                                    Axis.horizontal,
+                                                child: SizedBox(
+                                                  width:
+                                                      MediaQuery.of(
+                                                        context,
+                                                      ).size.width *
+                                                      .88,
+                                                  child: Stack(
+                                                    children: [
+                                                      Row(
+                                                        children: [
+                                                          if (items[index]
+                                                                  .priority ==
+                                                              '1')
+                                                            Container(
+                                                              width: 10.0,
+                                                              height: 10.0,
+                                                              decoration:
+                                                                  const BoxDecoration(
                                                                     color: Colors
-                                                                        .pink
-                                                                        .shade100,
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            5)),
-                                                                child: Padding(
-                                                                  padding: const EdgeInsets
-                                                                      .only(
-                                                                      left: 5,
-                                                                      right: 5,
-                                                                      top: 2,
-                                                                      bottom:
-                                                                          2),
-                                                                  child: Text(
-                                                                    items[index]
-                                                                        .leadCategory
-                                                                        .toString(),
-                                                                    style:
-                                                                        const TextStyle(
-                                                                      fontSize:
-                                                                          13,
-                                                                      color: Colors
-                                                                          .red,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w500,
-                                                                    ),
-                                                                    maxLines: 1,
-                                                                    overflow:
-                                                                        TextOverflow
-                                                                            .ellipsis,
-                                                                    softWrap:
-                                                                        false,
+                                                                        .grey,
+                                                                    shape: BoxShape
+                                                                        .circle,
                                                                   ),
-                                                                ),
-                                                              ),
                                                             ),
-                                                          ],
-                                                        ),
-                                                        Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .end,
-                                                          children: [
-                                                            Visibility(
-                                                              visible: items[index]
-                                                                          .categoryCount
-                                                                          .toString() !=
-                                                                      "1" &&
-                                                                  items[index]
-                                                                          .categoryCount
-                                                                          .toString() !=
-                                                                      "",
-                                                              child: Container(
-                                                                height: 20,
-                                                                width: 20,
-                                                                decoration: const BoxDecoration(
+                                                          if (items[index]
+                                                                  .priority ==
+                                                              '2')
+                                                            Container(
+                                                              width: 10.0,
+                                                              height: 10.0,
+                                                              decoration:
+                                                                  const BoxDecoration(
+                                                                    color: Colors
+                                                                        .green,
+                                                                    shape: BoxShape
+                                                                        .circle,
+                                                                  ),
+                                                            ),
+                                                          if (items[index]
+                                                                  .priority ==
+                                                              '3')
+                                                            Container(
+                                                              width: 10.0,
+                                                              height: 10.0,
+                                                              decoration:
+                                                                  const BoxDecoration(
                                                                     color: Colors
                                                                         .red,
                                                                     shape: BoxShape
-                                                                        .circle),
-                                                                child: Center(
-                                                                  child: Text(
-                                                                    items[index]
-                                                                        .categoryCount
-                                                                        .toString(),
-                                                                    // items.length.toString(),
-                                                                    style: const TextStyle(
-                                                                        fontSize:
-                                                                            12,
-                                                                        color: Colors
-                                                                            .white,
-                                                                        fontWeight:
-                                                                            FontWeight.bold),
-                                                                    maxLines: 1,
-                                                                    overflow:
-                                                                        TextOverflow
-                                                                            .ellipsis,
+                                                                        .circle,
                                                                   ),
+                                                            ),
+                                                          if (items[index]
+                                                                  .priority ==
+                                                              '4')
+                                                            Container(
+                                                              width: 10.0,
+                                                              height: 10.0,
+                                                              decoration:
+                                                                  const BoxDecoration(
+                                                                    color: Colors
+                                                                        .black,
+                                                                    shape: BoxShape
+                                                                        .circle,
+                                                                  ),
+                                                            ),
+                                                          const SizedBox(
+                                                            width: 5,
+                                                          ),
+                                                          SizedBox(
+                                                            width:
+                                                                MediaQuery.of(
+                                                                  context,
+                                                                ).size.width *
+                                                                .46,
+                                                            child: Text(
+                                                              items[index]
+                                                                  .clientName
+                                                                  .toString(),
+                                                              // items.length.toString(),
+                                                              style: TextStyle(
+                                                                fontSize: 16,
+                                                                decoration:
+                                                                    items[index]
+                                                                            .priority ==
+                                                                        "4"
+                                                                    ? TextDecoration
+                                                                          .lineThrough
+                                                                    : null,
+                                                                decorationThickness:
+                                                                    1.5,
+                                                                decorationColor:
+                                                                    Colors.red,
+                                                                color:
+                                                                    items[index]
+                                                                        .isCustomer
+                                                                    ? Colors
+                                                                          .green
+                                                                    : Colors
+                                                                          .black,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                              ),
+                                                              maxLines: 1,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                            ),
+                                                          ),
+                                                          Align(
+                                                            alignment: Alignment
+                                                                .topRight,
+                                                            child: Container(
+                                                              decoration: BoxDecoration(
+                                                                color: Colors
+                                                                    .pink
+                                                                    .shade100,
+                                                                borderRadius:
+                                                                    BorderRadius.circular(
+                                                                      5,
+                                                                    ),
+                                                              ),
+                                                              child: Padding(
+                                                                padding:
+                                                                    const EdgeInsets.only(
+                                                                      left: 5,
+                                                                      right: 5,
+                                                                      top: 2,
+                                                                      bottom: 2,
+                                                                    ),
+                                                                child: Text(
+                                                                  items[index]
+                                                                      .leadCategory
+                                                                      .toString(),
+                                                                  style: const TextStyle(
+                                                                    fontSize:
+                                                                        13,
+                                                                    color: Colors
+                                                                        .red,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                  ),
+                                                                  maxLines: 1,
+                                                                  overflow:
+                                                                      TextOverflow
+                                                                          .ellipsis,
+                                                                  softWrap:
+                                                                      false,
                                                                 ),
                                                               ),
                                                             ),
-                                                          ],
-                                                        ),
-                                                      ],
-                                                    ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .end,
+                                                        children: [
+                                                          Visibility(
+                                                            visible:
+                                                                items[index]
+                                                                        .categoryCount
+                                                                        .toString() !=
+                                                                    "1" &&
+                                                                items[index]
+                                                                        .categoryCount
+                                                                        .toString() !=
+                                                                    "",
+                                                            child: Container(
+                                                              height: 20,
+                                                              width: 20,
+                                                              decoration:
+                                                                  const BoxDecoration(
+                                                                    color: Colors
+                                                                        .red,
+                                                                    shape: BoxShape
+                                                                        .circle,
+                                                                  ),
+                                                              child: Center(
+                                                                child: Text(
+                                                                  items[index]
+                                                                      .categoryCount
+                                                                      .toString(),
+                                                                  // items.length.toString(),
+                                                                  style: const TextStyle(
+                                                                    fontSize:
+                                                                        12,
+                                                                    color: Colors
+                                                                        .white,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                  ),
+                                                                  maxLines: 1,
+                                                                  overflow:
+                                                                      TextOverflow
+                                                                          .ellipsis,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
-                                                const SizedBox(
-                                                  height: 3,
-                                                ),
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        SizedBox(
-                                                          width: MediaQuery.of(
-                                                                      context)
-                                                                  .size
-                                                                  .width *
-                                                              0.68,
-                                                          child: Padding(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .only(
-                                                                    left: 10),
-                                                            child: Column(
-                                                              mainAxisAlignment:
-                                                                  MainAxisAlignment
-                                                                      .start,
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .start,
-                                                              children: [
-                                                                Text(
-                                                                  items[index]
-                                                                      .contactNumber1
-                                                                      .toString(),
-                                                                  style: const TextStyle(
-                                                                      fontSize:
-                                                                          13,
-                                                                      color: Colors
-                                                                          .black54,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w500),
+                                              ),
+                                              const SizedBox(height: 3),
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Column(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.start,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      SizedBox(
+                                                        width:
+                                                            MediaQuery.of(
+                                                              context,
+                                                            ).size.width *
+                                                            0.68,
+                                                        child: Padding(
+                                                          padding:
+                                                              const EdgeInsets.only(
+                                                                left: 10,
+                                                              ),
+                                                          child: Column(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .start,
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            children: [
+                                                              Text(
+                                                                items[index]
+                                                                    .contactNumber1
+                                                                    .toString(),
+                                                                style: const TextStyle(
+                                                                  fontSize: 13,
+                                                                  color: Colors
+                                                                      .black54,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
                                                                 ),
-                                                                Row(
-                                                                  mainAxisAlignment:
-                                                                      MainAxisAlignment
-                                                                          .spaceBetween,
-                                                                  children: [
-                                                                    SizedBox(
-                                                                      width:
-                                                                          150,
-                                                                      child:
-                                                                          Text(
-                                                                        'Assigned to : ${items[index].staffName}',
-                                                                        style: const TextStyle(
-                                                                            fontSize:
-                                                                                13,
-                                                                            color:
-                                                                                Colors.black54,
-                                                                            fontWeight: FontWeight.w500),
-                                                                        overflow:
-                                                                            TextOverflow.ellipsis,
+                                                              ),
+                                                              Row(
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .spaceBetween,
+                                                                children: [
+                                                                  SizedBox(
+                                                                    width: 150,
+                                                                    child: Text(
+                                                                      'Assigned to : ${items[index].staffName}',
+                                                                      style: const TextStyle(
+                                                                        fontSize:
+                                                                            13,
+                                                                        color: Colors
+                                                                            .black54,
+                                                                        fontWeight:
+                                                                            FontWeight.w500,
                                                                       ),
+                                                                      overflow:
+                                                                          TextOverflow
+                                                                              .ellipsis,
                                                                     ),
-                                                                    Container(
-                                                                      decoration: BoxDecoration(
-                                                                          // color: _colors[items[index]
-                                                                          //     .callResultId!],
-                                                                          color: items[index].callResultId >= 0 && items[index].callResultId < _colors.length ? _colors[items[index].callResultId] : const Color.fromARGB(255, 245, 160, 34),
-                                                                          borderRadius: BorderRadius.circular(5)),
-                                                                      child:
-                                                                          Padding(
-                                                                        padding: const EdgeInsets
-                                                                            .only(
-                                                                            left:
-                                                                                5,
-                                                                            right:
-                                                                                5,
-                                                                            top:
-                                                                                2,
-                                                                            bottom:
-                                                                                2),
-                                                                        child:
-                                                                            Text(
-                                                                          items[index]
-                                                                              .callResult
-                                                                              .toString(),
-                                                                          style: const TextStyle(
-                                                                              fontSize: 13,
-                                                                              color: Colors.white,
-                                                                              fontWeight: FontWeight.w500),
+                                                                  ),
+                                                                  Container(
+                                                                    decoration: BoxDecoration(
+                                                                      // color: _colors[items[index]
+                                                                      //     .callResultId!],
+                                                                      color:
+                                                                          items[index].callResultId >=
+                                                                                  0 &&
+                                                                              items[index].callResultId <
+                                                                                  _colors.length
+                                                                          ? _colors[items[index].callResultId]
+                                                                          : const Color.fromARGB(
+                                                                              255,
+                                                                              245,
+                                                                              160,
+                                                                              34,
+                                                                            ),
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                            5,
+                                                                          ),
+                                                                    ),
+                                                                    child: Padding(
+                                                                      padding: const EdgeInsets.only(
+                                                                        left: 5,
+                                                                        right:
+                                                                            5,
+                                                                        top: 2,
+                                                                        bottom:
+                                                                            2,
+                                                                      ),
+                                                                      child: Text(
+                                                                        items[index]
+                                                                            .callResult
+                                                                            .toString(),
+                                                                        style: const TextStyle(
+                                                                          fontSize:
+                                                                              13,
+                                                                          color:
+                                                                              Colors.white,
+                                                                          fontWeight:
+                                                                              FontWeight.w500,
                                                                         ),
                                                                       ),
                                                                     ),
-                                                                  ],
-                                                                ),
-                                                                const SizedBox(
-                                                                  height: 2,
-                                                                ),
-                                                                items[index].callResultId ==
-                                                                        1
-                                                                    ? Container(
-                                                                        decoration: BoxDecoration(
-                                                                            color:
-                                                                                const Color(0xFFd5f5f4),
-                                                                            borderRadius: BorderRadius.circular(5)),
-                                                                        child:
-                                                                            Padding(
-                                                                          padding: const EdgeInsets
-                                                                              .only(
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              const SizedBox(
+                                                                height: 2,
+                                                              ),
+                                                              items[index].callResultId ==
+                                                                      1
+                                                                  ? Container(
+                                                                      decoration: BoxDecoration(
+                                                                        color: const Color(
+                                                                          0xFFd5f5f4,
+                                                                        ),
+                                                                        borderRadius:
+                                                                            BorderRadius.circular(
+                                                                              5,
+                                                                            ),
+                                                                      ),
+                                                                      child: Padding(
+                                                                        padding: const EdgeInsets.only(
+                                                                          left:
+                                                                              5,
+                                                                          right:
+                                                                              5,
+                                                                          top:
+                                                                              5,
+                                                                          bottom:
+                                                                              5,
+                                                                        ),
+                                                                        child: Row(
+                                                                          mainAxisAlignment:
+                                                                              MainAxisAlignment.start,
+                                                                          crossAxisAlignment:
+                                                                              CrossAxisAlignment.center,
+                                                                          children: [
+                                                                            Image.asset(
+                                                                              "assets/icons/calendar.png",
+                                                                              width: 20,
+                                                                            ),
+                                                                            const SizedBox(
+                                                                              width: 15,
+                                                                            ),
+                                                                            Column(
+                                                                              mainAxisAlignment: MainAxisAlignment.start,
+                                                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                                                              children: [
+                                                                                const Text(
+                                                                                  'Created Time',
+                                                                                  style: TextStyle(
+                                                                                    fontSize: 13,
+                                                                                    color: Colors.black54,
+                                                                                    fontWeight: FontWeight.w500,
+                                                                                  ),
+                                                                                ),
+                                                                                const SizedBox(
+                                                                                  height: 3,
+                                                                                ),
+                                                                                Text(
+                                                                                  items[index].createdDate.toString(),
+                                                                                  style: const TextStyle(
+                                                                                    fontSize: 13,
+                                                                                    color: Colors.black,
+                                                                                    fontWeight: FontWeight.w500,
+                                                                                  ),
+                                                                                ),
+                                                                              ],
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    )
+                                                                  : Row(
+                                                                      mainAxisAlignment:
+                                                                          MainAxisAlignment
+                                                                              .spaceBetween,
+                                                                      children: [
+                                                                        Container(
+                                                                          decoration: BoxDecoration(
+                                                                            color: const Color(
+                                                                              0xFFd5f5f4,
+                                                                            ),
+                                                                            borderRadius: BorderRadius.circular(
+                                                                              5,
+                                                                            ),
+                                                                          ),
+                                                                          child: Padding(
+                                                                            padding: const EdgeInsets.only(
                                                                               left: 5,
                                                                               right: 5,
                                                                               top: 5,
-                                                                              bottom: 5),
-                                                                          child:
-                                                                              Row(
-                                                                            mainAxisAlignment:
-                                                                                MainAxisAlignment.start,
-                                                                            crossAxisAlignment:
-                                                                                CrossAxisAlignment.center,
-                                                                            children: [
-                                                                              Image.asset("assets/icons/calendar.png", width: 20),
-                                                                              const SizedBox(
-                                                                                width: 15,
-                                                                              ),
-                                                                              Column(
-                                                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                                                children: [
-                                                                                  const Text(
-                                                                                    'Created Time',
-                                                                                    style: TextStyle(fontSize: 13, color: Colors.black54, fontWeight: FontWeight.w500),
-                                                                                  ),
-                                                                                  const SizedBox(
-                                                                                    height: 3,
-                                                                                  ),
-                                                                                  Text(
-                                                                                    items[index].createdDate.toString(),
-                                                                                    style: const TextStyle(fontSize: 13, color: Colors.black, fontWeight: FontWeight.w500),
-                                                                                  ),
-                                                                                ],
-                                                                              ),
-                                                                            ],
+                                                                              bottom: 5,
+                                                                            ),
+                                                                            child: Row(
+                                                                              mainAxisAlignment: MainAxisAlignment.start,
+                                                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                                                              children: [
+                                                                                Image.asset(
+                                                                                  "assets/icons/calendar.png",
+                                                                                  width: 20,
+                                                                                ),
+                                                                                const SizedBox(
+                                                                                  width: 5,
+                                                                                ),
+                                                                                Column(
+                                                                                  children: [
+                                                                                    const Text(
+                                                                                      'Called Date',
+                                                                                      style: TextStyle(
+                                                                                        fontSize: 13,
+                                                                                        color: Colors.black54,
+                                                                                        fontWeight: FontWeight.w500,
+                                                                                      ),
+                                                                                    ),
+                                                                                    const SizedBox(
+                                                                                      height: 3,
+                                                                                    ),
+                                                                                    Text(
+                                                                                      items[index].isCalled ==
+                                                                                              false
+                                                                                          ? '--'
+                                                                                          : items[index].calledDate.toString(),
+                                                                                      style: const TextStyle(
+                                                                                        fontSize: 13,
+                                                                                        color: Colors.black,
+                                                                                        fontWeight: FontWeight.w500,
+                                                                                      ),
+                                                                                    ),
+                                                                                  ],
+                                                                                ),
+                                                                              ],
+                                                                            ),
                                                                           ),
                                                                         ),
-                                                                      )
-                                                                    : Row(
-                                                                        mainAxisAlignment:
-                                                                            MainAxisAlignment.spaceBetween,
-                                                                        children: [
-                                                                          Container(
-                                                                            decoration:
-                                                                                BoxDecoration(color: const Color(0xFFd5f5f4), borderRadius: BorderRadius.circular(5)),
-                                                                            child:
-                                                                                Padding(
-                                                                              padding: const EdgeInsets.only(left: 5, right: 5, top: 5, bottom: 5),
-                                                                              child: Row(
-                                                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                                                crossAxisAlignment: CrossAxisAlignment.center,
-                                                                                children: [
-                                                                                  Image.asset("assets/icons/calendar.png", width: 20),
-                                                                                  const SizedBox(
-                                                                                    width: 5,
-                                                                                  ),
-                                                                                  Column(
-                                                                                    children: [
-                                                                                      const Text(
-                                                                                        'Called Date',
-                                                                                        style: TextStyle(fontSize: 13, color: Colors.black54, fontWeight: FontWeight.w500),
-                                                                                      ),
-                                                                                      const SizedBox(
-                                                                                        height: 3,
-                                                                                      ),
-                                                                                      Text(
-                                                                                        items[index].isCalled == false ? '--' : items[index].calledDate.toString(),
-                                                                                        style: const TextStyle(fontSize: 13, color: Colors.black, fontWeight: FontWeight.w500),
-                                                                                      ),
-                                                                                    ],
-                                                                                  ),
-                                                                                ],
-                                                                              ),
+                                                                        Container(
+                                                                          decoration: BoxDecoration(
+                                                                            color: const Color(
+                                                                              0xFFd5f5f4,
+                                                                            ),
+                                                                            borderRadius: BorderRadius.circular(
+                                                                              5,
                                                                             ),
                                                                           ),
-                                                                          Container(
-                                                                            decoration:
-                                                                                BoxDecoration(color: const Color(0xFFd5f5f4), borderRadius: BorderRadius.circular(5)),
-                                                                            child:
-                                                                                Padding(
-                                                                              padding: const EdgeInsets.only(left: 5, right: 5, top: 5, bottom: 5),
-                                                                              child: Row(
-                                                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                                                crossAxisAlignment: CrossAxisAlignment.center,
-                                                                                children: [
-                                                                                  Image.asset("assets/icons/calendar.png", width: 20),
-                                                                                  const SizedBox(
-                                                                                    width: 5,
-                                                                                  ),
-                                                                                  Column(
-                                                                                    children: [
-                                                                                      const Text(
-                                                                                        'Followup Date',
-                                                                                        style: TextStyle(fontSize: 13, color: Colors.black54, fontWeight: FontWeight.w500),
+                                                                          child: Padding(
+                                                                            padding: const EdgeInsets.only(
+                                                                              left: 5,
+                                                                              right: 5,
+                                                                              top: 5,
+                                                                              bottom: 5,
+                                                                            ),
+                                                                            child: Row(
+                                                                              mainAxisAlignment: MainAxisAlignment.start,
+                                                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                                                              children: [
+                                                                                Image.asset(
+                                                                                  "assets/icons/calendar.png",
+                                                                                  width: 20,
+                                                                                ),
+                                                                                const SizedBox(
+                                                                                  width: 5,
+                                                                                ),
+                                                                                Column(
+                                                                                  children: [
+                                                                                    const Text(
+                                                                                      'Followup Date',
+                                                                                      style: TextStyle(
+                                                                                        fontSize: 13,
+                                                                                        color: Colors.black54,
+                                                                                        fontWeight: FontWeight.w500,
                                                                                       ),
-                                                                                      const SizedBox(
-                                                                                        height: 3,
+                                                                                    ),
+                                                                                    const SizedBox(
+                                                                                      height: 3,
+                                                                                    ),
+                                                                                    Text(
+                                                                                      items[index].scheduledDate.toString(),
+                                                                                      style: const TextStyle(
+                                                                                        fontSize: 13,
+                                                                                        color: Colors.black,
+                                                                                        fontWeight: FontWeight.w500,
                                                                                       ),
-                                                                                      Text(
-                                                                                        items[index].scheduledDate.toString(),
-                                                                                        style: const TextStyle(fontSize: 13, color: Colors.black, fontWeight: FontWeight.w500),
-                                                                                      ),
-                                                                                    ],
-                                                                                  ),
-                                                                                ],
-                                                                              ),
+                                                                                    ),
+                                                                                  ],
+                                                                                ),
+                                                                              ],
                                                                             ),
                                                                           ),
-                                                                        ],
-                                                                      ),
-                                                              ],
-                                                            ),
+                                                                        ),
+                                                                      ],
+                                                                    ),
+                                                            ],
                                                           ),
                                                         ),
-                                                      ],
-                                                    ),
-                                                    Column(
-                                                      children: [
-                                                        Container(
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Column(
+                                                    children: [
+                                                      Container(
+                                                        constraints:
+                                                            const BoxConstraints(
+                                                              maxHeight: 60,
+                                                            ),
+                                                        child: Container(
                                                           constraints:
                                                               const BoxConstraints(
-                                                            maxHeight: 60,
-                                                          ),
-                                                          child: Container(
-                                                            constraints:
-                                                                const BoxConstraints(
-                                                              minHeight: 20,
-                                                              minWidth: 20,
-                                                              maxHeight: 50,
-                                                              maxWidth: 50,
-                                                            ),
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .white,
-                                                                  width: 0),
-                                                              boxShadow: const [
-                                                                BoxShadow(
-                                                                    color: Colors
-                                                                        .grey,
-                                                                    blurRadius:
-                                                                        5,
-                                                                    offset:
-                                                                        Offset(
-                                                                            1,
-                                                                            1)),
-                                                              ],
+                                                                minHeight: 20,
+                                                                minWidth: 20,
+                                                                maxHeight: 50,
+                                                                maxWidth: 50,
+                                                              ),
+                                                          decoration: BoxDecoration(
+                                                            border: Border.all(
                                                               color:
                                                                   Colors.white,
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              image: DecorationImage(
-                                                                  fit: BoxFit
-                                                                      .cover,
-                                                                  image: NetworkImage(items[
-                                                                          index]
-                                                                      .profilePic
-                                                                      .toString())),
-                                                              // image: AssetImage(
-                                                              //     'assets/images/img.jpeg')),
+                                                              width: 0,
                                                             ),
-                                                          ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 10,
-                                                        ),
-                                                        InkWell(
-                                                          onTap: () async {
-                                                            if (widget
-                                                                    .cloudCall ==
-                                                                false) {
-                                                              showDialog(
-                                                                  context:
-                                                                      context,
-                                                                  builder:
-                                                                      (BuildContext
-                                                                          ctx) {
-                                                                    return AlertDialog(
-                                                                      title: const Text(
-                                                                          'Alert !!!'),
-                                                                      content:
-                                                                          const Text(
-                                                                              ""),
-                                                                      actions: [
-                                                                        TextButton(
-                                                                            onPressed:
-                                                                                () {
-                                                                              Navigator.of(context).pop();
-                                                                            },
-                                                                            child:
-                                                                                const Text('Close')),
-                                                                        TextButton(
-                                                                            onPressed:
-                                                                                () {
-                                                                              Navigator.push(
-                                                                                context,
-                                                                                MaterialPageRoute(
-                                                                                    builder: (context) => LeadDetails(
-                                                                                          widget.token!,
-                                                                                          widget.editLead,
-                                                                                          widget.deleteLead,
-                                                                                          widget.cloudCall,
-                                                                                          viewLeads!.data.details[index].callMasterId.toString(),
-                                                                                          pageName: widget.pageName.toString(),
-                                                                                          page: page,
-                                                                                          pageSize: page * pageSize,
-                                                                                          fromDate: fromdate.toString(),
-                                                                                          toDate: todate.toString(),
-                                                                                        )),
-                                                                              ).then((r) {
-                                                                                items.clear();
-                                                                                page = 1;
-                                                                                getData();
-                                                                                itemPositionsListener.itemPositions.addListener(() {
-                                                                                  if (itemPositionsListener.itemPositions.value.last.index == items.length - 1) {
-                                                                                    if (items.length < viewLeads!.data.totalLeads) {
-                                                                                      getData();
-                                                                                    }
-                                                                                  }
-                                                                                });
-                                                                              });
-                                                                            },
-                                                                            child:
-                                                                                const Text('followup')),
-                                                                      ],
-                                                                    );
-                                                                  });
-                                                            } else {
-                                                              if (widget
-                                                                      .cloudCall ==
-                                                                  true) {
-                                                                chooseCallDialog(
-                                                                    context,
-                                                                    index);
-                                                              } else {
-                                                                Common.dialPad(
-                                                                    items[index]
-                                                                        .contactNumber1);
-                                                                Common.dialPad(
-                                                                    items[index]
-                                                                        .contactNumber1);
-                                                              }
-                                                            }
-                                                          },
-                                                          child: Container(
-                                                            width: 65,
-                                                            height: 30,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color:
-                                                                  Colors.green,
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .grey
-                                                                      .shade300),
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          8),
-                                                            ),
-                                                            child: const Center(
-                                                              child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .center,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Icon(
-                                                                    Icons.call,
-                                                                    color: Colors
-                                                                        .white,
-                                                                    size: 15,
-                                                                  ),
-                                                                  SizedBox(
-                                                                    width: 5,
-                                                                  ),
-                                                                  Text('Call',
-                                                                      style: TextStyle(
-                                                                          fontFamily:
-                                                                              "MontserratMedium",
-                                                                          fontSize:
-                                                                              14,
-                                                                          color: Colors
-                                                                              .white,
-                                                                          fontWeight:
-                                                                              FontWeight.bold)),
-                                                                ],
+                                                            boxShadow: const [
+                                                              BoxShadow(
+                                                                color:
+                                                                    Colors.grey,
+                                                                blurRadius: 5,
+                                                                offset: Offset(
+                                                                  1,
+                                                                  1,
+                                                                ),
+                                                              ),
+                                                            ],
+                                                            color: Colors.white,
+                                                            shape:
+                                                                BoxShape.circle,
+                                                            image: DecorationImage(
+                                                              fit: BoxFit.cover,
+                                                              image: NetworkImage(
+                                                                items[index]
+                                                                    .profilePic
+                                                                    .toString(),
                                                               ),
                                                             ),
+                                                            // image: AssetImage(
+                                                            //     'assets/images/img.jpeg')),
                                                           ),
                                                         ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                                const SizedBox(
-                                                  height: 8,
-                                                ),
-                                              ],
-                                            ),
+                                                      ),
+                                                      const SizedBox(
+                                                        height: 10,
+                                                      ),
+                                                      InkWell(
+                                                        onTap: () async {
+                                                          if (widget
+                                                                  .cloudCall ==
+                                                              false) {
+                                                            showDialog(
+                                                              context: context,
+                                                              builder: (BuildContext ctx) {
+                                                                return AlertDialog(
+                                                                  title: const Text(
+                                                                    'Alert !!!',
+                                                                  ),
+                                                                  content:
+                                                                      const Text(
+                                                                        "",
+                                                                      ),
+                                                                  actions: [
+                                                                    TextButton(
+                                                                      onPressed: () {
+                                                                        Navigator.of(
+                                                                          context,
+                                                                        ).pop();
+                                                                      },
+                                                                      child: const Text(
+                                                                        'Close',
+                                                                      ),
+                                                                    ),
+                                                                    TextButton(
+                                                                      onPressed: () {
+                                                                        Navigator.push(
+                                                                          context,
+                                                                          MaterialPageRoute(
+                                                                            builder:
+                                                                                (
+                                                                                  context,
+                                                                                ) => LeadDetails(
+                                                                                  widget.token!,
+                                                                                  widget.editLead,
+                                                                                  widget.deleteLead,
+                                                                                  widget.cloudCall,
+                                                                                  viewLeads!.data.details[index].callMasterId.toString(),
+                                                                                  pageName: widget.pageName.toString(),
+                                                                                  page: page,
+                                                                                  pageSize:
+                                                                                      page *
+                                                                                      pageSize,
+                                                                                  fromDate: fromdate.toString(),
+                                                                                  toDate: todate.toString(),
+                                                                                ),
+                                                                          ),
+                                                                        ).then((
+                                                                          r,
+                                                                        ) {
+                                                                          items
+                                                                              .clear();
+                                                                          page =
+                                                                              1;
+                                                                          getData();
+                                                                          itemPositionsListener.itemPositions.addListener(() {
+                                                                            if (itemPositionsListener.itemPositions.value.last.index ==
+                                                                                items.length -
+                                                                                    1) {
+                                                                              if (items.length <
+                                                                                  viewLeads!.data.totalLeads) {
+                                                                                getData();
+                                                                              }
+                                                                            }
+                                                                          });
+                                                                        });
+                                                                      },
+                                                                      child: const Text(
+                                                                        'followup',
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                );
+                                                              },
+                                                            );
+                                                          } else {
+                                                            if (widget
+                                                                    .cloudCall ==
+                                                                true) {
+                                                              chooseCallDialog(
+                                                                context,
+                                                                index,
+                                                              );
+                                                            } else {
+                                                              Common.dialPad(
+                                                                items[index]
+                                                                    .contactNumber1,
+                                                              );
+                                                              Common.dialPad(
+                                                                items[index]
+                                                                    .contactNumber1,
+                                                              );
+                                                            }
+                                                          }
+                                                        },
+                                                        child: Container(
+                                                          width: 65,
+                                                          height: 30,
+                                                          decoration: BoxDecoration(
+                                                            color: Colors.green,
+                                                            border: Border.all(
+                                                              color: Colors
+                                                                  .grey
+                                                                  .shade300,
+                                                            ),
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                  8,
+                                                                ),
+                                                          ),
+                                                          child: const Center(
+                                                            child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Icon(
+                                                                  Icons.call,
+                                                                  color: Colors
+                                                                      .white,
+                                                                  size: 15,
+                                                                ),
+                                                                SizedBox(
+                                                                  width: 5,
+                                                                ),
+                                                                Text(
+                                                                  'Call',
+                                                                  style: TextStyle(
+                                                                    fontFamily:
+                                                                        "MontserratMedium",
+                                                                    fontSize:
+                                                                        14,
+                                                                    color: Colors
+                                                                        .white,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
+                                              const SizedBox(height: 8),
+                                            ],
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
-                                  )),
+                                  ),
+                                ),
+                              ),
                             );
                           },
                           itemScrollController: itemScrollController,
@@ -1171,24 +1296,23 @@ class _AllReportState extends State<AllReport> {
                             const Text(
                               'Result Not Found',
                               style: TextStyle(
-                                  fontSize: 20, fontWeight: FontWeight.bold),
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                            const SizedBox(
-                              height: 10,
-                            ),
+                            const SizedBox(height: 10),
                             const Text(
                               'Whoops... this information is \n not available for a moment',
                               style: TextStyle(fontSize: 15),
                             ),
-                            const SizedBox(
-                              height: 25,
-                            ),
+                            const SizedBox(height: 25),
                             InkWell(
                               onTap: () {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(
-                                      builder: (context) =>
-                                          Dashboard(widget.token)),
+                                    builder: (context) =>
+                                        Dashboard(widget.token),
+                                  ),
                                 );
                               },
                               child: Container(
@@ -1199,14 +1323,17 @@ class _AllReportState extends State<AllReport> {
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: const Center(
-                                  child: Text('Go Back',
-                                      style: TextStyle(
-                                          fontSize: 15,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500)),
+                                  child: Text(
+                                    'Go Back',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
                                 ),
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -1220,2483 +1347,2632 @@ class _AllReportState extends State<AllReport> {
 
   Future<dynamic> chooseCallDialog(BuildContext context, int index) {
     return showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            scrollable: true,
-            title: const Text('Choose Call Type'),
-            content: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                InkWell(
-                  onTap: () async {
-                    Common.showProgressDialog(context, "Loading..");
-                    CloudCallModel object1 = await HttpService.addCloudCall(
-                        widget.token,
-                        items[index].callMasterId,
-                        items[index].contactNumber1);
-                    if (object1.data == true) {
-                      if (context.mounted) {
-                        Common.toastMessaage(object1.message, Colors.green);
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                      }
-                    } else {
-                      Common.toastMessaage(object1.message, Colors.red);
-                      if (context.mounted) {
-                        Navigator.pop(context);
-                      }
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          scrollable: true,
+          title: const Text('Choose Call Type'),
+          content: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                onTap: () async {
+                  Common.showProgressDialog(context, "Loading..");
+                  CloudCallModel object1 = await HttpService.addCloudCall(
+                    widget.token,
+                    items[index].callMasterId,
+                    items[index].contactNumber1,
+                  );
+                  if (object1.data == true) {
+                    if (context.mounted) {
+                      Common.toastMessaage(object1.message, Colors.green);
+                      Navigator.pop(context);
+                      Navigator.pop(context);
                     }
-                  },
-                  child: SizedBox(
-                    height: 50,
-                    child: Row(
-                      children: [
-                        Container(
-                          height: 30,
-                          width: 30,
-                          decoration: BoxDecoration(
-                              color: Colors.grey.shade300,
-                              borderRadius: BorderRadius.circular(5)),
-                          child: const Icon(
-                            Icons.cloud_circle_rounded,
-                            color: Colors.black,
-                          ),
+                  } else {
+                    Common.toastMessaage(object1.message, Colors.red);
+                    if (context.mounted) {
+                      Navigator.pop(context);
+                    }
+                  }
+                },
+                child: SizedBox(
+                  height: 50,
+                  child: Row(
+                    children: [
+                      Container(
+                        height: 30,
+                        width: 30,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade300,
+                          borderRadius: BorderRadius.circular(5),
                         ),
-                        const SizedBox(
-                          width: 20,
+                        child: const Icon(
+                          Icons.cloud_circle_rounded,
+                          color: Colors.black,
                         ),
-                        const Text(
-                          'Cloud Call',
-                          style: TextStyle(fontSize: 18),
-                        ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(width: 20),
+                      const Text('Cloud Call', style: TextStyle(fontSize: 18)),
+                    ],
                   ),
                 ),
-                const SizedBox(
-                  height: 10,
+              ),
+              const SizedBox(height: 10),
+              InkWell(
+                onTap: () async {
+                  // String url =
+                  //     'tel:${'+${items[index].contactNumber1}'}';
+                  // await launchUrl(Uri.parse(url));
+                  Navigator.pop(context);
+                  Common.dialPad(items[index].contactNumber1);
+                },
+                child: SizedBox(
+                  height: 50,
+                  child: Row(
+                    children: [
+                      Container(
+                        height: 30,
+                        width: 30,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade300,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                        child: const Icon(Icons.call, color: Colors.black),
+                      ),
+                      const SizedBox(width: 20),
+                      const Text('Phone Call', style: TextStyle(fontSize: 18)),
+                    ],
+                  ),
                 ),
-                InkWell(
-                  onTap: () async {
-                    // String url =
-                    //     'tel:${'+${items[index].contactNumber1}'}';
-                    // await launchUrl(Uri.parse(url));
-                    Navigator.pop(context);
-                    Common.dialPad(items[index].contactNumber1);
-                  },
-                  child: SizedBox(
-                      height: 50,
-                      child: Row(
-                        children: [
-                          Container(
-                            height: 30,
-                            width: 30,
-                            decoration: BoxDecoration(
-                                color: Colors.grey.shade300,
-                                borderRadius: BorderRadius.circular(5)),
-                            child: const Icon(
-                              Icons.call,
-                              color: Colors.black,
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          const Text(
-                            'Phone Call',
-                            style: TextStyle(fontSize: 18),
-                          ),
-                        ],
-                      )),
-                ),
-              ],
-            ),
-          );
-        });
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Future<dynamic> filtrationSheet(BuildContext context) {
     return showModalBottomSheet(
-        isScrollControlled: true,
-        context: context,
-        builder: (BuildContext context) {
-          return StatefulBuilder(
-            builder: (context, setState) {
-              return Container(
-                height: MediaQuery.of(context).size.height * 0.7,
-                width: double.maxFinite,
-                clipBehavior: Clip.antiAlias,
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16),
-                    topRight: Radius.circular(16),
-                  ),
+      isScrollControlled: true,
+      context: context,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return Container(
+              height: MediaQuery.of(context).size.height * 0.7,
+              width: double.maxFinite,
+              clipBehavior: Clip.antiAlias,
+              padding: const EdgeInsets.all(16),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(16),
+                  topRight: Radius.circular(16),
                 ),
-                child: Material(
-                  color: Colors.white,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 20),
-                        const Text(
-                          'Filtration',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                          ),
+              ),
+              child: Material(
+                color: Colors.white,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      const Text(
+                        'Filtration',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
                         ),
-                        const SizedBox(height: 20),
-                        Row(
-                          children: [
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text('From Date',
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                    )),
-                                const SizedBox(
-                                  height: 5,
+                      ),
+                      const SizedBox(height: 20),
+                      Row(
+                        children: [
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'From Date',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
                                 ),
-                                SizedBox(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.43,
-                                  child: Center(
-                                    child: DateTimePicker(
-                                      decoration: InputDecoration(
-                                          filled: true,
-                                          //<-- SEE HERE
-                                          fillColor: Colors.white,
-                                          prefixIcon: const Icon(
-                                            Icons.arrow_right,
-                                            color: Colors.grey,
-                                          ),
-                                          counterText: "",
-                                          hintText: 'From Date',
-                                          isDense: true,
-                                          border: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color:
-                                                      Colors.purple.shade100),
-                                              borderRadius:
-                                                  BorderRadius.circular(5))),
-                                      initialValue: fromdate.toString(),
-                                      type: DateTimePickerType.date,
-
-                                      //controller: fromDate,
-                                      firstDate: DateTime(1995),
-                                      lastDate: DateTime.now()
-                                          .add(const Duration(days: 365)),
-                                      // This will add one year from current date
-                                      validator: (value) {
-                                        return null;
-                                      },
-                                      onChanged: (value) {
-                                        if (value.isNotEmpty) {
-                                          setState(() {
-                                            fromdate = DateTime.parse(value)
-                                                .toString();
-                                          });
-                                        }
-                                      },
-                                      // We can also use onSaved
-                                      onSaved: (value) {
-                                        if (value!.isNotEmpty) {
-                                          fromdate =
-                                              DateTime.parse(value).toString();
-                                        }
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(
-                              width: 12,
-                            ),
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text('To Date',
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                    )),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                SizedBox(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.43,
-                                  child: Center(
-                                    child: DateTimePicker(
-                                      decoration: InputDecoration(
-                                          filled: true,
-                                          //<-- SEE HERE
-                                          fillColor: Colors.white,
-                                          prefixIcon: const Icon(
-                                            Icons.arrow_right,
-                                            color: Colors.grey,
-                                          ),
-                                          counterText: "",
-                                          hintText: 'From Date',
-                                          isDense: true,
-                                          border: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color:
-                                                      Colors.purple.shade100),
-                                              borderRadius:
-                                                  BorderRadius.circular(5))),
-                                      initialValue: todate.toString(),
-                                      type: DateTimePickerType.date,
-
-                                      //controller: fromDate,
-                                      firstDate: DateTime(1995),
-                                      lastDate: DateTime.now()
-                                          .add(const Duration(days: 365)),
-                                      validator: (value) {
-                                        return null;
-                                      },
-                                      onChanged: (value) {
-                                        if (value.isNotEmpty) {
-                                          setState(() {
-                                            todate = DateTime.parse(value)
-                                                .toString();
-                                          });
-                                        }
-                                      },
-                                       onSaved: (value) {
-                                        if (value!.isNotEmpty) {
-                                          todate =
-                                              DateTime.parse(value).toString();
-                                        }
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 13,
-                        ),
-                        multiBranch == 'true' && roleId == '2'
-                            ? Padding(
-                                padding: const EdgeInsets.only(bottom: 13),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const Text('Branch',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                        )),
-                                    const SizedBox(
-                                      height: 5,
-                                    ),
-                                    SizedBox(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.95,
-                                      child: FormField<String>(
-                                        builder:
-                                            (FormFieldState<String> state) {
-                                          return Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.9,
-                                            decoration: BoxDecoration(
-                                                border: Border.all(
-                                                    color: Colors.black,
-                                                    width: 1),
-                                                color: Colors.white,
-                                                borderRadius:
-                                                    const BorderRadius.all(
-                                                        Radius.circular(5))),
-                                            child: DropdownButtonHideUnderline(
-                                              child: DropdownButton<String>(
-                                                isExpanded: true,
-                                                hint: const Padding(
-                                                  padding:
-                                                      EdgeInsets.only(left: 20),
-                                                  child: Text('Branch'),
-                                                ),
-                                                value: branch,
-                                                items: commonDetails!
-                                                    .data.branch
-                                                    .map((data) {
-                                                  return DropdownMenuItem(
-                                                    value: data.branchId
-                                                        .toString(),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                              left: 20),
-                                                      child: Text(data
-                                                          .branchName
-                                                          .toString()),
-                                                    ),
-                                                  );
-                                                }).toList(),
-                                                onChanged: (newValue1) async {
-                                                  setState(() {
-                                                    branch = newValue1;
-                                                  });
-                                                  commonDetails =
-                                                      await HttpService
-                                                          .addLeadCommonData(
-                                                              widget.token,
-                                                              branchId: branch);
-                                                  setState(() {});
-                                                },
-                                              ),
-                                            ),
-                                          );
-                                        },
+                              ),
+                              const SizedBox(height: 5),
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.43,
+                                child: Center(
+                                  child: DateTimePicker(
+                                    decoration: InputDecoration(
+                                      filled: true,
+                                      //<-- SEE HERE
+                                      fillColor: Colors.white,
+                                      prefixIcon: const Icon(
+                                        Icons.arrow_right,
+                                        color: Colors.grey,
+                                      ),
+                                      counterText: "",
+                                      hintText: 'From Date',
+                                      isDense: true,
+                                      border: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.purple.shade100,
+                                        ),
+                                        borderRadius: BorderRadius.circular(5),
                                       ),
                                     ),
-                                  ],
+                                    initialValue: fromdate.toString(),
+                                    type: DateTimePickerType.date,
+
+                                    //controller: fromDate,
+                                    firstDate: DateTime(1995),
+                                    lastDate: DateTime.now().add(
+                                      const Duration(days: 365),
+                                    ),
+                                    // This will add one year from current date
+                                    validator: (value) {
+                                      return null;
+                                    },
+                                    onChanged: (value) {
+                                      if (value.isNotEmpty) {
+                                        setState(() {
+                                          fromdate = DateTime.parse(
+                                            value,
+                                          ).toString();
+                                        });
+                                      }
+                                    },
+                                    // We can also use onSaved
+                                    onSaved: (value) {
+                                      if (value!.isNotEmpty) {
+                                        fromdate = DateTime.parse(
+                                          value,
+                                        ).toString();
+                                      }
+                                    },
+                                  ),
                                 ),
-                              )
-                            : const SizedBox(),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Lead Category'),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            // InkWell(
-                            //   onTap: () {
-                            //     showDialog(
-                            //         context: context,
-                            //         builder: (BuildContext context) {
-                            //           return AlertDialog(
-                            //             scrollable: true,
-                            //             title: const Text('Lead Category'),
-                            //             content: SizedBox(
-                            //               height: MediaQuery.of(context)
-                            //                       .size
-                            //                       .height *
-                            //                   .32,
-                            //               width: MediaQuery.of(context)
-                            //                       .size
-                            //                       .height *
-                            //                   .8,
-                            //               child: ListView.builder(
-                            //                 shrinkWrap: true,
-                            //                 itemCount: commonDetails!
-                            //                     .data.leadCategory.length,
-                            //                 itemBuilder: (context, ind) {
-                            //                   return CheckboxListTile(
-                            //                     title: SizedBox(
-                            //                       width: 200,
-                            //                       child: Text(
-                            //                         commonDetails!
-                            //                             .data
-                            //                             .leadCategory[ind]
-                            //                             .leadCategory
-                            //                             .toString(),
-                            //                         style: const TextStyle(
-                            //                             color: Colors.black,
-                            //                             fontWeight:
-                            //                                 FontWeight.w400,
-                            //                             fontSize: 14),
-                            //                       ),
-                            //                     ),
-                            //                     value: checkedCategoryItems
-                            //                             .contains(commonDetails!
-                            //                                 .data
-                            //                                 .leadCategory[ind]
-                            //                                 .leadCategoryId
-                            //                                 .toString())
-                            //                         ? true
-                            //                         : false,
-                            //                     onChanged: (bool? value) {
-                            //                       if (value == true) {
-                            //                         setState(() {
-                            //                           checkedCategoryItems.add(
-                            //                               commonDetails!
-                            //                                   .data
-                            //                                   .leadCategory[ind]
-                            //                                   .leadCategoryId
-                            //                                   .toString());
-                            //                           checkedCategoryItemsName
-                            //                               .add(commonDetails!
-                            //                                   .data
-                            //                                   .leadCategory[ind]
-                            //                                   .leadCategory
-                            //                                   .toString());
+                              ),
+                            ],
+                          ),
+                          const SizedBox(width: 12),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'To Date',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              SizedBox(
+                                width: MediaQuery.of(context).size.width * 0.43,
+                                child: Center(
+                                  child: DateTimePicker(
+                                    decoration: InputDecoration(
+                                      filled: true,
+                                      //<-- SEE HERE
+                                      fillColor: Colors.white,
+                                      prefixIcon: const Icon(
+                                        Icons.arrow_right,
+                                        color: Colors.grey,
+                                      ),
+                                      counterText: "",
+                                      hintText: 'From Date',
+                                      isDense: true,
+                                      border: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.purple.shade100,
+                                        ),
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                    ),
+                                    initialValue: todate.toString(),
+                                    type: DateTimePickerType.date,
 
-                            //                           Navigator.pop(
-                            //                               context, true);
-                            //                         });
-                            //                       } else {
-                            //                         setState(() {
-                            //                           checkedCategoryItems
-                            //                               .remove(commonDetails!
-                            //                                   .data
-                            //                                   .leadCategory[ind]
-                            //                                   .leadCategoryId
-                            //                                   .toString());
-                            //                           checkedCategoryItemsName
-                            //                               .remove(commonDetails!
-                            //                                   .data
-                            //                                   .leadCategory[ind]
-                            //                                   .leadCategory
-                            //                                   .toString());
+                                    //controller: fromDate,
+                                    firstDate: DateTime(1995),
+                                    lastDate: DateTime.now().add(
+                                      const Duration(days: 365),
+                                    ),
+                                    validator: (value) {
+                                      return null;
+                                    },
+                                    onChanged: (value) {
+                                      if (value.isNotEmpty) {
+                                        setState(() {
+                                          todate = DateTime.parse(
+                                            value,
+                                          ).toString();
+                                        });
+                                      }
+                                    },
+                                    onSaved: (value) {
+                                      if (value!.isNotEmpty) {
+                                        todate = DateTime.parse(
+                                          value,
+                                        ).toString();
+                                      }
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 13),
+                      multiBranch == 'true' && roleId == '2'
+                          ? Padding(
+                              padding: const EdgeInsets.only(bottom: 13),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Branch',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 5),
+                                  SizedBox(
+                                    width:
+                                        MediaQuery.of(context).size.width *
+                                        0.95,
+                                    child: FormField<String>(
+                                      builder: (FormFieldState<String> state) {
+                                        return Container(
+                                          width:
+                                              MediaQuery.of(
+                                                context,
+                                              ).size.width *
+                                              0.9,
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                              color: Colors.black,
+                                              width: 1,
+                                            ),
+                                            color: Colors.white,
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                  Radius.circular(5),
+                                                ),
+                                          ),
+                                          child: DropdownButtonHideUnderline(
+                                            child: DropdownButton<String>(
+                                              isExpanded: true,
+                                              hint: const Padding(
+                                                padding: EdgeInsets.only(
+                                                  left: 20,
+                                                ),
+                                                child: Text('Branch'),
+                                              ),
+                                              value: branch,
+                                              items: commonDetails!.data.branch
+                                                  .map((data) {
+                                                    return DropdownMenuItem(
+                                                      value: data.branchId
+                                                          .toString(),
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets.only(
+                                                              left: 20,
+                                                            ),
+                                                        child: Text(
+                                                          data.branchName
+                                                              .toString(),
+                                                        ),
+                                                      ),
+                                                    );
+                                                  })
+                                                  .toList(),
+                                              onChanged: (newValue1) async {
+                                                setState(() {
+                                                  branch = newValue1;
+                                                });
+                                                commonDetails =
+                                                    await HttpService.addLeadCommonData(
+                                                      widget.token,
+                                                      branchId: branch,
+                                                    );
+                                                setState(() {});
+                                              },
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : const SizedBox(),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Lead Category'),
+                          const SizedBox(height: 10),
+                          // InkWell(
+                          //   onTap: () {
+                          //     showDialog(
+                          //         context: context,
+                          //         builder: (BuildContext context) {
+                          //           return AlertDialog(
+                          //             scrollable: true,
+                          //             title: const Text('Lead Category'),
+                          //             content: SizedBox(
+                          //               height: MediaQuery.of(context)
+                          //                       .size
+                          //                       .height *
+                          //                   .32,
+                          //               width: MediaQuery.of(context)
+                          //                       .size
+                          //                       .height *
+                          //                   .8,
+                          //               child: ListView.builder(
+                          //                 shrinkWrap: true,
+                          //                 itemCount: commonDetails!
+                          //                     .data.leadCategory.length,
+                          //                 itemBuilder: (context, ind) {
+                          //                   return CheckboxListTile(
+                          //                     title: SizedBox(
+                          //                       width: 200,
+                          //                       child: Text(
+                          //                         commonDetails!
+                          //                             .data
+                          //                             .leadCategory[ind]
+                          //                             .leadCategory
+                          //                             .toString(),
+                          //                         style: const TextStyle(
+                          //                             color: Colors.black,
+                          //                             fontWeight:
+                          //                                 FontWeight.w400,
+                          //                             fontSize: 14),
+                          //                       ),
+                          //                     ),
+                          //                     value: checkedCategoryItems
+                          //                             .contains(commonDetails!
+                          //                                 .data
+                          //                                 .leadCategory[ind]
+                          //                                 .leadCategoryId
+                          //                                 .toString())
+                          //                         ? true
+                          //                         : false,
+                          //                     onChanged: (bool? value) {
+                          //                       if (value == true) {
+                          //                         setState(() {
+                          //                           checkedCategoryItems.add(
+                          //                               commonDetails!
+                          //                                   .data
+                          //                                   .leadCategory[ind]
+                          //                                   .leadCategoryId
+                          //                                   .toString());
+                          //                           checkedCategoryItemsName
+                          //                               .add(commonDetails!
+                          //                                   .data
+                          //                                   .leadCategory[ind]
+                          //                                   .leadCategory
+                          //                                   .toString());
 
-                            //                           Navigator.pop(
-                            //                               context, true);
-                            //                         });
-                            //                       }
-                            //                     },
-                            //                     controlAffinity:
-                            //                         ListTileControlAffinity
-                            //                             .leading,
-                            //                   );
-                            //                 },
-                            //               ),
-                            //             ),
-                            //           );
-                            //         });
-                            //   },
-                            //   child: Container(
-                            //     width: MediaQuery.of(context).size.width * 1,
-                            //     height: 50,
-                            //     decoration: BoxDecoration(
-                            //       border: Border.all(),
-                            //       borderRadius: BorderRadius.circular(5),
-                            //     ),
-                            //     child: checkedCategoryItems.isEmpty
-                            //         ? const Padding(
-                            //             padding: EdgeInsets.only(
-                            //                 left: 10, top: 15, bottom: 10),
-                            //             child: Text('Lead Category'))
-                            //         : Padding(
-                            //             padding:
-                            //                 const EdgeInsets.only(right: 40),
-                            //             child: SizedBox(
-                            //               height: 35,
-                            //               child: ListView.builder(
-                            //                 scrollDirection: Axis.horizontal,
-                            //                 itemCount:
-                            //                     checkedCategoryItemsName.length,
-                            //                 itemBuilder: (context, i) {
-                            //                   return Padding(
-                            //                     padding: const EdgeInsets.only(
-                            //                         left: 5, right: 5),
-                            //                     child: InkWell(
-                            //                       onTap: () async {
-                            //                         leadSubTypeList =
-                            //                             await HttpService.leadSubType(
-                            //                           commonDetails!
-                            //                               .data
-                            //                               .leadCategory[i]
-                            //                               .leadCategoryId
-                            //                               .toString(),
-                            //                         );
-                            //                         setState(() {});
-                            //                       },
-                            //                       child: Row(
-                            //                         children: [
-                            //                           Container(
-                            //                             height: 35,
-                            //                             decoration: BoxDecoration(
-                            //                                 border: Border.all(
-                            //                                     color:
-                            //                                         Colors.grey,
-                            //                                     width: 0),
-                            //                                 color: Colors.white,
-                            //                                 borderRadius: const BorderRadius
-                            //                                     .only(
-                            //                                     topLeft: Radius
-                            //                                         .circular(
-                            //                                             6),
-                            //                                     bottomLeft: Radius
-                            //                                         .circular(
-                            //                                             6))),
-                            //                             child: Center(
-                            //                               child: Row(
-                            //                                 mainAxisAlignment:
-                            //                                     MainAxisAlignment
-                            //                                         .center,
-                            //                                 children: [
-                            //                                   Padding(
-                            //                                     padding:
-                            //                                         const EdgeInsets
-                            //                                             .all(
-                            //                                             10),
-                            //                                     child: Text(
-                            //                                       checkedCategoryItemsName[
-                            //                                           i],
-                            //                                       style:
-                            //                                           const TextStyle(
-                            //                                         color: Colors
-                            //                                             .black,
-                            //                                       ),
-                            //                                     ),
-                            //                                   ),
-                            //                                 ],
-                            //                               ),
-                            //                             ),
-                            //                           ),
-                            //                           InkWell(
-                            //                             onTap: () {
-                            //                               showDialog(
-                            //                                   context: context,
-                            //                                   builder:
-                            //                                       (BuildContext
-                            //                                           context) {
-                            //                                     return AlertDialog(
-                            //                                       title: const Text(
-                            //                                           'Please Confirm'),
-                            //                                       content:
-                            //                                           const Text(
-                            //                                               'Are you sure to Remove this Number?'),
-                            //                                       actions: [
-                            //                                         TextButton(
-                            //                                             onPressed:
-                            //                                                 () {
-                            //                                               Navigator.of(context)
-                            //                                                   .pop();
-                            //                                             },
-                            //                                             child: const Text(
-                            //                                                 'No')),
-                            //                                         TextButton(
-                            //                                             onPressed:
-                            //                                                 () async {
-                            //                                               setState(
-                            //                                                   () {
-                            //                                                 checkedCategoryItemsName.remove(checkedCategoryItemsName[i]);
-                            //                                                 checkedCategoryItems.remove(checkedCategoryItems[i]);
-                            //                                               });
+                          //                           Navigator.pop(
+                          //                               context, true);
+                          //                         });
+                          //                       } else {
+                          //                         setState(() {
+                          //                           checkedCategoryItems
+                          //                               .remove(commonDetails!
+                          //                                   .data
+                          //                                   .leadCategory[ind]
+                          //                                   .leadCategoryId
+                          //                                   .toString());
+                          //                           checkedCategoryItemsName
+                          //                               .remove(commonDetails!
+                          //                                   .data
+                          //                                   .leadCategory[ind]
+                          //                                   .leadCategory
+                          //                                   .toString());
 
-                            //                                               Navigator.of(context)
-                            //                                                   .pop();
-                            //                                             },
-                            //                                             child: const Text(
-                            //                                                 'Yes')),
-                            //                                       ],
-                            //                                     );
-                            //                                   });
-                            //                             },
-                            //                             child: Container(
-                            //                               height: 35,
-                            //                               width: 30,
-                            //                               decoration: BoxDecoration(
-                            //                                   border: Border.all(
-                            //                                       color: Colors
-                            //                                           .grey,
-                            //                                       width: 0),
-                            //                                   color: Colors.grey
-                            //                                       .shade100,
-                            //                                   borderRadius: const BorderRadius
-                            //                                       .only(
-                            //                                       topRight: Radius
-                            //                                           .circular(
-                            //                                               6),
-                            //                                       bottomRight: Radius
-                            //                                           .circular(
-                            //                                               6))),
-                            //                               child: const Icon(
-                            //                                 Icons.close,
-                            //                                 color: Colors.red,
-                            //                               ),
-                            //                             ),
-                            //                           ),
-                            //                         ],
-                            //                       ),
-                            //                     ),
-                            //                   );
-                            //                 },
-                            //               ),
-                            //             ),
-                            //           ),
-                            //   ),
-                            // ),
-                            InkWell(
-                              onTap: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        scrollable: true,
-                                        title: const Text('Lead Category'),
-                                        content: SizedBox(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .32,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .8,
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: commonDetails!
-                                                .data.leadCategory.length,
-                                            itemBuilder: (context, ind) {
-                                              return CheckboxListTile(
-                                                title: SizedBox(
-                                                  width: 200,
-                                                  child: Text(
+                          //                           Navigator.pop(
+                          //                               context, true);
+                          //                         });
+                          //                       }
+                          //                     },
+                          //                     controlAffinity:
+                          //                         ListTileControlAffinity
+                          //                             .leading,
+                          //                   );
+                          //                 },
+                          //               ),
+                          //             ),
+                          //           );
+                          //         });
+                          //   },
+                          //   child: Container(
+                          //     width: MediaQuery.of(context).size.width * 1,
+                          //     height: 50,
+                          //     decoration: BoxDecoration(
+                          //       border: Border.all(),
+                          //       borderRadius: BorderRadius.circular(5),
+                          //     ),
+                          //     child: checkedCategoryItems.isEmpty
+                          //         ? const Padding(
+                          //             padding: EdgeInsets.only(
+                          //                 left: 10, top: 15, bottom: 10),
+                          //             child: Text('Lead Category'))
+                          //         : Padding(
+                          //             padding:
+                          //                 const EdgeInsets.only(right: 40),
+                          //             child: SizedBox(
+                          //               height: 35,
+                          //               child: ListView.builder(
+                          //                 scrollDirection: Axis.horizontal,
+                          //                 itemCount:
+                          //                     checkedCategoryItemsName.length,
+                          //                 itemBuilder: (context, i) {
+                          //                   return Padding(
+                          //                     padding: const EdgeInsets.only(
+                          //                         left: 5, right: 5),
+                          //                     child: InkWell(
+                          //                       onTap: () async {
+                          //                         leadSubTypeList =
+                          //                             await HttpService.leadSubType(
+                          //                           commonDetails!
+                          //                               .data
+                          //                               .leadCategory[i]
+                          //                               .leadCategoryId
+                          //                               .toString(),
+                          //                         );
+                          //                         setState(() {});
+                          //                       },
+                          //                       child: Row(
+                          //                         children: [
+                          //                           Container(
+                          //                             height: 35,
+                          //                             decoration: BoxDecoration(
+                          //                                 border: Border.all(
+                          //                                     color:
+                          //                                         Colors.grey,
+                          //                                     width: 0),
+                          //                                 color: Colors.white,
+                          //                                 borderRadius: const BorderRadius
+                          //                                     .only(
+                          //                                     topLeft: Radius
+                          //                                         .circular(
+                          //                                             6),
+                          //                                     bottomLeft: Radius
+                          //                                         .circular(
+                          //                                             6))),
+                          //                             child: Center(
+                          //                               child: Row(
+                          //                                 mainAxisAlignment:
+                          //                                     MainAxisAlignment
+                          //                                         .center,
+                          //                                 children: [
+                          //                                   Padding(
+                          //                                     padding:
+                          //                                         const EdgeInsets
+                          //                                             .all(
+                          //                                             10),
+                          //                                     child: Text(
+                          //                                       checkedCategoryItemsName[
+                          //                                           i],
+                          //                                       style:
+                          //                                           const TextStyle(
+                          //                                         color: Colors
+                          //                                             .black,
+                          //                                       ),
+                          //                                     ),
+                          //                                   ),
+                          //                                 ],
+                          //                               ),
+                          //                             ),
+                          //                           ),
+                          //                           InkWell(
+                          //                             onTap: () {
+                          //                               showDialog(
+                          //                                   context: context,
+                          //                                   builder:
+                          //                                       (BuildContext
+                          //                                           context) {
+                          //                                     return AlertDialog(
+                          //                                       title: const Text(
+                          //                                           'Please Confirm'),
+                          //                                       content:
+                          //                                           const Text(
+                          //                                               'Are you sure to Remove this Number?'),
+                          //                                       actions: [
+                          //                                         TextButton(
+                          //                                             onPressed:
+                          //                                                 () {
+                          //                                               Navigator.of(context)
+                          //                                                   .pop();
+                          //                                             },
+                          //                                             child: const Text(
+                          //                                                 'No')),
+                          //                                         TextButton(
+                          //                                             onPressed:
+                          //                                                 () async {
+                          //                                               setState(
+                          //                                                   () {
+                          //                                                 checkedCategoryItemsName.remove(checkedCategoryItemsName[i]);
+                          //                                                 checkedCategoryItems.remove(checkedCategoryItems[i]);
+                          //                                               });
+
+                          //                                               Navigator.of(context)
+                          //                                                   .pop();
+                          //                                             },
+                          //                                             child: const Text(
+                          //                                                 'Yes')),
+                          //                                       ],
+                          //                                     );
+                          //                                   });
+                          //                             },
+                          //                             child: Container(
+                          //                               height: 35,
+                          //                               width: 30,
+                          //                               decoration: BoxDecoration(
+                          //                                   border: Border.all(
+                          //                                       color: Colors
+                          //                                           .grey,
+                          //                                       width: 0),
+                          //                                   color: Colors.grey
+                          //                                       .shade100,
+                          //                                   borderRadius: const BorderRadius
+                          //                                       .only(
+                          //                                       topRight: Radius
+                          //                                           .circular(
+                          //                                               6),
+                          //                                       bottomRight: Radius
+                          //                                           .circular(
+                          //                                               6))),
+                          //                               child: const Icon(
+                          //                                 Icons.close,
+                          //                                 color: Colors.red,
+                          //                               ),
+                          //                             ),
+                          //                           ),
+                          //                         ],
+                          //                       ),
+                          //                     ),
+                          //                   );
+                          //                 },
+                          //               ),
+                          //             ),
+                          //           ),
+                          //   ),
+                          // ),
+                          InkWell(
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    scrollable: true,
+                                    title: const Text('Lead Category'),
+                                    content: SizedBox(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                          .32,
+                                      width:
+                                          MediaQuery.of(context).size.height *
+                                          .8,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount: commonDetails!
+                                            .data
+                                            .leadCategory
+                                            .length,
+                                        itemBuilder: (context, ind) {
+                                          return CheckboxListTile(
+                                            title: SizedBox(
+                                              width: 200,
+                                              child: Text(
+                                                commonDetails!
+                                                    .data
+                                                    .leadCategory[ind]
+                                                    .leadCategory
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            value:
+                                                checkedCategoryItems.contains(
+                                                  commonDetails!
+                                                      .data
+                                                      .leadCategory[ind]
+                                                      .leadCategoryId
+                                                      .toString(),
+                                                )
+                                                ? true
+                                                : false,
+                                            onChanged: (bool? value) {
+                                              if (value == true) {
+                                                setState(() {
+                                                  checkedCategoryItems.add(
+                                                    commonDetails!
+                                                        .data
+                                                        .leadCategory[ind]
+                                                        .leadCategoryId
+                                                        .toString(),
+                                                  );
+                                                  checkedCategoryItemsName.add(
                                                     commonDetails!
                                                         .data
                                                         .leadCategory[ind]
                                                         .leadCategory
                                                         .toString(),
-                                                    style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        fontSize: 14),
-                                                  ),
-                                                ),
-                                                value: checkedCategoryItems
-                                                        .contains(commonDetails!
+                                                  );
+                                                  selectedSubCategories
+                                                      .removeWhere(
+                                                        (key, value) =>
+                                                            key ==
+                                                            commonDetails!
+                                                                .data
+                                                                .leadCategory[ind]
+                                                                .leadCategoryId
+                                                                .toString(),
+                                                      );
+                                                  Navigator.pop(context, true);
+                                                });
+                                              } else {
+                                                setState(() {
+                                                  checkedCategoryItems.remove(
+                                                    commonDetails!
+                                                        .data
+                                                        .leadCategory[ind]
+                                                        .leadCategoryId
+                                                        .toString(),
+                                                  );
+                                                  checkedCategoryItemsName
+                                                      .remove(
+                                                        commonDetails!
                                                             .data
                                                             .leadCategory[ind]
-                                                            .leadCategoryId
-                                                            .toString())
-                                                    ? true
-                                                    : false,
-                                                onChanged: (bool? value) {
-                                                  if (value == true) {
-                                                    setState(() {
-                                                      checkedCategoryItems.add(
-                                                          commonDetails!
-                                                              .data
-                                                              .leadCategory[ind]
-                                                              .leadCategoryId
-                                                              .toString());
-                                                      checkedCategoryItemsName
-                                                          .add(commonDetails!
-                                                              .data
-                                                              .leadCategory[ind]
-                                                              .leadCategory
-                                                              .toString());
-                                                      selectedSubCategories
-                                                          .removeWhere((key,
-                                                                  value) =>
-                                                              key ==
-                                                              commonDetails!
-                                                                  .data
-                                                                  .leadCategory[
-                                                                      ind]
-                                                                  .leadCategoryId
-                                                                  .toString());
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  } else {
-                                                    setState(() {
-                                                      checkedCategoryItems
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .leadCategory[ind]
-                                                              .leadCategoryId
-                                                              .toString());
-                                                      checkedCategoryItemsName
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .leadCategory[ind]
-                                                              .leadCategory
-                                                              .toString());
-                                                      selectedSubCategories
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .leadCategory[ind]
-                                                              .leadCategoryId
-                                                              .toString());
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  }
-                                                },
-                                                controlAffinity:
-                                                    ListTileControlAffinity
-                                                        .leading,
-                                              );
+                                                            .leadCategory
+                                                            .toString(),
+                                                      );
+                                                  selectedSubCategories.remove(
+                                                    commonDetails!
+                                                        .data
+                                                        .leadCategory[ind]
+                                                        .leadCategoryId
+                                                        .toString(),
+                                                  );
+                                                  Navigator.pop(context, true);
+                                                });
+                                              }
                                             },
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              },
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    width:
-                                        MediaQuery.of(context).size.width * 1,
-                                    height: 50,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(),
-                                      borderRadius: BorderRadius.circular(5),
+                                            controlAffinity:
+                                                ListTileControlAffinity.leading,
+                                          );
+                                        },
+                                      ),
                                     ),
-                                    child: checkedCategoryItems.isEmpty
-                                        ? const Padding(
-                                            padding: EdgeInsets.only(
-                                                left: 10, top: 15, bottom: 10),
-                                            child: Text('Lead Category'))
-                                        : Padding(
-                                            padding: const EdgeInsets.only(
-                                                right: 40),
-                                            child: SizedBox(
-                                              height: 35,
-                                              child: ListView.builder(
-                                                scrollDirection:
-                                                    Axis.horizontal,
-                                                itemCount:
-                                                    checkedCategoryItemsName
-                                                        .length,
-                                                itemBuilder: (context, i) {
-                                                  return Padding(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 5, right: 5),
-                                                    child: InkWell(
-                                                      onTap: () async {
-                                                        leadSubTypeList =
-                                                            await HttpService
-                                                                .leadSubType(
-                                                          commonDetails!
-                                                              .data
-                                                              .leadCategory[i]
-                                                              .leadCategoryId
-                                                              .toString(),
-                                                        );
-                                                        setState(() {});
-                                                      },
-                                                      child: Row(
-                                                        children: [
-                                                          Container(
-                                                            height: 35,
-                                                            decoration: BoxDecoration(
-                                                                border: Border.all(
-                                                                    color: Colors
-                                                                        .grey,
-                                                                    width: 0),
-                                                                color: Colors
-                                                                    .white,
-                                                                borderRadius: const BorderRadius
-                                                                    .only(
-                                                                    topLeft: Radius
-                                                                        .circular(
-                                                                            6),
-                                                                    bottomLeft:
-                                                                        Radius.circular(
-                                                                            6))),
-                                                            child: Center(
-                                                              child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Padding(
-                                                                    padding:
-                                                                        const EdgeInsets
-                                                                            .all(
-                                                                            10),
-                                                                    child: Text(
-                                                                      checkedCategoryItemsName[
-                                                                          i],
-                                                                      style:
-                                                                          const TextStyle(
-                                                                        color: Colors
-                                                                            .black,
+                                  );
+                                },
+                              );
+                            },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width: MediaQuery.of(context).size.width * 1,
+                                  height: 50,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(),
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  child: checkedCategoryItems.isEmpty
+                                      ? const Padding(
+                                          padding: EdgeInsets.only(
+                                            left: 10,
+                                            top: 15,
+                                            bottom: 10,
+                                          ),
+                                          child: Text('Lead Category'),
+                                        )
+                                      : Padding(
+                                          padding: const EdgeInsets.only(
+                                            right: 40,
+                                          ),
+                                          child: SizedBox(
+                                            height: 35,
+                                            child: ListView.builder(
+                                              scrollDirection: Axis.horizontal,
+                                              itemCount:
+                                                  checkedCategoryItemsName
+                                                      .length,
+                                              itemBuilder: (context, i) {
+                                                return Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                        left: 5,
+                                                        right: 5,
+                                                      ),
+                                                  child: InkWell(
+                                                    onTap: () async {
+                                                      leadSubTypeList =
+                                                          await HttpService.leadSubType(
+                                                            commonDetails!
+                                                                .data
+                                                                .leadCategory[i]
+                                                                .leadCategoryId
+                                                                .toString(),
+                                                          );
+                                                      setState(() {});
+                                                    },
+                                                    child: Row(
+                                                      children: [
+                                                        Container(
+                                                          height: 35,
+                                                          decoration: BoxDecoration(
+                                                            border: Border.all(
+                                                              color:
+                                                                  Colors.grey,
+                                                              width: 0,
+                                                            ),
+                                                            color: Colors.white,
+                                                            borderRadius:
+                                                                const BorderRadius.only(
+                                                                  topLeft:
+                                                                      Radius.circular(
+                                                                        6,
                                                                       ),
+                                                                  bottomLeft:
+                                                                      Radius.circular(
+                                                                        6,
+                                                                      ),
+                                                                ),
+                                                          ),
+                                                          child: Center(
+                                                            child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Padding(
+                                                                  padding:
+                                                                      const EdgeInsets.all(
+                                                                        10,
+                                                                      ),
+                                                                  child: Text(
+                                                                    checkedCategoryItemsName[i],
+                                                                    style: const TextStyle(
+                                                                      color: Colors
+                                                                          .black,
                                                                     ),
                                                                   ),
-                                                                ],
-                                                              ),
+                                                                ),
+                                                              ],
                                                             ),
                                                           ),
-                                                          InkWell(
-                                                            onTap: () {
-                                                              showDialog(
-                                                                  context:
-                                                                      context,
-                                                                  builder:
-                                                                      (BuildContext
-                                                                          context) {
+                                                        ),
+                                                        InkWell(
+                                                          onTap: () {
+                                                            showDialog(
+                                                              context: context,
+                                                              builder:
+                                                                  (
+                                                                    BuildContext
+                                                                    context,
+                                                                  ) {
                                                                     return AlertDialog(
                                                                       title: const Text(
-                                                                          'Please Confirm'),
+                                                                        'Please Confirm',
+                                                                      ),
                                                                       content:
                                                                           const Text(
-                                                                              'Are you sure to Remove this Number?'),
+                                                                            'Are you sure to Remove this Number?',
+                                                                          ),
                                                                       actions: [
                                                                         TextButton(
-                                                                            onPressed:
-                                                                                () {
-                                                                              Navigator.of(context).pop();
-                                                                            },
-                                                                            child:
-                                                                                const Text('No')),
+                                                                          onPressed: () {
+                                                                            Navigator.of(
+                                                                              context,
+                                                                            ).pop();
+                                                                          },
+                                                                          child: const Text(
+                                                                            'No',
+                                                                          ),
+                                                                        ),
                                                                         TextButton(
-                                                                            onPressed:
-                                                                                () async {
-                                                                              setState(() {
-                                                                                // Remove the category and its subcategories
-                                                                                String categoryId = checkedCategoryItems[i];
-                                                                                checkedCategoryItemsName.removeAt(i);
-                                                                                checkedCategoryItems.removeAt(i);
-                                                                                selectedSubCategories.remove(categoryId);
-                                                                              });
-                                                                              Navigator.of(context).pop();
-                                                                            },
-                                                                            child:
-                                                                                const Text('Yes')),
+                                                                          onPressed: () async {
+                                                                            setState(() {
+                                                                              // Remove the category and its subcategories
+                                                                              String
+                                                                              categoryId = checkedCategoryItems[i];
+                                                                              checkedCategoryItemsName.removeAt(
+                                                                                i,
+                                                                              );
+                                                                              checkedCategoryItems.removeAt(
+                                                                                i,
+                                                                              );
+                                                                              selectedSubCategories.remove(
+                                                                                categoryId,
+                                                                              );
+                                                                            });
+                                                                            Navigator.of(
+                                                                              context,
+                                                                            ).pop();
+                                                                          },
+                                                                          child: const Text(
+                                                                            'Yes',
+                                                                          ),
+                                                                        ),
                                                                       ],
                                                                     );
-                                                                  });
-                                                            },
-                                                            child: Container(
-                                                              height: 35,
-                                                              width: 30,
-                                                              decoration: BoxDecoration(
-                                                                  border: Border.all(
-                                                                      color: Colors
-                                                                          .grey,
-                                                                      width: 0),
-                                                                  color: Colors
-                                                                      .grey
-                                                                      .shade100,
-                                                                  borderRadius: const BorderRadius
-                                                                      .only(
-                                                                      topRight:
-                                                                          Radius.circular(
-                                                                              6),
-                                                                      bottomRight:
-                                                                          Radius.circular(
-                                                                              6))),
-                                                              child: const Icon(
-                                                                Icons.close,
+                                                                  },
+                                                            );
+                                                          },
+                                                          child: Container(
+                                                            height: 35,
+                                                            width: 30,
+                                                            decoration: BoxDecoration(
+                                                              border: Border.all(
                                                                 color:
-                                                                    Colors.red,
+                                                                    Colors.grey,
+                                                                width: 0,
                                                               ),
+                                                              color: Colors
+                                                                  .grey
+                                                                  .shade100,
+                                                              borderRadius:
+                                                                  const BorderRadius.only(
+                                                                    topRight:
+                                                                        Radius.circular(
+                                                                          6,
+                                                                        ),
+                                                                    bottomRight:
+                                                                        Radius.circular(
+                                                                          6,
+                                                                        ),
+                                                                  ),
+                                                            ),
+                                                            child: const Icon(
+                                                              Icons.close,
+                                                              color: Colors.red,
                                                             ),
                                                           ),
-                                                        ],
-                                                      ),
+                                                        ),
+                                                      ],
                                                     ),
-                                                  );
-                                                },
-                                              ),
+                                                  ),
+                                                );
+                                              },
                                             ),
                                           ),
-                                  ),
-                                  ...checkedCategoryItems.map((categoryId) {
-                                    int index = checkedCategoryItems
-                                        .indexOf(categoryId);
-                                    String categoryName =
-                                        checkedCategoryItemsName[index];
+                                        ),
+                                ),
+                                ...checkedCategoryItems.map((categoryId) {
+                                  int index = checkedCategoryItems.indexOf(
+                                    categoryId,
+                                  );
+                                  String categoryName =
+                                      checkedCategoryItemsName[index];
 
-                                    return FutureBuilder(
-                                      future:
-                                          HttpService.leadSubType(categoryId),
-                                      builder: (context, snapshot) {
-                                        if (snapshot.connectionState ==
-                                            ConnectionState.waiting) {
-                                          return const CircularProgressIndicator();
-                                        } else if (snapshot.hasError) {
-                                          return Text(
-                                              'Error: ${snapshot.error}');
-                                        } else {
-                                          LeadSubTypeModel? subTypeData =
-                                              snapshot.data;
-                                          if (subTypeData?.data?.isEmpty ??
-                                              true) {
-                                            return Container();
-                                          }
-
-                                          return Padding(
-                                            padding:
-                                                const EdgeInsets.only(top: 8.0),
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                const Text('Lead Sub Category'),
-                                                DropdownButtonFormField<String>(
-                                                  value: selectedSubCategories[
-                                                      categoryId],
-                                                  decoration: InputDecoration(
-                                                    border: OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              5),
-                                                    ),
-                                                    contentPadding:
-                                                        const EdgeInsets
-                                                            .symmetric(
-                                                            horizontal: 10,
-                                                            vertical: 5),
-                                                  ),
-                                                  items: subTypeData!.data!
-                                                      .map((subCategory) {
-                                                    return DropdownMenuItem<
-                                                        String>(
-                                                      value: subCategory
-                                                          .leadSubCategoryId,
-                                                      child: Text(subCategory
-                                                              .leadSubCategory ??
-                                                          ''),
-                                                    );
-                                                  }).toList(),
-                                                  onChanged:
-                                                      (String? newValue) {
-                                                    setState(() {
-                                                      selectedSubCategories[
-                                                              categoryId] =
-                                                          newValue;
-                                                    });
-                                                  },
-                                                  hint: const Text(
-                                                      'Select Subcategory'),
-                                                ),
-                                              ],
-                                            ),
-                                          );
+                                  return FutureBuilder(
+                                    future: HttpService.leadSubType(categoryId),
+                                    builder: (context, snapshot) {
+                                      if (snapshot.connectionState ==
+                                          ConnectionState.waiting) {
+                                        return const CircularProgressIndicator();
+                                      } else if (snapshot.hasError) {
+                                        return Text('Error: ${snapshot.error}');
+                                      } else {
+                                        LeadSubTypeModel? subTypeData =
+                                            snapshot.data;
+                                        if (subTypeData?.data?.isEmpty ??
+                                            true) {
+                                          return Container();
                                         }
-                                      },
-                                    );
-                                  }),
-                                ],
-                              ),
+
+                                        return Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 8.0,
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              const Text('Lead Sub Category'),
+                                              DropdownButtonFormField<String>(
+                                                value:
+                                                    selectedSubCategories[categoryId],
+                                                decoration: InputDecoration(
+                                                  border: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          5,
+                                                        ),
+                                                  ),
+                                                  contentPadding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 5,
+                                                      ),
+                                                ),
+                                                items: subTypeData!.data!.map((
+                                                  subCategory,
+                                                ) {
+                                                  return DropdownMenuItem<
+                                                    String
+                                                  >(
+                                                    value: subCategory
+                                                        .leadSubCategoryId,
+                                                    child: Text(
+                                                      subCategory
+                                                              .leadSubCategory ??
+                                                          '',
+                                                    ),
+                                                  );
+                                                }).toList(),
+                                                onChanged: (String? newValue) {
+                                                  setState(() {
+                                                    selectedSubCategories[categoryId] =
+                                                        newValue;
+                                                  });
+                                                },
+                                                hint: const Text(
+                                                  'Select Subcategory',
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      }
+                                    },
+                                  );
+                                }),
+                              ],
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 13,
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Lead Status'),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            InkWell(
-                              onTap: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        scrollable: true,
-                                        title: const Text('Lead Status'),
-                                        content: SizedBox(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .32,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .8,
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: commonDetails!
-                                                .data.callResult.length,
-                                            itemBuilder: (context, ind) {
-                                              return CheckboxListTile(
-                                                title: SizedBox(
-                                                  width: 200,
-                                                  child: Text(
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 13),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Lead Status'),
+                          const SizedBox(height: 10),
+                          InkWell(
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    scrollable: true,
+                                    title: const Text('Lead Status'),
+                                    content: SizedBox(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                          .32,
+                                      width:
+                                          MediaQuery.of(context).size.height *
+                                          .8,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount: commonDetails!
+                                            .data
+                                            .callResult
+                                            .length,
+                                        itemBuilder: (context, ind) {
+                                          return CheckboxListTile(
+                                            title: SizedBox(
+                                              width: 200,
+                                              child: Text(
+                                                commonDetails!
+                                                    .data
+                                                    .callResult[ind]
+                                                    .callResult
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            value:
+                                                checkedCallResultItems.contains(
+                                                  commonDetails!
+                                                      .data
+                                                      .callResult[ind]
+                                                      .callResultId
+                                                      .toString(),
+                                                )
+                                                ? true
+                                                : false,
+                                            onChanged: (bool? value) {
+                                              if (value == true) {
+                                                setState(() {
+                                                  checkedCallResultItems.add(
                                                     commonDetails!
                                                         .data
                                                         .callResult[ind]
-                                                        .callResult
+                                                        .callResultId
                                                         .toString(),
-                                                    style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        fontSize: 14),
-                                                  ),
-                                                ),
-                                                value: checkedCallResultItems
-                                                        .contains(commonDetails!
+                                                  );
+                                                  checkedCallResultItemsName
+                                                      .add(
+                                                        commonDetails!
                                                             .data
                                                             .callResult[ind]
-                                                            .callResultId
-                                                            .toString())
-                                                    ? true
-                                                    : false,
-                                                onChanged: (bool? value) {
-                                                  if (value == true) {
-                                                    setState(() {
-                                                      checkedCallResultItems
-                                                          .add(commonDetails!
-                                                              .data
-                                                              .callResult[ind]
-                                                              .callResultId
-                                                              .toString());
-                                                      checkedCallResultItemsName
-                                                          .add(commonDetails!
-                                                              .data
-                                                              .callResult[ind]
-                                                              .callResult
-                                                              .toString());
+                                                            .callResult
+                                                            .toString(),
+                                                      );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  } else {
-                                                    setState(() {
-                                                      checkedCallResultItems
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .callResult[ind]
-                                                              .callResultId
-                                                              .toString());
-                                                      checkedCallResultItemsName
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .callResult[ind]
-                                                              .callResult
-                                                              .toString());
+                                                  Navigator.pop(context, true);
+                                                });
+                                              } else {
+                                                setState(() {
+                                                  checkedCallResultItems.remove(
+                                                    commonDetails!
+                                                        .data
+                                                        .callResult[ind]
+                                                        .callResultId
+                                                        .toString(),
+                                                  );
+                                                  checkedCallResultItemsName
+                                                      .remove(
+                                                        commonDetails!
+                                                            .data
+                                                            .callResult[ind]
+                                                            .callResult
+                                                            .toString(),
+                                                      );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  }
-                                                },
-                                                controlAffinity:
-                                                    ListTileControlAffinity
-                                                        .leading,
-                                              );
+                                                  Navigator.pop(context, true);
+                                                });
+                                              }
                                             },
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 1,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  border: Border.all(),
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                                child: checkedCallResultItems.isEmpty
-                                    ? const Padding(
-                                        padding: EdgeInsets.only(
-                                            left: 10, top: 15, bottom: 10),
-                                        child: Text('Lead Status'))
-                                    : Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 40),
-                                        child: SizedBox(
-                                          height: 35,
-                                          child: ListView.builder(
-                                            scrollDirection: Axis.horizontal,
-                                            itemCount:
-                                                checkedCallResultItemsName
-                                                    .length,
-                                            itemBuilder: (context, i) {
-                                              return Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 5, right: 5),
-                                                child: InkWell(
-                                                  onTap: () {
-                                                    setState(() {});
-                                                  },
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        height: 35,
-                                                        decoration: BoxDecoration(
-                                                            border: Border.all(
-                                                                color:
-                                                                    Colors.grey,
-                                                                width: 0),
-                                                            color: Colors.white,
-                                                            borderRadius: const BorderRadius
-                                                                .only(
-                                                                topLeft: Radius
-                                                                    .circular(
-                                                                        6),
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        6))),
-                                                        child: Center(
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(
-                                                                        10),
-                                                                child: Text(
-                                                                  checkedCallResultItemsName[
-                                                                      i],
-                                                                  style:
-                                                                      const TextStyle(
-                                                                    color: Colors
-                                                                        .black,
+                                            controlAffinity:
+                                                ListTileControlAffinity.leading,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                            child: Container(
+                              width: MediaQuery.of(context).size.width * 1,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                border: Border.all(),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: checkedCallResultItems.isEmpty
+                                  ? const Padding(
+                                      padding: EdgeInsets.only(
+                                        left: 10,
+                                        top: 15,
+                                        bottom: 10,
+                                      ),
+                                      child: Text('Lead Status'),
+                                    )
+                                  : Padding(
+                                      padding: const EdgeInsets.only(right: 40),
+                                      child: SizedBox(
+                                        height: 35,
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount:
+                                              checkedCallResultItemsName.length,
+                                          itemBuilder: (context, i) {
+                                            return Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 5,
+                                                right: 5,
+                                              ),
+                                              child: InkWell(
+                                                onTap: () {
+                                                  setState(() {});
+                                                },
+                                                child: Row(
+                                                  children: [
+                                                    Container(
+                                                      height: 35,
+                                                      decoration: BoxDecoration(
+                                                        border: Border.all(
+                                                          color: Colors.grey,
+                                                          width: 0,
+                                                        ),
+                                                        color: Colors.white,
+                                                        borderRadius:
+                                                            const BorderRadius.only(
+                                                              topLeft:
+                                                                  Radius.circular(
+                                                                    6,
                                                                   ),
+                                                              bottomLeft:
+                                                                  Radius.circular(
+                                                                    6,
+                                                                  ),
+                                                            ),
+                                                      ),
+                                                      child: Center(
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            Padding(
+                                                              padding:
+                                                                  const EdgeInsets.all(
+                                                                    10,
+                                                                  ),
+                                                              child: Text(
+                                                                checkedCallResultItemsName[i],
+                                                                style: const TextStyle(
+                                                                  color: Colors
+                                                                      .black,
                                                                 ),
                                                               ),
-                                                            ],
-                                                          ),
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          showDialog(
-                                                              context: context,
-                                                              builder:
-                                                                  (BuildContext
-                                                                      context) {
-                                                                return AlertDialog(
-                                                                  title: const Text(
-                                                                      'Please Confirm'),
-                                                                  content:
+                                                    ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        showDialog(
+                                                          context: context,
+                                                          builder: (BuildContext context) {
+                                                            return AlertDialog(
+                                                              title: const Text(
+                                                                'Please Confirm',
+                                                              ),
+                                                              content: const Text(
+                                                                'Are you sure to Remove this Number?',
+                                                              ),
+                                                              actions: [
+                                                                TextButton(
+                                                                  onPressed: () {
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
                                                                       const Text(
-                                                                          'Are you sure to Remove this Number?'),
-                                                                  actions: [
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () {
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'No')),
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () async {
-                                                                          setState(
-                                                                              () {
-                                                                            checkedCallResultItemsName.remove(checkedCallResultItemsName[i]);
-                                                                            checkedCallResultItems.remove(checkedCallResultItems[i]);
-                                                                          });
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'Yes')),
-                                                                  ],
-                                                                );
-                                                              });
-                                                        },
-                                                        child: Container(
-                                                          height: 35,
-                                                          width: 30,
-                                                          decoration: BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  width: 0),
-                                                              color: Colors.grey
-                                                                  .shade100,
-                                                              borderRadius: const BorderRadius
-                                                                  .only(
-                                                                  topRight: Radius
-                                                                      .circular(
-                                                                          6),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          6))),
-                                                          child: const Icon(
-                                                            Icons.close,
-                                                            color: Colors.red,
+                                                                        'No',
+                                                                      ),
+                                                                ),
+                                                                TextButton(
+                                                                  onPressed: () async {
+                                                                    setState(() {
+                                                                      checkedCallResultItemsName
+                                                                          .remove(
+                                                                            checkedCallResultItemsName[i],
+                                                                          );
+                                                                      checkedCallResultItems
+                                                                          .remove(
+                                                                            checkedCallResultItems[i],
+                                                                          );
+                                                                    });
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
+                                                                      const Text(
+                                                                        'Yes',
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 35,
+                                                        width: 30,
+                                                        decoration: BoxDecoration(
+                                                          border: Border.all(
+                                                            color: Colors.grey,
+                                                            width: 0,
                                                           ),
+                                                          color: Colors
+                                                              .grey
+                                                              .shade100,
+                                                          borderRadius:
+                                                              const BorderRadius.only(
+                                                                topRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                                bottomRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                              ),
+                                                        ),
+                                                        child: const Icon(
+                                                          Icons.close,
+                                                          color: Colors.red,
                                                         ),
                                                       ),
-                                                    ],
-                                                  ),
+                                                    ),
+                                                  ],
                                                 ),
-                                              );
-                                            },
-                                          ),
+                                              ),
+                                            );
+                                          },
                                         ),
                                       ),
-                              ),
+                                    ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 13,
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Priority'),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            InkWell(
-                              onTap: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        scrollable: true,
-                                        title: const Text('Priority'),
-                                        content: SizedBox(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .3,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .8,
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: commonDetails!
-                                                .data.priority.length,
-                                            itemBuilder: (context, ind) {
-                                              return CheckboxListTile(
-                                                title: SizedBox(
-                                                  width: 200,
-                                                  child: Text(
-                                                    commonDetails!.data
-                                                        .priority[ind].priority
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        fontSize: 14),
-                                                  ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 13),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Priority'),
+                          const SizedBox(height: 10),
+                          InkWell(
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    scrollable: true,
+                                    title: const Text('Priority'),
+                                    content: SizedBox(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                          .3,
+                                      width:
+                                          MediaQuery.of(context).size.height *
+                                          .8,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount:
+                                            commonDetails!.data.priority.length,
+                                        itemBuilder: (context, ind) {
+                                          return CheckboxListTile(
+                                            title: SizedBox(
+                                              width: 200,
+                                              child: Text(
+                                                commonDetails!
+                                                    .data
+                                                    .priority[ind]
+                                                    .priority
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
                                                 ),
-                                                value: checkedPriorityItems
-                                                        .contains(commonDetails!
+                                              ),
+                                            ),
+                                            value:
+                                                checkedPriorityItems.contains(
+                                                  commonDetails!
+                                                      .data
+                                                      .priority[ind]
+                                                      .priorityId
+                                                      .toString(),
+                                                )
+                                                ? true
+                                                : false,
+                                            onChanged: (bool? value) {
+                                              if (value == true) {
+                                                setState(() {
+                                                  checkedPriorityItems.add(
+                                                    commonDetails!
+                                                        .data
+                                                        .priority[ind]
+                                                        .priorityId
+                                                        .toString(),
+                                                  );
+                                                  checkedPriorityItemsName.add(
+                                                    commonDetails!
+                                                        .data
+                                                        .priority[ind]
+                                                        .priority
+                                                        .toString(),
+                                                  );
+                                                  Navigator.pop(context, true);
+                                                });
+                                              } else {
+                                                setState(() {
+                                                  checkedPriorityItems.remove(
+                                                    commonDetails!
+                                                        .data
+                                                        .priority[ind]
+                                                        .priorityId
+                                                        .toString(),
+                                                  );
+                                                  checkedPriorityItemsName
+                                                      .remove(
+                                                        commonDetails!
                                                             .data
                                                             .priority[ind]
-                                                            .priorityId
-                                                            .toString())
-                                                    ? true
-                                                    : false,
-                                                onChanged: (bool? value) {
-                                                  if (value == true) {
-                                                    setState(() {
-                                                      checkedPriorityItems.add(
-                                                          commonDetails!
-                                                              .data
-                                                              .priority[ind]
-                                                              .priorityId
-                                                              .toString());
-                                                      checkedPriorityItemsName
-                                                          .add(commonDetails!
-                                                              .data
-                                                              .priority[ind]
-                                                              .priority
-                                                              .toString());
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  } else {
-                                                    setState(() {
-                                                      checkedPriorityItems
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .priority[ind]
-                                                              .priorityId
-                                                              .toString());
-                                                      checkedPriorityItemsName
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .priority[ind]
-                                                              .priority
-                                                              .toString());
+                                                            .priority
+                                                            .toString(),
+                                                      );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  }
-                                                },
-                                                controlAffinity:
-                                                    ListTileControlAffinity
-                                                        .leading,
-                                              );
+                                                  Navigator.pop(context, true);
+                                                });
+                                              }
                                             },
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 1,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  border: Border.all(),
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                                child: checkedPriorityItems.isEmpty
-                                    ? const Padding(
-                                        padding: EdgeInsets.only(
-                                            left: 10, top: 15, bottom: 10),
-                                        child: Text('Priority'))
-                                    : Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 40),
-                                        child: SizedBox(
-                                          height: 35,
-                                          child: ListView.builder(
-                                            scrollDirection: Axis.horizontal,
-                                            itemCount:
-                                                checkedPriorityItemsName.length,
-                                            itemBuilder: (context, i) {
-                                              return Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 5, right: 5),
-                                                child: InkWell(
-                                                  onTap: () {
-                                                    setState(() {});
-                                                  },
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        height: 35,
-                                                        decoration: BoxDecoration(
-                                                            border: Border.all(
-                                                                color:
-                                                                    Colors.grey,
-                                                                width: 0),
-                                                            color: Colors.white,
-                                                            borderRadius: const BorderRadius
-                                                                .only(
-                                                                topLeft: Radius
-                                                                    .circular(
-                                                                        6),
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        6))),
-                                                        child: Center(
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(
-                                                                        10),
-                                                                child: Text(
-                                                                  checkedPriorityItemsName[
-                                                                      i],
-                                                                  style:
-                                                                      const TextStyle(
-                                                                    color: Colors
-                                                                        .black,
+                                            controlAffinity:
+                                                ListTileControlAffinity.leading,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                            child: Container(
+                              width: MediaQuery.of(context).size.width * 1,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                border: Border.all(),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: checkedPriorityItems.isEmpty
+                                  ? const Padding(
+                                      padding: EdgeInsets.only(
+                                        left: 10,
+                                        top: 15,
+                                        bottom: 10,
+                                      ),
+                                      child: Text('Priority'),
+                                    )
+                                  : Padding(
+                                      padding: const EdgeInsets.only(right: 40),
+                                      child: SizedBox(
+                                        height: 35,
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount:
+                                              checkedPriorityItemsName.length,
+                                          itemBuilder: (context, i) {
+                                            return Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 5,
+                                                right: 5,
+                                              ),
+                                              child: InkWell(
+                                                onTap: () {
+                                                  setState(() {});
+                                                },
+                                                child: Row(
+                                                  children: [
+                                                    Container(
+                                                      height: 35,
+                                                      decoration: BoxDecoration(
+                                                        border: Border.all(
+                                                          color: Colors.grey,
+                                                          width: 0,
+                                                        ),
+                                                        color: Colors.white,
+                                                        borderRadius:
+                                                            const BorderRadius.only(
+                                                              topLeft:
+                                                                  Radius.circular(
+                                                                    6,
                                                                   ),
+                                                              bottomLeft:
+                                                                  Radius.circular(
+                                                                    6,
+                                                                  ),
+                                                            ),
+                                                      ),
+                                                      child: Center(
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            Padding(
+                                                              padding:
+                                                                  const EdgeInsets.all(
+                                                                    10,
+                                                                  ),
+                                                              child: Text(
+                                                                checkedPriorityItemsName[i],
+                                                                style: const TextStyle(
+                                                                  color: Colors
+                                                                      .black,
                                                                 ),
                                                               ),
-                                                            ],
-                                                          ),
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          showDialog(
-                                                              context: context,
-                                                              builder:
-                                                                  (BuildContext
-                                                                      context) {
-                                                                return AlertDialog(
-                                                                  title: const Text(
-                                                                      'Please Confirm'),
-                                                                  content:
+                                                    ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        showDialog(
+                                                          context: context,
+                                                          builder: (BuildContext context) {
+                                                            return AlertDialog(
+                                                              title: const Text(
+                                                                'Please Confirm',
+                                                              ),
+                                                              content: const Text(
+                                                                'Are you sure to Remove this Number?',
+                                                              ),
+                                                              actions: [
+                                                                TextButton(
+                                                                  onPressed: () {
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
                                                                       const Text(
-                                                                          'Are you sure to Remove this Number?'),
-                                                                  actions: [
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () {
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'No')),
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () async {
-                                                                          setState(
-                                                                              () {
-                                                                            checkedPriorityItemsName.remove(checkedPriorityItemsName[i]);
-                                                                            checkedPriorityItems.remove(checkedPriorityItems[i]);
-                                                                          });
+                                                                        'No',
+                                                                      ),
+                                                                ),
+                                                                TextButton(
+                                                                  onPressed: () async {
+                                                                    setState(() {
+                                                                      checkedPriorityItemsName
+                                                                          .remove(
+                                                                            checkedPriorityItemsName[i],
+                                                                          );
+                                                                      checkedPriorityItems
+                                                                          .remove(
+                                                                            checkedPriorityItems[i],
+                                                                          );
+                                                                    });
 
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'Yes')),
-                                                                  ],
-                                                                );
-                                                              });
-                                                        },
-                                                        child: Container(
-                                                          height: 35,
-                                                          width: 30,
-                                                          decoration: BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  width: 0),
-                                                              color: Colors.grey
-                                                                  .shade100,
-                                                              borderRadius: const BorderRadius
-                                                                  .only(
-                                                                  topRight: Radius
-                                                                      .circular(
-                                                                          6),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          6))),
-                                                          child: const Icon(
-                                                            Icons.close,
-                                                            color: Colors.red,
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
+                                                                      const Text(
+                                                                        'Yes',
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 35,
+                                                        width: 30,
+                                                        decoration: BoxDecoration(
+                                                          border: Border.all(
+                                                            color: Colors.grey,
+                                                            width: 0,
                                                           ),
+                                                          color: Colors
+                                                              .grey
+                                                              .shade100,
+                                                          borderRadius:
+                                                              const BorderRadius.only(
+                                                                topRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                                bottomRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                              ),
+                                                        ),
+                                                        child: const Icon(
+                                                          Icons.close,
+                                                          color: Colors.red,
                                                         ),
                                                       ),
-                                                    ],
-                                                  ),
+                                                    ),
+                                                  ],
                                                 ),
-                                              );
-                                            },
-                                          ),
+                                              ),
+                                            );
+                                          },
                                         ),
                                       ),
-                              ),
+                                    ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 13,
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Assigned Staff'),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            InkWell(
-                              onTap: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        scrollable: true,
-                                        title: const Text('Assign Staff'),
-                                        content: SizedBox(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .32,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .8,
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: commonDetails!
-                                                .data.staff.length,
-                                            itemBuilder: (context, ind) {
-                                              return CheckboxListTile(
-                                                title: SizedBox(
-                                                  width: 200,
-                                                  child: Text(
-                                                    commonDetails!.data
-                                                        .staff[ind].staffName
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        fontSize: 14),
-                                                  ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 13),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Assigned Staff'),
+                          const SizedBox(height: 10),
+                          InkWell(
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    scrollable: true,
+                                    title: const Text('Assign Staff'),
+                                    content: SizedBox(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                          .32,
+                                      width:
+                                          MediaQuery.of(context).size.height *
+                                          .8,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount:
+                                            commonDetails!.data.staff.length,
+                                        itemBuilder: (context, ind) {
+                                          return CheckboxListTile(
+                                            title: SizedBox(
+                                              width: 200,
+                                              child: Text(
+                                                commonDetails!
+                                                    .data
+                                                    .staff[ind]
+                                                    .staffName
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
                                                 ),
-                                                value: checkedAssignedStaffItems
-                                                        .contains(commonDetails!
+                                              ),
+                                            ),
+                                            value:
+                                                checkedAssignedStaffItems
+                                                    .contains(
+                                                      commonDetails!
+                                                          .data
+                                                          .staff[ind]
+                                                          .userId
+                                                          .toString(),
+                                                    )
+                                                ? true
+                                                : false,
+                                            onChanged: (bool? value) {
+                                              if (value == true) {
+                                                setState(() {
+                                                  checkedAssignedStaffItems.add(
+                                                    commonDetails!
+                                                        .data
+                                                        .staff[ind]
+                                                        .userId
+                                                        .toString(),
+                                                  );
+                                                  checkedAssignedStaffItemsName
+                                                      .add(
+                                                        commonDetails!
+                                                            .data
+                                                            .staff[ind]
+                                                            .staffName
+                                                            .toString(),
+                                                      );
+
+                                                  Navigator.pop(context, true);
+                                                });
+                                              } else {
+                                                setState(() {
+                                                  checkedAssignedStaffItems
+                                                      .remove(
+                                                        commonDetails!
                                                             .data
                                                             .staff[ind]
                                                             .userId
-                                                            .toString())
-                                                    ? true
-                                                    : false,
-                                                onChanged: (bool? value) {
-                                                  if (value == true) {
-                                                    setState(() {
-                                                      checkedAssignedStaffItems
-                                                          .add(commonDetails!
-                                                              .data
-                                                              .staff[ind]
-                                                              .userId
-                                                              .toString());
-                                                      checkedAssignedStaffItemsName
-                                                          .add(commonDetails!
-                                                              .data
-                                                              .staff[ind]
-                                                              .staffName
-                                                              .toString());
+                                                            .toString(),
+                                                      );
+                                                  checkedAssignedStaffItemsName
+                                                      .remove(
+                                                        commonDetails!
+                                                            .data
+                                                            .staff[ind]
+                                                            .staffName
+                                                            .toString(),
+                                                      );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  } else {
-                                                    setState(() {
-                                                      checkedAssignedStaffItems
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .staff[ind]
-                                                              .userId
-                                                              .toString());
-                                                      checkedAssignedStaffItemsName
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .staff[ind]
-                                                              .staffName
-                                                              .toString());
-
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  }
-                                                },
-                                                controlAffinity:
-                                                    ListTileControlAffinity
-                                                        .leading,
-                                              );
+                                                  Navigator.pop(context, true);
+                                                });
+                                              }
                                             },
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 1,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  border: Border.all(),
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                                child: checkedAssignedStaffItems.isEmpty
-                                    ? const Padding(
-                                        padding: EdgeInsets.only(
-                                            left: 10, top: 15, bottom: 10),
-                                        child: Text('Assigned Staff'))
-                                    : Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 40),
-                                        child: SizedBox(
-                                          height: 35,
-                                          child: ListView.builder(
-                                            scrollDirection: Axis.horizontal,
-                                            itemCount:
-                                                checkedAssignedStaffItemsName
-                                                    .length,
-                                            itemBuilder: (context, i) {
-                                              return Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 5, right: 5),
-                                                child: InkWell(
-                                                  onTap: () {
-                                                    setState(() {});
-                                                  },
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        height: 35,
-                                                        decoration: BoxDecoration(
-                                                            border: Border.all(
-                                                                color:
-                                                                    Colors.grey,
-                                                                width: 0),
-                                                            color: Colors.white,
-                                                            borderRadius: const BorderRadius
-                                                                .only(
-                                                                topLeft: Radius
-                                                                    .circular(
-                                                                        6),
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        6))),
-                                                        child: Center(
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(
-                                                                        10),
-                                                                child: Text(
-                                                                  checkedAssignedStaffItemsName[
-                                                                      i],
-                                                                  style:
-                                                                      const TextStyle(
-                                                                    color: Colors
-                                                                        .black,
+                                            controlAffinity:
+                                                ListTileControlAffinity.leading,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                            child: Container(
+                              width: MediaQuery.of(context).size.width * 1,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                border: Border.all(),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: checkedAssignedStaffItems.isEmpty
+                                  ? const Padding(
+                                      padding: EdgeInsets.only(
+                                        left: 10,
+                                        top: 15,
+                                        bottom: 10,
+                                      ),
+                                      child: Text('Assigned Staff'),
+                                    )
+                                  : Padding(
+                                      padding: const EdgeInsets.only(right: 40),
+                                      child: SizedBox(
+                                        height: 35,
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount:
+                                              checkedAssignedStaffItemsName
+                                                  .length,
+                                          itemBuilder: (context, i) {
+                                            return Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 5,
+                                                right: 5,
+                                              ),
+                                              child: InkWell(
+                                                onTap: () {
+                                                  setState(() {});
+                                                },
+                                                child: Row(
+                                                  children: [
+                                                    Container(
+                                                      height: 35,
+                                                      decoration: BoxDecoration(
+                                                        border: Border.all(
+                                                          color: Colors.grey,
+                                                          width: 0,
+                                                        ),
+                                                        color: Colors.white,
+                                                        borderRadius:
+                                                            const BorderRadius.only(
+                                                              topLeft:
+                                                                  Radius.circular(
+                                                                    6,
                                                                   ),
+                                                              bottomLeft:
+                                                                  Radius.circular(
+                                                                    6,
+                                                                  ),
+                                                            ),
+                                                      ),
+                                                      child: Center(
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            Padding(
+                                                              padding:
+                                                                  const EdgeInsets.all(
+                                                                    10,
+                                                                  ),
+                                                              child: Text(
+                                                                checkedAssignedStaffItemsName[i],
+                                                                style: const TextStyle(
+                                                                  color: Colors
+                                                                      .black,
                                                                 ),
                                                               ),
-                                                            ],
-                                                          ),
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          showDialog(
-                                                              context: context,
-                                                              builder:
-                                                                  (BuildContext
-                                                                      context) {
-                                                                return AlertDialog(
-                                                                  title: const Text(
-                                                                      'Please Confirm'),
-                                                                  content:
+                                                    ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        showDialog(
+                                                          context: context,
+                                                          builder: (BuildContext context) {
+                                                            return AlertDialog(
+                                                              title: const Text(
+                                                                'Please Confirm',
+                                                              ),
+                                                              content: const Text(
+                                                                'Are you sure to Remove this Number?',
+                                                              ),
+                                                              actions: [
+                                                                TextButton(
+                                                                  onPressed: () {
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
                                                                       const Text(
-                                                                          'Are you sure to Remove this Number?'),
-                                                                  actions: [
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () {
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'No')),
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () async {
-                                                                          setState(
-                                                                              () {
-                                                                            checkedAssignedStaffItemsName.remove(checkedAssignedStaffItemsName[i]);
-                                                                            checkedAssignedStaffItems.remove(checkedAssignedStaffItems[i]);
-                                                                          });
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'Yes')),
-                                                                  ],
-                                                                );
-                                                              });
-                                                        },
-                                                        child: Container(
-                                                          height: 35,
-                                                          width: 30,
-                                                          decoration: BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  width: 0),
-                                                              color: Colors.grey
-                                                                  .shade100,
-                                                              borderRadius: const BorderRadius
-                                                                  .only(
-                                                                  topRight: Radius
-                                                                      .circular(
-                                                                          6),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          6))),
-                                                          child: const Icon(
-                                                            Icons.close,
-                                                            color: Colors.red,
+                                                                        'No',
+                                                                      ),
+                                                                ),
+                                                                TextButton(
+                                                                  onPressed: () async {
+                                                                    setState(() {
+                                                                      checkedAssignedStaffItemsName
+                                                                          .remove(
+                                                                            checkedAssignedStaffItemsName[i],
+                                                                          );
+                                                                      checkedAssignedStaffItems
+                                                                          .remove(
+                                                                            checkedAssignedStaffItems[i],
+                                                                          );
+                                                                    });
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
+                                                                      const Text(
+                                                                        'Yes',
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 35,
+                                                        width: 30,
+                                                        decoration: BoxDecoration(
+                                                          border: Border.all(
+                                                            color: Colors.grey,
+                                                            width: 0,
                                                           ),
+                                                          color: Colors
+                                                              .grey
+                                                              .shade100,
+                                                          borderRadius:
+                                                              const BorderRadius.only(
+                                                                topRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                                bottomRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                              ),
+                                                        ),
+                                                        child: const Icon(
+                                                          Icons.close,
+                                                          color: Colors.red,
                                                         ),
                                                       ),
-                                                    ],
-                                                  ),
+                                                    ),
+                                                  ],
                                                 ),
-                                              );
-                                            },
-                                          ),
+                                              ),
+                                            );
+                                          },
                                         ),
                                       ),
-                              ),
+                                    ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 13,
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Created By'),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            InkWell(
-                              onTap: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        scrollable: true,
-                                        title: const Text('Created By'),
-                                        content: SizedBox(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .32,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .8,
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: commonDetails!
-                                                .data.transferStaffs.length,
-                                            itemBuilder: (context, ind) {
-                                              return CheckboxListTile(
-                                                title: SizedBox(
-                                                  width: 200,
-                                                  child: Text(
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 13),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Created By'),
+                          const SizedBox(height: 10),
+                          InkWell(
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    scrollable: true,
+                                    title: const Text('Created By'),
+                                    content: SizedBox(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                          .32,
+                                      width:
+                                          MediaQuery.of(context).size.height *
+                                          .8,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount: commonDetails!
+                                            .data
+                                            .transferStaffs
+                                            .length,
+                                        itemBuilder: (context, ind) {
+                                          return CheckboxListTile(
+                                            title: SizedBox(
+                                              width: 200,
+                                              child: Text(
+                                                commonDetails!
+                                                    .data
+                                                    .transferStaffs[ind]
+                                                    .tranStaffName
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            value:
+                                                checkedCreatedStaffItems
+                                                    .contains(
+                                                      commonDetails!
+                                                          .data
+                                                          .transferStaffs[ind]
+                                                          .tranStaffId
+                                                          .toString(),
+                                                    )
+                                                ? true
+                                                : false,
+                                            onChanged: (bool? value) {
+                                              if (value == true) {
+                                                setState(() {
+                                                  checkedCreatedStaffItems.add(
                                                     commonDetails!
                                                         .data
                                                         .transferStaffs[ind]
-                                                        .tranStaffName
+                                                        .tranStaffId
                                                         .toString(),
-                                                    style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        fontSize: 14),
-                                                  ),
-                                                ),
-                                                value: checkedCreatedStaffItems
-                                                        .contains(commonDetails!
+                                                  );
+                                                  checkedCreatedStaffItemsName
+                                                      .add(
+                                                        commonDetails!
+                                                            .data
+                                                            .transferStaffs[ind]
+                                                            .tranStaffName
+                                                            .toString(),
+                                                      );
+
+                                                  Navigator.pop(context, true);
+                                                });
+                                              } else {
+                                                setState(() {
+                                                  checkedCreatedStaffItems
+                                                      .remove(
+                                                        commonDetails!
                                                             .data
                                                             .transferStaffs[ind]
                                                             .tranStaffId
-                                                            .toString())
-                                                    ? true
-                                                    : false,
-                                                onChanged: (bool? value) {
-                                                  if (value == true) {
-                                                    setState(() {
-                                                      checkedCreatedStaffItems
-                                                          .add(commonDetails!
-                                                              .data
-                                                              .transferStaffs[
-                                                                  ind]
-                                                              .tranStaffId
-                                                              .toString());
-                                                      checkedCreatedStaffItemsName
-                                                          .add(commonDetails!
-                                                              .data
-                                                              .transferStaffs[
-                                                                  ind]
-                                                              .tranStaffName
-                                                              .toString());
+                                                            .toString(),
+                                                      );
+                                                  checkedCreatedStaffItemsName
+                                                      .remove(
+                                                        commonDetails!
+                                                            .data
+                                                            .transferStaffs[ind]
+                                                            .tranStaffName
+                                                            .toString(),
+                                                      );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  } else {
-                                                    setState(() {
-                                                      checkedCreatedStaffItems
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .transferStaffs[
-                                                                  ind]
-                                                              .tranStaffId
-                                                              .toString());
-                                                      checkedCreatedStaffItemsName
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .transferStaffs[
-                                                                  ind]
-                                                              .tranStaffName
-                                                              .toString());
-
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  }
-                                                },
-                                                controlAffinity:
-                                                    ListTileControlAffinity
-                                                        .leading,
-                                              );
+                                                  Navigator.pop(context, true);
+                                                });
+                                              }
                                             },
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 1,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  border: Border.all(),
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                                child: checkedCreatedStaffItems.isEmpty
-                                    ? const Padding(
-                                        padding: EdgeInsets.only(
-                                            left: 10, top: 15, bottom: 10),
-                                        child: Text('Created By'))
-                                    : Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 40),
-                                        child: SizedBox(
-                                          height: 35,
-                                          child: ListView.builder(
-                                            scrollDirection: Axis.horizontal,
-                                            itemCount:
-                                                checkedCreatedStaffItemsName
-                                                    .length,
-                                            itemBuilder: (context, i) {
-                                              return Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 5, right: 5),
-                                                child: InkWell(
-                                                  onTap: () {
-                                                    setState(() {});
-                                                  },
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        height: 35,
-                                                        decoration: BoxDecoration(
-                                                            border: Border.all(
-                                                                color:
-                                                                    Colors.grey,
-                                                                width: 0),
-                                                            color: Colors.white,
-                                                            borderRadius: const BorderRadius
-                                                                .only(
-                                                                topLeft: Radius
-                                                                    .circular(
-                                                                        6),
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        6))),
-                                                        child: Center(
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(
-                                                                        10),
-                                                                child: Text(
-                                                                  checkedCreatedStaffItemsName[
-                                                                      i],
-                                                                  style:
-                                                                      const TextStyle(
-                                                                    color: Colors
-                                                                        .black,
+                                            controlAffinity:
+                                                ListTileControlAffinity.leading,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                            child: Container(
+                              width: MediaQuery.of(context).size.width * 1,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                border: Border.all(),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: checkedCreatedStaffItems.isEmpty
+                                  ? const Padding(
+                                      padding: EdgeInsets.only(
+                                        left: 10,
+                                        top: 15,
+                                        bottom: 10,
+                                      ),
+                                      child: Text('Created By'),
+                                    )
+                                  : Padding(
+                                      padding: const EdgeInsets.only(right: 40),
+                                      child: SizedBox(
+                                        height: 35,
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount:
+                                              checkedCreatedStaffItemsName
+                                                  .length,
+                                          itemBuilder: (context, i) {
+                                            return Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 5,
+                                                right: 5,
+                                              ),
+                                              child: InkWell(
+                                                onTap: () {
+                                                  setState(() {});
+                                                },
+                                                child: Row(
+                                                  children: [
+                                                    Container(
+                                                      height: 35,
+                                                      decoration: BoxDecoration(
+                                                        border: Border.all(
+                                                          color: Colors.grey,
+                                                          width: 0,
+                                                        ),
+                                                        color: Colors.white,
+                                                        borderRadius:
+                                                            const BorderRadius.only(
+                                                              topLeft:
+                                                                  Radius.circular(
+                                                                    6,
                                                                   ),
+                                                              bottomLeft:
+                                                                  Radius.circular(
+                                                                    6,
+                                                                  ),
+                                                            ),
+                                                      ),
+                                                      child: Center(
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            Padding(
+                                                              padding:
+                                                                  const EdgeInsets.all(
+                                                                    10,
+                                                                  ),
+                                                              child: Text(
+                                                                checkedCreatedStaffItemsName[i],
+                                                                style: const TextStyle(
+                                                                  color: Colors
+                                                                      .black,
                                                                 ),
                                                               ),
-                                                            ],
-                                                          ),
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          showDialog(
-                                                              context: context,
-                                                              builder:
-                                                                  (BuildContext
-                                                                      context) {
-                                                                return AlertDialog(
-                                                                  title: const Text(
-                                                                      'Please Confirm'),
-                                                                  content:
+                                                    ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        showDialog(
+                                                          context: context,
+                                                          builder: (BuildContext context) {
+                                                            return AlertDialog(
+                                                              title: const Text(
+                                                                'Please Confirm',
+                                                              ),
+                                                              content: const Text(
+                                                                'Are you sure to Remove this Number?',
+                                                              ),
+                                                              actions: [
+                                                                TextButton(
+                                                                  onPressed: () {
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
                                                                       const Text(
-                                                                          'Are you sure to Remove this Number?'),
-                                                                  actions: [
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () {
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'No')),
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () async {
-                                                                          setState(
-                                                                              () {
-                                                                            checkedCreatedStaffItemsName.remove(checkedCreatedStaffItemsName[i]);
-                                                                            checkedCreatedStaffItems.remove(checkedCreatedStaffItems[i]);
-                                                                          });
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'Yes')),
-                                                                  ],
-                                                                );
-                                                              });
-                                                        },
-                                                        child: Container(
-                                                          height: 35,
-                                                          width: 30,
-                                                          decoration: BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  width: 0),
-                                                              color: Colors.grey
-                                                                  .shade100,
-                                                              borderRadius: const BorderRadius
-                                                                  .only(
-                                                                  topRight: Radius
-                                                                      .circular(
-                                                                          6),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          6))),
-                                                          child: const Icon(
-                                                            Icons.close,
-                                                            color: Colors.red,
+                                                                        'No',
+                                                                      ),
+                                                                ),
+                                                                TextButton(
+                                                                  onPressed: () async {
+                                                                    setState(() {
+                                                                      checkedCreatedStaffItemsName
+                                                                          .remove(
+                                                                            checkedCreatedStaffItemsName[i],
+                                                                          );
+                                                                      checkedCreatedStaffItems
+                                                                          .remove(
+                                                                            checkedCreatedStaffItems[i],
+                                                                          );
+                                                                    });
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
+                                                                      const Text(
+                                                                        'Yes',
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 35,
+                                                        width: 30,
+                                                        decoration: BoxDecoration(
+                                                          border: Border.all(
+                                                            color: Colors.grey,
+                                                            width: 0,
                                                           ),
+                                                          color: Colors
+                                                              .grey
+                                                              .shade100,
+                                                          borderRadius:
+                                                              const BorderRadius.only(
+                                                                topRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                                bottomRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                              ),
+                                                        ),
+                                                        child: const Icon(
+                                                          Icons.close,
+                                                          color: Colors.red,
                                                         ),
                                                       ),
-                                                    ],
-                                                  ),
+                                                    ),
+                                                  ],
                                                 ),
-                                              );
-                                            },
-                                          ),
+                                              ),
+                                            );
+                                          },
                                         ),
                                       ),
-                              ),
+                                    ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 13,
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('Lead Source'),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            InkWell(
-                              onTap: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        scrollable: true,
-                                        title: const Text('Lead Source'),
-                                        content: SizedBox(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .32,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .8,
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: commonDetails!
-                                                .data.leadSource.length,
-                                            itemBuilder: (context, ind) {
-                                              return CheckboxListTile(
-                                                title: SizedBox(
-                                                  width: 200,
-                                                  child: Text(
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 13),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Lead Source'),
+                          const SizedBox(height: 10),
+                          InkWell(
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    scrollable: true,
+                                    title: const Text('Lead Source'),
+                                    content: SizedBox(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                          .32,
+                                      width:
+                                          MediaQuery.of(context).size.height *
+                                          .8,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount: commonDetails!
+                                            .data
+                                            .leadSource
+                                            .length,
+                                        itemBuilder: (context, ind) {
+                                          return CheckboxListTile(
+                                            title: SizedBox(
+                                              width: 200,
+                                              child: Text(
+                                                commonDetails!
+                                                    .data
+                                                    .leadSource[ind]
+                                                    .leadSource
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            value:
+                                                checkedCallResultItems.contains(
+                                                  commonDetails!
+                                                      .data
+                                                      .leadSource[ind]
+                                                      .leadSourceId
+                                                      .toString(),
+                                                )
+                                                ? true
+                                                : false,
+                                            onChanged: (bool? value) {
+                                              if (value == true) {
+                                                setState(() {
+                                                  checkedLeadSource.add(
+                                                    commonDetails!
+                                                        .data
+                                                        .leadSource[ind]
+                                                        .leadSourceId
+                                                        .toString(),
+                                                  );
+                                                  checkedLeadSourceName.add(
                                                     commonDetails!
                                                         .data
                                                         .leadSource[ind]
                                                         .leadSource
                                                         .toString(),
-                                                    style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        fontSize: 14),
-                                                  ),
-                                                ),
-                                                value: checkedCallResultItems
-                                                        .contains(commonDetails!
-                                                            .data
-                                                            .leadSource[ind]
-                                                            .leadSourceId
-                                                            .toString())
-                                                    ? true
-                                                    : false,
-                                                onChanged: (bool? value) {
-                                                  if (value == true) {
-                                                    setState(() {
-                                                      checkedLeadSource.add(
-                                                          commonDetails!
-                                                              .data
-                                                              .leadSource[ind]
-                                                              .leadSourceId
-                                                              .toString());
-                                                      checkedLeadSourceName.add(
-                                                          commonDetails!
-                                                              .data
-                                                              .leadSource[ind]
-                                                              .leadSource
-                                                              .toString());
+                                                  );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  } else {
-                                                    setState(() {
-                                                      checkedLeadSource.remove(
-                                                          commonDetails!
-                                                              .data
-                                                              .leadSource[ind]
-                                                              .leadSource
-                                                              .toString());
-                                                      checkedLeadSourceName
-                                                          .remove(commonDetails!
-                                                              .data
-                                                              .leadSource[ind]
-                                                              .leadSourceId
-                                                              .toString());
+                                                  Navigator.pop(context, true);
+                                                });
+                                              } else {
+                                                setState(() {
+                                                  checkedLeadSource.remove(
+                                                    commonDetails!
+                                                        .data
+                                                        .leadSource[ind]
+                                                        .leadSource
+                                                        .toString(),
+                                                  );
+                                                  checkedLeadSourceName.remove(
+                                                    commonDetails!
+                                                        .data
+                                                        .leadSource[ind]
+                                                        .leadSourceId
+                                                        .toString(),
+                                                  );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  }
-                                                },
-                                                controlAffinity:
-                                                    ListTileControlAffinity
-                                                        .leading,
-                                              );
+                                                  Navigator.pop(context, true);
+                                                });
+                                              }
                                             },
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 1,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  border: Border.all(),
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                                child: checkedLeadSource.isEmpty
-                                    ? const Padding(
-                                        padding: EdgeInsets.only(
-                                            left: 10, top: 15, bottom: 10),
-                                        child: Text('Lead Source'))
-                                    : Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 40),
-                                        child: SizedBox(
-                                          height: 35,
-                                          child: ListView.builder(
-                                            scrollDirection: Axis.horizontal,
-                                            itemCount:
-                                                checkedLeadSourceName.length,
-                                            itemBuilder: (context, i) {
-                                              return Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 5, right: 5),
-                                                child: InkWell(
-                                                  onTap: () {
-                                                    setState(() {});
-                                                  },
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        height: 35,
-                                                        decoration: BoxDecoration(
-                                                            border: Border.all(
-                                                                color:
-                                                                    Colors.grey,
-                                                                width: 0),
-                                                            color: Colors.white,
-                                                            borderRadius: const BorderRadius
-                                                                .only(
-                                                                topLeft: Radius
-                                                                    .circular(
-                                                                        6),
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        6))),
-                                                        child: Center(
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(
-                                                                        10),
-                                                                child: Text(
-                                                                  checkedLeadSourceName[
-                                                                      i],
-                                                                  style:
-                                                                      const TextStyle(
-                                                                    color: Colors
-                                                                        .black,
+                                            controlAffinity:
+                                                ListTileControlAffinity.leading,
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                            child: Container(
+                              width: MediaQuery.of(context).size.width * 1,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                border: Border.all(),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: checkedLeadSource.isEmpty
+                                  ? const Padding(
+                                      padding: EdgeInsets.only(
+                                        left: 10,
+                                        top: 15,
+                                        bottom: 10,
+                                      ),
+                                      child: Text('Lead Source'),
+                                    )
+                                  : Padding(
+                                      padding: const EdgeInsets.only(right: 40),
+                                      child: SizedBox(
+                                        height: 35,
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount:
+                                              checkedLeadSourceName.length,
+                                          itemBuilder: (context, i) {
+                                            return Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 5,
+                                                right: 5,
+                                              ),
+                                              child: InkWell(
+                                                onTap: () {
+                                                  setState(() {});
+                                                },
+                                                child: Row(
+                                                  children: [
+                                                    Container(
+                                                      height: 35,
+                                                      decoration: BoxDecoration(
+                                                        border: Border.all(
+                                                          color: Colors.grey,
+                                                          width: 0,
+                                                        ),
+                                                        color: Colors.white,
+                                                        borderRadius:
+                                                            const BorderRadius.only(
+                                                              topLeft:
+                                                                  Radius.circular(
+                                                                    6,
                                                                   ),
+                                                              bottomLeft:
+                                                                  Radius.circular(
+                                                                    6,
+                                                                  ),
+                                                            ),
+                                                      ),
+                                                      child: Center(
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            Padding(
+                                                              padding:
+                                                                  const EdgeInsets.all(
+                                                                    10,
+                                                                  ),
+                                                              child: Text(
+                                                                checkedLeadSourceName[i],
+                                                                style: const TextStyle(
+                                                                  color: Colors
+                                                                      .black,
                                                                 ),
                                                               ),
-                                                            ],
-                                                          ),
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          showDialog(
-                                                              context: context,
-                                                              builder:
-                                                                  (BuildContext
-                                                                      context) {
-                                                                return AlertDialog(
-                                                                  title: const Text(
-                                                                      'Please Confirm'),
-                                                                  content:
+                                                    ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        showDialog(
+                                                          context: context,
+                                                          builder: (BuildContext context) {
+                                                            return AlertDialog(
+                                                              title: const Text(
+                                                                'Please Confirm',
+                                                              ),
+                                                              content: const Text(
+                                                                'Are you sure to Remove this Number?',
+                                                              ),
+                                                              actions: [
+                                                                TextButton(
+                                                                  onPressed: () {
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
                                                                       const Text(
-                                                                          'Are you sure to Remove this Number?'),
-                                                                  actions: [
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () {
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'No')),
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () async {
-                                                                          setState(
-                                                                              () {
-                                                                            checkedLeadSourceName.remove(checkedLeadSourceName[i]);
-                                                                            checkedLeadSource.remove(checkedLeadSource[i]);
-                                                                          });
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'Yes')),
-                                                                  ],
-                                                                );
-                                                              });
-                                                        },
-                                                        child: Container(
-                                                          height: 35,
-                                                          width: 30,
-                                                          decoration: BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  width: 0),
-                                                              color: Colors.grey
-                                                                  .shade100,
-                                                              borderRadius: const BorderRadius
-                                                                  .only(
-                                                                  topRight: Radius
-                                                                      .circular(
-                                                                          6),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          6))),
-                                                          child: const Icon(
-                                                            Icons.close,
-                                                            color: Colors.red,
+                                                                        'No',
+                                                                      ),
+                                                                ),
+                                                                TextButton(
+                                                                  onPressed: () async {
+                                                                    setState(() {
+                                                                      checkedLeadSourceName
+                                                                          .remove(
+                                                                            checkedLeadSourceName[i],
+                                                                          );
+                                                                      checkedLeadSource
+                                                                          .remove(
+                                                                            checkedLeadSource[i],
+                                                                          );
+                                                                    });
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
+                                                                      const Text(
+                                                                        'Yes',
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 35,
+                                                        width: 30,
+                                                        decoration: BoxDecoration(
+                                                          border: Border.all(
+                                                            color: Colors.grey,
+                                                            width: 0,
                                                           ),
+                                                          color: Colors
+                                                              .grey
+                                                              .shade100,
+                                                          borderRadius:
+                                                              const BorderRadius.only(
+                                                                topRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                                bottomRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                              ),
+                                                        ),
+                                                        child: const Icon(
+                                                          Icons.close,
+                                                          color: Colors.red,
                                                         ),
                                                       ),
-                                                    ],
-                                                  ),
+                                                    ),
+                                                  ],
                                                 ),
-                                              );
-                                            },
-                                          ),
+                                              ),
+                                            );
+                                          },
                                         ),
                                       ),
-                              ),
+                                    ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 13,
-                        ),
-                        Container(
-                          height: 40,
-                          width: double.maxFinite,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF3375e0),
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
                           ),
-                          child: RawMaterialButton(
-                            onPressed: () {
-                              setState(() {
-                                items.clear();
-                                page = 1;
-                                getData();
-                                Navigator.pop(context);
-                              });
-                            },
-                            child: const Center(
-                              child: Text(
-                                'Continue',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                        ],
+                      ),
+                      const SizedBox(height: 13),
+                      Container(
+                        height: 40,
+                        width: double.maxFinite,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF3375e0),
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                        child: RawMaterialButton(
+                          onPressed: () {
+                            setState(() {
+                              items.clear();
+                              page = 1;
+                              getData();
+                              Navigator.pop(context);
+                            });
+                          },
+                          child: const Center(
+                            child: Text(
+                              'Continue',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-              );
-            },
-          );
-        });
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   Widget _buildLoaderListItem() {
     return Shimmer.fromColors(
-        enabled: true,
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.grey.shade100,
-        child: SingleChildScrollView(
-          physics: const NeverScrollableScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              const SizedBox(
-                height: 10,
+      enabled: true,
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    height: 12.0,
+                    color: Colors.white,
+                  ),
+                  const SizedBox(height: 8.0),
+                  Container(
+                    width: double.infinity,
+                    height: 12.0,
+                    color: Colors.white,
+                  ),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: 12.0,
+            ),
+            const SizedBox(height: 16.0),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.max,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 96.0,
+                    height: 72.0,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.0),
                       color: Colors.white,
                     ),
-                    const SizedBox(height: 8.0),
-                    Container(
-                      width: double.infinity,
-                      height: 12.0,
+                  ),
+                  const SizedBox(width: 12.0),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: double.infinity,
+                          height: 10.0,
+                          color: Colors.white,
+                          margin: const EdgeInsets.only(bottom: 8.0),
+                        ),
+                        Container(
+                          width: double.infinity,
+                          height: 10.0,
+                          color: Colors.white,
+                          margin: const EdgeInsets.only(bottom: 8.0),
+                        ),
+                        Container(
+                          width: 100.0,
+                          height: 10.0,
+                          color: Colors.white,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16.0),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    height: 12.0,
+                    color: Colors.white,
+                  ),
+                  const SizedBox(height: 8.0),
+                  Container(
+                    width: double.infinity,
+                    height: 12.0,
+                    color: Colors.white,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16.0),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.max,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 96.0,
+                    height: 72.0,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.0),
                       color: Colors.white,
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Row(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 96.0,
-                      height: 72.0,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.0),
-                        color: Colors.white,
-                      ),
+                  ),
+                  const SizedBox(width: 12.0),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 200,
+                          height: 10.0,
+                          color: Colors.white,
+                          margin: const EdgeInsets.only(bottom: 8.0),
+                        ),
+                        Container(
+                          width: double.infinity,
+                          height: 10.0,
+                          color: Colors.white,
+                          margin: const EdgeInsets.only(bottom: 8.0),
+                        ),
+                        Container(
+                          width: 100.0,
+                          height: 10.0,
+                          color: Colors.white,
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 12.0),
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: double.infinity,
-                            height: 10.0,
-                            color: Colors.white,
-                            margin: const EdgeInsets.only(bottom: 8.0),
-                          ),
-                          Container(
-                            width: double.infinity,
-                            height: 10.0,
-                            color: Colors.white,
-                            margin: const EdgeInsets.only(bottom: 8.0),
-                          ),
-                          Container(
-                            width: 100.0,
-                            height: 10.0,
-                            color: Colors.white,
-                          )
-                        ],
-                      ),
-                    )
-                  ],
-                ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: 12.0,
+            ),
+            const SizedBox(height: 16.0),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(width: 200, height: 12.0, color: Colors.white),
+                  const SizedBox(height: 8.0),
+                  Container(
+                    width: double.infinity,
+                    height: 12.0,
+                    color: Colors.white,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16.0),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.max,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 96.0,
+                    height: 72.0,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.0),
                       color: Colors.white,
                     ),
-                    const SizedBox(height: 8.0),
-                    Container(
-                      width: double.infinity,
-                      height: 12.0,
-                      color: Colors.white,
+                  ),
+                  const SizedBox(width: 12.0),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: double.infinity,
+                          height: 10.0,
+                          color: Colors.white,
+                          margin: const EdgeInsets.only(bottom: 8.0),
+                        ),
+                        Container(
+                          width: double.infinity,
+                          height: 10.0,
+                          color: Colors.white,
+                          margin: const EdgeInsets.only(bottom: 8.0),
+                        ),
+                        Container(
+                          width: 100.0,
+                          height: 10.0,
+                          color: Colors.white,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Row(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 96.0,
-                      height: 72.0,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.0),
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(width: 12.0),
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: 200,
-                            height: 10.0,
-                            color: Colors.white,
-                            margin: const EdgeInsets.only(bottom: 8.0),
-                          ),
-                          Container(
-                            width: double.infinity,
-                            height: 10.0,
-                            color: Colors.white,
-                            margin: const EdgeInsets.only(bottom: 8.0),
-                          ),
-                          Container(
-                            width: 100.0,
-                            height: 10.0,
-                            color: Colors.white,
-                          )
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 200,
-                      height: 12.0,
-                      color: Colors.white,
-                    ),
-                    const SizedBox(height: 8.0),
-                    Container(
-                      width: double.infinity,
-                      height: 12.0,
-                      color: Colors.white,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Row(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 96.0,
-                      height: 72.0,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.0),
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(width: 12.0),
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: double.infinity,
-                            height: 10.0,
-                            color: Colors.white,
-                            margin: const EdgeInsets.only(bottom: 8.0),
-                          ),
-                          Container(
-                            width: double.infinity,
-                            height: 10.0,
-                            color: Colors.white,
-                            margin: const EdgeInsets.only(bottom: 8.0),
-                          ),
-                          Container(
-                            width: 100.0,
-                            height: 10.0,
-                            color: Colors.white,
-                          )
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ));
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

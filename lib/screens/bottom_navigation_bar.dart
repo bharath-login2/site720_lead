@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:login2/core/common.dart';
 import 'package:login2/screens/leadManagement/callHistoryPage.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../screens/homePage.dart';
 import '../../screens/userManagement/viewUsers.dart';
 import 'package:flutter/material.dart';
@@ -16,11 +17,13 @@ class BottomNavigation extends StatefulWidget {
   String? name;
   String? userId;
 
-  BottomNavigation(this.token,
-      {required this.phoneCallLogPermission,
-      this.name,
-      this.userId,
-      super.key});
+  BottomNavigation(
+    this.token, {
+    required this.phoneCallLogPermission,
+    this.name,
+    this.userId,
+    super.key,
+  });
 
   @override
   _BottomNavigationState createState() => _BottomNavigationState();
@@ -48,16 +51,24 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return BottomAppBar(
       height: 55,
-      //bottom navigation bar on scaffold
-      color: const Color(0xFF406dbe),
+      // //bottom navigation bar on scaffold
+      // color: const Color(0xFF406dbe),
+      color: AppColors.primaryColor,
+      surfaceTintColor: Colors.transparent,
       shape: const AutomaticNotchedShape(
-          RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(15), topRight: Radius.circular(15))),
-          RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(15)))),
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15),
+            topRight: Radius.circular(15),
+          ),
+        ),
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(15)),
+        ),
+      ),
       //shape of notch
 
       //notche margin between floating button and bottom appbar
@@ -72,15 +83,13 @@ class _BottomNavigationState extends State<BottomNavigation> {
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                      builder: (context) => HomePage(widget.token)),
+                    builder: (context) => HomePage(widget.token),
+                  ),
                 );
               },
               child: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.175,
-                child: const Icon(
-                  Icons.home,
-                  color: Colors.white,
-                ),
+                child: Icon(Icons.home, color: scheme.onPrimary),
               ),
             ),
           ),
@@ -92,45 +101,41 @@ class _BottomNavigationState extends State<BottomNavigation> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => CallLogs(
-                              widget.token,
-                              widget.name,
-                              widget.userId,
-                            )),
+                      builder: (context) =>
+                          CallLogs(widget.token, widget.name, widget.userId),
+                    ),
                   );
                 } else if (Platform.isIOS) {
                   String accessCallRecordingPermission =
                       await Common.getSharedPref(
-                          "accessCallRecordingPermission");
+                        "accessCallRecordingPermission",
+                      );
                   String userId = await Common.getSharedPref("userId");
                   String name = await Common.getSharedPref("name");
                   if (context.mounted) {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => CallHistoryPage(
-                              widget.token,
-                              name,
-                              userId,
-                              accessCallRecordingPermission == "true"
-                                  ? true
-                                  : false)),
+                        builder: (context) => CallHistoryPage(
+                          widget.token,
+                          name,
+                          userId,
+                          accessCallRecordingPermission == "true"
+                              ? true
+                              : false,
+                        ),
+                      ),
                     );
                   }
                 }
               },
               child: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.175,
-                child: const Icon(
-                  Icons.call,
-                  color: Colors.white,
-                ),
+                child: Icon(Icons.call, color: scheme.onPrimary),
               ),
             ),
           ),
-          SizedBox(
-            width: MediaQuery.of(context).size.width * 0.2,
-          ),
+          SizedBox(width: MediaQuery.of(context).size.width * 0.2),
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: InkWell(
@@ -139,7 +144,8 @@ class _BottomNavigationState extends State<BottomNavigation> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => const ChatHomeScreen()),
+                      builder: (context) => const ChatHomeScreen(),
+                    ),
                   );
                 } else {
                   _dialogue(context, 'whattsApp');
@@ -172,10 +178,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
               },
               child: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.175,
-                child: const Icon(
-                  Icons.person,
-                  color: Colors.white,
-                ),
+                child: Icon(Icons.person, color: scheme.onPrimary),
               ),
             ),
           ),
@@ -187,19 +190,22 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
 void _dialogue(BuildContext context, title) {
   showDialog(
-      context: context,
-      builder: (BuildContext ctx) {
-        return AlertDialog(
-          title: const Text('Alert !!!'),
-          content: const Text(
-              'You have no permission to access the feature please contact the support team'),
-          actions: [
-            TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: const Text('Close')),
-          ],
-        );
-      });
+    context: context,
+    builder: (BuildContext ctx) {
+      return AlertDialog(
+        title: const Text('Alert !!!'),
+        content: const Text(
+          'You have no permission to access the feature please contact the support team',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('Close'),
+          ),
+        ],
+      );
+    },
+  );
 }

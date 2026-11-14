@@ -5,6 +5,7 @@ import 'package:login2/models/complaints/details_model.dart';
 import 'package:login2/models/complaints/post_remark_model.dart';
 import 'package:login2/screens/complaints/complaint_update_screen.dart';
 import 'package:login2/service/service.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class RemarkScreen extends StatefulWidget {
   String compId;
@@ -48,8 +49,10 @@ class _RemarkScreenState extends State<RemarkScreen> {
     setState(() {
       sendLoading = true;
     });
-    remarkResponse =
-        await HttpService.postRemark(widget.compId, remarksController.text);
+    remarkResponse = await HttpService.postRemark(
+      widget.compId,
+      remarksController.text,
+    );
 
     if (remarkResponse != null && remarkResponse!.status == true) {
       await getDetails();
@@ -71,14 +74,12 @@ class _RemarkScreenState extends State<RemarkScreen> {
     return Scaffold(
       backgroundColor: Colors.grey.shade300,
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.08,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(left: 10.0, top: 10.0, bottom: 10.0),
             child: Row(
@@ -96,8 +97,9 @@ class _RemarkScreenState extends State<RemarkScreen> {
                         height: 25,
                         width: 25,
                         decoration: BoxDecoration(
-                            border: Border.all(color: Colors.white),
-                            shape: BoxShape.circle),
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
                         child: const Icon(
                           Icons.arrow_back_ios_outlined,
                           color: Colors.white,
@@ -105,9 +107,7 @@ class _RemarkScreenState extends State<RemarkScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      width: 25,
-                    ),
+                    const SizedBox(width: 25),
                     SizedBox(
                       width: MediaQuery.of(context).size.width * .8,
                       child: Row(
@@ -118,22 +118,23 @@ class _RemarkScreenState extends State<RemarkScreen> {
                             style: TextStyle(color: Colors.white, fontSize: 18),
                           ),
                           GestureDetector(
-                              onTap: () async {
-                                setState(() {
-                                  isLoading = true;
-                                });
-                                await getDetails();
+                            onTap: () async {
+                              setState(() {
+                                isLoading = true;
+                              });
+                              await getDetails();
 
-                                WidgetsBinding.instance
-                                    .addPostFrameCallback((_) {
-                                  scrollController.jumpTo(scrollController
-                                      .position.maxScrollExtent);
-                                });
-                              },
-                              child: const Icon(
-                                Icons.replay_outlined,
-                                color: Colors.white,
-                              )),
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                scrollController.jumpTo(
+                                  scrollController.position.maxScrollExtent,
+                                );
+                              });
+                            },
+                            child: const Icon(
+                              Icons.replay_outlined,
+                              color: Colors.white,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -152,16 +153,17 @@ class _RemarkScreenState extends State<RemarkScreen> {
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.2),
-                            spreadRadius: 1,
-                            blurRadius: 1,
-                            offset: const Offset(1, 1),
-                          )
-                        ],
-                        borderRadius: BorderRadius.circular(5),
-                        color: Colors.white),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.2),
+                          spreadRadius: 1,
+                          blurRadius: 1,
+                          offset: const Offset(1, 1),
+                        ),
+                      ],
+                      borderRadius: BorderRadius.circular(5),
+                      color: Colors.white,
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.all(14.0),
                       child: Column(
@@ -172,37 +174,42 @@ class _RemarkScreenState extends State<RemarkScreen> {
                             children: [
                               SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.6,
-                                child:
-                                    Text("Complaint No:${getResponse!.data.id}",
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                        )),
+                                child: Text(
+                                  "Complaint No:${getResponse!.data.id}",
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                               ),
                               Container(
                                 decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(2),
-                                    color: const Color(0xfffcbcbc)),
+                                  borderRadius: BorderRadius.circular(2),
+                                  color: const Color(0xfffcbcbc),
+                                ),
                                 child: Center(
                                   child: Padding(
                                     padding: const EdgeInsets.only(
-                                        left: 12, right: 12, top: 6, bottom: 6),
-                                    child:
-                                        Text(getResponse!.data.complaintStatus,
-                                            style: const TextStyle(
-                                              color: Colors.red,
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                            )),
+                                      left: 12,
+                                      right: 12,
+                                      top: 6,
+                                      bottom: 6,
+                                    ),
+                                    child: Text(
+                                      getResponse!.data.complaintStatus,
+                                      style: const TextStyle(
+                                        color: Colors.red,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
+                          const SizedBox(height: 5),
                           SizedBox(
                             width: MediaQuery.of(context).size.width * 0.6,
                             child: SizedBox(
@@ -217,9 +224,7 @@ class _RemarkScreenState extends State<RemarkScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
+                          const SizedBox(height: 5),
                           SizedBox(
                             width: MediaQuery.of(context).size.width * 0.6,
                             child: SizedBox(
@@ -233,9 +238,7 @@ class _RemarkScreenState extends State<RemarkScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
+                          const SizedBox(height: 5),
                           SizedBox(
                             width: MediaQuery.of(context).size.width * 0.6,
                             child: SizedBox(
@@ -249,9 +252,7 @@ class _RemarkScreenState extends State<RemarkScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
+                          const SizedBox(height: 5),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -261,9 +262,7 @@ class _RemarkScreenState extends State<RemarkScreen> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const SizedBox(
-                                        height: 5,
-                                      ),
+                                      const SizedBox(height: 5),
                                       Row(
                                         children: [
                                           const Icon(
@@ -271,16 +270,16 @@ class _RemarkScreenState extends State<RemarkScreen> {
                                             color: Colors.grey,
                                             size: 20,
                                           ),
-                                          const SizedBox(
-                                            width: 8,
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            getResponse!.data.incidentDate,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w400,
+                                            ),
                                           ),
-                                          Text(getResponse!.data.incidentDate,
-                                              maxLines: 2,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: const TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w400,
-                                              )),
                                         ],
                                       ),
                                     ],
@@ -292,29 +291,33 @@ class _RemarkScreenState extends State<RemarkScreen> {
                                   InkWell(
                                     onTap: () {
                                       Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                ComplaintUpdateScreen(
-                                                    compId: widget.compId),
-                                          ));
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              ComplaintUpdateScreen(
+                                                compId: widget.compId,
+                                              ),
+                                        ),
+                                      );
                                     },
                                     child: Container(
                                       decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(2),
-                                          color: const Color(0xffaedcf4)),
+                                        borderRadius: BorderRadius.circular(2),
+                                        color: const Color(0xffaedcf4),
+                                      ),
                                       child: const Padding(
                                         padding: EdgeInsets.all(8.0),
-                                        child: Icon(Icons.mode_edit_outlined,
-                                            color: Colors.blue),
+                                        child: Icon(
+                                          Icons.mode_edit_outlined,
+                                          color: Colors.blue,
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ],
-                              )
+                              ),
                             ],
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -331,89 +334,108 @@ class _RemarkScreenState extends State<RemarkScreen> {
                           child: Row(
                             mainAxisAlignment:
                                 getResponse!.data.remarksList[index].isSent ==
-                                        true
-                                    ? MainAxisAlignment.end
-                                    : MainAxisAlignment.start,
+                                    true
+                                ? MainAxisAlignment.end
+                                : MainAxisAlignment.start,
                             children: [
                               Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    gradient: getResponse!.data
-                                                .remarksList[index].isSent ==
-                                            false
-                                        ? const LinearGradient(colors: [
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  gradient:
+                                      getResponse!
+                                              .data
+                                              .remarksList[index]
+                                              .isSent ==
+                                          false
+                                      ? const LinearGradient(
+                                          colors: [
                                             Color(0xFF2a86c9),
-                                            Color(0xFF406dbe)
-                                          ])
-                                        : const LinearGradient(colors: [
+                                            Color(0xFF406dbe),
+                                          ],
+                                        )
+                                      : const LinearGradient(
+                                          colors: [
                                             Color.fromARGB(255, 189, 204, 233),
                                             Color.fromARGB(255, 166, 194, 212),
-                                          ]),
-                                  ),
-                                  width: MediaQuery.of(context).size.width * .6,
-                                  child: Column(
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8.0, vertical: 4.0),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
+                                          ],
+                                        ),
+                                ),
+                                width: MediaQuery.of(context).size.width * .6,
+                                child: Column(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8.0,
+                                        vertical: 4.0,
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            getResponse!
+                                                .data
+                                                .remarksList[index]
+                                                .staffName,
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                            .555,
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              getResponse!.data
-                                                  .remarksList[index].staffName,
-                                              style:
-                                                  const TextStyle(fontSize: 12),
+                                              "Remark:  ${getResponse!.data.remarksList[index].receiverRemarks}",
+                                            ),
+                                            Visibility(
+                                              visible:
+                                                  getResponse!
+                                                      .data
+                                                      .remarksList[index]
+                                                      .receiverName !=
+                                                  "",
+                                              child: Text(
+                                                "@${getResponse!.data.remarksList[index].receiverName}",
+                                              ),
                                             ),
                                           ],
                                         ),
                                       ),
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              .555,
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                  "Remark:  ${getResponse!.data.remarksList[index].receiverRemarks}"),
-                                              Visibility(
-                                                visible: getResponse!
-                                                        .data
-                                                        .remarksList[index]
-                                                        .receiverName !=
-                                                    "",
-                                                child: Text(
-                                                    "@${getResponse!.data.remarksList[index].receiverName}"),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8.0,
+                                        vertical: 4.0,
                                       ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8.0, vertical: 4.0),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          children: [
-                                            Text(
-                                                getResponse!
-                                                    .data
-                                                    .remarksList[index]
-                                                    .createdDate,
-                                                style: const TextStyle(
-                                                    fontSize: 12)),
-                                          ],
-                                        ),
-                                      )
-                                    ],
-                                  ))
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          Text(
+                                            getResponse!
+                                                .data
+                                                .remarksList[index]
+                                                .createdDate,
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ],
                           ),
                         );
@@ -427,7 +449,11 @@ class _RemarkScreenState extends State<RemarkScreen> {
         color: Colors.grey.shade300,
         child: Padding(
           padding: const EdgeInsets.only(
-              left: 16.0, right: 16.0, bottom: 16.0, top: 6),
+            left: 16.0,
+            right: 16.0,
+            bottom: 16.0,
+            top: 6,
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -437,29 +463,22 @@ class _RemarkScreenState extends State<RemarkScreen> {
                   controller: remarksController,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(
-                      border: const OutlineInputBorder(),
-                      contentPadding: const EdgeInsets.all(5),
-                      errorBorder: const OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Colors.red,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Colors.black,
-                        ),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          color: Colors.black,
-                        ),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      labelText: 'Remarks',
-                      labelStyle: const TextStyle(
-                        color: Colors.black,
-                      )),
+                    border: const OutlineInputBorder(),
+                    contentPadding: const EdgeInsets.all(5),
+                    errorBorder: const OutlineInputBorder(
+                      borderSide: BorderSide(color: Colors.red),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: const BorderSide(color: Colors.black),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: const BorderSide(color: Colors.black),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    labelText: 'Remarks',
+                    labelStyle: const TextStyle(color: Colors.black),
+                  ),
                 ),
               ),
               CircleAvatar(
@@ -478,7 +497,8 @@ class _RemarkScreenState extends State<RemarkScreen> {
                             remarksController.clear();
                           }
                         },
-                        icon: const Icon(Icons.send)),
+                        icon: const Icon(Icons.send),
+                      ),
               ),
             ],
           ),

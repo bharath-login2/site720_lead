@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:login2/screens/accounts/clients/editRecipt.dart';
 import 'package:lottie/lottie.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../core/common.dart';
 import '../../../models/clients/receiptByInvModel.dart';
 import '../../../models/clients/receiptDeleteModel.dart';
@@ -74,8 +75,7 @@ class _ReceiptByInvoiceState extends State<ReceiptByInvoice> {
                 padding:
                     EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                 gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(

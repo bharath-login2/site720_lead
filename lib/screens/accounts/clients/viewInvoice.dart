@@ -6,6 +6,7 @@ import 'package:lottie/lottie.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../models/clients/editInvoiceDetailsModel.dart';
 import '../../../models/clients/ivoiceAddCommonDetailsModel.dart';
 import '../../../service/service.dart';
@@ -17,8 +18,13 @@ class ViewInvoice extends StatefulWidget {
   String clientId;
   String invoiceNumber;
 
-  ViewInvoice(this.token, this.invoiceId, this.clientId, this.invoiceNumber,
-      {super.key});
+  ViewInvoice(
+    this.token,
+    this.invoiceId,
+    this.clientId,
+    this.invoiceNumber, {
+    super.key,
+  });
 
   @override
   State<ViewInvoice> createState() => _ViewInvoiceState();
@@ -54,18 +60,24 @@ class _ViewInvoiceState extends State<ViewInvoice> {
       });
     }
 
-    invDetails =
-        await HttpService.invoiceCommonDetails(widget.token, widget.clientId);
-    invoiceEditDetails =
-        await HttpService.invoiceEditDetails(widget.token, widget.invoiceId);
+    invDetails = await HttpService.invoiceCommonDetails(
+      widget.token,
+      widget.clientId,
+    );
+    invoiceEditDetails = await HttpService.invoiceEditDetails(
+      widget.token,
+      widget.invoiceId,
+    );
     if (invoiceEditDetails != null) {
       items = invDetails!.data.products;
       filteredItems.addAll(items);
 
       if (invoiceEditDetails!.data!.productDetails!.isNotEmpty) {
-        for (int i = 0;
-            i < invoiceEditDetails!.data!.productDetails!.length;
-            i++) {
+        for (
+          int i = 0;
+          i < invoiceEditDetails!.data!.productDetails!.length;
+          i++
+        ) {
           products.add({
             "product_name":
                 invoiceEditDetails!.data!.productDetails![i].productName,
@@ -108,8 +120,9 @@ class _ViewInvoiceState extends State<ViewInvoice> {
     final directory = await getApplicationDocumentsDirectory();
     final file = File('${directory.path}/$name');
     await file.writeAsBytes(await pdf.save());
-    Share.shareXFiles([XFile('${directory.path}/$name')],
-        text: 'Check out this PDF!');
+    Share.shareXFiles([
+      XFile('${directory.path}/$name'),
+    ], text: 'Check out this PDF!');
   }
 
   @override
@@ -118,18 +131,22 @@ class _ViewInvoiceState extends State<ViewInvoice> {
         ? Scaffold(
             backgroundColor: Colors.white,
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.08,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -145,8 +162,9 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                               height: 25,
                               width: 25,
                               decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.white),
-                                  shape: BoxShape.circle),
+                                border: Border.all(color: Colors.white),
+                                shape: BoxShape.circle,
+                              ),
                               child: const Icon(
                                 Icons.arrow_back_ios_outlined,
                                 color: Colors.white,
@@ -154,9 +172,7 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            width: 25,
-                          ),
+                          const SizedBox(width: 25),
                           const Text(
                             'Invoice',
                             style: TextStyle(color: Colors.white, fontSize: 18),
@@ -189,7 +205,9 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                           invDetails!.data.companyDetails.isNotEmpty
                               ? Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 10, right: 10),
+                                    left: 10,
+                                    right: 10,
+                                  ),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -203,45 +221,53 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Container(
-                                              color: Colors.white,
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
-                                                  .3,
-                                              child: Center(
-                                                child: Image.network(
-                                                  invDetails!
-                                                      .data
-                                                      .companyDetails[0]
-                                                      .companyLogo
-                                                      .toString(),
-                                                  width: 150,
-                                                ),
-                                              )),
-                                          const Text(
-                                            'Address',
-                                            style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.grey),
-                                          ),
-                                          SizedBox(
-                                              width: 200,
-                                              child: Text(
+                                            color: Colors.white,
+                                            width:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.width *
+                                                .3,
+                                            child: Center(
+                                              child: Image.network(
                                                 invDetails!
                                                     .data
                                                     .companyDetails[0]
-                                                    .companyAddress
+                                                    .companyLogo
                                                     .toString(),
-                                                style: const TextStyle(
-                                                    fontSize: 14),
-                                              )),
+                                                width: 150,
+                                              ),
+                                            ),
+                                          ),
+                                          const Text(
+                                            'Address',
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.grey,
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: 200,
+                                            child: Text(
+                                              invDetails!
+                                                  .data
+                                                  .companyDetails[0]
+                                                  .companyAddress
+                                                  .toString(),
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                          ),
                                           Text(
-                                            invDetails!.data.companyDetails[0]
+                                            invDetails!
+                                                .data
+                                                .companyDetails[0]
                                                 .companyEmail
                                                 .toString(),
-                                            style:
-                                                const TextStyle(fontSize: 14),
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -254,56 +280,62 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                                           const Text(
                                             'Registration Number',
                                             style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.grey),
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.grey,
+                                            ),
                                           ),
                                           Text(
-                                            invDetails!.data.companyDetails[0]
+                                            invDetails!
+                                                .data
+                                                .companyDetails[0]
                                                 .companyRegNo
                                                 .toString(),
-                                            style:
-                                                const TextStyle(fontSize: 14),
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                            ),
                                           ),
-                                          const SizedBox(
-                                            height: 5,
-                                          ),
+                                          const SizedBox(height: 5),
                                           const Text(
                                             'Contact Number',
                                             style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.grey),
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.grey,
+                                            ),
                                           ),
                                           Text(
-                                            invDetails!.data.companyDetails[0]
+                                            invDetails!
+                                                .data
+                                                .companyDetails[0]
                                                 .companyContactNo
                                                 .toString(),
-                                            style:
-                                                const TextStyle(fontSize: 14),
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                            ),
                                           ),
-                                          const SizedBox(
-                                            height: 5,
-                                          ),
+                                          const SizedBox(height: 5),
                                           const Text(
                                             'Pin code',
                                             style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.grey),
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.grey,
+                                            ),
                                           ),
                                           Text(
-                                            invDetails!.data.companyDetails[0]
+                                            invDetails!
+                                                .data
+                                                .companyDetails[0]
                                                 .companyPincode
                                                 .toString(),
-                                            style:
-                                                const TextStyle(fontSize: 14),
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                            ),
                                           ),
-                                          const SizedBox(
-                                            height: 5,
-                                          ),
+                                          const SizedBox(height: 5),
                                         ],
-                                      )
+                                      ),
                                     ],
                                   ),
                                 )
@@ -324,172 +356,200 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                        invoiceEditDetails!
-                                            .data!.billingAddress!.billingName
-                                            .toString(),
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                        )),
+                                      invoiceEditDetails!
+                                          .data!
+                                          .billingAddress!
+                                          .billingName
+                                          .toString(),
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                                     Text(
-                                        invoiceEditDetails!.data!
-                                            .billingAddress!.billingAddress
-                                            .toString(),
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w400,
-                                        )),
+                                      invoiceEditDetails!
+                                          .data!
+                                          .billingAddress!
+                                          .billingAddress
+                                          .toString(),
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
                                     Text(
-                                        invoiceEditDetails!.data!
-                                            .billingAddress!.billingContactNo
-                                            .toString(),
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w400,
-                                        )),
+                                      invoiceEditDetails!
+                                          .data!
+                                          .billingAddress!
+                                          .billingContactNo
+                                          .toString(),
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ],
                             ),
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
+                          const SizedBox(height: 5),
                           Column(
                             children: [
                               Padding(
-                                padding:
-                                    const EdgeInsets.only(left: 10, right: 10),
+                                padding: const EdgeInsets.only(
+                                  left: 10,
+                                  right: 10,
+                                ),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    const Text('Invoice Number :',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                        )),
+                                    const Text(
+                                      'Invoice Number :',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                                     Text(
-                                        invoiceEditDetails!.data!.displayInvoice
-                                            .toString(),
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                        )),
+                                      invoiceEditDetails!.data!.displayInvoice
+                                          .toString(),
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 5,
-                              ),
+                              const SizedBox(height: 5),
                               Padding(
-                                padding:
-                                    const EdgeInsets.only(left: 10, right: 10),
+                                padding: const EdgeInsets.only(
+                                  left: 10,
+                                  right: 10,
+                                ),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    const Text('Invoice Date : ',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                        )),
+                                    const Text(
+                                      'Invoice Date : ',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                                     Text(
-                                        invoiceEditDetails!.data!.invoiceDate
-                                            .toString(),
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                        ))
+                                      invoiceEditDetails!.data!.invoiceDate
+                                          .toString(),
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
+                          const SizedBox(height: 5),
+                          const SizedBox(height: 10),
                           Visibility(
                             visible: true,
                             child: Column(
                               children: [
                                 Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 5, right: 5, top: 1, bottom: 1),
+                                    left: 5,
+                                    right: 5,
+                                    top: 1,
+                                    bottom: 1,
+                                  ),
                                   child: Table(
                                     columnWidths: {
                                       0: FixedColumnWidth(
-                                          MediaQuery.of(context).size.width *
-                                              0.24), // Using 10%
+                                        MediaQuery.of(context).size.width *
+                                            0.24,
+                                      ), // Using 10%
                                       1: FixedColumnWidth(
-                                          MediaQuery.of(context).size.width *
-                                              0.18), // Using 30%
+                                        MediaQuery.of(context).size.width *
+                                            0.18,
+                                      ), // Using 30%
                                       2: FixedColumnWidth(
-                                          MediaQuery.of(context).size.width *
-                                              0.16),
+                                        MediaQuery.of(context).size.width *
+                                            0.16,
+                                      ),
                                       3: FixedColumnWidth(
-                                          MediaQuery.of(context).size.width *
-                                              0.16), // Using 20%
+                                        MediaQuery.of(context).size.width *
+                                            0.16,
+                                      ), // Using 20%
                                       4: FixedColumnWidth(
-                                          MediaQuery.of(context).size.width *
-                                              0.24),
+                                        MediaQuery.of(context).size.width *
+                                            0.24,
+                                      ),
                                     },
                                     children: [
                                       TableRow(
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(1),
+                                          borderRadius: BorderRadius.circular(
+                                            1,
+                                          ),
                                           color: const Color(0xFFece9fd),
                                         ),
                                         children: const [
                                           Padding(
                                             padding: EdgeInsets.all(8.0),
-                                            child: Text('Product',
-                                                style: TextStyle(
-                                                    fontSize: 12,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.center),
-                                          ),
-                                          Padding(
-                                            padding: EdgeInsets.all(8.0),
-                                            child: Text('Rate',
-                                                style: TextStyle(
-                                                    fontSize: 12,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.center),
-                                          ),
-                                          Padding(
-                                            padding: EdgeInsets.all(8.0),
-                                            child: Text('Qty',
-                                                style: TextStyle(
-                                                    fontSize: 12,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.center),
-                                          ),
-                                          Padding(
-                                            padding: EdgeInsets.all(
-                                              8.0,
+                                            child: Text(
+                                              'Product',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                              textAlign: TextAlign.center,
                                             ),
-                                            child: Text('Tax',
-                                                style: TextStyle(
-                                                    fontSize: 12,
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                                textAlign: TextAlign.center),
+                                          ),
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Text(
+                                              'Rate',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                              textAlign: TextAlign.center,
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Text(
+                                              'Qty',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                              textAlign: TextAlign.center,
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Text(
+                                              'Tax',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                              textAlign: TextAlign.center,
+                                            ),
                                           ),
                                           Padding(
                                             padding: EdgeInsets.all(8.0),
                                             child: Text(
                                               'Amount',
                                               style: TextStyle(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.bold),
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                               textAlign: TextAlign.center,
                                             ),
                                           ),
@@ -517,88 +577,103 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                                     child: Table(
                                       columnWidths: {
                                         0: FixedColumnWidth(
-                                            MediaQuery.of(context).size.width *
-                                                0.22), // Using 10%
+                                          MediaQuery.of(context).size.width *
+                                              0.22,
+                                        ), // Using 10%
                                         1: FixedColumnWidth(
-                                            MediaQuery.of(context).size.width *
-                                                0.16), // Using 30%
+                                          MediaQuery.of(context).size.width *
+                                              0.16,
+                                        ), // Using 30%
                                         2: FixedColumnWidth(
-                                            MediaQuery.of(context).size.width *
-                                                0.16),
+                                          MediaQuery.of(context).size.width *
+                                              0.16,
+                                        ),
                                         3: FixedColumnWidth(
-                                            MediaQuery.of(context).size.width *
-                                                0.16), // Using 20%
+                                          MediaQuery.of(context).size.width *
+                                              0.16,
+                                        ), // Using 20%
                                         4: FixedColumnWidth(
-                                            MediaQuery.of(context).size.width *
-                                                0.24),
+                                          MediaQuery.of(context).size.width *
+                                              0.24,
+                                        ),
                                       },
                                       children: [
                                         // Each TableRow represents a row in the Table
                                         TableRow(
                                           decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(1),
+                                            borderRadius: BorderRadius.circular(
+                                              1,
+                                            ),
                                             color: color,
                                           ),
                                           children: [
                                             Padding(
-                                              padding:
-                                                  const EdgeInsets.all(8.0),
+                                              padding: const EdgeInsets.all(
+                                                8.0,
+                                              ),
                                               child: Text(
                                                 products[index]['product_name'],
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
-                                                    fontSize: 12),
+                                                  fontSize: 12,
+                                                ),
                                                 textAlign: TextAlign.center,
                                               ),
                                             ),
                                             Padding(
-                                              padding:
-                                                  const EdgeInsets.all(8.0),
+                                              padding: const EdgeInsets.all(
+                                                8.0,
+                                              ),
                                               child: Text(
                                                 products[index]['product_rate'],
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
-                                                    fontSize: 12),
+                                                  fontSize: 12,
+                                                ),
                                                 textAlign: TextAlign.center,
                                               ),
                                             ),
                                             Padding(
-                                              padding:
-                                                  const EdgeInsets.all(8.0),
+                                              padding: const EdgeInsets.all(
+                                                8.0,
+                                              ),
                                               child: Text(
                                                 products[index]['quantity'],
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
-                                                    fontSize: 12),
+                                                  fontSize: 12,
+                                                ),
                                                 textAlign: TextAlign.center,
                                               ),
                                             ),
                                             Padding(
-                                              padding:
-                                                  const EdgeInsets.all(8.0),
+                                              padding: const EdgeInsets.all(
+                                                8.0,
+                                              ),
                                               child: Text(
-                                                products[index]
-                                                    ['total_tax_amount'],
+                                                products[index]['total_tax_amount'],
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
-                                                    fontSize: 12),
+                                                  fontSize: 12,
+                                                ),
                                                 textAlign: TextAlign.center,
                                               ),
                                             ),
                                             Padding(
-                                              padding:
-                                                  const EdgeInsets.all(8.0),
+                                              padding: const EdgeInsets.all(
+                                                8.0,
+                                              ),
                                               child: Text(
                                                 products[index]['total_amount'],
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
-                                                    fontSize: 12),
+                                                  fontSize: 12,
+                                                ),
                                                 textAlign: TextAlign.center,
                                               ),
                                             ),
@@ -611,9 +686,7 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            height: 10,
-                          ),
+                          const SizedBox(height: 10),
                           Column(
                             children: [
                               Padding(
@@ -622,140 +695,138 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
                                     const Text('Sub Total :'),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
+                                    const SizedBox(width: 10),
                                     Container(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.3,
-                                        height: 35,
-                                        decoration: BoxDecoration(
-                                            color: Colors.grey.shade300,
-                                            borderRadius:
-                                                BorderRadius.circular(5)),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 10,
-                                              right: 10,
-                                              top: 5,
-                                              bottom: 5),
-                                          child: Text(invoiceEditDetails!
-                                              .data!.subTotal
-                                              .toString()),
-                                        ))
+                                      width:
+                                          MediaQuery.of(context).size.width *
+                                          0.3,
+                                      height: 35,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade300,
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 10,
+                                          right: 10,
+                                          top: 5,
+                                          bottom: 5,
+                                        ),
+                                        child: Text(
+                                          invoiceEditDetails!.data!.subTotal
+                                              .toString(),
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 5,
-                              ),
+                              const SizedBox(height: 5),
                               Padding(
                                 padding: const EdgeInsets.only(right: 10),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
                                     const Text('Tax Amount:'),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
+                                    const SizedBox(width: 10),
                                     Container(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.3,
-                                        height: 35,
-                                        decoration: BoxDecoration(
-                                            color: Colors.grey.shade300,
-                                            borderRadius:
-                                                BorderRadius.circular(5)),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 10,
-                                              right: 10,
-                                              top: 5,
-                                              bottom: 5),
-                                          child: Text(invoiceEditDetails!
-                                              .data!.estimatedTax
-                                              .toString()),
-                                        ))
+                                      width:
+                                          MediaQuery.of(context).size.width *
+                                          0.3,
+                                      height: 35,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade300,
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 10,
+                                          right: 10,
+                                          top: 5,
+                                          bottom: 5,
+                                        ),
+                                        child: Text(
+                                          invoiceEditDetails!.data!.estimatedTax
+                                              .toString(),
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 5,
-                              ),
+                              const SizedBox(height: 5),
                               Padding(
                                 padding: const EdgeInsets.only(right: 10),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
                                     const Text('Discount:'),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
+                                    const SizedBox(width: 10),
                                     Container(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.3,
-                                        height: 35,
-                                        decoration: BoxDecoration(
-                                            color: Colors.grey.shade300,
-                                            borderRadius:
-                                                BorderRadius.circular(5)),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 10,
-                                              right: 10,
-                                              top: 5,
-                                              bottom: 5),
-                                          child: Text(invoiceEditDetails!
-                                              .data!.discountAmount
-                                              .toString()),
-                                        ))
+                                      width:
+                                          MediaQuery.of(context).size.width *
+                                          0.3,
+                                      height: 35,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade300,
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 10,
+                                          right: 10,
+                                          top: 5,
+                                          bottom: 5,
+                                        ),
+                                        child: Text(
+                                          invoiceEditDetails!
+                                              .data!
+                                              .discountAmount
+                                              .toString(),
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 5,
-                              ),
+                              const SizedBox(height: 5),
                               Padding(
                                 padding: const EdgeInsets.only(right: 10),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
                                     const Text('Shipping Charge:'),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
+                                    const SizedBox(width: 10),
                                     Container(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.3,
-                                        height: 35,
-                                        decoration: BoxDecoration(
-                                            color: Colors.grey.shade300,
-                                            borderRadius:
-                                                BorderRadius.circular(5)),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 10,
-                                              right: 10,
-                                              top: 5,
-                                              bottom: 5),
-                                          child: Text(invoiceEditDetails!
-                                              .data!.shippingAmount
-                                              .toString()),
-                                        ))
+                                      width:
+                                          MediaQuery.of(context).size.width *
+                                          0.3,
+                                      height: 35,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade300,
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 10,
+                                          right: 10,
+                                          top: 5,
+                                          bottom: 5,
+                                        ),
+                                        child: Text(
+                                          invoiceEditDetails!
+                                              .data!
+                                              .shippingAmount
+                                              .toString(),
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 10,
-                              ),
+                              const SizedBox(height: 10),
                               const Divider(),
-                              const SizedBox(
-                                height: 5,
-                              ),
+                              const SizedBox(height: 5),
                               Padding(
                                 padding: const EdgeInsets.only(right: 10),
                                 child: Row(
@@ -764,43 +835,43 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                                     const Text(
                                       'Total :',
                                       style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w500),
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
+                                    const SizedBox(width: 10),
                                     SizedBox(
-                                      width: MediaQuery.of(context).size.width *
+                                      width:
+                                          MediaQuery.of(context).size.width *
                                           0.3,
                                       child: Text(
                                         invoiceEditDetails!
-                                            .data!.totalInvoiceAmount
+                                            .data!
+                                            .totalInvoiceAmount
                                             .toString(),
                                         style: const TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.w500),
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w500,
+                                        ),
                                       ),
-                                    )
+                                    ),
                                   ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 5,
-                              ),
+                              const SizedBox(height: 5),
                               const Divider(),
                             ],
                           ),
-                          const SizedBox(
-                            height: 10,
-                          ),
+                          const SizedBox(height: 10),
                         ],
                       ),
                     ),
                   )
                 : Center(
-                    child: Lottie.asset('assets/main/loading.json',
-                        fit: BoxFit.fill),
+                    child: Lottie.asset(
+                      'assets/main/loading.json',
+                      fit: BoxFit.fill,
+                    ),
                   ),
             // resizeToAvoidBottomInset: false,
           )
@@ -826,9 +897,7 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -847,9 +916,10 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -858,6 +928,7 @@ class _ViewInvoiceState extends State<ViewInvoice> {
                   ),
                 ],
               ),
-            ));
+            ),
+          );
   }
 }

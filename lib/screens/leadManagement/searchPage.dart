@@ -9,7 +9,7 @@ import '../../screens/leadManagement/leadDetails.dart';
 import '../../service/service.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 // ignore: must_be_immutable
 class SearchPage extends StatefulWidget {
   String? token;
@@ -152,8 +152,7 @@ class _SearchPageState extends State<SearchPage> {
                   padding:
                       EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                   decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                        colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                     gradient: AppColors.primaryGradient,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.only(

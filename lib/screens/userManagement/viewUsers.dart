@@ -1,7 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:login2/screens/leadManagement/ViewAllTargetReportPage.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:login2/screens/staff_reports/staff_dashboard.dart';
 import 'package:login2/screens/userManagement/branches.dart';
 import 'package:lottie/lottie.dart';
@@ -123,8 +123,7 @@ class _ViewUsersState extends State<ViewUsers> {
                   padding:
                       EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                   decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                        colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                   gradient: AppColors.primaryGradient,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.only(

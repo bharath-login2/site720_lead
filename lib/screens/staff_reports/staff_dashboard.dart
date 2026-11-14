@@ -14,7 +14,7 @@ import 'package:login2/screens/userManagement/editStaffPage.dart';
 import 'package:login2/service/service.dart';
 import 'package:pie_chart/pie_chart.dart';
 import 'package:shimmer/shimmer.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import 'timeline_page.dart';
 
 class StaffReportDashboard extends StatefulWidget {
@@ -69,8 +69,11 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
   ];
 
   int selectedIndex = 0;
-  var targetFromDate =
-      DateTime(DateTime.now().year, DateTime.now().month, 1).toString();
+  var targetFromDate = DateTime(
+    DateTime.now().year,
+    DateTime.now().month,
+    1,
+  ).toString();
   var targetToDate = DateTime.now().toString();
   // var targetFDate = DateFormat('dd-MM-yyyy').format(DateTime.now()).toString();
   // var targetTDate = DateFormat('dd-MM-yyyy').format(DateTime.now()).toString();
@@ -96,7 +99,10 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
 
   getStaffDetails() async {
     staffDetails = await HttpService.getStaffDashboard(
-        widget.id, targetFromDate, targetToDate);
+      widget.id,
+      targetFromDate,
+      targetToDate,
+    );
 
     if (staffDetails != null && staffDetails!.status == true) {
       setState(() {});
@@ -104,14 +110,18 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
   }
 
   getCallDetails() async {
-    callDetails =
-        await HttpService.getStaffCallDetails(widget.id, fromDate, toDate);
+    callDetails = await HttpService.getStaffCallDetails(
+      widget.id,
+      fromDate,
+      toDate,
+    );
 
     if (callDetails != null && callDetails!.status == true) {
       for (int i = 0; i < callDetails!.data.leadStatusGraph.length; i++) {
         data.addAll({
           callDetails!.data.leadStatusGraph[i].callResult: double.parse(
-              callDetails!.data.leadStatusGraph[i].resCount.toString())
+            callDetails!.data.leadStatusGraph[i].resCount.toString(),
+          ),
         });
       }
       setState(() {});
@@ -127,8 +137,9 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
     token = await Common.getSharedPref("token");
     updateStaffPermission = await Common.getSharedPref("updateStaffPermission");
     deleteStaffPermission = await Common.getSharedPref("deleteStaffPermission");
-    updateStaffPasswordPermission =
-        await Common.getSharedPref("updateStaffPasswordPermission");
+    updateStaffPasswordPermission = await Common.getSharedPref(
+      "updateStaffPasswordPermission",
+    );
     viewLeadPermission = await Common.getSharedPref("viewLeadPermission");
     cloudCallPermission = await Common.getSharedPref("cloudCallPermission");
     viewLeadPermission = await Common.getSharedPref("viewLeadPermission");
@@ -145,8 +156,9 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
     token = await Common.getSharedPref("token");
     updateStaffPermission = await Common.getSharedPref("updateStaffPermission");
     deleteStaffPermission = await Common.getSharedPref("deleteStaffPermission");
-    updateStaffPasswordPermission =
-        await Common.getSharedPref("updateStaffPasswordPermission");
+    updateStaffPasswordPermission = await Common.getSharedPref(
+      "updateStaffPasswordPermission",
+    );
     setState(() {
       isLoading = false;
     });
@@ -163,17 +175,19 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
     return Scaffold(
       backgroundColor: Colors.grey[200],
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.08,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 10,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -189,8 +203,9 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                         height: 25,
                         width: 25,
                         decoration: BoxDecoration(
-                            border: Border.all(color: Colors.white),
-                            shape: BoxShape.circle),
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
                         child: const Icon(
                           Icons.arrow_back_ios_outlined,
                           color: Colors.white,
@@ -198,9 +213,7 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      width: 10,
-                    ),
+                    const SizedBox(width: 10),
                     staffDetails != null
                         ? CircleAvatar(
                             backgroundImage: NetworkImage(
@@ -211,10 +224,9 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                             enabled: true,
                             baseColor: Colors.grey.shade300,
                             highlightColor: Colors.grey.shade100,
-                            child: const CircleAvatar()),
-                    const SizedBox(
-                      width: 10,
-                    ),
+                            child: const CircleAvatar(),
+                          ),
+                    const SizedBox(width: 10),
                     SizedBox(
                       width: MediaQuery.of(context).size.width * .5,
                       child: Column(
@@ -224,13 +236,17 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                             Text(
                               staffDetails!.data.userData.staffName,
                               style: const TextStyle(
-                                  color: Colors.white, fontSize: 15),
+                                color: Colors.white,
+                                fontSize: 15,
+                              ),
                             ),
                           if (staffDetails != null)
                             Text(
                               staffDetails!.data.userData.designation,
                               style: const TextStyle(
-                                  color: Colors.white, fontSize: 12),
+                                color: Colors.white,
+                                fontSize: 12,
+                              ),
                             ),
                         ],
                       ),
@@ -243,18 +259,24 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                   color: Colors.white,
                   onSelected: (value) {
                     if (value == "0") {
-                      Navigator.of(context).push(MaterialPageRoute(
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
                           builder: (context) => EditProfilePage(
-                                staffId: staffDetails!.data.userData.userId,
-                              )));
+                            staffId: staffDetails!.data.userData.userId,
+                          ),
+                        ),
+                      );
                     } else if (value == "1") {
                       deleteDialog(context, staffDetails!.data.userData.userId);
                     } else if (value == "2") {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => ChangePassword(token!,
-                                staffDetails!.data.userData.userId.toString())),
+                          builder: (context) => ChangePassword(
+                            token!,
+                            staffDetails!.data.userData.userId.toString(),
+                          ),
+                        ),
                       );
                     }
                   },
@@ -265,13 +287,8 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                           value: '0',
                           child: Row(
                             children: [
-                              Icon(
-                                Icons.edit,
-                                color: Colors.blue,
-                              ),
-                              SizedBox(
-                                width: 5,
-                              ),
+                              Icon(Icons.edit, color: Colors.blue),
+                              SizedBox(width: 5),
                               Text(
                                 'Edit',
                                 style: TextStyle(color: Colors.blue),
@@ -284,13 +301,8 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                           value: '1',
                           child: Row(
                             children: [
-                              Icon(
-                                Icons.delete,
-                                color: Colors.red,
-                              ),
-                              SizedBox(
-                                width: 5,
-                              ),
+                              Icon(Icons.delete, color: Colors.red),
+                              SizedBox(width: 5),
                               Text(
                                 'Delete',
                                 style: TextStyle(color: Colors.red),
@@ -303,13 +315,8 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                           value: '2',
                           child: Row(
                             children: [
-                              Icon(
-                                Icons.key,
-                                color: Colors.green,
-                              ),
-                              SizedBox(
-                                width: 5,
-                              ),
+                              Icon(Icons.key, color: Colors.green),
+                              SizedBox(width: 5),
                               Text(
                                 'Change password',
                                 style: TextStyle(color: Colors.green),
@@ -326,597 +333,631 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
         ),
       ),
       body: isLoading == true
-          ? Center(
-              child: dashboardShimmer(),
-            )
+          ? Center(child: dashboardShimmer())
           : SafeArea(
               child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: MediaQuery.of(context).size.width * .95,
-                          decoration: BoxDecoration(
+                child: Column(
+                  children: [
+                    const SizedBox(height: 20),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: MediaQuery.of(context).size.width * .95,
+                            decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(8)),
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: 12.0, horizontal: 16),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text("Target Report",
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 12.0,
+                                    horizontal: 16,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Target Report",
                                         style: TextStyle(
-                                            color: Color.fromARGB(255, 0, 0, 0),
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.bold)),
-                                    InkWell(
-                                      onTap: () {
-                                        filtrationSheet(context, "target");
-                                      },
-                                      child: Center(
-                                          child: Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Icon(
-                                          Icons.calendar_month,
-                                          color: Colors.black,
+                                          color: Color.fromARGB(255, 0, 0, 0),
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
                                         ),
-                                      )),
-                                    ),
-                                  ],
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          filtrationSheet(context, "target");
+                                        },
+                                        child: Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Icon(
+                                              Icons.calendar_month,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              // const Divider(
-                              //   color: Colors.grey,
-                              //   height: 1,
-                              // ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: const [
-                                    // InkWell(
-                                    //   onTap: () {
-                                    //     setState(() {
-                                    //       selectedIndex = 0;
-                                    //     });
-                                    //   },
-                                    //   child: Container(
-                                    //     width:
-                                    //         MediaQuery.of(context).size.width *
-                                    //             .4,
-                                    //     height: 30,
-                                    //     decoration: BoxDecoration(
-                                    //         border: Border.all(
-                                    //             color: Colors.grey, width: 0),
-                                    //         color: selectedIndex == 0
-                                    //             ? const Color(0xFFd5f5f4)
-                                    //             : Colors.white,
-                                    //         borderRadius:
-                                    //             const BorderRadius.all(
-                                    //                 Radius.circular(6))),
-                                    //     child: Center(
-                                    //       child: Text(
-                                    //         'Cost',
-                                    //         style: TextStyle(
-                                    //           color: selectedIndex == 0
-                                    //               ? const Color(0xFF3c9f9a)
-                                    //               : const Color(0xFF717171),
-                                    //         ),
-                                    //       ),
-                                    //     ),
-                                    //   ),
-                                    // ),
-                                    // InkWell(
-                                    //   onTap: () {
-                                    //     setState(() {
-                                    //       selectedIndex = 1;
-                                    //     });
-                                    //   },
-                                    //   child: Container(
-                                    //     width:
-                                    //         MediaQuery.of(context).size.width *
-                                    //             .4,
-                                    //     height: 30,
-                                    //     decoration: BoxDecoration(
-                                    //         border: Border.all(
-                                    //             color: Colors.grey, width: 0),
-                                    //         color: selectedIndex == 1
-                                    //             ? const Color(0xFFd5f5f4)
-                                    //             : Colors.white,
-                                    //         borderRadius:
-                                    //             const BorderRadius.all(
-                                    //                 Radius.circular(6))),
-                                    //     child: Center(
-                                    //       child: Text(
-                                    //         'Calls',
-                                    //         style: TextStyle(
-                                    //           color: selectedIndex == 1
-                                    //               ? const Color(0xFF3c9f9a)
-                                    //               : const Color(0xFF717171),
-                                    //         ),
-                                    //       ),
-                                    //     ),
-                                    //   ),
-                                    // ),
-                                  ],
+                                // const Divider(
+                                //   color: Colors.grey,
+                                //   height: 1,
+                                // ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: const [
+                                      // InkWell(
+                                      //   onTap: () {
+                                      //     setState(() {
+                                      //       selectedIndex = 0;
+                                      //     });
+                                      //   },
+                                      //   child: Container(
+                                      //     width:
+                                      //         MediaQuery.of(context).size.width *
+                                      //             .4,
+                                      //     height: 30,
+                                      //     decoration: BoxDecoration(
+                                      //         border: Border.all(
+                                      //             color: Colors.grey, width: 0),
+                                      //         color: selectedIndex == 0
+                                      //             ? const Color(0xFFd5f5f4)
+                                      //             : Colors.white,
+                                      //         borderRadius:
+                                      //             const BorderRadius.all(
+                                      //                 Radius.circular(6))),
+                                      //     child: Center(
+                                      //       child: Text(
+                                      //         'Cost',
+                                      //         style: TextStyle(
+                                      //           color: selectedIndex == 0
+                                      //               ? const Color(0xFF3c9f9a)
+                                      //               : const Color(0xFF717171),
+                                      //         ),
+                                      //       ),
+                                      //     ),
+                                      //   ),
+                                      // ),
+                                      // InkWell(
+                                      //   onTap: () {
+                                      //     setState(() {
+                                      //       selectedIndex = 1;
+                                      //     });
+                                      //   },
+                                      //   child: Container(
+                                      //     width:
+                                      //         MediaQuery.of(context).size.width *
+                                      //             .4,
+                                      //     height: 30,
+                                      //     decoration: BoxDecoration(
+                                      //         border: Border.all(
+                                      //             color: Colors.grey, width: 0),
+                                      //         color: selectedIndex == 1
+                                      //             ? const Color(0xFFd5f5f4)
+                                      //             : Colors.white,
+                                      //         borderRadius:
+                                      //             const BorderRadius.all(
+                                      //                 Radius.circular(6))),
+                                      //     child: Center(
+                                      //       child: Text(
+                                      //         'Calls',
+                                      //         style: TextStyle(
+                                      //           color: selectedIndex == 1
+                                      //               ? const Color(0xFF3c9f9a)
+                                      //               : const Color(0xFF717171),
+                                      //         ),
+                                      //       ),
+                                      //     ),
+                                      //   ),
+                                      // ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              Padding(
+                                Padding(
                                   padding: const EdgeInsets.only(
-                                      top: 8.0, bottom: 20.0),
+                                    top: 8.0,
+                                    bottom: 20.0,
+                                  ),
                                   child: selectedIndex == 0
                                       ? Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
+                                          width:
+                                              MediaQuery.of(
+                                                context,
+                                              ).size.width *
                                               .88,
                                           decoration: BoxDecoration(
-                                              gradient: LinearGradient(
-                                                  colors: const [
-                                                    Color(0xFF2a86c9),
-                                                    Color(0xFF406dbe)
-                                                  ]),
-                                              borderRadius:
-                                                  BorderRadius.circular(8)),
+                                            gradient: LinearGradient(
+                                              colors: const [
+                                                Color(0xFF2a86c9),
+                                                Color(0xFF406dbe),
+                                              ],
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                          ),
                                           child: Padding(
                                             padding: const EdgeInsets.symmetric(
-                                                vertical: 16.0),
+                                              vertical: 16.0,
+                                            ),
                                             child:
                                                 staffDetails!
-                                                        .data.userTarget.isEmpty
-                                                    ? const Center(
-                                                        child: Text(
-                                                        "No Details !",
-                                                        style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                      ))
-                                                    : ListView.builder(
-                                                        shrinkWrap: true,
-                                                        physics:
-                                                            const NeverScrollableScrollPhysics(),
-                                                        itemCount: staffDetails!
-                                                            .data
-                                                            .userTarget
-                                                            .length,
-                                                        itemBuilder:
-                                                            (context, index) {
-                                                          final target =
-                                                              staffDetails!.data
-                                                                      .userTarget[
-                                                                  index];
-                                                          return GestureDetector(
-                                                            onTap: () {
-                                                              Navigator.push(
-                                                                context,
-                                                                MaterialPageRoute(
-                                                                  builder:
-                                                                      (context) =>
-                                                                          AchievementDetailsPage(
-                                                                    targetData:
-                                                                        target,
-                                                                    targetFromDate:
-                                                                        DateTime.tryParse(
-                                                                            targetFromDate),
-                                                                    targetToDate:
-                                                                        DateTime.tryParse(
-                                                                            targetToDate),
-                                                                  ),
-                                                                ),
-                                                              );
-                                                            },
-                                                            child: Padding(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                      .only(
-                                                                      top: 15.0,
-                                                                      bottom:
-                                                                          15.0,
-                                                                      left:
-                                                                          20.0,
-                                                                      right:
-                                                                          20.0),
-                                                              child: Column(
+                                                    .data
+                                                    .userTarget
+                                                    .isEmpty
+                                                ? const Center(
+                                                    child: Text(
+                                                      "No Details !",
+                                                      style: TextStyle(
+                                                        color: Colors.white,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  )
+                                                : ListView.builder(
+                                                    shrinkWrap: true,
+                                                    physics:
+                                                        const NeverScrollableScrollPhysics(),
+                                                    itemCount: staffDetails!
+                                                        .data
+                                                        .userTarget
+                                                        .length,
+                                                    itemBuilder: (context, index) {
+                                                      final target =
+                                                          staffDetails!
+                                                              .data
+                                                              .userTarget[index];
+                                                      return GestureDetector(
+                                                        onTap: () {
+                                                          Navigator.push(
+                                                            context,
+                                                            MaterialPageRoute(
+                                                              builder: (context) => AchievementDetailsPage(
+                                                                targetData:
+                                                                    target,
+                                                                targetFromDate:
+                                                                    DateTime.tryParse(
+                                                                      targetFromDate,
+                                                                    ),
+                                                                targetToDate:
+                                                                    DateTime.tryParse(
+                                                                      targetToDate,
+                                                                    ),
+                                                              ),
+                                                            ),
+                                                          );
+                                                        },
+                                                        child: Padding(
+                                                          padding:
+                                                              const EdgeInsets.only(
+                                                                top: 15.0,
+                                                                bottom: 15.0,
+                                                                left: 20.0,
+                                                                right: 20.0,
+                                                              ),
+                                                          child: Column(
+                                                            children: [
+                                                              Row(
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .spaceBetween,
                                                                 children: [
-                                                                  Row(
-                                                                    mainAxisAlignment:
-                                                                        MainAxisAlignment
-                                                                            .spaceBetween,
+                                                                  Text(
+                                                                    staffDetails!
+                                                                        .data
+                                                                        .userTarget[index]
+                                                                        .groupName,
+                                                                    style: const TextStyle(
+                                                                      color: Colors
+                                                                          .white,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .bold,
+                                                                      fontSize:
+                                                                          16,
+                                                                    ),
+                                                                  ),
+                                                                  Column(
+                                                                    crossAxisAlignment:
+                                                                        CrossAxisAlignment
+                                                                            .end,
                                                                     children: [
                                                                       Text(
-                                                                        staffDetails!
-                                                                            .data
-                                                                            .userTarget[index]
-                                                                            .groupName,
+                                                                        "Target : ${staffDetails!.data.userTarget[index].targetAmount}",
                                                                         style: const TextStyle(
-                                                                            color:
-                                                                                Colors.white,
-                                                                            fontWeight: FontWeight.bold,
-                                                                            fontSize: 16),
+                                                                          color:
+                                                                              Colors.white,
+                                                                          fontWeight:
+                                                                              FontWeight.w600,
+                                                                          fontSize:
+                                                                              14,
+                                                                        ),
                                                                       ),
-                                                                      Column(
-                                                                        crossAxisAlignment:
-                                                                            CrossAxisAlignment.end,
-                                                                        children: [
-                                                                          Text(
-                                                                              "Target : ${staffDetails!.data.userTarget[index].targetAmount}",
-                                                                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 14)),
-                                                                          Text(
-                                                                              "Achieved : ${staffDetails!.data.userTarget[index].achieved}",
-                                                                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 14)),
-                                                                        ],
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                  Stack(
-                                                                    children: [
-                                                                      LinearProgressIndicator(
-                                                                        borderRadius:
-                                                                            BorderRadius.circular(8),
-                                                                        backgroundColor: Colors
-                                                                            .grey
-                                                                            .shade400,
-                                                                        value: double.parse(staffDetails!.data.userTarget[index].progressPercentage) /
-                                                                            100,
-                                                                        valueColor:
-                                                                            AlwaysStoppedAnimation<Color>(Colors.white),
-                                                                        minHeight:
-                                                                            20,
-                                                                      ),
-                                                                      Positioned(
-                                                                        left:
-                                                                            15,
-                                                                        child:
-                                                                            Text(
-                                                                          "${staffDetails!.data.userTarget[index].progressPercentage}%",
-                                                                          style: TextStyle(
-                                                                              color: Colors.blue.shade900,
-                                                                              fontWeight: FontWeight.w600,
-                                                                              fontSize: 14),
+                                                                      Text(
+                                                                        "Achieved : ${staffDetails!.data.userTarget[index].achieved}",
+                                                                        style: const TextStyle(
+                                                                          color:
+                                                                              Colors.white,
+                                                                          fontWeight:
+                                                                              FontWeight.w600,
+                                                                          fontSize:
+                                                                              14,
                                                                         ),
                                                                       ),
                                                                     ],
                                                                   ),
                                                                 ],
                                                               ),
-                                                            ),
-                                                          );
-                                                        },
-                                                      ),
+                                                              Stack(
+                                                                children: [
+                                                                  LinearProgressIndicator(
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
+                                                                          8,
+                                                                        ),
+                                                                    backgroundColor:
+                                                                        Colors
+                                                                            .grey
+                                                                            .shade400,
+                                                                    value:
+                                                                        double.parse(
+                                                                          staffDetails!
+                                                                              .data
+                                                                              .userTarget[index]
+                                                                              .progressPercentage,
+                                                                        ) /
+                                                                        100,
+                                                                    valueColor:
+                                                                        AlwaysStoppedAnimation<
+                                                                          Color
+                                                                        >(
+                                                                          Colors
+                                                                              .white,
+                                                                        ),
+                                                                    minHeight:
+                                                                        20,
+                                                                  ),
+                                                                  Positioned(
+                                                                    left: 15,
+                                                                    child: Text(
+                                                                      "${staffDetails!.data.userTarget[index].progressPercentage}%",
+                                                                      style: TextStyle(
+                                                                        color: Colors
+                                                                            .blue
+                                                                            .shade900,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        fontSize:
+                                                                            14,
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      );
+                                                    },
+                                                  ),
                                           ),
                                         )
                                       : Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
+                                          width:
+                                              MediaQuery.of(
+                                                context,
+                                              ).size.width *
                                               .88,
                                           decoration: BoxDecoration(
-                                              gradient: LinearGradient(
-                                                  colors: const [
-                                                    Color(0xFF2a86c9),
-                                                    Color(0xFF406dbe)
-                                                  ]),
-                                              borderRadius:
-                                                  BorderRadius.circular(8)),
+                                            gradient: LinearGradient(
+                                              colors: const [
+                                                Color(0xFF2a86c9),
+                                                Color(0xFF406dbe),
+                                              ],
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                          ),
                                           child: Padding(
                                             padding: const EdgeInsets.symmetric(
-                                                vertical: 16.0),
+                                              vertical: 16.0,
+                                            ),
                                             child:
-                                                staffDetails!.data
-                                                        .staffCallTarget.isEmpty
-                                                    ? const Center(
-                                                        child: Text(
-                                                        "No Details !",
-                                                        style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                      ))
-                                                    : ListView.builder(
-                                                        shrinkWrap: true,
-                                                        physics:
-                                                            const NeverScrollableScrollPhysics(),
-                                                        itemCount: staffDetails!
-                                                            .data
-                                                            .staffCallTarget
-                                                            .length,
-                                                        itemBuilder:
-                                                            (context, index) {
-                                                          return Padding(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .only(
-                                                                    top: 15.0,
-                                                                    bottom:
-                                                                        15.0,
-                                                                    left: 20.0,
-                                                                    right:
-                                                                        20.0),
-                                                            child: Column(
+                                                staffDetails!
+                                                    .data
+                                                    .staffCallTarget
+                                                    .isEmpty
+                                                ? const Center(
+                                                    child: Text(
+                                                      "No Details !",
+                                                      style: TextStyle(
+                                                        color: Colors.white,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  )
+                                                : ListView.builder(
+                                                    shrinkWrap: true,
+                                                    physics:
+                                                        const NeverScrollableScrollPhysics(),
+                                                    itemCount: staffDetails!
+                                                        .data
+                                                        .staffCallTarget
+                                                        .length,
+                                                    itemBuilder: (context, index) {
+                                                      return Padding(
+                                                        padding:
+                                                            const EdgeInsets.only(
+                                                              top: 15.0,
+                                                              bottom: 15.0,
+                                                              left: 20.0,
+                                                              right: 20.0,
+                                                            ),
+                                                        child: Column(
+                                                          children: [
+                                                            Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
                                                               children: [
-                                                                Row(
-                                                                  mainAxisAlignment:
-                                                                      MainAxisAlignment
-                                                                          .spaceBetween,
+                                                                Text(
+                                                                  staffDetails!
+                                                                      .data
+                                                                      .staffCallTarget[index]
+                                                                      .groupName,
+                                                                  style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    fontSize:
+                                                                        16,
+                                                                  ),
+                                                                ),
+                                                                Column(
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment
+                                                                          .end,
                                                                   children: [
                                                                     Text(
-                                                                      staffDetails!
-                                                                          .data
-                                                                          .staffCallTarget[
-                                                                              index]
-                                                                          .groupName,
+                                                                      "Target : ${staffDetails!.data.staffCallTarget[index].targetCall}",
                                                                       style: const TextStyle(
-                                                                          color: Colors
-                                                                              .white,
-                                                                          fontWeight: FontWeight
-                                                                              .bold,
-                                                                          fontSize:
-                                                                              16),
+                                                                        color: Colors
+                                                                            .white,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        fontSize:
+                                                                            14,
+                                                                      ),
                                                                     ),
-                                                                    Column(
-                                                                      crossAxisAlignment:
-                                                                          CrossAxisAlignment
-                                                                              .end,
-                                                                      children: [
-                                                                        Text(
-                                                                            "Target : ${staffDetails!.data.staffCallTarget[index].targetCall}",
-                                                                            style: const TextStyle(
-                                                                                color: Colors.white,
-                                                                                fontWeight: FontWeight.w600,
-                                                                                fontSize: 14)),
-                                                                        Text(
-                                                                            "Achieved : ${staffDetails!.data.staffCallTarget[index].achieved}",
-                                                                            style: const TextStyle(
-                                                                                color: Colors.white,
-                                                                                fontWeight: FontWeight.w600,
-                                                                                fontSize: 14)),
-                                                                      ],
-                                                                    ),
-                                                                  ],
-                                                                ),
-                                                                Stack(
-                                                                  children: [
-                                                                    LinearProgressIndicator(
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              8),
-                                                                      backgroundColor: Colors
-                                                                          .grey
-                                                                          .shade400,
-                                                                      value: double.parse(staffDetails!
-                                                                              .data
-                                                                              .staffCallTarget[index]
-                                                                              .progressPercentage) /
-                                                                          100,
-                                                                      valueColor: AlwaysStoppedAnimation<
-                                                                              Color>(
-                                                                          Colors
-                                                                              .white),
-                                                                      minHeight:
-                                                                          20,
-                                                                    ),
-                                                                    Positioned(
-                                                                      left: 15,
-                                                                      child:
-                                                                          Text(
-                                                                        "${staffDetails!.data.staffCallTarget[index].progressPercentage}%",
-                                                                        style: TextStyle(
-                                                                            color:
-                                                                                Colors.blue.shade900,
-                                                                            fontWeight: FontWeight.w600,
-                                                                            fontSize: 14),
+                                                                    Text(
+                                                                      "Achieved : ${staffDetails!.data.staffCallTarget[index].achieved}",
+                                                                      style: const TextStyle(
+                                                                        color: Colors
+                                                                            .white,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        fontSize:
+                                                                            14,
                                                                       ),
                                                                     ),
                                                                   ],
                                                                 ),
                                                               ],
                                                             ),
-                                                          );
-                                                        },
-                                                      ),
+                                                            Stack(
+                                                              children: [
+                                                                LinearProgressIndicator(
+                                                                  borderRadius:
+                                                                      BorderRadius.circular(
+                                                                        8,
+                                                                      ),
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .grey
+                                                                          .shade400,
+                                                                  value:
+                                                                      double.parse(
+                                                                        staffDetails!
+                                                                            .data
+                                                                            .staffCallTarget[index]
+                                                                            .progressPercentage,
+                                                                      ) /
+                                                                      100,
+                                                                  valueColor:
+                                                                      AlwaysStoppedAnimation<
+                                                                        Color
+                                                                      >(
+                                                                        Colors
+                                                                            .white,
+                                                                      ),
+                                                                  minHeight: 20,
+                                                                ),
+                                                                Positioned(
+                                                                  left: 15,
+                                                                  child: Text(
+                                                                    "${staffDetails!.data.staffCallTarget[index].progressPercentage}%",
+                                                                    style: TextStyle(
+                                                                      color: Colors
+                                                                          .blue
+                                                                          .shade900,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      fontSize:
+                                                                          14,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      );
+                                                    },
+                                                  ),
                                           ),
-                                        ))
-                            ],
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        Container(
-                          width: MediaQuery.of(context).size.width * .95,
-                          decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(8)),
-                          child: Column(children: [
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  vertical: 35.0, horizontal: 16),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  SizedBox(
-                                    width:
-                                        MediaQuery.of(context).size.width * .7,
-                                    child: const Text("Call Status Details",
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.bold)),
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      filtrationSheet(context, "call");
-                                    },
-                                    child: Center(
-                                        child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Icon(
-                                        Icons.calendar_month,
-                                        color: Colors.black,
-                                      ),
-                                    )),
-                                  ),
-                                ],
-                              ),
+                                        ),
+                                ),
+                              ],
                             ),
-                            InkWell(
-                              onTap: () {
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => CallLogs(
-                                          token,
-                                          staffDetails!.data.userData.staffName,
-                                          staffDetails!.data.userData.userId),
-                                    ));
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * .8,
-                                decoration: BoxDecoration(
-                                    color: Colors.grey.shade300,
-                                    borderRadius: BorderRadius.circular(8)),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(16.0),
+                          ),
+                          const SizedBox(height: 20),
+                          Container(
+                            width: MediaQuery.of(context).size.width * .95,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 35.0,
+                                    horizontal: 16,
+                                  ),
                                   child: Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      const Icon(
-                                        Icons.schedule,
-                                        size: 50,
-                                      ),
                                       SizedBox(
                                         width:
                                             MediaQuery.of(context).size.width *
-                                                .5,
-                                        child: Column(
-                                          children: [
-                                            const Text("Cloud Call Duration :",
-                                                style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 16)),
-                                            Text(
-                                                callDetails!.data.callDetails
-                                                    .totDuration,
-                                                style: const TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 20)),
-                                            IconButton(
-                                              icon: const Icon(
-                                                  Icons.remove_red_eye,
-                                                  color: Colors.black),
-                                              onPressed: () {
-                                                final staffId = staffDetails!
-                                                    .data.userData.userId;
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const TimelinePage(),
-                                                    settings: RouteSettings(
-                                                      arguments: {
-                                                        "staffId": staffId
-                                                      },
-                                                    ),
-                                                  ),
-                                                );
-                                              },
+                                            .7,
+                                        child: const Text(
+                                          "Call Status Details",
+                                          style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          filtrationSheet(context, "call");
+                                        },
+                                        child: Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Icon(
+                                              Icons.calendar_month,
+                                              color: Colors.black,
                                             ),
-                                            const Text("Phone Call Duration :",
-                                                style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 16)),
-                                            Text(
-                                                callDetails!.data.callDetails
-                                                    .phoneCallDuration,
-                                                style: const TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 20)),
-                                          ],
+                                          ),
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
-                              ),
-                            ),
-                            if (callDetails!.data.callDetails.closedCalls != 0)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 16.0),
-                                child: InkWell(
+                                InkWell(
                                   onTap: () {
-                                    Common.saveSharedPref("statusWise", 'no');
-                                    viewLeadPermission == 'true'
-                                        ? Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) => ViewLeads(
-                                                    token,
-                                                    updateLeadPermission1,
-                                                    deleteLeadPermission1,
-                                                    cloudCallPermission1,
-                                                    pageName: 'Closed Leads',
-                                                    fromDate: DateTime.now()
-                                                        .toString(),
-                                                    toDate: DateTime.now()
-                                                        .toString(),
-                                                    status: '4')),
-                                          ).then((r) {
-                                            initData();
-                                          })
-                                        : _dialogue(context, 'View Leads');
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => CallLogs(
+                                          token,
+                                          staffDetails!.data.userData.staffName,
+                                          staffDetails!.data.userData.userId,
+                                        ),
+                                      ),
+                                    );
                                   },
                                   child: Container(
                                     width:
                                         MediaQuery.of(context).size.width * .8,
                                     decoration: BoxDecoration(
-                                        color:
-                                            Color.fromARGB(255, 202, 230, 213),
-                                        borderRadius: BorderRadius.circular(8)),
+                                      color: Colors.grey.shade300,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
                                     child: Padding(
                                       padding: const EdgeInsets.all(16.0),
                                       child: Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceEvenly,
                                         children: [
-                                          const Icon(
-                                            Icons.done_all,
-                                            size: 50,
-                                          ),
+                                          const Icon(Icons.schedule, size: 50),
                                           SizedBox(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                .4,
+                                            width:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.width *
+                                                .5,
                                             child: Column(
                                               children: [
-                                                const Text("Closed :",
-                                                    style: TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 16)),
+                                                const Text(
+                                                  "Cloud Call Duration :",
+                                                  style: TextStyle(
+                                                    color: Colors.black,
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
                                                 Text(
-                                                    callDetails!.data
-                                                        .callDetails.closedCalls
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 20)),
+                                                  callDetails!
+                                                      .data
+                                                      .callDetails
+                                                      .totDuration,
+                                                  style: const TextStyle(
+                                                    color: Colors.black,
+                                                    fontSize: 20,
+                                                  ),
+                                                ),
+                                                IconButton(
+                                                  icon: const Icon(
+                                                    Icons.remove_red_eye,
+                                                    color: Colors.black,
+                                                  ),
+                                                  onPressed: () {
+                                                    final staffId =
+                                                        staffDetails!
+                                                            .data
+                                                            .userData
+                                                            .userId;
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            const TimelinePage(),
+                                                        settings: RouteSettings(
+                                                          arguments: {
+                                                            "staffId": staffId,
+                                                          },
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
+                                                const Text(
+                                                  "Phone Call Duration :",
+                                                  style: TextStyle(
+                                                    color: Colors.black,
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  callDetails!
+                                                      .data
+                                                      .callDetails
+                                                      .phoneCallDuration,
+                                                  style: const TextStyle(
+                                                    color: Colors.black,
+                                                    fontSize: 20,
+                                                  ),
+                                                ),
                                               ],
                                             ),
                                           ),
@@ -925,408 +966,535 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                                     ),
                                   ),
                                 ),
-                              ),
-                            if (callDetails!.data.callDetails.totalCost != "0")
-                              Padding(
-                                padding: const EdgeInsets.only(top: 16.0),
-                                child: Container(
-                                  width: MediaQuery.of(context).size.width * .8,
-                                  decoration: BoxDecoration(
-                                      color: Color.fromARGB(255, 238, 211, 240),
-                                      borderRadius: BorderRadius.circular(8)),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        const Icon(
-                                          Icons.money,
-                                          size: 50,
-                                        ),
-                                        SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              .4,
-                                          child: Column(
-                                            children: [
-                                              const Text("Cost :",
-                                                  style: TextStyle(
-                                                      color: Colors.black,
-                                                      fontSize: 16)),
-                                              Text(
-                                                  callDetails!.data.callDetails
-                                                      .totalCost
-                                                      .toString(),
-                                                  style: const TextStyle(
-                                                      color: Colors.black,
-                                                      fontSize: 20)),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            SizedBox(
-                              height: 30.0,
-                            ),
-                            SizedBox(
-                              width: MediaQuery.of(context).size.width * .9,
-                              child: ListView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemCount: callDetails!
-                                    .data.callCountByResponse.length,
-                                itemBuilder: (context, index) {
-                                  return Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 10.0,
-                                        bottom: 10.0,
-                                        left: 20.0,
-                                        right: 20.0),
+                                if (callDetails!.data.callDetails.closedCalls !=
+                                    0)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 16.0),
                                     child: InkWell(
                                       onTap: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) => ViewLeads(
-                                                    token,
-                                                    updateLeadPermission1,
-                                                    deleteLeadPermission1,
-                                                    cloudCallPermission1,
-                                                    pageName: 'Total Called',
-                                                    fromDate: fromDate,
-                                                    toDate: toDate,
-                                                    callStatus: "1",
-                                                    leadType: "-1",
-                                                    callResId: callDetails!
-                                                                .data
-                                                                .callCountByResponse[
-                                                                    index]
-                                                                .callResponse !=
-                                                            "Total Called"
-                                                        ? callDetails!
-                                                            .data
-                                                            .callCountByResponse[
-                                                                index]
-                                                            .callResponseId
-                                                            .toString()
-                                                        : null,
-                                                    callResName: callDetails!
-                                                                .data
-                                                                .callCountByResponse[
-                                                                    index]
-                                                                .callResponse !=
-                                                            "Total Called"
-                                                        ? callDetails!
-                                                            .data
-                                                            .callCountByResponse[
-                                                                index]
-                                                            .callResponse
-                                                            .toString()
-                                                        : null,
-                                                  )),
-                                        ).then((r) {
-                                          initData();
-                                        });
+                                        Common.saveSharedPref(
+                                          "statusWise",
+                                          'no',
+                                        );
+                                        viewLeadPermission == 'true'
+                                            ? Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      ViewLeads(
+                                                        token,
+                                                        updateLeadPermission1,
+                                                        deleteLeadPermission1,
+                                                        cloudCallPermission1,
+                                                        pageName:
+                                                            'Closed Leads',
+                                                        fromDate: DateTime.now()
+                                                            .toString(),
+                                                        toDate: DateTime.now()
+                                                            .toString(),
+                                                        status: '4',
+                                                      ),
+                                                ),
+                                              ).then((r) {
+                                                initData();
+                                              })
+                                            : _dialogue(context, 'View Leads');
                                       },
-                                      child: Column(
-                                        children: [
-                                          Row(
+                                      child: Container(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                            .8,
+                                        decoration: BoxDecoration(
+                                          color: Color.fromARGB(
+                                            255,
+                                            202,
+                                            230,
+                                            213,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(16.0),
+                                          child: Row(
                                             mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
+                                                MainAxisAlignment.spaceEvenly,
                                             children: [
-                                              Text(
-                                                callDetails!
-                                                    .data
-                                                    .callCountByResponse[index]
-                                                    .callResponse,
-                                                style: const TextStyle(
-                                                    fontWeight:
-                                                        FontWeight.bold),
+                                              const Icon(
+                                                Icons.done_all,
+                                                size: 50,
                                               ),
-                                              Text(
-                                                callDetails!
-                                                    .data
-                                                    .callCountByResponse[index]
-                                                    .resCount,
-                                                style: const TextStyle(
-                                                    fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.bold),
+                                              SizedBox(
+                                                width:
+                                                    MediaQuery.of(
+                                                      context,
+                                                    ).size.width *
+                                                    .4,
+                                                child: Column(
+                                                  children: [
+                                                    const Text(
+                                                      "Closed :",
+                                                      style: TextStyle(
+                                                        color: Colors.black,
+                                                        fontSize: 16,
+                                                      ),
+                                                    ),
+                                                    Text(
+                                                      callDetails!
+                                                          .data
+                                                          .callDetails
+                                                          .closedCalls
+                                                          .toString(),
+                                                      style: const TextStyle(
+                                                        color: Colors.black,
+                                                        fontSize: 20,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                             ],
                                           ),
-                                          LinearProgressIndicator(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
-                                            backgroundColor: Colors.grey,
-                                            value: double.parse(callDetails!
-                                                    .data
-                                                    .callCountByResponse[index]
-                                                    .resPercentage) /
-                                                100,
-                                            valueColor:
-                                                AlwaysStoppedAnimation<Color>(
-                                                    _colors[index]),
-                                            minHeight: 10,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                            Visibility(
-                              visible: data.isNotEmpty,
-                              child: Column(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 60.0,
-                                        bottom: 60.0,
-                                        left: 40.0,
-                                        right: 16),
-                                    child: PieChart(
-                                      dataMap: data,
-                                      animationDuration:
-                                          const Duration(milliseconds: 800),
-                                      chartLegendSpacing: 20,
-                                      chartRadius:
-                                          MediaQuery.of(context).size.width /
-                                              2.5,
-                                      colorList: _colors,
-                                      initialAngleInDegree: 0,
-                                      chartType: ChartType.ring,
-                                      ringStrokeWidth: 25,
-                                      centerText: "",
-                                      legendOptions: const LegendOptions(
-                                        legendShape: BoxShape.rectangle,
-                                        showLegendsInRow: false,
-                                        legendPosition: LegendPosition.right,
-                                        showLegends: true,
-                                        legendTextStyle: TextStyle(
-                                          fontWeight: FontWeight.w500,
                                         ),
                                       ),
-                                      chartValuesOptions:
-                                          const ChartValuesOptions(
-                                        showChartValueBackground: true,
-                                        showChartValues: true,
-                                        // showChartValuesInPercentage: true,
-                                        showChartValuesOutside: true,
-                                        decimalPlaces: 1,
-                                      ),
-                                      // gradientList: ---To add gradient colors---
-                                      // emptyColorGradient: ---Empty Color gradient---
                                     ),
-                                  )
-                                ],
-                              ),
-                            ),
-                            // SingleChildScrollView(
-                            //   scrollDirection: Axis.horizontal,
-                            //   child: SizedBox(
-                            //     width: MediaQuery .of(context).size.width *2,
-                            //     child: Column(
-                            //       children: [
-                            //         Padding(
-                            //           padding:
-                            //               const EdgeInsets.symmetric(horizontal: 8.0),
-                            //           child: Table(
-                            //             columnWidths: {
-                            //               0: FixedColumnWidth(
-                            //                 MediaQuery.of(context).size.width * .05,
-                            //               ),
-                            //               1: FixedColumnWidth(
-                            //                 MediaQuery.of(context).size.width * .18,
-                            //               ),
-                            //               2: FixedColumnWidth(
-                            //                 MediaQuery.of(context).size.width * .18,
-                            //               ),
-                            //               3: FixedColumnWidth(
-                            //                 MediaQuery.of(context).size.width * .16,
-                            //               ),
-                            //               4: FixedColumnWidth(
-                            //                 MediaQuery.of(context).size.width * .17,
-                            //               ),
-                            //               5: FixedColumnWidth(
-                            //                 MediaQuery.of(context).size.width * .16,
-                            //               ),
-                            //             },
-                            //             children: const [
-                            //               TableRow(children: [
-                            //                 Text(
-                            //                   " ",
-                            //                   style: TextStyle(fontSize: 10),
-                            //                 ),
-                            //                 Row(
-                            //                   children: [
-                            //                     CircleAvatar(
-                            //                       backgroundColor: Colors.blue,
-                            //                       minRadius: 3,
-                            //                     ),
-                            //                     Text(
-                            //                       " Total leads",
-                            //                       style: TextStyle(fontSize: 10),
-                            //                     ),
-                            //                   ],
-                            //                 ),
-                            //                 Row(
-                            //                   children: [
-                            //                     CircleAvatar(
-                            //                       backgroundColor: Colors.green,
-                            //                       minRadius: 3,
-                            //                     ),
-                            //                     Text(" Confirmed",
-                            //                         style: TextStyle(fontSize: 10)),
-                            //                   ],
-                            //                 ),
-                            //                 Row(
-                            //                   children: [
-                            //                     CircleAvatar(
-                            //                       backgroundColor: Colors.red,
-                            //                       minRadius: 3,
-                            //                     ),
-                            //                     Text(" Rejected",
-                            //                         style: TextStyle(fontSize: 10)),
-                            //                   ],
-                            //                 ),
-                            //                 Row(
-                            //                   children: [
-                            //                     CircleAvatar(
-                            //                       backgroundColor: Colors.yellow,
-                            //                       minRadius: 3,
-                            //                     ),
-                            //                     Text(" Follow up",
-                            //                         style: TextStyle(fontSize: 10)),
-                            //                   ],
-                            //                 ),
-                            //                 Row(
-                            //                   children: [
-                            //                     CircleAvatar(
-                            //                       backgroundColor: Colors.redAccent,
-                            //                       minRadius: 3,
-                            //                     ),
-                            //                     Text(" Closed",
-                            //                         style: TextStyle(fontSize: 10)),
-                            //                   ],
-                            //                 ),
-                            //               ])
-                            //             ],
-                            //           ),
-                            //         ),
-                            //         const Divider(
-                            //       color: Colors.grey,
-                            //     ),
-                            //     SizedBox(
-                            //       child: ListView.builder(
-                            //         itemCount: 3,
-                            //         shrinkWrap: true,
-                            //         itemBuilder: (context, index) {
-                            //           return Padding(
-                            //             padding: const EdgeInsets.symmetric(
-                            //                 vertical: 4.0),
-                            //             child: Padding(
-                            //               padding: const EdgeInsets.symmetric(
-                            //                   horizontal: 8.0),
-                            //               child: Table(
-                            //                 columnWidths: {
-                            //                   0: FixedColumnWidth(
-                            //                     MediaQuery.of(context).size.width *
-                            //                         .05,
-                            //                   ),
-                            //                   1: FixedColumnWidth(
-                            //                     MediaQuery.of(context).size.width *
-                            //                         .18,
-                            //                   ),
-                            //                   2: FixedColumnWidth(
-                            //                     MediaQuery.of(context).size.width *
-                            //                         .18,
-                            //                   ),
-                            //                   3: FixedColumnWidth(
-                            //                     MediaQuery.of(context).size.width *
-                            //                         .16,
-                            //                   ),
-                            //                   4: FixedColumnWidth(
-                            //                     MediaQuery.of(context).size.width *
-                            //                         .17,
-                            //                   ),
-                            //                   5: FixedColumnWidth(
-                            //                     MediaQuery.of(context).size.width *
-                            //                         .16,
-                            //                   ),
-                            //                 },
-                            //                 children: const [
-                            //                   TableRow(children: [
-                            //                     Center(
-                            //                       child: CircleAvatar(
-                            //                         backgroundColor:
-                            //                             Colors.redAccent,
-                            //                         minRadius: 10,
-                            //                       ),
-                            //                     ),
-                            //                     Center(child: Text("10")),
-                            //                     Center(child: Text("10")),
-                            //                     Center(child: Text("10")),
-                            //                     Center(child: Text("10")),
-                            //                     Center(child: Text("10")),
-                            //                   ])
-                            //                 ],
-                            //               ),
-                            //             ),
-                            //           );
-                            //         },
-                            //       ),
-                            //     ),
-                            //       ],
-                            //     ),
-                            //   ),
-                            // ),
-
-                            Visibility(
-                              visible: callDetails!
-                                  .data.leadCategoryCount.isNotEmpty,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16.0),
-                                child: SingleChildScrollView(
-                                  scrollDirection: Axis.horizontal,
-                                  child: DataTable(
-                                    decoration: BoxDecoration(
-                                        border: Border.all(color: Colors.grey),
-                                        borderRadius: BorderRadius.circular(8)),
-                                    dividerThickness: .5,
-                                    dataRowHeight: 30,
-                                    columnSpacing: 10,
-                                    headingRowHeight: 40,
-                                    columns:
-                                        _buildColumns(), // Dynamically build columns
-                                    rows: _buildRows(
-                                        callDetails!.data.leadCategoryCount),
-                                    checkboxHorizontalMargin: 2,
+                                  ),
+                                if (callDetails!.data.callDetails.totalCost !=
+                                    "0")
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 16.0),
+                                    child: Container(
+                                      width:
+                                          MediaQuery.of(context).size.width *
+                                          .8,
+                                      decoration: BoxDecoration(
+                                        color: Color.fromARGB(
+                                          255,
+                                          238,
+                                          211,
+                                          240,
+                                        ),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceEvenly,
+                                          children: [
+                                            const Icon(Icons.money, size: 50),
+                                            SizedBox(
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
+                                                  .4,
+                                              child: Column(
+                                                children: [
+                                                  const Text(
+                                                    "Cost :",
+                                                    style: TextStyle(
+                                                      color: Colors.black,
+                                                      fontSize: 16,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    callDetails!
+                                                        .data
+                                                        .callDetails
+                                                        .totalCost
+                                                        .toString(),
+                                                    style: const TextStyle(
+                                                      color: Colors.black,
+                                                      fontSize: 20,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                SizedBox(height: 30.0),
+                                SizedBox(
+                                  width: MediaQuery.of(context).size.width * .9,
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemCount: callDetails!
+                                        .data
+                                        .callCountByResponse
+                                        .length,
+                                    itemBuilder: (context, index) {
+                                      return Padding(
+                                        padding: const EdgeInsets.only(
+                                          top: 10.0,
+                                          bottom: 10.0,
+                                          left: 20.0,
+                                          right: 20.0,
+                                        ),
+                                        child: InkWell(
+                                          onTap: () {
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) => ViewLeads(
+                                                  token,
+                                                  updateLeadPermission1,
+                                                  deleteLeadPermission1,
+                                                  cloudCallPermission1,
+                                                  pageName: 'Total Called',
+                                                  fromDate: fromDate,
+                                                  toDate: toDate,
+                                                  callStatus: "1",
+                                                  leadType: "-1",
+                                                  callResId:
+                                                      callDetails!
+                                                              .data
+                                                              .callCountByResponse[index]
+                                                              .callResponse !=
+                                                          "Total Called"
+                                                      ? callDetails!
+                                                            .data
+                                                            .callCountByResponse[index]
+                                                            .callResponseId
+                                                            .toString()
+                                                      : null,
+                                                  callResName:
+                                                      callDetails!
+                                                              .data
+                                                              .callCountByResponse[index]
+                                                              .callResponse !=
+                                                          "Total Called"
+                                                      ? callDetails!
+                                                            .data
+                                                            .callCountByResponse[index]
+                                                            .callResponse
+                                                            .toString()
+                                                      : null,
+                                                ),
+                                              ),
+                                            ).then((r) {
+                                              initData();
+                                            });
+                                          },
+                                          child: Column(
+                                            children: [
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    callDetails!
+                                                        .data
+                                                        .callCountByResponse[index]
+                                                        .callResponse,
+                                                    style: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    callDetails!
+                                                        .data
+                                                        .callCountByResponse[index]
+                                                        .resCount,
+                                                    style: const TextStyle(
+                                                      fontSize: 13,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              LinearProgressIndicator(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                backgroundColor: Colors.grey,
+                                                value:
+                                                    double.parse(
+                                                      callDetails!
+                                                          .data
+                                                          .callCountByResponse[index]
+                                                          .resPercentage,
+                                                    ) /
+                                                    100,
+                                                valueColor:
+                                                    AlwaysStoppedAnimation<
+                                                      Color
+                                                    >(_colors[index]),
+                                                minHeight: 10,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ),
-                              ),
+                                Visibility(
+                                  visible: data.isNotEmpty,
+                                  child: Column(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          top: 60.0,
+                                          bottom: 60.0,
+                                          left: 40.0,
+                                          right: 16,
+                                        ),
+                                        child: PieChart(
+                                          dataMap: data,
+                                          animationDuration: const Duration(
+                                            milliseconds: 800,
+                                          ),
+                                          chartLegendSpacing: 20,
+                                          chartRadius:
+                                              MediaQuery.of(
+                                                context,
+                                              ).size.width /
+                                              2.5,
+                                          colorList: _colors,
+                                          initialAngleInDegree: 0,
+                                          chartType: ChartType.ring,
+                                          ringStrokeWidth: 25,
+                                          centerText: "",
+                                          legendOptions: const LegendOptions(
+                                            legendShape: BoxShape.rectangle,
+                                            showLegendsInRow: false,
+                                            legendPosition:
+                                                LegendPosition.right,
+                                            showLegends: true,
+                                            legendTextStyle: TextStyle(
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          chartValuesOptions:
+                                              const ChartValuesOptions(
+                                                showChartValueBackground: true,
+                                                showChartValues: true,
+                                                // showChartValuesInPercentage: true,
+                                                showChartValuesOutside: true,
+                                                decimalPlaces: 1,
+                                              ),
+                                          // gradientList: ---To add gradient colors---
+                                          // emptyColorGradient: ---Empty Color gradient---
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                // SingleChildScrollView(
+                                //   scrollDirection: Axis.horizontal,
+                                //   child: SizedBox(
+                                //     width: MediaQuery .of(context).size.width *2,
+                                //     child: Column(
+                                //       children: [
+                                //         Padding(
+                                //           padding:
+                                //               const EdgeInsets.symmetric(horizontal: 8.0),
+                                //           child: Table(
+                                //             columnWidths: {
+                                //               0: FixedColumnWidth(
+                                //                 MediaQuery.of(context).size.width * .05,
+                                //               ),
+                                //               1: FixedColumnWidth(
+                                //                 MediaQuery.of(context).size.width * .18,
+                                //               ),
+                                //               2: FixedColumnWidth(
+                                //                 MediaQuery.of(context).size.width * .18,
+                                //               ),
+                                //               3: FixedColumnWidth(
+                                //                 MediaQuery.of(context).size.width * .16,
+                                //               ),
+                                //               4: FixedColumnWidth(
+                                //                 MediaQuery.of(context).size.width * .17,
+                                //               ),
+                                //               5: FixedColumnWidth(
+                                //                 MediaQuery.of(context).size.width * .16,
+                                //               ),
+                                //             },
+                                //             children: const [
+                                //               TableRow(children: [
+                                //                 Text(
+                                //                   " ",
+                                //                   style: TextStyle(fontSize: 10),
+                                //                 ),
+                                //                 Row(
+                                //                   children: [
+                                //                     CircleAvatar(
+                                //                       backgroundColor: Colors.blue,
+                                //                       minRadius: 3,
+                                //                     ),
+                                //                     Text(
+                                //                       " Total leads",
+                                //                       style: TextStyle(fontSize: 10),
+                                //                     ),
+                                //                   ],
+                                //                 ),
+                                //                 Row(
+                                //                   children: [
+                                //                     CircleAvatar(
+                                //                       backgroundColor: Colors.green,
+                                //                       minRadius: 3,
+                                //                     ),
+                                //                     Text(" Confirmed",
+                                //                         style: TextStyle(fontSize: 10)),
+                                //                   ],
+                                //                 ),
+                                //                 Row(
+                                //                   children: [
+                                //                     CircleAvatar(
+                                //                       backgroundColor: Colors.red,
+                                //                       minRadius: 3,
+                                //                     ),
+                                //                     Text(" Rejected",
+                                //                         style: TextStyle(fontSize: 10)),
+                                //                   ],
+                                //                 ),
+                                //                 Row(
+                                //                   children: [
+                                //                     CircleAvatar(
+                                //                       backgroundColor: Colors.yellow,
+                                //                       minRadius: 3,
+                                //                     ),
+                                //                     Text(" Follow up",
+                                //                         style: TextStyle(fontSize: 10)),
+                                //                   ],
+                                //                 ),
+                                //                 Row(
+                                //                   children: [
+                                //                     CircleAvatar(
+                                //                       backgroundColor: Colors.redAccent,
+                                //                       minRadius: 3,
+                                //                     ),
+                                //                     Text(" Closed",
+                                //                         style: TextStyle(fontSize: 10)),
+                                //                   ],
+                                //                 ),
+                                //               ])
+                                //             ],
+                                //           ),
+                                //         ),
+                                //         const Divider(
+                                //       color: Colors.grey,
+                                //     ),
+                                //     SizedBox(
+                                //       child: ListView.builder(
+                                //         itemCount: 3,
+                                //         shrinkWrap: true,
+                                //         itemBuilder: (context, index) {
+                                //           return Padding(
+                                //             padding: const EdgeInsets.symmetric(
+                                //                 vertical: 4.0),
+                                //             child: Padding(
+                                //               padding: const EdgeInsets.symmetric(
+                                //                   horizontal: 8.0),
+                                //               child: Table(
+                                //                 columnWidths: {
+                                //                   0: FixedColumnWidth(
+                                //                     MediaQuery.of(context).size.width *
+                                //                         .05,
+                                //                   ),
+                                //                   1: FixedColumnWidth(
+                                //                     MediaQuery.of(context).size.width *
+                                //                         .18,
+                                //                   ),
+                                //                   2: FixedColumnWidth(
+                                //                     MediaQuery.of(context).size.width *
+                                //                         .18,
+                                //                   ),
+                                //                   3: FixedColumnWidth(
+                                //                     MediaQuery.of(context).size.width *
+                                //                         .16,
+                                //                   ),
+                                //                   4: FixedColumnWidth(
+                                //                     MediaQuery.of(context).size.width *
+                                //                         .17,
+                                //                   ),
+                                //                   5: FixedColumnWidth(
+                                //                     MediaQuery.of(context).size.width *
+                                //                         .16,
+                                //                   ),
+                                //                 },
+                                //                 children: const [
+                                //                   TableRow(children: [
+                                //                     Center(
+                                //                       child: CircleAvatar(
+                                //                         backgroundColor:
+                                //                             Colors.redAccent,
+                                //                         minRadius: 10,
+                                //                       ),
+                                //                     ),
+                                //                     Center(child: Text("10")),
+                                //                     Center(child: Text("10")),
+                                //                     Center(child: Text("10")),
+                                //                     Center(child: Text("10")),
+                                //                     Center(child: Text("10")),
+                                //                   ])
+                                //                 ],
+                                //               ),
+                                //             ),
+                                //           );
+                                //         },
+                                //       ),
+                                //     ),
+                                //       ],
+                                //     ),
+                                //   ),
+                                // ),
+                                Visibility(
+                                  visible: callDetails!
+                                      .data
+                                      .leadCategoryCount
+                                      .isNotEmpty,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16.0,
+                                    ),
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: DataTable(
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                            color: Colors.grey,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        dividerThickness: .5,
+                                        dataRowHeight: 30,
+                                        columnSpacing: 10,
+                                        headingRowHeight: 40,
+                                        columns:
+                                            _buildColumns(), // Dynamically build columns
+                                        rows: _buildRows(
+                                          callDetails!.data.leadCategoryCount,
+                                        ),
+                                        checkboxHorizontalMargin: 2,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 60.0),
+                              ],
                             ),
-                            const SizedBox(
-                              height: 60.0,
-                            ),
-                          ]),
-                        )
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(
-                    height: 20.0,
-                  )
-                ],
+                    const SizedBox(height: 20.0),
+                  ],
+                ),
               ),
-            )),
+            ),
     );
   }
 
@@ -1368,37 +1536,39 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                     Row(
                       children: [
                         SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.25,
-                            child: const Text(
-                              'From Date',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            )),
-                        const SizedBox(
-                          width: 10,
+                          width: MediaQuery.of(context).size.width * 0.25,
+                          child: const Text(
+                            'From Date',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                         ),
+                        const SizedBox(width: 10),
                         SizedBox(
                           height: 50,
                           width: MediaQuery.of(context).size.width * 0.6,
                           child: Center(
                             child: DateTimePicker(
                               decoration: InputDecoration(
-                                  filled: true,
-                                  //<-- SEE HERE
-                                  fillColor: Colors.white,
-                                  prefixIcon: const Icon(
-                                    Icons.arrow_right,
-                                    color: Colors.grey,
+                                filled: true,
+                                //<-- SEE HERE
+                                fillColor: Colors.white,
+                                prefixIcon: const Icon(
+                                  Icons.arrow_right,
+                                  color: Colors.grey,
+                                ),
+                                counterText: "",
+                                hintText: 'From Date',
+                                isDense: true,
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.purple.shade100,
                                   ),
-                                  counterText: "",
-                                  hintText: 'From Date',
-                                  isDense: true,
-                                  border: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                          color: Colors.purple.shade100),
-                                      borderRadius: BorderRadius.circular(5))),
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                              ),
                               initialValue: type == "target"
                                   ? targetFromDate.toString()
                                   : fromDate.toString(),
@@ -1406,8 +1576,9 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
 
                               //controller: fromDate,
                               firstDate: DateTime(1995),
-                              lastDate:
-                                  DateTime.now().add(const Duration(days: 365)),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
                               // This will add one year from current date
                               validator: (value) {
                                 return null;
@@ -1416,8 +1587,9 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                                 if (value.isNotEmpty) {
                                   if (type == "target") {
                                     setState(() {
-                                      targetFromDate =
-                                          DateTime.parse(value).toString();
+                                      targetFromDate = DateTime.parse(
+                                        value,
+                                      ).toString();
                                       // targetFDate = DateFormat('dd-MM-yyyy')
                                       //     .format(DateTime.parse(value))
                                       //     .toString();
@@ -1432,50 +1604,51 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                         ),
                       ],
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+                    const SizedBox(height: 10),
                     Row(
                       children: [
                         SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.25,
-                            child: const Text(
-                              'To Date',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            )),
-                        const SizedBox(
-                          width: 10,
+                          width: MediaQuery.of(context).size.width * 0.25,
+                          child: const Text(
+                            'To Date',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                         ),
+                        const SizedBox(width: 10),
                         SizedBox(
                           height: 50,
                           width: MediaQuery.of(context).size.width * 0.6,
                           child: Center(
                             child: DateTimePicker(
                               decoration: InputDecoration(
-                                  filled: true,
-                                  //<-- SEE HERE
-                                  fillColor: Colors.white,
-                                  prefixIcon: const Icon(
-                                    Icons.arrow_right,
-                                    color: Colors.grey,
+                                filled: true,
+                                //<-- SEE HERE
+                                fillColor: Colors.white,
+                                prefixIcon: const Icon(
+                                  Icons.arrow_right,
+                                  color: Colors.grey,
+                                ),
+                                counterText: "",
+                                hintText: 'To date',
+                                isDense: true,
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.purple.shade100,
                                   ),
-                                  counterText: "",
-                                  hintText: 'To date',
-                                  isDense: true,
-                                  border: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                          color: Colors.purple.shade100),
-                                      borderRadius: BorderRadius.circular(5))),
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                              ),
                               initialValue: type == "target"
                                   ? targetToDate.toString()
                                   : toDate,
                               type: DateTimePickerType.date,
                               firstDate: DateTime(1995),
-                              lastDate:
-                                  DateTime.now().add(const Duration(days: 365)),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
                               // This will add one year from current date
                               validator: (value) {
                                 return null;
@@ -1484,8 +1657,9 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
                                 if (value.isNotEmpty) {
                                   if (type == "target") {
                                     setState(() {
-                                      targetToDate =
-                                          DateTime.parse(value).toString();
+                                      targetToDate = DateTime.parse(
+                                        value,
+                                      ).toString();
                                       // targetFDate = DateFormat('dd-MM-yyyy')
                                       //     .format(DateTime.parse(value))
                                       //     .toString();
@@ -1564,48 +1738,22 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
       dynamic item = entry.value;
       return DataRow(
         cells: [
-          DataCell(Text(
-            item.leadCategory,
-          )),
-          DataCell(Center(
-            child: Text(
-              item.the1Count,
-            ),
-          )),
-          DataCell(Center(
-            child: Text(item.the2Count),
-          )),
-          DataCell(Center(
-            child: Text(
-              item.the3Count,
-            ),
-          )),
-          DataCell(Center(
-            child: Text(item.the4Count),
-          )),
-          DataCell(Center(
-            child: Text(item.the5Count),
-          )),
+          DataCell(Text(item.leadCategory)),
+          DataCell(Center(child: Text(item.the1Count))),
+          DataCell(Center(child: Text(item.the2Count))),
+          DataCell(Center(child: Text(item.the3Count))),
+          DataCell(Center(child: Text(item.the4Count))),
+          DataCell(Center(child: Text(item.the5Count))),
           if (callDetails!.data.totalRowCount > 5)
-            DataCell(Center(
-              child: Text(item.the6Count),
-            )),
+            DataCell(Center(child: Text(item.the6Count))),
           if (callDetails!.data.totalRowCount > 6)
-            DataCell(Center(
-              child: Text(item.the7Count),
-            )),
+            DataCell(Center(child: Text(item.the7Count))),
           if (callDetails!.data.totalRowCount > 7)
-            DataCell(Center(
-              child: Text(item.the8Count),
-            )),
+            DataCell(Center(child: Text(item.the8Count))),
           if (callDetails!.data.totalRowCount > 8)
-            DataCell(Center(
-              child: Text(item.the9Count),
-            )),
+            DataCell(Center(child: Text(item.the9Count))),
           if (callDetails!.data.totalRowCount > 9)
-            DataCell(Center(
-              child: Text(item.the10Count),
-            )),
+            DataCell(Center(child: Text(item.the10Count))),
         ],
       );
     }).toList();
@@ -1613,378 +1761,375 @@ class _StaffReportDashboardState extends State<StaffReportDashboard> {
 
   void _dialogue(BuildContext context, title) {
     showDialog(
-        context: context,
-        builder: (BuildContext ctx) {
-          return AlertDialog(
-            title: const Text('Alert !!!'),
-            content: const Text(
-                'You have no permission to access the feature please contact the support team'),
-            actions: [
-              TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text('Close')),
-            ],
-          );
-        });
+      context: context,
+      builder: (BuildContext ctx) {
+        return AlertDialog(
+          title: const Text('Alert !!!'),
+          content: const Text(
+            'You have no permission to access the feature please contact the support team',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Close'),
+            ),
+          ],
+        );
+      },
+    );
   }
 }
 
 Future<dynamic> deleteDialog(BuildContext context, String id) {
   return showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          scrollable: true,
-          title: const Text('Please Confirm'),
-          content: const Text('Are you sure to Delete?'),
-          actions: [
-            TextButton(
-                onPressed: () {
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        scrollable: true,
+        title: const Text('Please Confirm'),
+        content: const Text('Are you sure to Delete?'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('No'),
+          ),
+          TextButton(
+            onPressed: () async {
+              DeleteStaffModel delete = await HttpService.deleteStaff(id);
+              if (delete.data == true) {
+                Common.toastMessaage(delete.message, Colors.green);
+                if (context.mounted) {
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                }
+              } else {
+                Common.toastMessaage(delete.message, Colors.red);
+                if (context.mounted) {
                   Navigator.of(context).pop();
-                },
-                child: const Text('No')),
-            TextButton(
-                onPressed: () async {
-                  DeleteStaffModel delete = await HttpService.deleteStaff(id);
-                  if (delete.data == true) {
-                    Common.toastMessaage(delete.message, Colors.green);
-                    if (context.mounted) {
-                      Navigator.pop(context);
-                      Navigator.pop(context);
-                    }
-                  } else {
-                    Common.toastMessaage(delete.message, Colors.red);
-                    if (context.mounted) {
-                      Navigator.of(context).pop();
-                    }
-                  }
-                },
-                child: const Text('Yes')),
-          ],
-        );
-      });
+                }
+              }
+            },
+            child: const Text('Yes'),
+          ),
+        ],
+      );
+    },
+  );
 }
 
 Shimmer dashboardShimmer() {
   return Shimmer.fromColors(
-      enabled: true,
-      baseColor: Colors.grey.shade300,
-      highlightColor: Colors.grey.shade100,
-      child: SingleChildScrollView(
-        physics: const NeverScrollableScrollPhysics(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            const SizedBox(
-              height: 10,
+    enabled: true,
+    baseColor: Colors.grey.shade300,
+    highlightColor: Colors.grey.shade100,
+    child: SingleChildScrollView(
+      physics: const NeverScrollableScrollPhysics(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: double.infinity,
+                  height: 12.0,
+                  color: Colors.white,
+                ),
+                const SizedBox(height: 8.0),
+                Container(
+                  width: double.infinity,
+                  height: 12.0,
+                  color: Colors.white,
+                ),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
+          ),
+          const SizedBox(height: 16.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 96.0,
+                  height: 72.0,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.0),
                     color: Colors.white,
                   ),
-                  const SizedBox(height: 8.0),
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
+                ),
+                const SizedBox(width: 12.0),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: 100.0,
+                        height: 10.0,
+                        color: Colors.white,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: double.infinity,
+                  height: 12.0,
+                  color: Colors.white,
+                ),
+                const SizedBox(height: 8.0),
+                Container(
+                  width: double.infinity,
+                  height: 12.0,
+                  color: Colors.white,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 96.0,
+                  height: 72.0,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.0),
                     color: Colors.white,
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 96.0,
-                    height: 72.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Colors.white,
-                    ),
+                ),
+                const SizedBox(width: 12.0),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 200,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: 100.0,
+                        height: 10.0,
+                        color: Colors.white,
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: 100.0,
-                          height: 10.0,
-                          color: Colors.white,
-                        )
-                      ],
-                    ),
-                  )
-                ],
-              ),
+                ),
+              ],
             ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
+          ),
+          const SizedBox(height: 16.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(width: 200, height: 12.0, color: Colors.white),
+                const SizedBox(height: 8.0),
+                Container(
+                  width: double.infinity,
+                  height: 12.0,
+                  color: Colors.white,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 96.0,
+                  height: 72.0,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.0),
                     color: Colors.white,
                   ),
-                  const SizedBox(height: 8.0),
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
+                ),
+                const SizedBox(width: 12.0),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: 100.0,
+                        height: 10.0,
+                        color: Colors.white,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 96.0,
+                  height: 72.0,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.0),
                     color: Colors.white,
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 96.0,
-                    height: 72.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Colors.white,
-                    ),
+                ),
+                const SizedBox(width: 12.0),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 200,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: 100.0,
+                        height: 10.0,
+                        color: Colors.white,
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 200,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: 100.0,
-                          height: 10.0,
-                          color: Colors.white,
-                        )
-                      ],
-                    ),
-                  )
-                ],
-              ),
+                ),
+              ],
             ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 200,
-                    height: 12.0,
+          ),
+          const SizedBox(height: 16.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(width: 200, height: 12.0, color: Colors.white),
+                const SizedBox(height: 8.0),
+                Container(
+                  width: double.infinity,
+                  height: 12.0,
+                  color: Colors.white,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 96.0,
+                  height: 72.0,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.0),
                     color: Colors.white,
                   ),
-                  const SizedBox(height: 8.0),
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
-                    color: Colors.white,
+                ),
+                const SizedBox(width: 12.0),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        height: 10.0,
+                        color: Colors.white,
+                        margin: const EdgeInsets.only(bottom: 8.0),
+                      ),
+                      Container(
+                        width: 100.0,
+                        height: 10.0,
+                        color: Colors.white,
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 96.0,
-                    height: 72.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: 100.0,
-                          height: 10.0,
-                          color: Colors.white,
-                        )
-                      ],
-                    ),
-                  )
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 96.0,
-                    height: 72.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 200,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: 100.0,
-                          height: 10.0,
-                          color: Colors.white,
-                        )
-                      ],
-                    ),
-                  )
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 200,
-                    height: 12.0,
-                    color: Colors.white,
-                  ),
-                  const SizedBox(height: 8.0),
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
-                    color: Colors.white,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 96.0,
-                    height: 72.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: 100.0,
-                          height: 10.0,
-                          color: Colors.white,
-                        )
-                      ],
-                    ),
-                  )
-                ],
-              ),
-            ),
-          ],
-        ),
-      ));
+          ),
+        ],
+      ),
+    ),
+  );
 }

@@ -1,5 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:intl/intl.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../core/common.dart';
 import '../../models/lead_management/addBulkContactGroupModel.dart';
 import '../../screens/whatsAppGroup/groupList.dart';
@@ -73,8 +74,7 @@ class _AddBulkContactGroupState extends State<AddBulkContactGroup> {
                   padding:
                       EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                   decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                        colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                     gradient: AppColors.primaryGradient,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.only(

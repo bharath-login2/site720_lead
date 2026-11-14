@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:login2/models/clients/is_customer_exist.dart';
 import 'package:lottie/lottie.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../core/common.dart';
 import '../../../models/clients/branchListModel.dart';
 import '../../../models/clients/editClientDetailsModel.dart';
@@ -133,8 +134,7 @@ class _EditClientsState extends State<EditClients> {
                 padding:
                     EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(

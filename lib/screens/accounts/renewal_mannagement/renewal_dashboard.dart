@@ -11,6 +11,7 @@ import 'package:login2/widgets/renewal_grid_widget.dart';
 import 'package:login2/screens/accounts/renewal_mannagement/renewal_list.dart';
 import 'package:login2/service/service.dart';
 import 'package:login2/widgets/grid_shimmer.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class RenewalDashboard extends StatefulWidget {
   const RenewalDashboard({super.key});
@@ -51,8 +52,9 @@ class _RenewalDashboardState extends State<RenewalDashboard> {
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.3),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.3,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
           decoration: const BoxDecoration(
@@ -60,112 +62,115 @@ class _RenewalDashboardState extends State<RenewalDashboard> {
             // image: DecorationImage(
             //   fit: BoxFit.cover,
             //   image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxm1-0D3a3KOSC29gIUrre2R8sMnYVr-_6rA&usqp=CAU")),
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+            gradient: AppColors.primaryGradient,
           ),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 10,
+            ),
             child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          height: 25,
-                          width: 25,
-                          decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white),
-                              shape: BoxShape.circle),
-                          child: const Icon(
-                            Icons.arrow_back_ios_outlined,
-                            color: Colors.white,
-                            size: 16,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        height: 25,
                         width: 25,
-                      ),
-                      const Text(
-                        "Renewal Management",
-                        style: TextStyle(color: Colors.white, fontSize: 18),
-                      ),
-                    ],
-                  ),
-                  PopupMenuButton<String>(
-                    iconColor: Colors.white,
-                    color: Colors.white,
-                    onSelected: (value) {
-                      if (value == "1") {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const HiddenCilientsScreen(),
-                            )).then((_) {
-                          getDashboard();
-                        });
-                      } else {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const PaymentReport(),
-                            )).then((_) {
-                          getDashboard();
-                        });
-                      }
-                    },
-                    itemBuilder: (BuildContext context) {
-                      return [
-                        const PopupMenuItem<String>(
-                          value: '1',
-                          child: Text('Hidden Clients'),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
                         ),
-                        const PopupMenuItem<String>(
-                          value: '2',
-                          child: Text('Payment Report'),
+                        child: const Icon(
+                          Icons.arrow_back_ios_outlined,
+                          color: Colors.white,
+                          size: 16,
                         ),
-                      ];
-                    },
-                  ),
-                ]),
+                      ),
+                    ),
+                    const SizedBox(width: 25),
+                    const Text(
+                      "Renewal Management",
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  ],
+                ),
+                PopupMenuButton<String>(
+                  iconColor: Colors.white,
+                  color: Colors.white,
+                  onSelected: (value) {
+                    if (value == "1") {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HiddenCilientsScreen(),
+                        ),
+                      ).then((_) {
+                        getDashboard();
+                      });
+                    } else {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const PaymentReport(),
+                        ),
+                      ).then((_) {
+                        getDashboard();
+                      });
+                    }
+                  },
+                  itemBuilder: (BuildContext context) {
+                    return [
+                      const PopupMenuItem<String>(
+                        value: '1',
+                        child: Text('Hidden Clients'),
+                      ),
+                      const PopupMenuItem<String>(
+                        value: '2',
+                        child: Text('Payment Report'),
+                      ),
+                    ];
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
       body: SafeArea(
-          child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16.0),
-          child: isLoading == true
-              ? ShimmerGridView(
-                  type: "s",
-                )
-              : Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        Navigator.push(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16.0),
+            child: isLoading == true
+                ? ShimmerGridView(type: "s")
+                : Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => RenewalFollowupList(
                                 clientId: "",
                                 clientName: "",
                               ),
-                            )).then((_) {
-                          getDashboard();
-                        });
-                      },
-                      child: Container(
-                        width: MediaQuery.of(context).size.width * .95,
-                        decoration: BoxDecoration(
+                            ),
+                          ).then((_) {
+                            getDashboard();
+                          });
+                        },
+                        child: Container(
+                          width: MediaQuery.of(context).size.width * .95,
+                          decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(5),
                             color: Colors.white,
                             boxShadow: [
@@ -173,213 +178,271 @@ class _RenewalDashboardState extends State<RenewalDashboard> {
                                 blurRadius: 2,
                                 color: Colors.grey.shade600,
                                 offset: const Offset(0, 2.0),
-                              )
-                            ]),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text("Upcoming Renewals :",
+                              ),
+                            ],
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      "Upcoming Renewals :",
                                       style: TextStyle(
-                                          color: Colors.blue.shade900,
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.bold)),
-                                  Text(
-                                    renewalDashboard!.data.upcomingRenewals,
-                                    style: TextStyle(
+                                        color: Colors.blue.shade900,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    Text(
+                                      renewalDashboard!.data.upcomingRenewals,
+                                      style: TextStyle(
                                         color: Colors.blue.shade900,
                                         fontSize: 25,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ],
-                              ),
-                              ElevatedButton.icon(
-                                onPressed: () {
-                                  Navigator.push(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                ElevatedButton.icon(
+                                  onPressed: () {
+                                    Navigator.push(
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) => CustomRenewal(),
-                                      )).then((_) {
-                                    getDashboard();
-                                  });
-                                },
-                                label: const Text(
-                                  "Add Renewal",
-                                  style: TextStyle(
+                                      ),
+                                    ).then((_) {
+                                      getDashboard();
+                                    });
+                                  },
+                                  label: const Text(
+                                    "Add Renewal",
+                                    style: TextStyle(
                                       color: Colors.white,
                                       fontSize: 15,
-                                      fontWeight: FontWeight.bold),
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  style: ElevatedButton.styleFrom(
+                                    elevation: 1,
+                                    backgroundColor: Colors.blue,
+                                  ),
                                 ),
-                                style: ElevatedButton.styleFrom(
-                                    elevation: 1, backgroundColor: Colors.blue),
-                              )
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 15,
-                    ),
-                    SizedBox(
-                      height: MediaQuery.of(context).size.height * .2,
-                      width: MediaQuery.of(context).size.width,
-                      child: ListView(
-                        scrollDirection: Axis.horizontal,
-                        // gridDelegate:
-                        //     const SliverGridDelegateWithFixedCrossAxisCount(
-                        //   crossAxisCount: 2,
-                        //   crossAxisSpacing: 10.0,
-                        //   mainAxisSpacing: 10.0,
-                        //   childAspectRatio: 1.2,
-                        // ),
-                        shrinkWrap: true,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.push(
+                      const SizedBox(height: 15),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * .2,
+                        width: MediaQuery.of(context).size.width,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          // gridDelegate:
+                          //     const SliverGridDelegateWithFixedCrossAxisCount(
+                          //   crossAxisCount: 2,
+                          //   crossAxisSpacing: 10.0,
+                          //   mainAxisSpacing: 10.0,
+                          //   childAspectRatio: 1.2,
+                          // ),
+                          shrinkWrap: true,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) => RenewalList(
                                       title: "Current Month",
                                       searchKey: "current_month",
                                       searchMonth: "",
-                                      renewed: int.parse(renewalDashboard!
-                                          .data.currentMonthData.paidCount),
+                                      renewed: int.parse(
+                                        renewalDashboard!
+                                            .data
+                                            .currentMonthData
+                                            .paidCount,
+                                      ),
                                     ),
-                                  )).then((_) {
-                                getDashboard();
-                              });
-                            },
-                            child: RenewalGridItem(
-                              title: "Current Month",
-                              paidAmount: renewalDashboard!
-                                  .data.currentMonthData.paidAmount
-                                  .toString(),
-                              paidCount: renewalDashboard!
-                                  .data.currentMonthData.paidCount
-                                  .toString(),
-                              totalAmount: renewalDashboard!
-                                  .data.currentMonthData.totalAmount
-                                  .toString(),
-                              totalCount: renewalDashboard!
-                                  .data.currentMonthData.totalCount
-                                  .toString(),
-                              color: const Color(0xFF2a86c9),
+                                  ),
+                                ).then((_) {
+                                  getDashboard();
+                                });
+                              },
+                              child: RenewalGridItem(
+                                title: "Current Month",
+                                paidAmount: renewalDashboard!
+                                    .data
+                                    .currentMonthData
+                                    .paidAmount
+                                    .toString(),
+                                paidCount: renewalDashboard!
+                                    .data
+                                    .currentMonthData
+                                    .paidCount
+                                    .toString(),
+                                totalAmount: renewalDashboard!
+                                    .data
+                                    .currentMonthData
+                                    .totalAmount
+                                    .toString(),
+                                totalCount: renewalDashboard!
+                                    .data
+                                    .currentMonthData
+                                    .totalCount
+                                    .toString(),
+                                color: const Color(0xFF2a86c9),
+                              ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.push(
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) => RenewalList(
                                       title: "Next Month",
                                       searchKey: "next_month",
                                       searchMonth: "",
-                                      renewed: int.parse(renewalDashboard!
-                                          .data.nextMonthData.paidCount),
+                                      renewed: int.parse(
+                                        renewalDashboard!
+                                            .data
+                                            .nextMonthData
+                                            .paidCount,
+                                      ),
                                     ),
-                                  )).then((_) {
-                                getDashboard();
-                              });
-                            },
-                            child: RenewalGridItem(
-                              title: "Next Month",
-                              paidAmount: renewalDashboard!
-                                  .data.nextMonthData.paidAmount
-                                  .toString(),
-                              paidCount: renewalDashboard!
-                                  .data.nextMonthData.paidCount
-                                  .toString(),
-                              totalAmount: renewalDashboard!
-                                  .data.nextMonthData.totalAmount
-                                  .toString(),
-                              totalCount: renewalDashboard!
-                                  .data.nextMonthData.totalCount 
-                                  .toString(),
-                              color: const Color(0xFF2a86c9), 
+                                  ),
+                                ).then((_) {
+                                  getDashboard();
+                                });
+                              },
+                              child: RenewalGridItem(
+                                title: "Next Month",
+                                paidAmount: renewalDashboard!
+                                    .data
+                                    .nextMonthData
+                                    .paidAmount
+                                    .toString(),
+                                paidCount: renewalDashboard!
+                                    .data
+                                    .nextMonthData
+                                    .paidCount
+                                    .toString(),
+                                totalAmount: renewalDashboard!
+                                    .data
+                                    .nextMonthData
+                                    .totalAmount
+                                    .toString(),
+                                totalCount: renewalDashboard!
+                                    .data
+                                    .nextMonthData
+                                    .totalCount
+                                    .toString(),
+                                color: const Color(0xFF2a86c9),
+                              ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.push(
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) => RenewalList(
                                       title: "Current Year",
                                       searchKey: "current_year",
                                       searchMonth: "",
-                                      renewed: int.parse(renewalDashboard!
-                                          .data.allData.paidCount),
+                                      renewed: int.parse(
+                                        renewalDashboard!
+                                            .data
+                                            .allData
+                                            .paidCount,
+                                      ),
                                     ),
-                                  )).then((_) {
-                                getDashboard();
-                              });
-                            },
-                            child: RenewalGridItem(
-                              title: "Current Year",
-                              paidAmount: renewalDashboard!
-                                  .data.allData.paidAmount
-                                  .toString(),
-                              paidCount: renewalDashboard!
-                                  .data.allData.paidCount
-                                  .toString(),
-                              totalAmount: renewalDashboard!
-                                  .data.allData.totalAmount
-                                  .toString(),
-                              totalCount: renewalDashboard!
-                                  .data.allData.totalCount
-                                  .toString(),
-                              color: const Color(0xFF2a86c9),
+                                  ),
+                                ).then((_) {
+                                  getDashboard();
+                                });
+                              },
+                              child: RenewalGridItem(
+                                title: "Current Year",
+                                paidAmount: renewalDashboard!
+                                    .data
+                                    .allData
+                                    .paidAmount
+                                    .toString(),
+                                paidCount: renewalDashboard!
+                                    .data
+                                    .allData
+                                    .paidCount
+                                    .toString(),
+                                totalAmount: renewalDashboard!
+                                    .data
+                                    .allData
+                                    .totalAmount
+                                    .toString(),
+                                totalCount: renewalDashboard!
+                                    .data
+                                    .allData
+                                    .totalCount
+                                    .toString(),
+                                color: const Color(0xFF2a86c9),
+                              ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.push(
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) => RenewalList(
                                       title: "Expired",
                                       searchMonth: "",
                                       searchKey: "expired",
-                                      renewed: int.parse(renewalDashboard!
-                                          .data.expiredData.paidCount),
+                                      renewed: int.parse(
+                                        renewalDashboard!
+                                            .data
+                                            .expiredData
+                                            .paidCount,
+                                      ),
                                     ),
-                                  )).then((_) {
-                                getDashboard();
-                              });
-                            },
-                            child: RenewalGridItem(
+                                  ),
+                                ).then((_) {
+                                  getDashboard();
+                                });
+                              },
+                              child: RenewalGridItem(
                                 title: "Expired",
                                 paidAmount: renewalDashboard!
-                                    .data.expiredData.paidAmount
-                                    .toString(), 
+                                    .data
+                                    .expiredData
+                                    .paidAmount
+                                    .toString(),
                                 paidCount: renewalDashboard!
-                                    .data.expiredData.paidCount
+                                    .data
+                                    .expiredData
+                                    .paidCount
                                     .toString(),
                                 totalAmount: renewalDashboard!
-                                    .data.expiredData.totalAmount
+                                    .data
+                                    .expiredData
+                                    .totalAmount
                                     .toString(),
                                 totalCount: renewalDashboard!
-                                    .data.expiredData.totalCount
+                                    .data
+                                    .expiredData
+                                    .totalCount
                                     .toString(),
-                                color: Colors.red.shade200),
-                          ),
-                        ],
+                                color: Colors.red.shade200,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 15,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Container(
-                        decoration: BoxDecoration(
+                      const SizedBox(height: 15),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Container(
+                          decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(8),
                             boxShadow: [
@@ -387,51 +450,66 @@ class _RenewalDashboardState extends State<RenewalDashboard> {
                                 blurRadius: 2,
                                 color: Colors.grey.shade600,
                                 offset: const Offset(0, 2.0),
-                              )
-                            ]),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                  gradient: LinearGradient(colors: [
-                                    Colors.blue.shade600,
-                                    Colors.blue.shade500, 
-                                  ]),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      Colors.blue.shade600,
+                                      Colors.blue.shade500,
+                                    ],
+                                  ),
                                   borderRadius: const BorderRadius.only(
                                     topLeft: Radius.circular(8),
                                     topRight: Radius.circular(8),
-                                  )),
-                              child: const Center(
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 8.0),
-                                  child: Text(
-                                    "Renewal Reports",
-                                    style: TextStyle(
-                                        fontSize: 18, color: Colors.white),
+                                  ),
+                                ),
+                                child: const Center(
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 8.0,
+                                    ),
+                                    child: Text(
+                                      "Renewal Reports",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        color: Colors.white,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                  bottom: 16.0, top: 16.0),
-                              child: SizedBox(
-                                width: MediaQuery.of(context).size.width * .9,
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount:
-                                      renewalDashboard!.data.monthReport.length,
-                                  itemBuilder: (context, index) {
-                                    return GestureDetector(
-                                      onTap: () {
-                                        Navigator.push(
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  bottom: 16.0,
+                                  top: 16.0,
+                                ),
+                                child: SizedBox(
+                                  width: MediaQuery.of(context).size.width * .9,
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemCount: renewalDashboard!
+                                        .data
+                                        .monthReport
+                                        .length,
+                                    itemBuilder: (context, index) {
+                                      return GestureDetector(
+                                        onTap: () {
+                                          Navigator.push(
                                             context,
                                             MaterialPageRoute(
                                               builder: (context) => RenewalList(
-                                                title: renewalDashboard!.data
-                                                    .monthReport[index].label,
+                                                title: renewalDashboard!
+                                                    .data
+                                                    .monthReport[index]
+                                                    .label,
                                                 searchKey: "",
                                                 searchMonth: renewalDashboard!
                                                     .data
@@ -440,142 +518,157 @@ class _RenewalDashboardState extends State<RenewalDashboard> {
                                                     .toString(),
                                                 renewed: 0,
                                               ),
-                                            )).then((_) {
-                                          getDashboard();
-                                        });
-                                      },
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
+                                            ),
+                                          ).then((_) {
+                                            getDashboard();
+                                          });
+                                        },
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
                                             top: 10.0,
                                             bottom: 10.0,
                                             left: 20.0,
-                                            right: 20.0),
-                                        child: Column(
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(renewalDashboard!.data
-                                                    .monthReport[index].label),
-                                                Text(
-                                                  "₹ ${renewalDashboard!.data.monthReport[index].amount.toString()} /-",
-                                                  style: const TextStyle(
-                                                      fontSize: 12),
-                                                ),
-                                              ],
-                                            ),
-                                            LinearProgressIndicator(
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              backgroundColor: Colors.grey,
-                                              value: renewalDashboard!
-                                                      .data
-                                                      .monthReport[index]
-                                                      .percentage / 
-                                                  100,
-                                              valueColor:
-                                                  AlwaysStoppedAnimation<Color>(
-                                                      Colors.blue.shade400),
-                                              minHeight: 6, 
-                                            ),
-                                          ],
+                                            right: 20.0,
+                                          ),
+                                          child: Column(
+                                            children: [
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    renewalDashboard!
+                                                        .data
+                                                        .monthReport[index]
+                                                        .label,
+                                                  ),
+                                                  Text(
+                                                    "₹ ${renewalDashboard!.data.monthReport[index].amount.toString()} /-",
+                                                    style: const TextStyle(
+                                                      fontSize: 12,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              LinearProgressIndicator(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                backgroundColor: Colors.grey,
+                                                value:
+                                                    renewalDashboard!
+                                                        .data
+                                                        .monthReport[index]
+                                                        .percentage /
+                                                    100,
+                                                valueColor:
+                                                    AlwaysStoppedAnimation<
+                                                      Color
+                                                    >(Colors.blue.shade400),
+                                                minHeight: 6,
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    );
-                                  },
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 15,
-                    ),
-                  ],
-                ),
+                      const SizedBox(height: 15),
+                    ],
+                  ),
+          ),
         ),
-      )),
+      ),
       floatingActionButton: FloatingActionButton.extended(
-          backgroundColor: Colors.blue.shade700,
-          foregroundColor: Colors.white,
-          onPressed: () {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => CustomRenewal(),
-                )).then((_) {
-              getDashboard();
-            });
-            // renewalAddDialog(context);
-          },
-          label: const Row(
-            children: [Icon(Icons.add), Text(" Renewal")],
-          )),
+        backgroundColor: Colors.blue.shade700,
+        foregroundColor: Colors.white,
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => CustomRenewal()),
+          ).then((_) {
+            getDashboard();
+          });
+          // renewalAddDialog(context);
+        },
+        label: const Row(children: [Icon(Icons.add), Text(" Renewal")]),
+      ),
     );
   }
 
   Future<dynamic> renewalAddDialog(BuildContext context) {
     return showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            scrollable: true,
-            content: Column(
-              children: [
-                SizedBox(
-                    height: 100,
-                    width: 200,
-                    child: Padding(
-                      padding: const EdgeInsets.all(30.0),
-                      child: Image.asset("assets/main/bill_logo.png"),
-                    )),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    GestureDetector(
-                        onTap: () async {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const QuickRenewal(),
-                              )).then((_) {
-                            getDashboard();
-                          });
-                        },
-                        child: Container(
-                            height: 50,
-                            width: 100,
-                            decoration: BoxDecoration(
-                                color: Colors.green.shade100,
-                                borderRadius: BorderRadius.circular(10)),
-                            child: const Center(child: Text('Quick\nInsert')))),
-                    GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => CustomRenewal(),
-                              )).then((_) {
-                            getDashboard();
-                          });
-                        },
-                        child: Container(
-                            height: 50,
-                            width: 100,
-                            decoration: BoxDecoration(
-                                color: Colors.green.shade100,
-                                borderRadius: BorderRadius.circular(10)),
-                            child:
-                                const Center(child: Text('Custom\nRenewal'))))
-                  ],
-                )
-              ],
-            ),
-          );
-        });
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          scrollable: true,
+          content: Column(
+            children: [
+              SizedBox(
+                height: 100,
+                width: 200,
+                child: Padding(
+                  padding: const EdgeInsets.all(30.0),
+                  child: Image.asset("assets/main/bill_logo.png"),
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  GestureDetector(
+                    onTap: () async {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const QuickRenewal(),
+                        ),
+                      ).then((_) {
+                        getDashboard();
+                      });
+                    },
+                    child: Container(
+                      height: 50,
+                      width: 100,
+                      decoration: BoxDecoration(
+                        color: Colors.green.shade100,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Center(child: Text('Quick\nInsert')),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CustomRenewal(),
+                        ),
+                      ).then((_) {
+                        getDashboard();
+                      });
+                    },
+                    child: Container(
+                      height: 50,
+                      width: 100,
+                      decoration: BoxDecoration(
+                        color: Colors.green.shade100,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Center(child: Text('Custom\nRenewal')),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

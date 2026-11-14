@@ -1,5 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:lottie/lottie.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../core/common.dart';
 import '../../models/lead_management/addLeadCommonDataModel.dart';
 import '../../models/lead_management/callResultResonModel.dart';
@@ -30,17 +31,23 @@ class EditFollowup extends StatefulWidget {
   bool? isCalled;
   int? scrollToIndex;
 
-  EditFollowup(this.token, this.editLead, this.deleteLead, this.cloudCall,
-      this.callMasterId, this.callFollowupId,
-      {super.key,
-      this.fromDate,
-      this.toDate,
-      this.status,
-      this.category,
-      this.staff,
-      this.pageName,
-      this.isCalled,
-      this.scrollToIndex});
+  EditFollowup(
+    this.token,
+    this.editLead,
+    this.deleteLead,
+    this.cloudCall,
+    this.callMasterId,
+    this.callFollowupId, {
+    super.key,
+    this.fromDate,
+    this.toDate,
+    this.status,
+    this.category,
+    this.staff,
+    this.pageName,
+    this.isCalled,
+    this.scrollToIndex,
+  });
 
   @override
   State<EditFollowup> createState() => _EditFollowupState();
@@ -100,22 +107,27 @@ class _EditFollowupState extends State<EditFollowup> {
     }
 
     commonDetails = await HttpService.addLeadCommonData(widget.token);
-    followupDetails =
-        await HttpService.followupDetails(widget.token, widget.callFollowupId);
+    followupDetails = await HttpService.followupDetails(
+      widget.token,
+      widget.callFollowupId,
+    );
     if (followupDetails != null) {
       if (followupDetails!.data!.leadCategoryId.toString() != '') {
         leadSubTypeList = await HttpService.leadSubType(
-            followupDetails!.data!.leadCategoryId.toString());
+          followupDetails!.data!.leadCategoryId.toString(),
+        );
         setState(() {});
       }
 
       setState(() {
         callResult = followupDetails!.data!.callResult.toString();
         callResultId = followupDetails!.data!.callResultId.toString();
-        calledDate1.text = DateFormat('dd-MM-yyyy HH:mm').format(
-            DateTime.parse(followupDetails!.data!.calledDate.toString()));
+        calledDate1.text = DateFormat(
+          'dd-MM-yyyy HH:mm',
+        ).format(DateTime.parse(followupDetails!.data!.calledDate.toString()));
         nextFollowupDate1.text = DateFormat('dd-MM-yyyy HH:mm').format(
-            DateTime.parse(followupDetails!.data!.followupDate.toString()));
+          DateTime.parse(followupDetails!.data!.followupDate.toString()),
+        );
         leadType = followupDetails!.data!.leadCategory.toString();
         leadTypeId = followupDetails!.data!.leadCategoryId.toString();
         cost.text = followupDetails!.data!.cost.toString();
@@ -152,18 +164,19 @@ class _EditFollowupState extends State<EditFollowup> {
         }
         print(callResponseId);
         EditLeadFollowupModel object1 = await HttpService.editLeadsFollowup(
-            widget.token,
-            widget.callFollowupId,
-            callResultId,
-            nextFollowupDate1.text,
-            cost.text,
-            leadTypeId,
-            leadSubTypeId,
-            remarks.text,
-            calledDate1.text,
-            widget.callMasterId,
-            callResponseId,
-            callResultReasonId);
+          widget.token,
+          widget.callFollowupId,
+          callResultId,
+          nextFollowupDate1.text,
+          cost.text,
+          leadTypeId,
+          leadSubTypeId,
+          remarks.text,
+          calledDate1.text,
+          widget.callMasterId,
+          callResponseId,
+          callResultReasonId,
+        );
         if (object1.status == true) {
           Common.toastMessaage(object1.message, Colors.green);
           if (context.mounted) {
@@ -193,8 +206,10 @@ class _EditFollowupState extends State<EditFollowup> {
   }
 
   callResultReasonList() async {
-    callResultReason =
-        await HttpService.callResultReasonLiat(widget.token, callResultId);
+    callResultReason = await HttpService.callResultReasonLiat(
+      widget.token,
+      callResultId,
+    );
     if (commonDetails != null) {
       setState(() {});
     }
@@ -206,18 +221,23 @@ class _EditFollowupState extends State<EditFollowup> {
         ? Scaffold(
             backgroundColor: Colors.grey.shade200,
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.08,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                    right: 10,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -233,8 +253,9 @@ class _EditFollowupState extends State<EditFollowup> {
                               height: 25,
                               width: 25,
                               decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.white),
-                                  shape: BoxShape.circle),
+                                border: Border.all(color: Colors.white),
+                                shape: BoxShape.circle,
+                              ),
                               child: const Icon(
                                 Icons.arrow_back_ios_outlined,
                                 color: Colors.white,
@@ -242,9 +263,7 @@ class _EditFollowupState extends State<EditFollowup> {
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            width: 25,
-                          ),
+                          const SizedBox(width: 25),
                           const Text(
                             'Edit Followup',
                             style: TextStyle(color: Colors.white, fontSize: 18),
@@ -259,8 +278,11 @@ class _EditFollowupState extends State<EditFollowup> {
             body: commonDetails != null && callResultReason != null
                 ? SingleChildScrollView(
                     child: Padding(
-                      padding:
-                          const EdgeInsets.only(left: 15, right: 15, top: 20),
+                      padding: const EdgeInsets.only(
+                        left: 15,
+                        right: 15,
+                        top: 20,
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
@@ -269,21 +291,24 @@ class _EditFollowupState extends State<EditFollowup> {
                             readOnly: true,
                             onTap: () async {
                               await showDatePicker(
-                                      context: context,
-                                      initialDate: DateTime.now(),
-                                      firstDate: DateTime.now(),
-                                      lastDate: DateTime(2100))
-                                  .then((selectedDate) {
+                                context: context,
+                                initialDate: DateTime.now(),
+                                firstDate: DateTime.now(),
+                                lastDate: DateTime(2100),
+                              ).then((selectedDate) {
                                 if (selectedDate != null) {
                                   showTimePicker(
-                                          context: context,
-                                          initialTime: TimeOfDay.now())
-                                      .then((selectedTime) {
+                                    context: context,
+                                    initialTime: TimeOfDay.now(),
+                                  ).then((selectedTime) {
                                     String newDate = selectedDate.toString();
                                     newDate = newDate.substring(
-                                        0, newDate.indexOf(" "));
-                                    String convertedNewDate =
-                                        getYmdFromDmy(newDate);
+                                      0,
+                                      newDate.indexOf(" "),
+                                    );
+                                    String convertedNewDate = getYmdFromDmy(
+                                      newDate,
+                                    );
                                     if (selectedTime != null) {
                                       calledDate1.text =
                                           "$convertedNewDate ${selectedTime.format(context)}";
@@ -292,109 +317,121 @@ class _EditFollowupState extends State<EditFollowup> {
                                 }
                               });
                             },
-                            style: const TextStyle(
-                              color: Colors.black,
-                            ),
+                            style: const TextStyle(color: Colors.black),
                             decoration: const InputDecoration(
-                                contentPadding: EdgeInsets.only(
-                                    left: 10, top: 2, bottom: 2),
-                                labelText: 'Called Date',
-                                fillColor: Colors.white,
-                                filled: true,
-                                prefixIcon: Icon(
-                                    Icons.arrow_drop_down_circle_outlined,
-                                    color: Colors.grey),
-                                border: OutlineInputBorder(),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                ),
-                                labelStyle: TextStyle(color: Colors.grey)),
+                              contentPadding: EdgeInsets.only(
+                                left: 10,
+                                top: 2,
+                                bottom: 2,
+                              ),
+                              labelText: 'Called Date',
+                              fillColor: Colors.white,
+                              filled: true,
+                              prefixIcon: Icon(
+                                Icons.arrow_drop_down_circle_outlined,
+                                color: Colors.grey,
+                              ),
+                              border: OutlineInputBorder(),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.grey),
+                              ),
+                              labelStyle: TextStyle(color: Colors.grey),
+                            ),
                           ),
                           const SizedBox(height: 15),
                           TextFormField(
                             controller: callResultVal,
                             onTap: () {
                               showDialog(
-                                  context: context,
-                                  builder: (BuildContext context) {
-                                    return AlertDialog(
-                                      scrollable: true,
-                                      title: const Text('Status'),
-                                      content: SizedBox(
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                .25,
-                                        width:
-                                            MediaQuery.of(context).size.height *
-                                                .8,
-                                        child: ListView.builder(
-                                          shrinkWrap: true,
-                                          itemCount: commonDetails!
-                                              .data.callResult.length,
-                                          itemBuilder: (context, ind) {
-                                            return InkWell(
-                                              onTap: () {
-                                                setState(() {
-                                                  callResultVal.text =
-                                                      commonDetails!
-                                                          .data
-                                                          .callResult[ind]
-                                                          .callResult
-                                                          .toString();
-                                                  callResult = commonDetails!
-                                                      .data
-                                                      .callResult[ind]
-                                                      .callResult
-                                                      .toString();
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    scrollable: true,
+                                    title: const Text('Status'),
+                                    content: SizedBox(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                          .25,
+                                      width:
+                                          MediaQuery.of(context).size.height *
+                                          .8,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount: commonDetails!
+                                            .data
+                                            .callResult
+                                            .length,
+                                        itemBuilder: (context, ind) {
+                                          return InkWell(
+                                            onTap: () {
+                                              setState(() {
+                                                callResultVal.text =
+                                                    commonDetails!
+                                                        .data
+                                                        .callResult[ind]
+                                                        .callResult
+                                                        .toString();
+                                                callResult = commonDetails!
+                                                    .data
+                                                    .callResult[ind]
+                                                    .callResult
+                                                    .toString();
 
-                                                  callResultId = commonDetails!
-                                                      .data
-                                                      .callResult[ind]
-                                                      .callResultId
-                                                      .toString();
-                                                  callResultReasonList();
-                                                  if (callResultId != '2') {
-                                                    nextFollowupDate1.text = '';
-                                                  }
-                                                  Navigator.pop(context, true);
-                                                });
-                                              },
-                                              child: SizedBox(
-                                                height: 50,
-                                                child: Text(
-                                                  commonDetails!
-                                                      .data
-                                                      .callResult[ind]
-                                                      .callResult
-                                                      .toString(),
-                                                  style: const TextStyle(
-                                                      fontSize: 18),
+                                                callResultId = commonDetails!
+                                                    .data
+                                                    .callResult[ind]
+                                                    .callResultId
+                                                    .toString();
+                                                callResultReasonList();
+                                                if (callResultId != '2') {
+                                                  nextFollowupDate1.text = '';
+                                                }
+                                                Navigator.pop(context, true);
+                                              });
+                                            },
+                                            child: SizedBox(
+                                              height: 50,
+                                              child: Text(
+                                                commonDetails!
+                                                    .data
+                                                    .callResult[ind]
+                                                    .callResult
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 18,
                                                 ),
                                               ),
-                                            );
-                                          },
-                                        ),
+                                            ),
+                                          );
+                                        },
                                       ),
-                                    );
-                                  });
+                                    ),
+                                  );
+                                },
+                              );
                             },
                             maxLines: 1,
                             readOnly: true,
                             keyboardType: TextInputType.text,
                             decoration: const InputDecoration(
-                                contentPadding: EdgeInsets.only(
-                                    left: 10, top: 2, bottom: 2),
-                                labelText: 'Call Result',
-                                fillColor: Colors.white,
-                                filled: true,
-                                prefixIcon: Icon(
-                                    Icons.arrow_drop_down_circle_outlined,
-                                    color: Colors.grey),
-                                border: OutlineInputBorder(),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                ),
-                                labelStyle: TextStyle(color: Colors.grey)),
+                              contentPadding: EdgeInsets.only(
+                                left: 10,
+                                top: 2,
+                                bottom: 2,
+                              ),
+                              labelText: 'Call Result',
+                              fillColor: Colors.white,
+                              filled: true,
+                              prefixIcon: Icon(
+                                Icons.arrow_drop_down_circle_outlined,
+                                color: Colors.grey,
+                              ),
+                              border: OutlineInputBorder(),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.grey),
+                              ),
+                              labelStyle: TextStyle(color: Colors.grey),
+                            ),
                           ),
                           const SizedBox(height: 15),
                           callResultId == '2'
@@ -406,17 +443,17 @@ class _EditFollowupState extends State<EditFollowup> {
                                     onTap: () async {
                                       DateTime? selectedDate =
                                           await showDatePicker(
-                                        context: context,
-                                        initialDate: DateTime.now(),
-                                        firstDate: DateTime.now(),
-                                        lastDate: DateTime(2100),
-                                      );
+                                            context: context,
+                                            initialDate: DateTime.now(),
+                                            firstDate: DateTime.now(),
+                                            lastDate: DateTime(2100),
+                                          );
 
                                       TimeOfDay? selectedTime =
                                           await showTimePicker(
-                                        context: context,
-                                        initialTime: TimeOfDay.now(),
-                                      );
+                                            context: context,
+                                            initialTime: TimeOfDay.now(),
+                                          );
 
                                       if (selectedTime != null) {
                                         final now = DateTime.now();
@@ -430,9 +467,11 @@ class _EditFollowupState extends State<EditFollowup> {
 
                                         if (selectedDateTime.isAfter(now)) {
                                           String convertedNewDate =
-                                              getYmdFromDmy(selectedDate
-                                                  .toString()
-                                                  .split(' ')[0]);
+                                              getYmdFromDmy(
+                                                selectedDate.toString().split(
+                                                  ' ',
+                                                )[0],
+                                              );
                                           nextFollowupDate1.text =
                                               "$convertedNewDate ${selectedTime.format(context)}";
                                         } else {
@@ -442,27 +481,29 @@ class _EditFollowupState extends State<EditFollowup> {
                                           );
                                         }
                                       }
-                                                                        },
-                                    style: const TextStyle(
-                                      color: Colors.black,
-                                    ),
+                                    },
+                                    style: const TextStyle(color: Colors.black),
                                     decoration: const InputDecoration(
-                                        contentPadding: EdgeInsets.only(
-                                            left: 10, top: 2, bottom: 2),
-                                        labelText: 'Next Followup Date',
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        prefixIcon: Icon(
-                                            Icons
-                                                .arrow_drop_down_circle_outlined,
-                                            color: Colors.grey),
-                                        border: OutlineInputBorder(),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderSide:
-                                              BorderSide(color: Colors.grey),
+                                      contentPadding: EdgeInsets.only(
+                                        left: 10,
+                                        top: 2,
+                                        bottom: 2,
+                                      ),
+                                      labelText: 'Next Followup Date',
+                                      fillColor: Colors.white,
+                                      filled: true,
+                                      prefixIcon: Icon(
+                                        Icons.arrow_drop_down_circle_outlined,
+                                        color: Colors.grey,
+                                      ),
+                                      border: OutlineInputBorder(),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.grey,
                                         ),
-                                        labelStyle:
-                                            TextStyle(color: Colors.grey)),
+                                      ),
+                                      labelStyle: TextStyle(color: Colors.grey),
+                                    ),
                                   ),
                                 )
                               : const SizedBox(),
@@ -472,143 +513,63 @@ class _EditFollowupState extends State<EditFollowup> {
                                   child: TextFormField(
                                     onTap: () {
                                       showDialog(
-                                          context: context,
-                                          builder: (BuildContext context) {
-                                            return AlertDialog(
-                                              scrollable: true,
-                                              title: const Text('Reason'),
-                                              content: SizedBox(
-                                                height: MediaQuery.of(context)
-                                                        .size
-                                                        .height *
-                                                    .32,
-                                                width: MediaQuery.of(context)
-                                                        .size
-                                                        .height *
-                                                    .8,
-                                                child: ListView.builder(
-                                                  shrinkWrap: true,
-                                                  itemCount: callResultReason!
-                                                      .data!.length,
-                                                  itemBuilder: (context, ind) {
-                                                    return InkWell(
-                                                      onTap: () {
-                                                        setState(() {
-                                                          callResultReasonName =
-                                                              callResultReason!
-                                                                  .data![ind]
-                                                                  .reason
-                                                                  .toString();
-                                                          callResultReasonId =
-                                                              callResultReason!
-                                                                  .data![ind].id
-                                                                  .toString();
-                                                          callReasonVal.text =
-                                                              callResultReason!
-                                                                  .data![ind]
-                                                                  .reason
-                                                                  .toString();
-
-                                                          Navigator.pop(
-                                                              context, true);
-                                                        });
-                                                      },
-                                                      child: SizedBox(
-                                                        height: 50,
-                                                        child: Text(
-                                                          callResultReason!
-                                                              .data![ind].reason
-                                                              .toString(),
-                                                          style:
-                                                              const TextStyle(
-                                                                  fontSize: 18),
-                                                        ),
-                                                      ),
-                                                    );
-                                                  },
-                                                ),
-                                              ),
-                                            );
-                                          });
-                                    },
-                                    maxLines: 1,
-                                    readOnly: true,
-                                    controller: callReasonVal,
-                                    decoration: const InputDecoration(
-                                        contentPadding: EdgeInsets.only(
-                                            left: 10, top: 2, bottom: 2),
-                                        labelText: 'Reason',
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        prefixIcon: Icon(Icons.reply_all_sharp,
-                                            color: Colors.grey),
-                                        border: OutlineInputBorder(),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderSide:
-                                              BorderSide(color: Colors.grey),
-                                        ),
-                                        labelStyle:
-                                            TextStyle(color: Colors.grey)),
-                                  ),
-                                )
-                              : TextFormField(
-                                  onTap: () {
-                                    showDialog(
                                         context: context,
                                         builder: (BuildContext context) {
                                           return AlertDialog(
                                             scrollable: true,
-                                            title: const Text('Call Response'),
+                                            title: const Text('Reason'),
                                             content: SizedBox(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .height *
+                                              height:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.height *
+                                                  .32,
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.height *
                                                   .8,
                                               child: ListView.builder(
                                                 shrinkWrap: true,
-                                                itemCount: commonDetails!.data
-                                                    .callResponseStatus.length,
+                                                itemCount: callResultReason!
+                                                    .data!
+                                                    .length,
                                                 itemBuilder: (context, ind) {
                                                   return InkWell(
                                                     onTap: () {
                                                       setState(() {
-                                                        callResponseVal.text =
-                                                            commonDetails!
-                                                                .data
-                                                                .callResponseStatus[
-                                                                    ind]
-                                                                .callResponse
+                                                        callResultReasonName =
+                                                            callResultReason!
+                                                                .data![ind]
+                                                                .reason
                                                                 .toString();
-                                                        callResponse =
-                                                            commonDetails!
-                                                                .data
-                                                                .callResponseStatus[
-                                                                    ind]
-                                                                .callResponse
+                                                        callResultReasonId =
+                                                            callResultReason!
+                                                                .data![ind]
+                                                                .id
+                                                                .toString();
+                                                        callReasonVal.text =
+                                                            callResultReason!
+                                                                .data![ind]
+                                                                .reason
                                                                 .toString();
 
-                                                        callResponseId =
-                                                            commonDetails!
-                                                                .data
-                                                                .callResponseStatus[
-                                                                    ind]
-                                                                .callResponseId
-                                                                .toString();
                                                         Navigator.pop(
-                                                            context, true);
+                                                          context,
+                                                          true,
+                                                        );
                                                       });
                                                     },
                                                     child: SizedBox(
                                                       height: 50,
                                                       child: Text(
-                                                        commonDetails!
-                                                            .data
-                                                            .callResponseStatus[
-                                                                ind]
-                                                            .callResponse
+                                                        callResultReason!
+                                                            .data![ind]
+                                                            .reason
                                                             .toString(),
                                                         style: const TextStyle(
-                                                            fontSize: 18),
+                                                          fontSize: 18,
+                                                        ),
                                                       ),
                                                     ),
                                                   );
@@ -616,48 +577,154 @@ class _EditFollowupState extends State<EditFollowup> {
                                               ),
                                             ),
                                           );
-                                        });
+                                        },
+                                      );
+                                    },
+                                    maxLines: 1,
+                                    readOnly: true,
+                                    controller: callReasonVal,
+                                    decoration: const InputDecoration(
+                                      contentPadding: EdgeInsets.only(
+                                        left: 10,
+                                        top: 2,
+                                        bottom: 2,
+                                      ),
+                                      labelText: 'Reason',
+                                      fillColor: Colors.white,
+                                      filled: true,
+                                      prefixIcon: Icon(
+                                        Icons.reply_all_sharp,
+                                        color: Colors.grey,
+                                      ),
+                                      border: OutlineInputBorder(),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                      labelStyle: TextStyle(color: Colors.grey),
+                                    ),
+                                  ),
+                                )
+                              : TextFormField(
+                                  onTap: () {
+                                    showDialog(
+                                      context: context,
+                                      builder: (BuildContext context) {
+                                        return AlertDialog(
+                                          scrollable: true,
+                                          title: const Text('Call Response'),
+                                          content: SizedBox(
+                                            width:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.height *
+                                                .8,
+                                            child: ListView.builder(
+                                              shrinkWrap: true,
+                                              itemCount: commonDetails!
+                                                  .data
+                                                  .callResponseStatus
+                                                  .length,
+                                              itemBuilder: (context, ind) {
+                                                return InkWell(
+                                                  onTap: () {
+                                                    setState(() {
+                                                      callResponseVal
+                                                          .text = commonDetails!
+                                                          .data
+                                                          .callResponseStatus[ind]
+                                                          .callResponse
+                                                          .toString();
+                                                      callResponse = commonDetails!
+                                                          .data
+                                                          .callResponseStatus[ind]
+                                                          .callResponse
+                                                          .toString();
+
+                                                      callResponseId =
+                                                          commonDetails!
+                                                              .data
+                                                              .callResponseStatus[ind]
+                                                              .callResponseId
+                                                              .toString();
+                                                      Navigator.pop(
+                                                        context,
+                                                        true,
+                                                      );
+                                                    });
+                                                  },
+                                                  child: SizedBox(
+                                                    height: 50,
+                                                    child: Text(
+                                                      commonDetails!
+                                                          .data
+                                                          .callResponseStatus[ind]
+                                                          .callResponse
+                                                          .toString(),
+                                                      style: const TextStyle(
+                                                        fontSize: 18,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    );
                                   },
                                   maxLines: 1,
                                   readOnly: true,
                                   controller: callResponseVal,
                                   decoration: const InputDecoration(
-                                      contentPadding: EdgeInsets.only(
-                                          left: 10, top: 2, bottom: 2),
-                                      labelText: 'Call Response',
-                                      fillColor: Colors.white,
-                                      filled: true,
-                                      prefixIcon: Icon(
-                                          Icons.arrow_drop_down_circle_outlined,
-                                          color: Colors.grey),
-                                      border: OutlineInputBorder(),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderSide:
-                                            BorderSide(color: Colors.grey),
+                                    contentPadding: EdgeInsets.only(
+                                      left: 10,
+                                      top: 2,
+                                      bottom: 2,
+                                    ),
+                                    labelText: 'Call Response',
+                                    fillColor: Colors.white,
+                                    filled: true,
+                                    prefixIcon: Icon(
+                                      Icons.arrow_drop_down_circle_outlined,
+                                      color: Colors.grey,
+                                    ),
+                                    border: OutlineInputBorder(),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: Colors.grey,
                                       ),
-                                      labelStyle:
-                                          TextStyle(color: Colors.grey)),
+                                    ),
+                                    labelStyle: TextStyle(color: Colors.grey),
+                                  ),
                                 ),
-                          const SizedBox(
-                            height: 15,
-                          ),
+                          const SizedBox(height: 15),
                           TextFormField(
                             controller: cost,
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
-                                contentPadding: EdgeInsets.only(
-                                    left: 10, top: 2, bottom: 2),
-                                labelText: 'Cost',
-                                fillColor: Colors.white,
-                                filled: true,
-                                prefixIcon: Icon(Icons.currency_rupee,
-                                    color: Colors.grey),
-                                border: OutlineInputBorder(),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                ),
-                                labelStyle: TextStyle(color: Colors.grey)),
+                              contentPadding: EdgeInsets.only(
+                                left: 10,
+                                top: 2,
+                                bottom: 2,
+                              ),
+                              labelText: 'Cost',
+                              fillColor: Colors.white,
+                              filled: true,
+                              prefixIcon: Icon(
+                                Icons.currency_rupee,
+                                color: Colors.grey,
+                              ),
+                              border: OutlineInputBorder(),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.grey),
+                              ),
+                              labelStyle: TextStyle(color: Colors.grey),
+                            ),
                           ),
+
                           // InputTextField(
                           //   hintText: 'Cost',
                           //   hintTextColor: Colors.white,
@@ -668,101 +735,108 @@ class _EditFollowupState extends State<EditFollowup> {
                           //   keyboardType: TextInputType.number,
                           //
                           // ),
-
                           const SizedBox(height: 15),
                           TextFormField(
                             controller: leadTypeVal,
                             onTap: () {
                               showDialog(
-                                  context: context,
-                                  builder: (BuildContext context) {
-                                    return AlertDialog(
-                                      scrollable: true,
-                                      title: const Text('Lead Category'),
-                                      content: SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.height *
-                                                .8,
-                                        child: ListView.builder(
-                                          shrinkWrap: true,
-                                          itemCount: commonDetails!
-                                              .data.leadCategory.length,
-                                          itemBuilder: (context, ind) {
-                                            return InkWell(
-                                              onTap: () async {
-                                                leadSubTypeList =
-                                                    await HttpService
-                                                        .leadSubType(
-                                                            commonDetails!
-                                                                .data
-                                                                .leadCategory[
-                                                                    ind]
-                                                                .leadCategoryId
-                                                                .toString());
-                                                setState(() {
-                                                  leadTypeVal.text =
-                                                      commonDetails!
-                                                          .data
-                                                          .leadCategory[ind]
-                                                          .leadCategory
-                                                          .toString();
-                                                  leadSubType =
-                                                      'Lead Sub Category';
-                                                  leadSubTypeId = '';
-                                                  leadType = commonDetails!
-                                                      .data
-                                                      .leadCategory[ind]
-                                                      .leadCategory
-                                                      .toString();
-                                                  leadTypeId = commonDetails!
-                                                      .data
-                                                      .leadCategory[ind]
-                                                      .leadCategoryId
-                                                      .toString();
-                                                  leadSubType =
-                                                      'Lead Sub Category';
-                                                  leadSubTypeId = '';
-                                                  leadSubTypeVal.text =
-                                                      'Lead Sub Category';
-                                                  Navigator.pop(context, true);
-                                                });
-                                              },
-                                              child: SizedBox(
-                                                height: 50,
-                                                child: Text(
-                                                  commonDetails!
-                                                      .data
-                                                      .leadCategory[ind]
-                                                      .leadCategory
-                                                      .toString(),
-                                                  style: const TextStyle(
-                                                      fontSize: 18),
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    scrollable: true,
+                                    title: const Text('Lead Category'),
+                                    content: SizedBox(
+                                      width:
+                                          MediaQuery.of(context).size.height *
+                                          .8,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount: commonDetails!
+                                            .data
+                                            .leadCategory
+                                            .length,
+                                        itemBuilder: (context, ind) {
+                                          return InkWell(
+                                            onTap: () async {
+                                              leadSubTypeList =
+                                                  await HttpService.leadSubType(
+                                                    commonDetails!
+                                                        .data
+                                                        .leadCategory[ind]
+                                                        .leadCategoryId
+                                                        .toString(),
+                                                  );
+                                              setState(() {
+                                                leadTypeVal.text =
+                                                    commonDetails!
+                                                        .data
+                                                        .leadCategory[ind]
+                                                        .leadCategory
+                                                        .toString();
+                                                leadSubType =
+                                                    'Lead Sub Category';
+                                                leadSubTypeId = '';
+                                                leadType = commonDetails!
+                                                    .data
+                                                    .leadCategory[ind]
+                                                    .leadCategory
+                                                    .toString();
+                                                leadTypeId = commonDetails!
+                                                    .data
+                                                    .leadCategory[ind]
+                                                    .leadCategoryId
+                                                    .toString();
+                                                leadSubType =
+                                                    'Lead Sub Category';
+                                                leadSubTypeId = '';
+                                                leadSubTypeVal.text =
+                                                    'Lead Sub Category';
+                                                Navigator.pop(context, true);
+                                              });
+                                            },
+                                            child: SizedBox(
+                                              height: 50,
+                                              child: Text(
+                                                commonDetails!
+                                                    .data
+                                                    .leadCategory[ind]
+                                                    .leadCategory
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 18,
                                                 ),
                                               ),
-                                            );
-                                          },
-                                        ),
+                                            ),
+                                          );
+                                        },
                                       ),
-                                    );
-                                  });
+                                    ),
+                                  );
+                                },
+                              );
                             },
                             maxLines: 1,
                             readOnly: true,
                             keyboardType: TextInputType.text,
                             decoration: const InputDecoration(
-                                contentPadding: EdgeInsets.only(
-                                    left: 10, top: 2, bottom: 2),
-                                labelText: 'Lead Category',
-                                fillColor: Colors.white,
-                                filled: true,
-                                prefixIcon: Icon(
-                                    Icons.arrow_drop_down_circle_outlined,
-                                    color: Colors.grey),
-                                border: OutlineInputBorder(),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                ),
-                                labelStyle: TextStyle(color: Colors.grey)),
+                              contentPadding: EdgeInsets.only(
+                                left: 10,
+                                top: 2,
+                                bottom: 2,
+                              ),
+                              labelText: 'Lead Category',
+                              fillColor: Colors.white,
+                              filled: true,
+                              prefixIcon: Icon(
+                                Icons.arrow_drop_down_circle_outlined,
+                                color: Colors.grey,
+                              ),
+                              border: OutlineInputBorder(),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(color: Colors.grey),
+                              ),
+                              labelStyle: TextStyle(color: Colors.grey),
+                            ),
                           ),
                           const SizedBox(height: 10),
                           leadSubTypeList != null &&
@@ -777,40 +851,41 @@ class _EditFollowupState extends State<EditFollowup> {
                                         builder: (BuildContext context) {
                                           return AlertDialog(
                                             scrollable: true,
-                                            title:
-                                                const Text('Lead Sub Category'),
+                                            title: const Text(
+                                              'Lead Sub Category',
+                                            ),
                                             content: SingleChildScrollView(
                                               child: ConstrainedBox(
                                                 constraints: BoxConstraints(
-                                                  maxHeight: MediaQuery.of(
-                                                              context)
-                                                          .size
-                                                          .height *
+                                                  maxHeight:
+                                                      MediaQuery.of(
+                                                        context,
+                                                      ).size.height *
                                                       0.8, // Adjust as needed
                                                 ),
                                                 child: ListView.builder(
                                                   shrinkWrap: true,
                                                   itemCount: leadSubTypeList!
-                                                      .data!.length,
-                                                  itemBuilder:
-                                                      (context, subIndex) {
+                                                      .data!
+                                                      .length,
+                                                  itemBuilder: (context, subIndex) {
                                                     return InkWell(
                                                       onTap: () {
                                                         setState(() {
                                                           leadSubType =
                                                               leadSubTypeList!
-                                                                  .data![
-                                                                      subIndex]
+                                                                  .data![subIndex]
                                                                   .leadSubCategory
                                                                   .toString();
                                                           leadSubTypeId =
                                                               leadSubTypeList!
-                                                                  .data![
-                                                                      subIndex]
+                                                                  .data![subIndex]
                                                                   .leadSubCategoryId
                                                                   .toString();
                                                           Navigator.pop(
-                                                              context, true);
+                                                            context,
+                                                            true,
+                                                          );
                                                         });
                                                       },
                                                       child: SizedBox(
@@ -822,7 +897,8 @@ class _EditFollowupState extends State<EditFollowup> {
                                                               .toString(),
                                                           style:
                                                               const TextStyle(
-                                                                  fontSize: 18),
+                                                                fontSize: 18,
+                                                              ),
                                                         ),
                                                       ),
                                                     );
@@ -838,20 +914,21 @@ class _EditFollowupState extends State<EditFollowup> {
                                     readOnly: true,
                                     keyboardType: TextInputType.text,
                                     decoration: const InputDecoration(
-                                        labelText: 'Lead Sub Category',
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        prefixIcon: Icon(
-                                            Icons
-                                                .arrow_drop_down_circle_outlined,
-                                            color: Colors.grey),
-                                        border: OutlineInputBorder(),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderSide:
-                                              BorderSide(color: Colors.grey),
+                                      labelText: 'Lead Sub Category',
+                                      fillColor: Colors.white,
+                                      filled: true,
+                                      prefixIcon: Icon(
+                                        Icons.arrow_drop_down_circle_outlined,
+                                        color: Colors.grey,
+                                      ),
+                                      border: OutlineInputBorder(),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.grey,
                                         ),
-                                        labelStyle:
-                                            TextStyle(color: Colors.grey)),
+                                      ),
+                                      labelStyle: TextStyle(color: Colors.grey),
+                                    ),
                                   ),
                                 )
                               : const SizedBox(),
@@ -864,9 +941,7 @@ class _EditFollowupState extends State<EditFollowup> {
                             height: 80,
                             maxLine: 2,
                           ),
-                          const SizedBox(
-                            height: 25,
-                          ),
+                          const SizedBox(height: 25),
                           InkWell(
                             onTap: () async {
                               editFollowup();
@@ -879,24 +954,27 @@ class _EditFollowupState extends State<EditFollowup> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: const Center(
-                                child: Text('Submit',
-                                    style: TextStyle(
-                                        fontSize: 18,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w500)),
+                                child: Text(
+                                  'Submit',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            height: 20,
-                          ),
+                          const SizedBox(height: 20),
                         ],
                       ),
                     ),
                   )
                 : Center(
-                    child: Lottie.asset('assets/main/loading.json',
-                        fit: BoxFit.fill),
+                    child: Lottie.asset(
+                      'assets/main/loading.json',
+                      fit: BoxFit.fill,
+                    ),
                   ),
           )
         : Scaffold(
@@ -921,9 +999,7 @@ class _EditFollowupState extends State<EditFollowup> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -942,9 +1018,10 @@ class _EditFollowupState extends State<EditFollowup> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -953,6 +1030,7 @@ class _EditFollowupState extends State<EditFollowup> {
                   ),
                 ],
               ),
-            ));
+            ),
+          );
   }
 }

@@ -4,9 +4,8 @@ import '../../models/contactGroup/addContactGroupModel.dart';
 import '../../screens/whatsAppGroup/groupList.dart';
 import '../../service/service.dart';
 import 'package:flutter/material.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import '../../widgets/inputTextFeildWidget.dart';
-
 
 // ignore: must_be_immutable
 class AddContactGroup extends StatefulWidget {
@@ -55,18 +54,23 @@ class _AddContactGroupState extends State<AddContactGroup> {
         ? Scaffold(
             backgroundColor: Colors.grey.shade200,
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.08,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                    right: 10,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -82,8 +86,9 @@ class _AddContactGroupState extends State<AddContactGroup> {
                               height: 25,
                               width: 25,
                               decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.white),
-                                  shape: BoxShape.circle),
+                                border: Border.all(color: Colors.white),
+                                shape: BoxShape.circle,
+                              ),
                               child: const Icon(
                                 Icons.arrow_back_ios_outlined,
                                 color: Colors.white,
@@ -91,9 +96,7 @@ class _AddContactGroupState extends State<AddContactGroup> {
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            width: 25,
-                          ),
+                          const SizedBox(width: 25),
                           const Text(
                             'Add Contact Group',
                             style: TextStyle(color: Colors.white, fontSize: 18),
@@ -126,58 +129,63 @@ class _AddContactGroupState extends State<AddContactGroup> {
                     TextFormField(
                       maxLines: 10,
                       controller: numbers,
-                      style: const TextStyle(
-                        color: Colors.black,
-                      ),
+                      style: const TextStyle(color: Colors.black),
                       validator: (value) {
                         if (value!.isEmpty) return "Numbers";
                         return null;
                       },
                       keyboardType: TextInputType.name,
                       decoration: InputDecoration(
-                          filled: true,
-                          //<-- SEE HERE
-                          fillColor: Colors.white,
-                          counterText: "",
-                          hintText:
-                              "Numbers with Country Code (eg:9199476676xx,9195268841xx,etc..)",
-                          isDense: true,
-                          border: OutlineInputBorder(
-                              borderSide:
-                                  BorderSide(color: Colors.purple.shade100),
-                              borderRadius: BorderRadius.circular(5))),
+                        filled: true,
+                        //<-- SEE HERE
+                        fillColor: Colors.white,
+                        counterText: "",
+                        hintText:
+                            "Numbers with Country Code (eg:9199476676xx,9195268841xx,etc..)",
+                        isDense: true,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.purple.shade100),
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
                     ),
-                    const SizedBox(
-                      height: 25,
-                    ),
+                    const SizedBox(height: 25),
                     InkWell(
                       onTap: () async {
-                        final connectivityResult =
-                            await (Connectivity().checkConnectivity());
+                        final connectivityResult = await (Connectivity()
+                            .checkConnectivity());
                         if (connectivityResult == ConnectivityResult.mobile ||
                             connectivityResult == ConnectivityResult.wifi) {
                           if (groupName.text.isEmpty) {
                             Common.toastMessaage('Type Group name', Colors.red);
                           } else if (numbers.text.isEmpty) {
                             Common.toastMessaage(
-                                'Enter Phone number', Colors.red);
+                              'Enter Phone number',
+                              Colors.red,
+                            );
                           } else {
                             if (context.mounted) {
                               Common.showProgressDialog(context, "Loading..");
                             }
                             AddContactGroupModel object1 =
                                 await HttpService.addContactGroup(
-                                    widget.token, groupName.text, numbers.text);
+                                  widget.token,
+                                  groupName.text,
+                                  numbers.text,
+                                );
                             if (object1.data == true) {
                               Common.toastMessaage(
-                                  object1.message, Colors.green);
+                                object1.message,
+                                Colors.green,
+                              );
                               if (context.mounted) {
                                 Navigator.push(
-                                context,
-                                MaterialPageRoute(
+                                  context,
+                                  MaterialPageRoute(
                                     builder: (context) =>
-                                        GroupList(widget.token)),
-                              );
+                                        GroupList(widget.token),
+                                  ),
+                                );
                               }
                             } else {
                               Common.toastMessaage(object1.message, Colors.red);
@@ -190,8 +198,9 @@ class _AddContactGroupState extends State<AddContactGroup> {
                           setState(() {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content:
-                                    Text('No Network Found..Try Again Later..'),
+                                content: Text(
+                                  'No Network Found..Try Again Later..',
+                                ),
                                 backgroundColor: Colors.redAccent,
                                 elevation: 10,
                                 behavior: SnackBarBehavior.floating,
@@ -209,17 +218,18 @@ class _AddContactGroupState extends State<AddContactGroup> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Center(
-                          child: Text('Submit',
-                              style: TextStyle(
-                                  fontSize: 18,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500)),
+                          child: Text(
+                            'Submit',
+                            style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),
@@ -247,9 +257,7 @@ class _AddContactGroupState extends State<AddContactGroup> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -268,9 +276,10 @@ class _AddContactGroupState extends State<AddContactGroup> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -279,6 +288,7 @@ class _AddContactGroupState extends State<AddContactGroup> {
                   ),
                 ],
               ),
-            ));
+            ),
+          );
   }
 }

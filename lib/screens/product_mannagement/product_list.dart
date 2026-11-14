@@ -9,7 +9,7 @@ import 'package:login2/screens/product_mannagement/product_view.dart';
 import 'package:login2/screens/product_mannagement/update_products.dart';
 import 'package:login2/service/service.dart';
 import 'package:login2/widgets/grid_shimmer.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import 'categories.dart';
 
 class ProductList extends StatefulWidget {
@@ -17,12 +17,13 @@ class ProductList extends StatefulWidget {
   String subCatId;
   String subCat;
   String title;
-  ProductList(
-      {super.key,
-      required this.catId,
-      required this.subCatId,
-      required this.title,
-      required this.subCat});
+  ProductList({
+    super.key,
+    required this.catId,
+    required this.subCatId,
+    required this.title,
+    required this.subCat,
+  });
 
   @override
   State<ProductList> createState() => _ProductListState();
@@ -57,12 +58,11 @@ class _ProductListState extends State<ProductList> {
   }
 
   List filteredProducts = [];
-  void filterProducts(
-    String query,
-  ) {
+  void filterProducts(String query) {
     filteredProducts = productList!.data
-        .where((map) =>
-            map.productName.toLowerCase().contains(query.toLowerCase()))
+        .where(
+          (map) => map.productName.toLowerCase().contains(query.toLowerCase()),
+        )
         .toList();
   }
 
@@ -70,86 +70,90 @@ class _ProductListState extends State<ProductList> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.3),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.3,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 10,
+            ),
             child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      InkWell(
-                        onTap: () async {
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          height: 25,
-                          width: 25,
-                          decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white),
-                              shape: BoxShape.circle),
-                          child: const Icon(
-                            Icons.arrow_back_ios_outlined,
-                            color: Colors.white,
-                            size: 16,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      onTap: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        height: 25,
                         width: 25,
-                      ),
-                      const Text(
-                        "Products",
-                        style: TextStyle(color: Colors.white, fontSize: 18),
-                      ),
-                    ],
-                  ),
-                  PopupMenuButton<String>(
-                    iconColor: Colors.white,
-                    color: Colors.white,
-                    onSelected: (value) {
-                      if (value == "0") {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const AddProducts(),
-                            )).then((_) {
-                          getProductLists();
-                        });
-                      } else if (value == "1") {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const ProductCategories(),
-                            )).then((_) {
-                          getProductLists();
-                        });
-                      }
-                    },
-                    itemBuilder: (BuildContext context) {
-                      return [
-                        const PopupMenuItem<String>(
-                          value: '0',
-                          child: Text('Add Products'),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
                         ),
-                        const PopupMenuItem<String>(
-                          value: '1',
-                          child: Text('Categories'),
+                        child: const Icon(
+                          Icons.arrow_back_ios_outlined,
+                          color: Colors.white,
+                          size: 16,
                         ),
-                      ];
-                    },
-                  ),
-                ]),
+                      ),
+                    ),
+                    const SizedBox(width: 25),
+                    const Text(
+                      "Products",
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  ],
+                ),
+                PopupMenuButton<String>(
+                  iconColor: Colors.white,
+                  color: Colors.white,
+                  onSelected: (value) {
+                    if (value == "0") {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const AddProducts(),
+                        ),
+                      ).then((_) {
+                        getProductLists();
+                      });
+                    } else if (value == "1") {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ProductCategories(),
+                        ),
+                      ).then((_) {
+                        getProductLists();
+                      });
+                    }
+                  },
+                  itemBuilder: (BuildContext context) {
+                    return [
+                      const PopupMenuItem<String>(
+                        value: '0',
+                        child: Text('Add Products'),
+                      ),
+                      const PopupMenuItem<String>(
+                        value: '1',
+                        child: Text('Categories'),
+                      ),
+                    ];
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -158,7 +162,11 @@ class _ProductListState extends State<ProductList> {
           children: [
             Padding(
               padding: const EdgeInsets.only(
-                  top: 16.0, left: 14.0, right: 14.0, bottom: 5.0),
+                top: 16.0,
+                left: 14.0,
+                right: 14.0,
+                bottom: 5.0,
+              ),
               child: TextFormField(
                 onChanged: ((value) {
                   setState(() {
@@ -166,23 +174,23 @@ class _ProductListState extends State<ProductList> {
                   });
                 }),
                 decoration: const InputDecoration(
-                    contentPadding: EdgeInsets.all(8),
-                    labelText: 'search...',
-                    prefixIcon: Icon(Icons.search, color: Colors.grey),
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(12))),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey),
-                    ),
-                    labelStyle: TextStyle(color: Colors.grey)),
+                  contentPadding: EdgeInsets.all(8),
+                  labelText: 'search...',
+                  prefixIcon: Icon(Icons.search, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.grey),
+                  ),
+                  labelStyle: TextStyle(color: Colors.grey),
+                ),
               ),
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: isLoading == true
-                  ? ShimmerListView(
-                      type: "b",
-                    )
+                  ? ShimmerListView(type: "b")
                   : ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
@@ -191,13 +199,14 @@ class _ProductListState extends State<ProductList> {
                         return GestureDetector(
                           onTap: () {
                             Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => ProductView(
-                                    productId: filteredProducts[index].id,
-                                    title: filteredProducts[index].productName,
-                                  ),
-                                )).then((_) {
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ProductView(
+                                  productId: filteredProducts[index].id,
+                                  title: filteredProducts[index].productName,
+                                ),
+                              ),
+                            ).then((_) {
                               getProductLists();
                             });
                           },
@@ -205,18 +214,18 @@ class _ProductListState extends State<ProductList> {
                             padding: const EdgeInsets.all(8.0),
                             child: Container(
                               decoration: BoxDecoration(
-                                  gradient: LinearGradient(colors: [
-                                    Colors.grey.shade100,
-                                    Colors.white
-                                  ]),
-                                  borderRadius: BorderRadius.circular(8),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      blurRadius: 2,
-                                      color: Colors.grey.shade600,
-                                      offset: const Offset(0, 2.0),
-                                    )
-                                  ]),
+                                gradient: LinearGradient(
+                                  colors: [Colors.grey.shade100, Colors.white],
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                                boxShadow: [
+                                  BoxShadow(
+                                    blurRadius: 2,
+                                    color: Colors.grey.shade600,
+                                    offset: const Offset(0, 2.0),
+                                  ),
+                                ],
+                              ),
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: Column(
@@ -234,13 +243,12 @@ class _ProductListState extends State<ProductList> {
                                             fit: BoxFit.cover,
                                           ),
                                         ),
-                                        const SizedBox(
-                                          width: 10,
-                                        ),
+                                        const SizedBox(width: 10),
                                         SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
+                                          width:
+                                              MediaQuery.of(
+                                                context,
+                                              ).size.width *
                                               .5,
                                           child: Column(
                                             crossAxisAlignment:
@@ -251,11 +259,11 @@ class _ProductListState extends State<ProductList> {
                                                     .productName,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
-                                                    fontFamily:
-                                                        "MontserratMedium",
-                                                    fontSize: 18,
-                                                    fontWeight:
-                                                        FontWeight.bold),
+                                                  fontFamily:
+                                                      "MontserratMedium",
+                                                  fontSize: 18,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                               ),
                                               if (filteredProducts[index]
                                                       .categoryName !=
@@ -266,11 +274,11 @@ class _ProductListState extends State<ProductList> {
                                                   overflow:
                                                       TextOverflow.ellipsis,
                                                   style: const TextStyle(
-                                                      fontFamily:
-                                                          "MontserratMedium",
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.bold),
+                                                    fontFamily:
+                                                        "MontserratMedium",
+                                                    fontSize: 14,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                                 ),
                                               if (filteredProducts[index]
                                                       .categoryName !=
@@ -281,11 +289,11 @@ class _ProductListState extends State<ProductList> {
                                                   overflow:
                                                       TextOverflow.ellipsis,
                                                   style: const TextStyle(
-                                                      fontFamily:
-                                                          "MontserratMedium",
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.bold),
+                                                    fontFamily:
+                                                        "MontserratMedium",
+                                                    fontSize: 14,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                                 ),
                                               filteredProducts[index]
                                                           .productMrp ==
@@ -297,33 +305,30 @@ class _ProductListState extends State<ProductList> {
                                                         const Text(
                                                           "₹ ",
                                                           style: TextStyle(
-                                                              color:
-                                                                  Colors.grey,
-                                                              fontFamily:
-                                                                  "MontserratMedium",
-                                                              fontSize: 14,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold),
+                                                            color: Colors.grey,
+                                                            fontFamily:
+                                                                "MontserratMedium",
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
                                                         ),
                                                         Text(
-                                                          filteredProducts[
-                                                                  index]
+                                                          filteredProducts[index]
                                                               .productMrp,
                                                           overflow: TextOverflow
                                                               .ellipsis,
                                                           style: const TextStyle(
-                                                              decoration:
-                                                                  TextDecoration
-                                                                      .lineThrough,
-                                                              color:
-                                                                  Colors.grey,
-                                                              fontFamily:
-                                                                  "MontserratMedium",
-                                                              fontSize: 14,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold),
+                                                            decoration:
+                                                                TextDecoration
+                                                                    .lineThrough,
+                                                            color: Colors.grey,
+                                                            fontFamily:
+                                                                "MontserratMedium",
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
                                                         ),
                                                       ],
                                                     ),
@@ -331,11 +336,11 @@ class _ProductListState extends State<ProductList> {
                                                 "₹ ${filteredProducts[index].totalAmount}",
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
-                                                    fontFamily:
-                                                        "MontserratMedium",
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold),
+                                                  fontFamily:
+                                                      "MontserratMedium",
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -348,31 +353,35 @@ class _ProductListState extends State<ProductList> {
                                         GestureDetector(
                                           onTap: () {
                                             Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      UpdateProducts(
-                                                          productId:
-                                                              filteredProducts[
-                                                                      index]
-                                                                  .id),
-                                                )).then((_) {
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    UpdateProducts(
+                                                      productId:
+                                                          filteredProducts[index]
+                                                              .id,
+                                                    ),
+                                              ),
+                                            ).then((_) {
                                               getProductLists();
                                             });
                                           },
                                           child: Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
+                                            width:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.width *
                                                 .18,
-                                            height: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
+                                            height:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.height *
                                                 .038,
                                             decoration: BoxDecoration(
                                               color: Colors.blue,
                                               border: Border.all(
-                                                  color: Colors.grey.shade300),
+                                                color: Colors.grey.shade300,
+                                              ),
                                               borderRadius:
                                                   BorderRadius.circular(8),
                                             ),
@@ -388,71 +397,75 @@ class _ProductListState extends State<ProductList> {
                                                     color: Colors.white,
                                                     size: 15,
                                                   ),
-                                                  Text('Edit',
-                                                      style: TextStyle(
-                                                          fontFamily:
-                                                              "MontserratMedium",
-                                                          fontSize: 14,
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold)),
+                                                  Text(
+                                                    'Edit',
+                                                    style: TextStyle(
+                                                      fontFamily:
+                                                          "MontserratMedium",
+                                                      fontSize: 14,
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
                                                 ],
                                               ),
                                             ),
                                           ),
                                         ),
-                                        const SizedBox(
-                                          width: 5,
-                                        ),
+                                        const SizedBox(width: 5),
                                         GestureDetector(
                                           onTap: () {
                                             showDialog(
-                                                context: context,
-                                                builder:
-                                                    (BuildContext context) {
-                                                  return AlertDialog(
-                                                    scrollable: true,
-                                                    title: const Text('Delete'),
-                                                    content: const Text(
-                                                        'Are you sure?'),
-                                                    actions: [
-                                                      TextButton(
-                                                          onPressed: () {
-                                                            Navigator.of(
-                                                                    context)
-                                                                .pop();
-                                                          },
-                                                          child:
-                                                              const Text('No')),
-                                                      TextButton(
-                                                          onPressed: () async {
-                                                            Navigator.pop(
-                                                                context);
-                                                            deleteProduct(
-                                                                filteredProducts[
-                                                                        index]
-                                                                    .id);
-                                                            getProductLists();
-                                                          },
-                                                          child: const Text(
-                                                              'Yes')),
-                                                    ],
-                                                  );
-                                                });
+                                              context: context,
+                                              builder: (BuildContext context) {
+                                                return AlertDialog(
+                                                  scrollable: true,
+                                                  title: const Text('Delete'),
+                                                  content: const Text(
+                                                    'Are you sure?',
+                                                  ),
+                                                  actions: [
+                                                    TextButton(
+                                                      onPressed: () {
+                                                        Navigator.of(
+                                                          context,
+                                                        ).pop();
+                                                      },
+                                                      child: const Text('No'),
+                                                    ),
+                                                    TextButton(
+                                                      onPressed: () async {
+                                                        Navigator.pop(context);
+                                                        deleteProduct(
+                                                          filteredProducts[index]
+                                                              .id,
+                                                        );
+                                                        getProductLists();
+                                                      },
+                                                      child: const Text('Yes'),
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                            );
                                           },
                                           child: Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
+                                            width:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.width *
                                                 .18,
-                                            height: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
+                                            height:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.height *
                                                 .038,
                                             decoration: BoxDecoration(
                                               color: Colors.red,
                                               border: Border.all(
-                                                  color: Colors.grey.shade300),
+                                                color: Colors.grey.shade300,
+                                              ),
                                               borderRadius:
                                                   BorderRadius.circular(8),
                                             ),
@@ -468,14 +481,17 @@ class _ProductListState extends State<ProductList> {
                                                     color: Colors.white,
                                                     size: 15,
                                                   ),
-                                                  Text('Delete',
-                                                      style: TextStyle(
-                                                          fontFamily:
-                                                              "MontserratMedium",
-                                                          fontSize: 14,
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold)),
+                                                  Text(
+                                                    'Delete',
+                                                    style: TextStyle(
+                                                      fontFamily:
+                                                          "MontserratMedium",
+                                                      fontSize: 14,
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
                                                 ],
                                               ),
                                             ),
@@ -491,7 +507,7 @@ class _ProductListState extends State<ProductList> {
                         );
                       },
                     ),
-            )
+            ),
           ],
         ),
       ),

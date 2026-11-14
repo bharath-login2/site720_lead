@@ -11,7 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import '../../widgets/inputTextFeildWidget.dart';
 
 // ignore: must_be_immutable
@@ -101,18 +101,23 @@ class _AddUserState extends State<AddUser> {
         ? Scaffold(
             backgroundColor: Colors.grey.shade200,
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.08,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                    right: 10,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -128,8 +133,9 @@ class _AddUserState extends State<AddUser> {
                               height: 25,
                               width: 25,
                               decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.white),
-                                  shape: BoxShape.circle),
+                                border: Border.all(color: Colors.white),
+                                shape: BoxShape.circle,
+                              ),
                               child: const Icon(
                                 Icons.arrow_back_ios_outlined,
                                 color: Colors.white,
@@ -137,9 +143,7 @@ class _AddUserState extends State<AddUser> {
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            width: 25,
-                          ),
+                          const SizedBox(width: 25),
                           const Text(
                             'Add User',
                             style: TextStyle(color: Colors.white, fontSize: 18),
@@ -155,13 +159,15 @@ class _AddUserState extends State<AddUser> {
                 ? SingleChildScrollView(
                     child: Column(
                       children: [
-                        const SizedBox(
-                          height: 10,
-                        ),
+                        const SizedBox(height: 10),
                         multiBranch == 'true' && roleId == '2'
                             ? Padding(
                                 padding: const EdgeInsets.only(
-                                    left: 20, right: 20, top: 20, bottom: 20),
+                                  left: 20,
+                                  right: 20,
+                                  top: 20,
+                                  bottom: 20,
+                                ),
                                 child: DropdownButtonFormField(
                                   value: branch,
                                   onChanged: (value) {
@@ -169,13 +175,12 @@ class _AddUserState extends State<AddUser> {
                                       branch = value.toString();
                                     });
                                   },
-                                  items:
-                                      commonDetails!.data!.branch!.map((data) {
+                                  items: commonDetails!.data!.branch!.map((
+                                    data,
+                                  ) {
                                     return DropdownMenuItem<String>(
                                       value: data.branchId.toString(),
-                                      child: Text(
-                                        data.branchName.toString(),
-                                      ),
+                                      child: Text(data.branchName.toString()),
                                     );
                                   }).toList(),
                                   decoration: InputDecoration(
@@ -186,10 +191,14 @@ class _AddUserState extends State<AddUser> {
                                       borderRadius: BorderRadius.circular(5),
                                     ),
                                     labelText: 'Select Branch',
-                                    prefixIcon:
-                                        const Icon(Icons.arrow_drop_down),
+                                    prefixIcon: const Icon(
+                                      Icons.arrow_drop_down,
+                                    ),
                                     contentPadding: const EdgeInsets.only(
-                                        left: 10, top: 2, bottom: 2),
+                                      left: 10,
+                                      top: 2,
+                                      bottom: 2,
+                                    ),
                                   ),
                                 ),
                               )
@@ -202,9 +211,7 @@ class _AddUserState extends State<AddUser> {
                           width: 0.9,
                           iconData: Icons.person,
                         ),
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         InputTextField(
                           hintText: 'Phone Number',
                           hintTextColor: Colors.white,
@@ -213,9 +220,7 @@ class _AddUserState extends State<AddUser> {
                           width: 0.9,
                           iconData: Icons.call,
                         ),
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         InputTextField(
                           hintText: 'Password',
                           hintTextColor: Colors.white,
@@ -225,9 +230,7 @@ class _AddUserState extends State<AddUser> {
                           iconData: Icons.lock,
                           obscureText: true,
                         ),
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         Padding(
                           padding: const EdgeInsets.only(left: 20, right: 20),
                           child: SizedBox(
@@ -236,82 +239,82 @@ class _AddUserState extends State<AddUser> {
                               controller: designationVal,
                               onTap: () {
                                 showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        scrollable: true,
-                                        title: const Text('Designation'),
-                                        content: SizedBox(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .32,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .8,
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: commonDetails!
-                                                .data!.designations!.length,
-                                            itemBuilder: (context, ind) {
-                                              return InkWell(
-                                                onTap: () async {
-                                                  setState(() {
-                                                    designation = commonDetails!
-                                                        .data!
-                                                        .designations![ind]
-                                                        .designation
-                                                        .toString();
-                                                    designationId =
-                                                        commonDetails!
-                                                            .data!
-                                                            .designations![ind]
-                                                            .id
-                                                            .toString();
-                                                    Navigator.pop(
-                                                        context, true);
-                                                  });
-                                                },
-                                                child: SizedBox(
-                                                  height: 50,
-                                                  child: Text(
-                                                    commonDetails!
-                                                        .data!
-                                                        .designations![ind]
-                                                        .designation
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        fontSize: 18),
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      scrollable: true,
+                                      title: const Text('Designation'),
+                                      content: SizedBox(
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                            .32,
+                                        width:
+                                            MediaQuery.of(context).size.height *
+                                            .8,
+                                        child: ListView.builder(
+                                          shrinkWrap: true,
+                                          itemCount: commonDetails!
+                                              .data!
+                                              .designations!
+                                              .length,
+                                          itemBuilder: (context, ind) {
+                                            return InkWell(
+                                              onTap: () async {
+                                                setState(() {
+                                                  designation = commonDetails!
+                                                      .data!
+                                                      .designations![ind]
+                                                      .designation
+                                                      .toString();
+                                                  designationId = commonDetails!
+                                                      .data!
+                                                      .designations![ind]
+                                                      .id
+                                                      .toString();
+                                                  Navigator.pop(context, true);
+                                                });
+                                              },
+                                              child: SizedBox(
+                                                height: 50,
+                                                child: Text(
+                                                  commonDetails!
+                                                      .data!
+                                                      .designations![ind]
+                                                      .designation
+                                                      .toString(),
+                                                  style: const TextStyle(
+                                                    fontSize: 18,
                                                   ),
                                                 ),
-                                              );
-                                            },
-                                          ),
+                                              ),
+                                            );
+                                          },
                                         ),
-                                      );
-                                    });
+                                      ),
+                                    );
+                                  },
+                                );
                               },
                               maxLines: 1,
                               readOnly: true,
                               decoration: const InputDecoration(
-                                  labelText: 'Designation',
-                                  fillColor: Colors.white,
-                                  filled: true,
-                                  prefixIcon: Icon(
-                                      Icons.arrow_drop_down_circle_outlined,
-                                      color: Colors.grey),
-                                  border: OutlineInputBorder(),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderSide: BorderSide(color: Colors.grey),
-                                  ),
-                                  labelStyle: TextStyle(color: Colors.grey)),
+                                labelText: 'Designation',
+                                fillColor: Colors.white,
+                                filled: true,
+                                prefixIcon: Icon(
+                                  Icons.arrow_drop_down_circle_outlined,
+                                  color: Colors.grey,
+                                ),
+                                border: OutlineInputBorder(),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(color: Colors.grey),
+                                ),
+                                labelStyle: TextStyle(color: Colors.grey),
+                              ),
                             ),
                           ),
                         ),
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         InputTextField(
                           hintText: 'Email Id',
                           hintTextColor: Colors.white,
@@ -321,9 +324,7 @@ class _AddUserState extends State<AddUser> {
                           iconData: Icons.email,
                           obscureText: true,
                         ),
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         Padding(
                           padding: const EdgeInsets.only(left: 20, right: 20),
                           child: SizedBox(
@@ -331,118 +332,135 @@ class _AddUserState extends State<AddUser> {
                             child: TextFormField(
                               onTap: () {
                                 showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        scrollable: true,
-                                        title: const Text('Accessible Users'),
-                                        content: SizedBox(
-                                          height: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .32,
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .height *
-                                              .8,
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: commonDetails!
-                                                .data!.users!.length,
-                                            itemBuilder: (context, ind) {
-                                              return CheckboxListTile(
-                                                title: SizedBox(
-                                                  width: 200,
-                                                  child: Text(
-                                                    commonDetails!.data!
-                                                        .users![ind].staffName
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        fontSize: 14),
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      scrollable: true,
+                                      title: const Text('Accessible Users'),
+                                      content: SizedBox(
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                            .32,
+                                        width:
+                                            MediaQuery.of(context).size.height *
+                                            .8,
+                                        child: ListView.builder(
+                                          shrinkWrap: true,
+                                          itemCount: commonDetails!
+                                              .data!
+                                              .users!
+                                              .length,
+                                          itemBuilder: (context, ind) {
+                                            return CheckboxListTile(
+                                              title: SizedBox(
+                                                width: 200,
+                                                child: Text(
+                                                  commonDetails!
+                                                      .data!
+                                                      .users![ind]
+                                                      .staffName
+                                                      .toString(),
+                                                  style: const TextStyle(
+                                                    color: Colors.black,
+                                                    fontWeight: FontWeight.w400,
+                                                    fontSize: 14,
                                                   ),
                                                 ),
-                                                value: checkedItems.contains(
-                                                        commonDetails!.data!
-                                                            .users![ind].userId
-                                                            .toString())
-                                                    ? true
-                                                    : false,
-                                                onChanged: (bool? value) {
-                                                  if (value == true) {
-                                                    setState(() {
-                                                      checkedItems.add(
-                                                          commonDetails!
-                                                              .data!
-                                                              .users![ind]
-                                                              .userId
-                                                              .toString());
-                                                      checkedItemsName.add(
-                                                          commonDetails!
-                                                              .data!
-                                                              .users![ind]
-                                                              .staffName
-                                                              .toString());
+                                              ),
+                                              value:
+                                                  checkedItems.contains(
+                                                    commonDetails!
+                                                        .data!
+                                                        .users![ind]
+                                                        .userId
+                                                        .toString(),
+                                                  )
+                                                  ? true
+                                                  : false,
+                                              onChanged: (bool? value) {
+                                                if (value == true) {
+                                                  setState(() {
+                                                    checkedItems.add(
+                                                      commonDetails!
+                                                          .data!
+                                                          .users![ind]
+                                                          .userId
+                                                          .toString(),
+                                                    );
+                                                    checkedItemsName.add(
+                                                      commonDetails!
+                                                          .data!
+                                                          .users![ind]
+                                                          .staffName
+                                                          .toString(),
+                                                    );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  } else {
-                                                    setState(() {
-                                                      checkedItems.remove(
-                                                          commonDetails!
-                                                              .data!
-                                                              .users![ind]
-                                                              .userId
-                                                              .toString());
-                                                      checkedItemsName.remove(
-                                                          commonDetails!
-                                                              .data!
-                                                              .users![ind]
-                                                              .staffName
-                                                              .toString());
+                                                    Navigator.pop(
+                                                      context,
+                                                      true,
+                                                    );
+                                                  });
+                                                } else {
+                                                  setState(() {
+                                                    checkedItems.remove(
+                                                      commonDetails!
+                                                          .data!
+                                                          .users![ind]
+                                                          .userId
+                                                          .toString(),
+                                                    );
+                                                    checkedItemsName.remove(
+                                                      commonDetails!
+                                                          .data!
+                                                          .users![ind]
+                                                          .staffName
+                                                          .toString(),
+                                                    );
 
-                                                      Navigator.pop(
-                                                          context, true);
-                                                    });
-                                                  }
-                                                },
-                                                controlAffinity:
-                                                    ListTileControlAffinity
-                                                        .leading,
-                                              );
-                                            },
-                                          ),
+                                                    Navigator.pop(
+                                                      context,
+                                                      true,
+                                                    );
+                                                  });
+                                                }
+                                              },
+                                              controlAffinity:
+                                                  ListTileControlAffinity
+                                                      .leading,
+                                            );
+                                          },
                                         ),
-                                      );
-                                    });
+                                      ),
+                                    );
+                                  },
+                                );
                               },
                               maxLines: 1,
                               readOnly: true,
                               decoration: const InputDecoration(
-                                  hintText: 'Accessible Users',
-                                  fillColor: Colors.white,
-                                  filled: true,
-                                  prefixIcon: Icon(
-                                      Icons.arrow_drop_down_circle_outlined,
-                                      color: Colors.grey),
-                                  border: OutlineInputBorder(),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderSide: BorderSide(color: Colors.grey),
-                                  ),
-                                  labelStyle: TextStyle(color: Colors.grey)),
+                                hintText: 'Accessible Users',
+                                fillColor: Colors.white,
+                                filled: true,
+                                prefixIcon: Icon(
+                                  Icons.arrow_drop_down_circle_outlined,
+                                  color: Colors.grey,
+                                ),
+                                border: OutlineInputBorder(),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(color: Colors.grey),
+                                ),
+                                labelStyle: TextStyle(color: Colors.grey),
+                              ),
                             ),
                           ),
                         ),
-                        const SizedBox(
-                          height: 10,
-                        ),
+                        const SizedBox(height: 10),
                         checkedItemsName.isNotEmpty
                             ? Padding(
-                                padding:
-                                    const EdgeInsets.only(left: 20, right: 10),
+                                padding: const EdgeInsets.only(
+                                  left: 20,
+                                  right: 10,
+                                ),
                                 child: SizedBox(
                                   height: 30,
                                   child: ListView.builder(
@@ -451,22 +469,27 @@ class _AddUserState extends State<AddUser> {
                                     itemCount: checkedItemsName.length,
                                     itemBuilder: (context, i) {
                                       return Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 5),
+                                        padding: const EdgeInsets.only(
+                                          right: 5,
+                                        ),
                                         child: Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
+                                          width:
+                                              MediaQuery.of(
+                                                context,
+                                              ).size.width *
                                               .25,
                                           height: 30,
                                           decoration: BoxDecoration(
-                                              border: Border.all(
-                                                  color: Colors.white,
-                                                  width: 0),
-                                              color: Colors.grey.shade300,
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(6))),
+                                            border: Border.all(
+                                              color: Colors.white,
+                                              width: 0,
+                                            ),
+                                            color: Colors.grey.shade300,
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                  Radius.circular(6),
+                                                ),
+                                          ),
                                           child: Center(
                                             child: Row(
                                               mainAxisAlignment:
@@ -493,11 +516,15 @@ class _AddUserState extends State<AddUser> {
                                   width: MediaQuery.of(context).size.width * .4,
                                   height: 30,
                                   decoration: BoxDecoration(
-                                      border: Border.all(
-                                          color: Colors.white, width: 0),
-                                      color: Colors.grey.shade300,
-                                      borderRadius: const BorderRadius.all(
-                                          Radius.circular(6))),
+                                    border: Border.all(
+                                      color: Colors.white,
+                                      width: 0,
+                                    ),
+                                    color: Colors.grey.shade300,
+                                    borderRadius: const BorderRadius.all(
+                                      Radius.circular(6),
+                                    ),
+                                  ),
                                   child: const Center(
                                     child: Row(
                                       mainAxisAlignment:
@@ -505,18 +532,14 @@ class _AddUserState extends State<AddUser> {
                                       children: [
                                         Text(
                                           'No User Selected',
-                                          style: TextStyle(
-                                            color: Colors.black,
-                                          ),
+                                          style: TextStyle(color: Colors.black),
                                         ),
                                       ],
                                     ),
                                   ),
                                 ),
                               ),
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         // InputTextField(
                         //   hintText: 'Opening Balance',
                         //   hintTextColor: Colors.white,
@@ -540,7 +563,8 @@ class _AddUserState extends State<AddUser> {
                                     accessWhatsapp = value!;
                                   });
                                 },
-                                controlAffinity: ListTileControlAffinity.leading,
+                                controlAffinity:
+                                    ListTileControlAffinity.leading,
                                 contentPadding: EdgeInsets.zero,
                               ),
                               CheckboxListTile(
@@ -551,7 +575,8 @@ class _AddUserState extends State<AddUser> {
                                     accessCallLog = value!;
                                   });
                                 },
-                                controlAffinity: ListTileControlAffinity.leading,
+                                controlAffinity:
+                                    ListTileControlAffinity.leading,
                                 contentPadding: EdgeInsets.zero,
                               ),
                             ],
@@ -561,46 +586,50 @@ class _AddUserState extends State<AddUser> {
                             ? GestureDetector(
                                 onTap: _selectFile,
                                 child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 25.0, vertical: 20.0),
-                                    child: DottedBorder(
-                                      borderType: BorderType.RRect,
-                                      radius: const Radius.circular(10),
-                                      dashPattern: const [8, 4],
-                                      strokeCap: StrokeCap.round,
-                                      color: Colors.black,
-                                      child: Container(
-                                        width: double.infinity,
-                                        height: 130,
-                                        decoration: BoxDecoration(
-                                            color: Colors.blue.shade50
-                                                .withOpacity(.3),
-                                            borderRadius:
-                                                BorderRadius.circular(10)),
-                                        child: const Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Icon(Icons.add_a_photo,
-                                                color: Colors.black, size: 40),
-                                            SizedBox(
-                                              width: 15,
-                                            ),
-                                            Text(
-                                              'Add Photo',
-                                              style: TextStyle(
-                                                  fontSize: 18,
-                                                  color: Colors.black,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
-                                          ],
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 25.0,
+                                    vertical: 20.0,
+                                  ),
+                                  child: DottedBorder(
+                                    borderType: BorderType.RRect,
+                                    radius: const Radius.circular(10),
+                                    dashPattern: const [8, 4],
+                                    strokeCap: StrokeCap.round,
+                                    color: Colors.black,
+                                    child: Container(
+                                      width: double.infinity,
+                                      height: 130,
+                                      decoration: BoxDecoration(
+                                        color: Colors.blue.shade50.withOpacity(
+                                          .3,
                                         ),
+                                        borderRadius: BorderRadius.circular(10),
                                       ),
-                                    )),
+                                      child: const Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.add_a_photo,
+                                            color: Colors.black,
+                                            size: 40,
+                                          ),
+                                          SizedBox(width: 15),
+                                          Text(
+                                            'Add Photo',
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               )
-                            : const SizedBox(
-                                height: 10,
-                              ),
+                            : const SizedBox(height: 10),
                         Container(
                           decoration: const BoxDecoration(
                             boxShadow: [
@@ -618,18 +647,21 @@ class _AddUserState extends State<AddUser> {
                           ),
                           child: FutureBuilder<void>(
                             future: retriveLostData(),
-                            builder: (BuildContext context,
-                                AsyncSnapshot<void> snapshot) {
-                              switch (snapshot.connectionState) {
-                                case ConnectionState.none:
-                                case ConnectionState.waiting:
-                                  return const Text('Picked an image');
-                                case ConnectionState.done:
-                                  return _previewImage();
-                                default:
-                                  return const Text('Picked an image');
-                              }
-                            },
+                            builder:
+                                (
+                                  BuildContext context,
+                                  AsyncSnapshot<void> snapshot,
+                                ) {
+                                  switch (snapshot.connectionState) {
+                                    case ConnectionState.none:
+                                    case ConnectionState.waiting:
+                                      return const Text('Picked an image');
+                                    case ConnectionState.done:
+                                      return _previewImage();
+                                    default:
+                                      return const Text('Picked an image');
+                                  }
+                                },
                           ),
                         ),
                         InkWell(
@@ -640,16 +672,24 @@ class _AddUserState extends State<AddUser> {
                               Common.toastMessaage('Choose Branch', Colors.red);
                             } else if (name.text.isEmpty) {
                               Common.toastMessaage(
-                                  'Enter Staff Name', Colors.red);
+                                'Enter Staff Name',
+                                Colors.red,
+                              );
                             } else if (phoneNumber.text.isEmpty) {
                               Common.toastMessaage(
-                                  'Enter Phone Number', Colors.red);
+                                'Enter Phone Number',
+                                Colors.red,
+                              );
                             } else if (password.text.isEmpty) {
                               Common.toastMessaage(
-                                  'Enter Password', Colors.red);
+                                'Enter Password',
+                                Colors.red,
+                              );
                             } else if (designationId == '') {
                               Common.toastMessaage(
-                                  'Choose Designation', Colors.red);
+                                'Choose Designation',
+                                Colors.red,
+                              );
                             } else {
                               Common.showProgressDialog(context, "Loading..");
                               Map<String, dynamic> body = {
@@ -660,10 +700,10 @@ class _AddUserState extends State<AddUser> {
                                 'name': name.text,
                                 'email': emailId.text,
                                 'opening_balance': openingBalance.text,
-                                  "officialWhatsAppAccess": accessWhatsapp,
-                                  "callLogAccess": accessCallLog,
+                                "officialWhatsAppAccess": accessWhatsapp,
+                                "callLogAccess": accessCallLog,
                                 "user_list": checkedItems,
-                                "branchId": branch
+                                "branchId": branch,
                               };
                               AddUserModel addUser =
                                   await HttpService.postUserData(body);
@@ -676,20 +716,25 @@ class _AddUserState extends State<AddUser> {
                                     "staffImage": _imageFile
                                   else
                                     "staffImage": await MultipartFile.fromFile(
-                                        _imageFile!)
+                                      _imageFile!,
+                                    ),
                                 });
 
                                 AddUserImageModel upload =
                                     await HttpService.uploadImages(formData);
                                 Common.toastMessaage(
-                                    upload.message, Colors.red);
+                                  upload.message,
+                                  Colors.red,
+                                );
                                 if (context.mounted) {
                                   Navigator.pop(context);
                                   Navigator.pop(context);
                                 }
                               } else {
                                 Common.toastMessaage(
-                                    addUser.message, Colors.red);
+                                  addUser.message,
+                                  Colors.red,
+                                );
                                 if (context.mounted) {
                                   Navigator.pop(context, true);
                                 }
@@ -704,24 +749,28 @@ class _AddUserState extends State<AddUser> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Center(
-                              child: Text('Submit',
-                                  style: TextStyle(
-                                      fontSize: 18,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w500)),
+                              child: Text(
+                                'Submit',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                        const SizedBox(
-                          height: 20,
-                        )
+                        const SizedBox(height: 20),
                       ],
                     ),
                   )
                 : Center(
-                    child: Lottie.asset('assets/main/loading.json',
-                        fit: BoxFit.fill),
-                  ))
+                    child: Lottie.asset(
+                      'assets/main/loading.json',
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+          )
         : Scaffold(
             backgroundColor: Colors.white,
             body: SizedBox(
@@ -744,9 +793,7 @@ class _AddUserState extends State<AddUser> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -765,9 +812,10 @@ class _AddUserState extends State<AddUser> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -776,7 +824,8 @@ class _AddUserState extends State<AddUser> {
                   ),
                 ],
               ),
-            ));
+            ),
+          );
   }
 
   void _pickImage() async {
@@ -784,7 +833,9 @@ class _AddUserState extends State<AddUser> {
       Navigator.pop(context);
 
       final pickedFile = await _picker.pickImage(
-          source: ImageSource.gallery, imageQuality: 100);
+        source: ImageSource.gallery,
+        imageQuality: 100,
+      );
       setState(() {
         _imageFile = pickedFile!.path;
         _cropImage(pickedFile.path);
@@ -808,9 +859,12 @@ class _AddUserState extends State<AddUser> {
   }
 
   _cropImage(filePath) async {
-    File? croppedFile = (await ImageCropper().cropImage(
-        sourcePath: filePath,
-        aspectRatio: const CropAspectRatio(ratioX: 5, ratioY: 3))) as File?;
+    File? croppedFile =
+        (await ImageCropper().cropImage(
+              sourcePath: filePath,
+              aspectRatio: const CropAspectRatio(ratioX: 5, ratioY: 3),
+            ))
+            as File?;
     if (croppedFile != null) {
       _imageFile = croppedFile.path;
       setState(() {});
@@ -827,10 +881,12 @@ class _AddUserState extends State<AddUser> {
             Padding(
               padding: const EdgeInsets.only(left: 20, right: 20),
               child: Center(
-                  child: SizedBox(
-                      height: 150,
-                      width: 150,
-                      child: Image.file(File(_imageFile!)))),
+                child: SizedBox(
+                  height: 150,
+                  width: 150,
+                  child: Image.file(File(_imageFile!)),
+                ),
+              ),
             ),
             TextButton(
               onPressed: () async {
@@ -839,22 +895,14 @@ class _AddUserState extends State<AddUser> {
                   imageSts = true;
                 });
               },
-              child: const Icon(
-                Icons.delete,
-                color: Colors.red,
-              ),
+              child: const Icon(Icons.delete, color: Colors.red),
             ),
-            const SizedBox(
-              height: 20,
-            )
+            const SizedBox(height: 20),
           ],
         ),
       );
     } else {
-      return const Text(
-        '',
-        textAlign: TextAlign.center,
-      );
+      return const Text('', textAlign: TextAlign.center);
     }
   }
 
@@ -874,10 +922,7 @@ class _AddUserState extends State<AddUser> {
                   children: [
                     OutlinedButton(
                       onPressed: _pickImage,
-                      child: const Icon(
-                        Icons.photo_library,
-                        size: 50,
-                      ),
+                      child: const Icon(Icons.photo_library, size: 50),
                     ),
                     const Padding(
                       padding: EdgeInsets.all(8.0),
@@ -885,10 +930,7 @@ class _AddUserState extends State<AddUser> {
                     ),
                     OutlinedButton(
                       onPressed: _captureImage,
-                      child: const Icon(
-                        Icons.camera_alt,
-                        size: 50,
-                      ),
+                      child: const Icon(Icons.camera_alt, size: 50),
                     ),
                   ],
                 ),

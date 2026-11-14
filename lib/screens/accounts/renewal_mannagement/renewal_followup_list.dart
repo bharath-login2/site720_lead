@@ -18,6 +18,7 @@ import 'package:login2/screens/accounts/renewal_mannagement/renewal_list.dart';
 import 'package:login2/screens/accounts/renewal_mannagement/view_history.dart';
 import 'package:login2/service/service.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 // ignore: must_be_immutable
 class RenewalFollowupList extends StatefulWidget {
@@ -54,8 +55,9 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
   String customerId = "";
   String customerName = "Tap to select";
   String fDate = DateFormat('dd-MM-yyyy').format(DateTime.now());
-  String tDate = DateFormat('dd-MM-yyyy').format(DateTime(
-      DateTime.now().year, DateTime.now().month, DateTime.now().day + 7));
+  String tDate = DateFormat('dd-MM-yyyy').format(
+    DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day + 7),
+  );
   int add = 1;
   List<Customer> clients = [];
   List<Customer> filteredCustomers = [];
@@ -112,17 +114,18 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
       isLoading = true;
     });
     followupList = await HttpService.getRenewalFollowUp(
-        fDate,
-        tDate,
-        page,
-        pageSize,
-        productIds,
-        customerId,
-        selectedIndex == 0
-            ? ""
-            : selectedIndex == 1
-                ? "follow_up"
-                : "up_coming");
+      fDate,
+      tDate,
+      page,
+      pageSize,
+      productIds,
+      customerId,
+      selectedIndex == 0
+          ? ""
+          : selectedIndex == 1
+          ? "follow_up"
+          : "up_coming",
+    );
     if (followupList != null && followupList!.status == true) {
       items.addAll(followupList!.data.lists);
       page++;
@@ -169,13 +172,14 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
 
   postReminder(String renewalId, String contactNumber) async {
     postReminderRes = await HttpService.postReminder(
-        renewalId,
-        contactNumber,
-        template!.data.templateType,
-        template!.data.templateName,
-        template!.data.templateId,
-        template!.data.customerId,
-        template!.data.message);
+      renewalId,
+      contactNumber,
+      template!.data.templateType,
+      template!.data.templateName,
+      template!.data.templateId,
+      template!.data.customerId,
+      template!.data.message,
+    );
     if (postReminderRes != null && postReminderRes!.status == true) {
       Common.toastMessaage(postReminderRes!.message, Colors.green);
     } else {
@@ -202,94 +206,103 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
         ? Scaffold(
             backgroundColor: Colors.grey.shade300,
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.28),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.28,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 0),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                    right: 0,
+                  ),
                   child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            InkWell(
-                              onTap: () async {
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                height: 25,
-                                width: 25,
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.white),
-                                    shape: BoxShape.circle),
-                                child: const Icon(
-                                  Icons.arrow_back_ios_outlined,
-                                  color: Colors.white,
-                                  size: 16,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            onTap: () async {
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              height: 25,
                               width: 25,
-                            ),
-                            Row(
-                              children: [
-                                const Text(
-                                  "Upcoming Renewals",
-                                  style: TextStyle(
-                                      color: Colors.white, fontSize: 18),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 8.0),
-                                  child: CircleAvatar(
-                                      radius: 12,
-                                      backgroundColor: Colors.white,
-                                      foregroundColor: Colors.blue,
-                                      child: Text(
-                                        items.length.toString(),
-                                        style: const TextStyle(),
-                                      )),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                customerId = "";
-                                customerName = "Tap to select";
-                                filtrationSheet(context);
-                              },
-                              child: Container(
-                                width: 28,
-                                height: 28,
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.grey),
-                                    color: const Color(0xFFd5f5f4),
-                                    borderRadius: BorderRadius.circular(5)),
-                                child: Center(
-                                    child: Image.asset(
-                                        "assets/icons/filter.png",
-                                        width: 18)),
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.white),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.arrow_back_ios_outlined,
+                                color: Colors.white,
+                                size: 16,
                               ),
                             ),
-                            const SizedBox(
-                              width: 5,
+                          ),
+                          const SizedBox(width: 25),
+                          Row(
+                            children: [
+                              const Text(
+                                "Upcoming Renewals",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 8.0),
+                                child: CircleAvatar(
+                                  radius: 12,
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: Colors.blue,
+                                  child: Text(
+                                    items.length.toString(),
+                                    style: const TextStyle(),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              customerId = "";
+                              customerName = "Tap to select";
+                              filtrationSheet(context);
+                            },
+                            child: Container(
+                              width: 28,
+                              height: 28,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.grey),
+                                color: const Color(0xFFd5f5f4),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: Center(
+                                child: Image.asset(
+                                  "assets/icons/filter.png",
+                                  width: 18,
+                                ),
+                              ),
                             ),
-                          ],
-                        ),
-                      ]),
+                          ),
+                          const SizedBox(width: 5),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -323,13 +336,14 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                             width: MediaQuery.of(context).size.width * .3,
                             height: 30,
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.white, width: 0),
-                                color: selectedIndex == 0
-                                    ? const Color(0xFFd5f5f4)
-                                    : Colors.white,
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(6))),
+                              border: Border.all(color: Colors.white, width: 0),
+                              color: selectedIndex == 0
+                                  ? const Color(0xFFd5f5f4)
+                                  : Colors.white,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(6),
+                              ),
+                            ),
                             child: Center(
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -361,13 +375,14 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                             width: MediaQuery.of(context).size.width * .3,
                             height: 30,
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.white, width: 0),
-                                color: selectedIndex == 1
-                                    ? const Color(0xFFd5f5f4)
-                                    : Colors.white,
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(6))),
+                              border: Border.all(color: Colors.white, width: 0),
+                              color: selectedIndex == 1
+                                  ? const Color(0xFFd5f5f4)
+                                  : Colors.white,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(6),
+                              ),
+                            ),
                             child: Center(
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -399,13 +414,14 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                             width: MediaQuery.of(context).size.width * .3,
                             height: 30,
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.white, width: 0),
-                                color: selectedIndex == 2
-                                    ? const Color(0xFFd5f5f4)
-                                    : Colors.white,
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(6))),
+                              border: Border.all(color: Colors.white, width: 0),
+                              color: selectedIndex == 2
+                                  ? const Color(0xFFd5f5f4)
+                                  : Colors.white,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(6),
+                              ),
+                            ),
                             child: Center(
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -435,7 +451,8 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                   shrinkWrap: true,
                                   itemScrollController: itemScrollController,
                                   itemPositionsListener: itemPositionsListener,
-                                  itemCount: items.length +
+                                  itemCount:
+                                      items.length +
                                       (items.length + 20 == page * pageSize
                                           ? 1
                                           : 0),
@@ -446,20 +463,22 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                     } else {
                                       return Padding(
                                         padding: const EdgeInsets.only(
-                                            bottom: 4.0,
-                                            top: 8.0,
-                                            left: 8.0,
-                                            right: 8.0),
+                                          bottom: 4.0,
+                                          top: 8.0,
+                                          left: 8.0,
+                                          right: 8.0,
+                                        ),
                                         child: InkWell(
                                           onTap: () {
                                             Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      RenewalDetails(
-                                                    id: items[index].id,
-                                                  ),
-                                                )).then((_) {
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    RenewalDetails(
+                                                      id: items[index].id,
+                                                    ),
+                                              ),
+                                            ).then((_) {
                                               page = 1;
                                               add = 1;
                                               items.clear();
@@ -467,23 +486,26 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                             });
                                           },
                                           child: Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
+                                            width:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.width *
                                                 .9,
                                             decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                boxShadow: const [
-                                                  BoxShadow(
-                                                    blurRadius: 0.95,
-                                                    color: Colors.black12,
-                                                  )
-                                                ],
-                                                borderRadius:
-                                                    BorderRadius.circular(8)),
+                                              color: Colors.white,
+                                              boxShadow: const [
+                                                BoxShadow(
+                                                  blurRadius: 0.95,
+                                                  color: Colors.black12,
+                                                ),
+                                              ],
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
                                             child: Padding(
-                                              padding:
-                                                  const EdgeInsets.all(16.0),
+                                              padding: const EdgeInsets.all(
+                                                16.0,
+                                              ),
                                               child: Column(
                                                 children: [
                                                   Row(
@@ -495,22 +517,23 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                             .start,
                                                     children: [
                                                       CircleAvatar(
-                                                          radius: 15,
-                                                          backgroundColor:
-                                                              Colors.blue,
-                                                          foregroundColor:
-                                                              Colors.white,
-                                                          child: Text(
-                                                            (index + 1)
-                                                                .toString(),
-                                                            style:
-                                                                const TextStyle(),
-                                                          )),
+                                                        radius: 15,
+                                                        backgroundColor:
+                                                            Colors.blue,
+                                                        foregroundColor:
+                                                            Colors.white,
+                                                        child: Text(
+                                                          (index + 1)
+                                                              .toString(),
+                                                          style:
+                                                              const TextStyle(),
+                                                        ),
+                                                      ),
                                                       SizedBox(
-                                                        width: MediaQuery.of(
-                                                                    context)
-                                                                .size
-                                                                .width *
+                                                        width:
+                                                            MediaQuery.of(
+                                                              context,
+                                                            ).size.width *
                                                             .55,
                                                         child: Column(
                                                           crossAxisAlignment:
@@ -518,10 +541,10 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                   .start,
                                                           children: [
                                                             SizedBox(
-                                                              width: MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .width *
+                                                              width:
+                                                                  MediaQuery.of(
+                                                                    context,
+                                                                  ).size.width *
                                                                   .7,
                                                               child: Text(
                                                                 items[index]
@@ -530,11 +553,11 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                     TextOverflow
                                                                         .ellipsis,
                                                                 style: const TextStyle(
-                                                                    fontSize:
-                                                                        16,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold),
+                                                                  fontSize: 16,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .bold,
+                                                                ),
                                                               ),
                                                             ),
                                                             const SizedBox(
@@ -550,8 +573,9 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                         .ellipsis,
                                                                 style:
                                                                     const TextStyle(
-                                                                        fontSize:
-                                                                            14),
+                                                                      fontSize:
+                                                                          14,
+                                                                    ),
                                                               )
                                                             else
                                                               Text(
@@ -561,21 +585,23 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                         .ellipsis,
                                                                 style:
                                                                     const TextStyle(
-                                                                        fontSize:
-                                                                            14),
+                                                                      fontSize:
+                                                                          14,
+                                                                    ),
                                                               ),
                                                             SizedBox(
-                                                              width: MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .width *
+                                                              width:
+                                                                  MediaQuery.of(
+                                                                    context,
+                                                                  ).size.width *
                                                                   .5,
                                                               child: Text(
                                                                 "Products: ${items[index].products}",
                                                                 style:
                                                                     const TextStyle(
-                                                                        fontSize:
-                                                                            14),
+                                                                      fontSize:
+                                                                          14,
+                                                                    ),
                                                               ),
                                                             ),
                                                             // const SizedBox(
@@ -604,70 +630,78 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                 .end,
                                                         children: [
                                                           Container(
-                                                            decoration:
-                                                                BoxDecoration(
+                                                            decoration: BoxDecoration(
                                                               borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          8),
-                                                              color: items[index]
+                                                                  BorderRadius.circular(
+                                                                    8,
+                                                                  ),
+                                                              color:
+                                                                  items[index]
                                                                           .renewalStatus ==
                                                                       "Upcoming"
                                                                   ? Colors.red
                                                                   : Colors
-                                                                      .yellow,
+                                                                        .yellow,
                                                               boxShadow: const [
                                                                 BoxShadow(
-                                                                    color: Colors
-                                                                        .grey,
-                                                                    blurRadius:
-                                                                        2,
-                                                                    offset:
-                                                                        Offset(
-                                                                            .5,
-                                                                            .5)),
+                                                                  color: Colors
+                                                                      .grey,
+                                                                  blurRadius: 2,
+                                                                  offset:
+                                                                      Offset(
+                                                                        .5,
+                                                                        .5,
+                                                                      ),
+                                                                ),
                                                               ],
                                                             ),
                                                             child: Padding(
                                                               padding:
-                                                                  const EdgeInsets
-                                                                      .symmetric(
-                                                                      vertical:
-                                                                          2.0,
-                                                                      horizontal:
-                                                                          8.0),
+                                                                  const EdgeInsets.symmetric(
+                                                                    vertical:
+                                                                        2.0,
+                                                                    horizontal:
+                                                                        8.0,
+                                                                  ),
                                                               child: Text(
                                                                 items[index]
                                                                     .renewalStatus,
                                                                 style: TextStyle(
-                                                                    fontSize:
-                                                                        14,
-                                                                    color: items[index].renewalStatus ==
-                                                                            "Upcoming"
-                                                                        ? Colors
+                                                                  fontSize: 14,
+                                                                  color:
+                                                                      items[index]
+                                                                              .renewalStatus ==
+                                                                          "Upcoming"
+                                                                      ? Colors
                                                                             .white
-                                                                        : Colors
-                                                                            .black),
+                                                                      : Colors
+                                                                            .black,
+                                                                ),
                                                               ),
                                                             ),
                                                           ),
                                                           PopupMenuButton<
-                                                              String>(
+                                                            String
+                                                          >(
                                                             iconColor:
                                                                 Colors.black,
                                                             color: Colors.white,
-                                                            onSelected:
-                                                                (value) {
+                                                            onSelected: (value) {
                                                               if (value ==
                                                                   "0") {
                                                                 Navigator.push(
-                                                                    context,
-                                                                    MaterialPageRoute(
-                                                                        builder: (context) => RenewalFollowup(
-                                                                            items[index]
-                                                                                .id,
-                                                                            DateTime.now()))).then(
-                                                                    (_) {
+                                                                  context,
+                                                                  MaterialPageRoute(
+                                                                    builder:
+                                                                        (
+                                                                          context,
+                                                                        ) => RenewalFollowup(
+                                                                          items[index]
+                                                                              .id,
+                                                                          DateTime.now(),
+                                                                        ),
+                                                                  ),
+                                                                ).then((_) {
                                                                   page = 1;
                                                                   add = 1;
                                                                   items.clear();
@@ -676,32 +710,39 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                               } else if (value ==
                                                                   "1") {
                                                                 Common.showProgressDialog(
-                                                                    context,
-                                                                    "Loading..");
+                                                                  context,
+                                                                  "Loading..",
+                                                                );
                                                                 getRenewalReminderMessage(
-                                                                    items[index]
-                                                                        .id,
-                                                                    items[index]
-                                                                        .contactNo);
+                                                                  items[index]
+                                                                      .id,
+                                                                  items[index]
+                                                                      .contactNo,
+                                                                );
                                                                 recieverName
-                                                                    .text = items[
-                                                                        index]
-                                                                    .clientName;
+                                                                        .text =
+                                                                    items[index]
+                                                                        .clientName;
                                                                 contactNumber
-                                                                    .text = items[
-                                                                        index]
-                                                                    .contactNo;
+                                                                        .text =
+                                                                    items[index]
+                                                                        .contactNo;
                                                               } else if (value ==
                                                                   "2") {
                                                                 if (items[index]
                                                                         .renewalType ==
                                                                     "quick") {
                                                                   Navigator.push(
-                                                                      context,
-                                                                      MaterialPageRoute(
-                                                                          builder: (context) => EditQuickRenewalScreen(
-                                                                                id: items[index].id,
-                                                                              ))).then((r) {
+                                                                    context,
+                                                                    MaterialPageRoute(
+                                                                      builder:
+                                                                          (
+                                                                            context,
+                                                                          ) => EditQuickRenewalScreen(
+                                                                            id: items[index].id,
+                                                                          ),
+                                                                    ),
+                                                                  ).then((r) {
                                                                     add = 1;
                                                                     page = 1;
                                                                     items
@@ -710,12 +751,16 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                   });
                                                                 } else {
                                                                   Navigator.push(
-                                                                      context,
-                                                                      MaterialPageRoute(
-                                                                          builder: (context) => EditCustomRenewal(
-                                                                                renId: items[index].id,
-                                                                                renewalType: items[index].renewalType,
-                                                                              ))).then((_) {
+                                                                    context,
+                                                                    MaterialPageRoute(
+                                                                      builder: (context) => EditCustomRenewal(
+                                                                        renId: items[index]
+                                                                            .id,
+                                                                        renewalType:
+                                                                            items[index].renewalType,
+                                                                      ),
+                                                                    ),
+                                                                  ).then((_) {
                                                                     page = 1;
                                                                     add = 1;
                                                                     items
@@ -729,15 +774,16 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                         .renewalType ==
                                                                     "quick") {
                                                                   Navigator.push(
-                                                                      context,
-                                                                      MaterialPageRoute(
-                                                                        builder:
-                                                                            (context) =>
-                                                                                RenewQuickRenewal(
-                                                                          id: items[index]
-                                                                              .id,
-                                                                        ),
-                                                                      )).then((_) {
+                                                                    context,
+                                                                    MaterialPageRoute(
+                                                                      builder:
+                                                                          (
+                                                                            context,
+                                                                          ) => RenewQuickRenewal(
+                                                                            id: items[index].id,
+                                                                          ),
+                                                                    ),
+                                                                  ).then((_) {
                                                                     page = 1;
                                                                     add = 1;
                                                                     items
@@ -746,17 +792,16 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                   });
                                                                 } else {
                                                                   Navigator.push(
-                                                                      context,
-                                                                      MaterialPageRoute(
-                                                                        builder:
-                                                                            (context) =>
-                                                                                RenewCustomRenewal(
-                                                                          renId:
-                                                                              items[index].id,
-                                                                          renewalType:
-                                                                              items[index].renewalType,
-                                                                        ),
-                                                                      )).then((_) {
+                                                                    context,
+                                                                    MaterialPageRoute(
+                                                                      builder: (context) => RenewCustomRenewal(
+                                                                        renId: items[index]
+                                                                            .id,
+                                                                        renewalType:
+                                                                            items[index].renewalType,
+                                                                      ),
+                                                                    ),
+                                                                  ).then((_) {
                                                                     page = 1;
                                                                     add = 1;
                                                                     items
@@ -767,206 +812,230 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                               } else if (value ==
                                                                   "4") {
                                                                 showDialog(
-                                                                    context:
+                                                                  context:
+                                                                      context,
+                                                                  builder:
+                                                                      (
+                                                                        BuildContext
                                                                         context,
-                                                                    builder:
-                                                                        (BuildContext
-                                                                            context) {
-                                                                      return AlertDialog(
-                                                                        scrollable:
-                                                                            true,
-                                                                        title: const Text(
-                                                                            'Please Confirm'),
-                                                                        content:
-                                                                            const Text('Are you sure to Hide?'),
-                                                                        actions: [
-                                                                          TextButton(
+                                                                      ) {
+                                                                        return AlertDialog(
+                                                                          scrollable:
+                                                                              true,
+                                                                          title: const Text(
+                                                                            'Please Confirm',
+                                                                          ),
+                                                                          content: const Text(
+                                                                            'Are you sure to Hide?',
+                                                                          ),
+                                                                          actions: [
+                                                                            TextButton(
                                                                               onPressed: () {
-                                                                                Navigator.of(context).pop();
+                                                                                Navigator.of(
+                                                                                  context,
+                                                                                ).pop();
                                                                               },
-                                                                              child: const Text('No')),
-                                                                          TextButton(
+                                                                              child: const Text(
+                                                                                'No',
+                                                                              ),
+                                                                            ),
+                                                                            TextButton(
                                                                               onPressed: () async {
-                                                                                Navigator.pop(context);
-                                                                                await hide(items[index].id);
+                                                                                Navigator.pop(
+                                                                                  context,
+                                                                                );
+                                                                                await hide(
+                                                                                  items[index].id,
+                                                                                );
                                                                                 page = 1;
                                                                                 add = 1;
                                                                                 items.clear();
                                                                                 getList();
                                                                               },
-                                                                              child: const Text('Yes')),
-                                                                        ],
-                                                                      );
-                                                                    });
+                                                                              child: const Text(
+                                                                                'Yes',
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        );
+                                                                      },
+                                                                );
                                                               } else if (value ==
                                                                   "5") {
                                                                 Navigator.push(
-                                                                    context,
-                                                                    MaterialPageRoute(
-                                                                      builder:
-                                                                          (context) =>
-                                                                              ViewHistory(
-                                                                        id: items[index]
-                                                                            .id,
-                                                                        title: items[index]
-                                                                            .clientName,
-                                                                      ),
-                                                                    ));
+                                                                  context,
+                                                                  MaterialPageRoute(
+                                                                    builder: (context) => ViewHistory(
+                                                                      id: items[index]
+                                                                          .id,
+                                                                      title: items[index]
+                                                                          .clientName,
+                                                                    ),
+                                                                  ),
+                                                                );
                                                               }
                                                             },
                                                             itemBuilder:
-                                                                (BuildContext
-                                                                    context) {
-                                                              return [
-                                                                const PopupMenuItem<
-                                                                    String>(
-                                                                  value: '0',
-                                                                  child: Row(
-                                                                    children: [
-                                                                      Icon(
-                                                                        Icons
-                                                                            .add,
-                                                                        color: Colors
-                                                                            .blue,
-                                                                      ),
-                                                                      SizedBox(
-                                                                        width:
-                                                                            5,
-                                                                      ),
-                                                                      Text(
-                                                                        'Add Followup',
-                                                                        style: TextStyle(
+                                                                (
+                                                                  BuildContext
+                                                                  context,
+                                                                ) {
+                                                                  return [
+                                                                    const PopupMenuItem<
+                                                                      String
+                                                                    >(
+                                                                      value:
+                                                                          '0',
+                                                                      child: Row(
+                                                                        children: [
+                                                                          Icon(
+                                                                            Icons.add,
                                                                             color:
-                                                                                Colors.blue),
+                                                                                Colors.blue,
+                                                                          ),
+                                                                          SizedBox(
+                                                                            width:
+                                                                                5,
+                                                                          ),
+                                                                          Text(
+                                                                            'Add Followup',
+                                                                            style: TextStyle(
+                                                                              color: Colors.blue,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                                const PopupMenuItem<
-                                                                    String>(
-                                                                  value: '1',
-                                                                  child: Row(
-                                                                    children: [
-                                                                      Icon(
-                                                                        Icons
-                                                                            .notification_add,
-                                                                        color: Colors
-                                                                            .green,
-                                                                      ),
-                                                                      SizedBox(
-                                                                        width:
-                                                                            5,
-                                                                      ),
-                                                                      Text(
-                                                                        'Remind',
-                                                                        style: TextStyle(
+                                                                    ),
+                                                                    const PopupMenuItem<
+                                                                      String
+                                                                    >(
+                                                                      value:
+                                                                          '1',
+                                                                      child: Row(
+                                                                        children: [
+                                                                          Icon(
+                                                                            Icons.notification_add,
                                                                             color:
-                                                                                Colors.green),
+                                                                                Colors.green,
+                                                                          ),
+                                                                          SizedBox(
+                                                                            width:
+                                                                                5,
+                                                                          ),
+                                                                          Text(
+                                                                            'Remind',
+                                                                            style: TextStyle(
+                                                                              color: Colors.green,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                                const PopupMenuItem<
-                                                                    String>(
-                                                                  value: '2',
-                                                                  child: Row(
-                                                                    children: [
-                                                                      Icon(
-                                                                        Icons
-                                                                            .edit,
-                                                                        color: Colors
-                                                                            .blue,
-                                                                      ),
-                                                                      SizedBox(
-                                                                        width:
-                                                                            5,
-                                                                      ),
-                                                                      Text(
-                                                                        'Edit',
-                                                                        style: TextStyle(
+                                                                    ),
+                                                                    const PopupMenuItem<
+                                                                      String
+                                                                    >(
+                                                                      value:
+                                                                          '2',
+                                                                      child: Row(
+                                                                        children: [
+                                                                          Icon(
+                                                                            Icons.edit,
                                                                             color:
-                                                                                Colors.blue),
+                                                                                Colors.blue,
+                                                                          ),
+                                                                          SizedBox(
+                                                                            width:
+                                                                                5,
+                                                                          ),
+                                                                          Text(
+                                                                            'Edit',
+                                                                            style: TextStyle(
+                                                                              color: Colors.blue,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                                const PopupMenuItem<
-                                                                    String>(
-                                                                  value: '3',
-                                                                  child: Row(
-                                                                    children: [
-                                                                      Icon(
-                                                                        Icons
-                                                                            .restart_alt,
-                                                                        color: Colors
-                                                                            .green,
-                                                                      ),
-                                                                      SizedBox(
-                                                                        width:
-                                                                            5,
-                                                                      ),
-                                                                      Text(
-                                                                        'Renew',
-                                                                        style: TextStyle(
+                                                                    ),
+                                                                    const PopupMenuItem<
+                                                                      String
+                                                                    >(
+                                                                      value:
+                                                                          '3',
+                                                                      child: Row(
+                                                                        children: [
+                                                                          Icon(
+                                                                            Icons.restart_alt,
                                                                             color:
-                                                                                Colors.green),
+                                                                                Colors.green,
+                                                                          ),
+                                                                          SizedBox(
+                                                                            width:
+                                                                                5,
+                                                                          ),
+                                                                          Text(
+                                                                            'Renew',
+                                                                            style: TextStyle(
+                                                                              color: Colors.green,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                                const PopupMenuItem<
-                                                                    String>(
-                                                                  value: '4',
-                                                                  child: Row(
-                                                                    children: [
-                                                                      Icon(
-                                                                        Icons
-                                                                            .visibility_off,
-                                                                        color: Colors
-                                                                            .black,
-                                                                      ),
-                                                                      SizedBox(
-                                                                        width:
-                                                                            5,
-                                                                      ),
-                                                                      Text(
-                                                                        'Hide',
-                                                                        style: TextStyle(
+                                                                    ),
+                                                                    const PopupMenuItem<
+                                                                      String
+                                                                    >(
+                                                                      value:
+                                                                          '4',
+                                                                      child: Row(
+                                                                        children: [
+                                                                          Icon(
+                                                                            Icons.visibility_off,
                                                                             color:
-                                                                                Colors.black),
+                                                                                Colors.black,
+                                                                          ),
+                                                                          SizedBox(
+                                                                            width:
+                                                                                5,
+                                                                          ),
+                                                                          Text(
+                                                                            'Hide',
+                                                                            style: TextStyle(
+                                                                              color: Colors.black,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                                const PopupMenuItem<
-                                                                    String>(
-                                                                  value: '5',
-                                                                  child: Row(
-                                                                    children: [
-                                                                      Icon(
-                                                                        Icons
-                                                                            .history,
-                                                                        color: Colors
-                                                                            .black,
-                                                                      ),
-                                                                      SizedBox(
-                                                                        width:
-                                                                            5,
-                                                                      ),
-                                                                      Text(
-                                                                        'Remind History',
-                                                                        style: TextStyle(
+                                                                    ),
+                                                                    const PopupMenuItem<
+                                                                      String
+                                                                    >(
+                                                                      value:
+                                                                          '5',
+                                                                      child: Row(
+                                                                        children: [
+                                                                          Icon(
+                                                                            Icons.history,
                                                                             color:
-                                                                                Colors.black),
+                                                                                Colors.black,
+                                                                          ),
+                                                                          SizedBox(
+                                                                            width:
+                                                                                5,
+                                                                          ),
+                                                                          Text(
+                                                                            'Remind History',
+                                                                            style: TextStyle(
+                                                                              color: Colors.black,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
-                                                                    ],
-                                                                  ),
-                                                                )
-                                                              ];
-                                                            },
+                                                                    ),
+                                                                  ];
+                                                                },
                                                           ),
                                                         ],
-                                                      )
+                                                      ),
                                                     ],
                                                   ),
                                                   Row(
@@ -974,13 +1043,13 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                         MainAxisAlignment.end,
                                                     children: [
                                                       Container(
-                                                        decoration:
-                                                            BoxDecoration(
+                                                        decoration: BoxDecoration(
                                                           color: Colors.white,
                                                           border: Border.all(),
                                                           borderRadius:
-                                                              BorderRadius
-                                                                  .circular(12),
+                                                              BorderRadius.circular(
+                                                                12,
+                                                              ),
                                                           // boxShadow: [
                                                           //   BoxShadow(
                                                           //     blurRadius: 2,
@@ -991,11 +1060,10 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                         ),
                                                         child: Padding(
                                                           padding:
-                                                              const EdgeInsets
-                                                                  .symmetric(
-                                                                  vertical: 4.0,
-                                                                  horizontal:
-                                                                      8.0),
+                                                              const EdgeInsets.symmetric(
+                                                                vertical: 4.0,
+                                                                horizontal: 8.0,
+                                                              ),
                                                           child: Row(
                                                             children: [
                                                               const Icon(
@@ -1009,11 +1077,11 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                                                     TextOverflow
                                                                         .ellipsis,
                                                                 style: const TextStyle(
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold,
-                                                                    fontSize:
-                                                                        20),
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .bold,
+                                                                  fontSize: 20,
+                                                                ),
                                                               ),
                                                             ],
                                                           ),
@@ -1028,12 +1096,14 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                                         ),
                                       );
                                     }
-                                  })
+                                  },
+                                )
                               : noResultWidget(context, "No Followups.."),
                         ),
                 ],
               ),
-            ))
+            ),
+          )
         : Scaffold(
             backgroundColor: Colors.white,
             body: SizedBox(
@@ -1056,9 +1126,7 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -1077,9 +1145,10 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -1094,453 +1163,485 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
 
   Future<dynamic> filtrationSheet(BuildContext context) {
     return showModalBottomSheet(
-        isScrollControlled: true,
-        context: context,
-        builder: (BuildContext context) {
-          return StatefulBuilder(
-            builder: (context, setState) {
-              return Container(
-                height: MediaQuery.of(context).size.height * 0.5,
-                width: double.maxFinite,
-                clipBehavior: Clip.antiAlias,
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16),
-                    topRight: Radius.circular(16),
-                  ),
+      isScrollControlled: true,
+      context: context,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return Container(
+              height: MediaQuery.of(context).size.height * 0.5,
+              width: double.maxFinite,
+              clipBehavior: Clip.antiAlias,
+              padding: const EdgeInsets.all(16),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(16),
+                  topRight: Radius.circular(16),
                 ),
-                child: Material(
-                  color: Colors.white,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 20),
-                        const Text(
-                          'Filtration',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
+              ),
+              child: Material(
+                color: Colors.white,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      const Text(
+                        'Filtration',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text("From Date"),
+                              GestureDetector(
+                                onTap: () async {
+                                  final selctedDatetimetemp =
+                                      await showDatePicker(
+                                        context: context,
+                                        initialDate: DateTime(
+                                          DateTime.now().year,
+                                          DateTime.now().month,
+                                          1,
+                                        ),
+                                        firstDate: DateTime(2000),
+                                        lastDate: DateTime(2100),
+                                      );
+                                  fDate = DateFormat(
+                                    'dd-MM-yyyy',
+                                  ).format(selctedDatetimetemp!);
+                                  setState(() {});
+                                },
+                                child: Container(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.45,
+                                  height: 45,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(),
+                                    borderRadius: BorderRadius.circular(5),
+                                    color: Colors.white,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 10,
+                                        ),
+                                        child: Text(
+                                          fDate,
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w400,
+                                            color: Colors.black,
+                                          ),
+                                        ),
+                                      ),
+                                      Container(
+                                        width: 40,
+                                        height: 40,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            2,
+                                          ),
+                                          color: Colors.white,
+                                        ),
+                                        child: const Icon(
+                                          Icons.calendar_month,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text("From Date"),
-                                GestureDetector(
-                                  onTap: () async {
-                                    final selctedDatetimetemp =
-                                        await showDatePicker(
-                                      context: context,
-                                      initialDate: DateTime(DateTime.now().year,
-                                          DateTime.now().month, 1),
-                                      firstDate: DateTime(2000),
-                                      lastDate: DateTime(2100),
-                                    );
-                                    fDate = DateFormat('dd-MM-yyyy')
-                                        .format(selctedDatetimetemp!);
-                                    setState(() {});
-                                  },
-                                  child: Container(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.45,
-                                    height: 45,
-                                    decoration: BoxDecoration(
-                                        border: Border.all(),
-                                        borderRadius: BorderRadius.circular(5),
-                                        color: Colors.white),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 10),
-                                          child: Text(
-                                            fDate,
-                                            style: const TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w400,
-                                              color: Colors.black,
-                                            ),
-                                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text("To Date"),
+                              GestureDetector(
+                                onTap: () async {
+                                  final toDateSelectTemp = await showDatePicker(
+                                    context: context,
+                                    initialDate: DateTime.now(),
+                                    firstDate: DateTime(2000),
+                                    lastDate: DateTime(2100),
+                                  );
+                                  tDate = DateFormat(
+                                    'dd-MM-yyyy',
+                                  ).format(toDateSelectTemp!);
+                                  setState(() {});
+                                },
+                                child: Container(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.45,
+                                  height: 45,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(),
+                                    borderRadius: BorderRadius.circular(5),
+                                    color: Colors.white,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 10,
                                         ),
-                                        Container(
-                                          width: 40,
-                                          height: 40,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(2),
-                                            color: Colors.white,
+                                        child: Text(tDate),
+                                      ),
+                                      Container(
+                                        width: 40,
+                                        height: 40,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            5,
                                           ),
-                                          child: const Icon(
-                                            Icons.calendar_month,
-                                            color: Colors.grey,
-                                          ),
-                                        )
-                                      ],
-                                    ),
+                                          color: Colors.white,
+                                        ),
+                                        child: const Icon(
+                                          Icons.calendar_month,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text("To Date"),
-                                GestureDetector(
-                                  onTap: () async {
-                                    final toDateSelectTemp =
-                                        await showDatePicker(
-                                      context: context,
-                                      initialDate: DateTime.now(),
-                                      firstDate: DateTime(2000),
-                                      lastDate: DateTime(2100),
-                                    );
-                                    tDate = DateFormat('dd-MM-yyyy')
-                                        .format(toDateSelectTemp!);
-                                    setState(() {});
-                                  },
-                                  child: Container(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.45,
-                                    height: 45,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(),
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: Colors.white,
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 10),
-                                          child: Text(
-                                            tDate,
-                                          ),
-                                        ),
-                                        Container(
-                                          width: 40,
-                                          height: 40,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            color: Colors.white,
-                                          ),
-                                          child: const Icon(
-                                            Icons.calendar_month,
-                                            color: Colors.grey,
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text("Customers"),
-                            GestureDetector(
-                              onTap: () {
-                                customerDialog(context);
-                              },
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  border: Border.all(color: Colors.black),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: Center(
-                                    child: Padding(
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text("Customers"),
+                          GestureDetector(
+                            onTap: () {
+                              customerDialog(context);
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                border: Border.all(color: Colors.black),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Center(
+                                child: Padding(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 16.0, vertical: 12.0),
+                                    horizontal: 16.0,
+                                    vertical: 12.0,
+                                  ),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.35,
-                                          child: Text(
-                                            customerName,
-                                            overflow: TextOverflow.ellipsis,
-                                          )),
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                            0.35,
+                                        child: Text(
+                                          customerName,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
                                     ],
                                   ),
-                                )),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text("Products"),
-                            GestureDetector(
-                              onTap: () {
-                                productsDialog(context);
-                              },
-                              child: Container(
-                                width: MediaQuery.of(context).size.width * 1,
-                                height: 65,
-                                decoration: BoxDecoration(
-                                  border: Border.all(),
-                                  borderRadius: BorderRadius.circular(5),
                                 ),
-                                child: productIds.isEmpty
-                                    ? const Row(
-                                        children: [
-                                          SizedBox(width: 10),
-                                          Icon(
-                                            Icons.shopping_cart,
-                                            color: Colors.grey,
-                                          ),
-                                          SizedBox(width: 10),
-                                          Text(
-                                            'Products *',
-                                            style: TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.grey),
-                                          ),
-                                        ],
-                                      )
-                                    : Row(
-                                        children: [
-                                          const SizedBox(width: 10),
-                                          const Icon(
-                                            Icons.shopping_cart,
-                                            color: Colors.grey,
-                                          ),
-                                          const SizedBox(width: 10),
-                                          SizedBox(
-                                            height: 45,
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                .8,
-                                            child: ListView.builder(
-                                              scrollDirection: Axis.horizontal,
-                                              itemCount: productNames.length,
-                                              itemBuilder: (context, i) {
-                                                return Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          left: 5, right: 5),
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        height: 45,
-                                                        decoration: BoxDecoration(
-                                                            border: Border.all(
-                                                                color:
-                                                                    Colors.grey,
-                                                                width: 0),
-                                                            color: Colors.white,
-                                                            borderRadius: const BorderRadius
-                                                                .only(
-                                                                topLeft: Radius
-                                                                    .circular(
-                                                                        6),
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        6))),
-                                                        child: Center(
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .all(
-                                                                        10),
-                                                                child: Text(
-                                                                  productNames[
-                                                                      i],
-                                                                  style:
-                                                                      const TextStyle(
-                                                                    color: Colors
-                                                                        .black,
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          showDialog(
-                                                              context: context,
-                                                              builder:
-                                                                  (BuildContext
-                                                                      context) {
-                                                                return AlertDialog(
-                                                                  title: const Text(
-                                                                      'Please Confirm'),
-                                                                  content:
-                                                                      const Text(
-                                                                          'Are you sure to Remove this product?'),
-                                                                  actions: [
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () {
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child: const Text(
-                                                                            'No')),
-                                                                    TextButton(
-                                                                        onPressed:
-                                                                            () async {
-                                                                          productIds
-                                                                              .removeAt(i);
-                                                                          productNames
-                                                                              .removeAt(i);
-                                                                          setState(
-                                                                              () {});
-                                                                          Navigator.pop(
-                                                                              context);
-                                                                        },
-                                                                        child: const Text(
-                                                                            'Yes')),
-                                                                  ],
-                                                                );
-                                                              });
-                                                        },
-                                                        child: Container(
-                                                          height: 45,
-                                                          width: 40,
-                                                          decoration: BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  width: 0),
-                                                              color: Colors.grey
-                                                                  .shade100,
-                                                              borderRadius: const BorderRadius
-                                                                  .only(
-                                                                  topRight: Radius
-                                                                      .circular(
-                                                                          6),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          6))),
-                                                          child: const Icon(
-                                                            Icons.close,
-                                                            color: Colors.red,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                        ],
-                                      ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        InkWell(
-                          onTap: () async {
-                            Navigator.pop(context);
-                            items.clear();
-                            page = 1;
-                            add = 1;
-                            await getList();
-                          },
-                          child: Container(
-                            height: 40,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(4),
-                                color: const Color(0xff2590cf)),
-                            child: const Center(
-                              child: Text("Filter",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                  )),
                             ),
                           ),
-                        )
-                      ],
-                    ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text("Products"),
+                          GestureDetector(
+                            onTap: () {
+                              productsDialog(context);
+                            },
+                            child: Container(
+                              width: MediaQuery.of(context).size.width * 1,
+                              height: 65,
+                              decoration: BoxDecoration(
+                                border: Border.all(),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: productIds.isEmpty
+                                  ? const Row(
+                                      children: [
+                                        SizedBox(width: 10),
+                                        Icon(
+                                          Icons.shopping_cart,
+                                          color: Colors.grey,
+                                        ),
+                                        SizedBox(width: 10),
+                                        Text(
+                                          'Products *',
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            color: Colors.grey,
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : Row(
+                                      children: [
+                                        const SizedBox(width: 10),
+                                        const Icon(
+                                          Icons.shopping_cart,
+                                          color: Colors.grey,
+                                        ),
+                                        const SizedBox(width: 10),
+                                        SizedBox(
+                                          height: 45,
+                                          width:
+                                              MediaQuery.of(
+                                                context,
+                                              ).size.width *
+                                              .8,
+                                          child: ListView.builder(
+                                            scrollDirection: Axis.horizontal,
+                                            itemCount: productNames.length,
+                                            itemBuilder: (context, i) {
+                                              return Padding(
+                                                padding: const EdgeInsets.only(
+                                                  left: 5,
+                                                  right: 5,
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    Container(
+                                                      height: 45,
+                                                      decoration: BoxDecoration(
+                                                        border: Border.all(
+                                                          color: Colors.grey,
+                                                          width: 0,
+                                                        ),
+                                                        color: Colors.white,
+                                                        borderRadius:
+                                                            const BorderRadius.only(
+                                                              topLeft:
+                                                                  Radius.circular(
+                                                                    6,
+                                                                  ),
+                                                              bottomLeft:
+                                                                  Radius.circular(
+                                                                    6,
+                                                                  ),
+                                                            ),
+                                                      ),
+                                                      child: Center(
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            Padding(
+                                                              padding:
+                                                                  const EdgeInsets.all(
+                                                                    10,
+                                                                  ),
+                                                              child: Text(
+                                                                productNames[i],
+                                                                style: const TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        showDialog(
+                                                          context: context,
+                                                          builder: (BuildContext context) {
+                                                            return AlertDialog(
+                                                              title: const Text(
+                                                                'Please Confirm',
+                                                              ),
+                                                              content: const Text(
+                                                                'Are you sure to Remove this product?',
+                                                              ),
+                                                              actions: [
+                                                                TextButton(
+                                                                  onPressed: () {
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                                  child:
+                                                                      const Text(
+                                                                        'No',
+                                                                      ),
+                                                                ),
+                                                                TextButton(
+                                                                  onPressed: () async {
+                                                                    productIds
+                                                                        .removeAt(
+                                                                          i,
+                                                                        );
+                                                                    productNames
+                                                                        .removeAt(
+                                                                          i,
+                                                                        );
+                                                                    setState(
+                                                                      () {},
+                                                                    );
+                                                                    Navigator.pop(
+                                                                      context,
+                                                                    );
+                                                                  },
+                                                                  child:
+                                                                      const Text(
+                                                                        'Yes',
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 45,
+                                                        width: 40,
+                                                        decoration: BoxDecoration(
+                                                          border: Border.all(
+                                                            color: Colors.grey,
+                                                            width: 0,
+                                                          ),
+                                                          color: Colors
+                                                              .grey
+                                                              .shade100,
+                                                          borderRadius:
+                                                              const BorderRadius.only(
+                                                                topRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                                bottomRight:
+                                                                    Radius.circular(
+                                                                      6,
+                                                                    ),
+                                                              ),
+                                                        ),
+                                                        child: const Icon(
+                                                          Icons.close,
+                                                          color: Colors.red,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      InkWell(
+                        onTap: () async {
+                          Navigator.pop(context);
+                          items.clear();
+                          page = 1;
+                          add = 1;
+                          await getList();
+                        },
+                        child: Container(
+                          height: 40,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(4),
+                            color: const Color(0xff2590cf),
+                          ),
+                          child: const Center(
+                            child: Text(
+                              "Filter",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              );
-            },
-          );
-        });
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   Future<dynamic> customerDialog(BuildContext context) {
     return showDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return AlertDialog(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: TextField(
-                    controller: search,
-                    autocorrect: false,
-                    keyboardType: TextInputType.visiblePassword,
-                    autofocus: true,
-                    onChanged: (value) {
-                      setState(() {
-                        filteredCustomers = clients
-                            .where((item) => item.name
-                                .toLowerCase()
-                                .contains(value.toLowerCase()))
-                            .toList();
-                      });
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.all(8),
-                      hintText: 'Search',
-                      prefixIcon: Icon(Icons.search),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: TextField(
+                      controller: search,
+                      autocorrect: false,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofocus: true,
+                      onChanged: (value) {
+                        setState(() {
+                          filteredCustomers = clients
+                              .where(
+                                (item) => item.name.toLowerCase().contains(
+                                  value.toLowerCase(),
+                                ),
+                              )
+                              .toList();
+                        });
+                      },
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.all(8),
+                        hintText: 'Search',
+                        prefixIcon: Icon(Icons.search),
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .3,
-                  width: MediaQuery.of(context).size.width * .8,
-                  child: ListView.builder(
-                    itemCount: filteredCustomers.length,
-                    physics: const ScrollPhysics(),
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return ListTile(
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * .3,
+                    width: MediaQuery.of(context).size.width * .8,
+                    child: ListView.builder(
+                      itemCount: filteredCustomers.length,
+                      physics: const ScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return ListTile(
                           onTap: () {
                             customerName = filteredCustomers[index].name;
                             customerId = filteredCustomers[index].id;
@@ -1552,14 +1653,15 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                               Navigator.pop(context);
                             }
                           },
-                          title: Text(filteredCustomers[index].name));
-                    },
+                          title: Text(filteredCustomers[index].name),
+                        );
+                      },
+                    ),
                   ),
-                )
-              ],
-            ),
-            actions: [
-              TextButton(
+                ],
+              ),
+              actions: [
+                TextButton(
                   onPressed: () {
                     search.clear();
                     filteredCustomers.clear();
@@ -1568,10 +1670,12 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                       Navigator.pop(context);
                     }
                   },
-                  child: const Text("Close")),
-            ],
-          );
-        });
+                  child: const Text("Close"),
+                ),
+              ],
+            );
+          },
+        );
       },
     );
   }
@@ -1580,50 +1684,55 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
     return showDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return AlertDialog(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: TextField(
-                    controller: search,
-                    autocorrect: false,
-                    keyboardType: TextInputType.visiblePassword,
-                    autofocus: true,
-                    onChanged: (value) {
-                      setState(() {
-                        filteredProducts = products
-                            .where((item) => item.productName
-                                .toLowerCase()
-                                .contains(value.toLowerCase()))
-                            .toList();
-                      });
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.all(8),
-                      hintText: 'Search',
-                      prefixIcon: Icon(Icons.search),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: TextField(
+                      controller: search,
+                      autocorrect: false,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofocus: true,
+                      onChanged: (value) {
+                        setState(() {
+                          filteredProducts = products
+                              .where(
+                                (item) => item.productName
+                                    .toLowerCase()
+                                    .contains(value.toLowerCase()),
+                              )
+                              .toList();
+                        });
+                      },
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.all(8),
+                        hintText: 'Search',
+                        prefixIcon: Icon(Icons.search),
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .3,
-                  width: MediaQuery.of(context).size.width * .8,
-                  child: ListView.builder(
-                    itemCount: filteredProducts.length,
-                    physics: const ScrollPhysics(),
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return ListTile(
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * .3,
+                    width: MediaQuery.of(context).size.width * .8,
+                    child: ListView.builder(
+                      itemCount: filteredProducts.length,
+                      physics: const ScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return ListTile(
                           onTap: () {
-                            if (productIds
-                                .contains(filteredProducts[index].id)) {
+                            if (productIds.contains(
+                              filteredProducts[index].id,
+                            )) {
                             } else {
                               productIds.add(filteredProducts[index].id);
-                              productNames
-                                  .add(filteredProducts[index].productName);
+                              productNames.add(
+                                filteredProducts[index].productName,
+                              );
                             }
                             filteredProducts.clear();
                             filteredProducts.addAll(products);
@@ -1632,14 +1741,15 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                               Navigator.pop(context);
                             }
                           },
-                          title: Text(filteredProducts[index].productName));
-                    },
+                          title: Text(filteredProducts[index].productName),
+                        );
+                      },
+                    ),
                   ),
-                )
-              ],
-            ),
-            actions: [
-              TextButton(
+                ],
+              ),
+              actions: [
+                TextButton(
                   onPressed: () {
                     search.clear();
                     filteredProducts.clear();
@@ -1648,10 +1758,12 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                       Navigator.pop(context);
                     }
                   },
-                  child: const Text("Close")),
-            ],
-          );
-        });
+                  child: const Text("Close"),
+                ),
+              ],
+            );
+          },
+        );
       },
     );
   }
@@ -1661,12 +1773,14 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
       isScrollControlled: true,
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return Padding(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom),
-            child: SingleChildScrollView(
-              child: Form(
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).viewInsets.bottom,
+              ),
+              child: SingleChildScrollView(
+                child: Form(
                   key: formKey,
                   child: Container(
                     padding: const EdgeInsets.all(20.0),
@@ -1693,14 +1807,14 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                             return null;
                           },
                           decoration: const InputDecoration(
-                              labelText: 'Name',
-                              prefixIcon:
-                                  Icon(Icons.person, color: Colors.grey),
-                              border: OutlineInputBorder(),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey)),
+                            labelText: 'Name',
+                            prefixIcon: Icon(Icons.person, color: Colors.grey),
+                            border: OutlineInputBorder(),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: TextStyle(color: Colors.grey),
+                          ),
                         ),
                         const SizedBox(height: 10.0),
                         TextFormField(
@@ -1713,23 +1827,28 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                             return null;
                           },
                           decoration: const InputDecoration(
-                              labelText: 'Contact No',
-                              prefixIcon: Icon(Icons.phone, color: Colors.grey),
-                              border: OutlineInputBorder(),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey)),
+                            labelText: 'Contact No',
+                            prefixIcon: Icon(Icons.phone, color: Colors.grey),
+                            border: OutlineInputBorder(),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: TextStyle(color: Colors.grey),
+                          ),
                         ),
                         const Padding(
                           padding: EdgeInsets.only(
-                              top: 10.0, left: 4.0, bottom: 4.0),
+                            top: 10.0,
+                            left: 4.0,
+                            bottom: 4.0,
+                          ),
                           child: Text("Reminder Message"),
                         ),
                         Container(
                           decoration: BoxDecoration(
-                              border: Border.all(),
-                              borderRadius: BorderRadius.circular(5)),
+                            border: Border.all(),
+                            borderRadius: BorderRadius.circular(5),
+                          ),
                           child: Padding(
                             padding: const EdgeInsets.all(16.0),
                             child: Text(template!.data.message),
@@ -1748,16 +1867,20 @@ class _RenewalFollowupListState extends State<RenewalFollowupList> {
                               Navigator.pop(context);
                               await postReminder(id, contactNo);
                             },
-                            child: const Text("Send Reminder",
-                                style: TextStyle(color: Colors.white)),
+                            child: const Text(
+                              "Send Reminder",
+                              style: TextStyle(color: Colors.white),
+                            ),
                           ),
-                        )
+                        ),
                       ],
                     ),
-                  )),
-            ),
-          );
-        });
+                  ),
+                ),
+              ),
+            );
+          },
+        );
       },
     );
   }

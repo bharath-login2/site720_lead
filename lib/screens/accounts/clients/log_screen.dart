@@ -2,6 +2,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:login2/core/common.dart';
 import 'package:login2/service/service.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../models/clients/customer_log.dart';
 
 // ignore: must_be_immutable
@@ -63,8 +64,7 @@ class _CustomerLogHistoryState extends State<CustomerLogHistory> {
                 padding:
                     EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(

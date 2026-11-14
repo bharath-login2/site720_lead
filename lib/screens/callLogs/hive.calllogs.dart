@@ -25,6 +25,7 @@ import 'package:login2/hive/call_logs/HiveCaallHistoryModel.dart';
 import 'package:login2/hive/call_logs/call_logs_hive_functions.dart';
 import 'package:login2/screens/leadManagement/add_leads.dart';
 import 'package:lottie/lottie.dart';
+import 'package:login2/core/theme/app_colors.dart';
 // import 'package:mobile_number/mobile_number.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -759,8 +760,7 @@ setState(() {
           child: Container(
             padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                gradient: AppColors.primaryGradient,
             ),
             child: Padding(
               padding: const EdgeInsets.only(

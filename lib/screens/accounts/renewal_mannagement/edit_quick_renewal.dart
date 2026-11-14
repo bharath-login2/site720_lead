@@ -6,7 +6,7 @@ import 'package:login2/core/common.dart';
 import 'package:login2/models/renewal/renewal_by_id_model.dart';
 import 'package:login2/models/renewal/post_renewal.dart';
 import 'package:login2/service/service.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 class EditQuickRenewalScreen extends StatefulWidget {
   String id;
   EditQuickRenewalScreen({
@@ -159,8 +159,7 @@ class _EditQuickRenewalScreenState extends State<EditQuickRenewalScreen> {
             // image: DecorationImage(
             //   fit: BoxFit.cover,
             //   image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxm1-0D3a3KOSC29gIUrre2R8sMnYVr-_6rA&usqp=CAU")),
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+            gradient: AppColors.primaryGradient,
           ),
           child: Padding(
             padding: const EdgeInsets.only(

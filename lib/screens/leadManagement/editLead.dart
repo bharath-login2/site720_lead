@@ -9,7 +9,7 @@ import '../../models/lead_management/leadDetailsModelAdd.dart';
 import '../../models/lead_management/leadSubTypeModel.dart';
 import '../../service/service.dart';
 import 'package:flutter/material.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import '../../widgets/inputTextFeildWidget.dart';
 
 // ignore: must_be_immutable
@@ -28,17 +28,22 @@ class EditLead extends StatefulWidget {
   bool? isCalled;
   int? scrolToIndex;
 
-  EditLead(this.token, this.callMasterId, this.editLeads, this.deleteLeads,
-      this.cloudCall,
-      {super.key,
-      this.fromDate,
-      this.toDate,
-      this.status,
-      this.category,
-      this.staff,
-      this.pageName,
-      this.isCalled,
-      this.scrolToIndex});
+  EditLead(
+    this.token,
+    this.callMasterId,
+    this.editLeads,
+    this.deleteLeads,
+    this.cloudCall, {
+    super.key,
+    this.fromDate,
+    this.toDate,
+    this.status,
+    this.category,
+    this.staff,
+    this.pageName,
+    this.isCalled,
+    this.scrolToIndex,
+  });
 
   @override
   State<EditLead> createState() => _EditLeadState();
@@ -106,15 +111,20 @@ class _EditLeadState extends State<EditLead> {
     roleId = await Common.getSharedPref("roleId");
     multiBranch = await Common.getSharedPref("multiBranch");
     commonDetails = await HttpService.addLeadCommonData(widget.token);
-    leadDetails =
-        await HttpService.leadDetails(widget.token, widget.callMasterId);
-    leadDetailsAdditional =
-        await HttpService.listAddonDet(widget.token, widget.callMasterId);
+    leadDetails = await HttpService.leadDetails(
+      widget.token,
+      widget.callMasterId,
+    );
+    leadDetailsAdditional = await HttpService.listAddonDet(
+      widget.token,
+      widget.callMasterId,
+    );
 
     if (commonDetails != null) {
       if (leadDetails!.data!.leadCategoryId.toString() != '') {
         leadSubTypeList = await HttpService.leadSubType(
-            leadDetails!.data!.leadCategoryId.toString());
+          leadDetails!.data!.leadCategoryId.toString(),
+        );
         setState(() {});
       }
       setState(() {
@@ -130,8 +140,9 @@ class _EditLeadState extends State<EditLead> {
         clientName.text = leadDetails!.data!.clientName.toString();
         contactNo.text = leadDetails!.data!.contactNumber1.toString();
         cost.text = leadDetails!.data!.cost.toString();
-        contactNo.text =
-            Common.trimPlus91(leadDetails!.data!.contactNumber1.toString());
+        contactNo.text = Common.trimPlus91(
+          leadDetails!.data!.contactNumber1.toString(),
+        );
         address.text = leadDetails!.data!.address.toString();
         remark.text = leadDetails!.data!.remarks.toString();
         leadSubType = leadDetails!.data!.leadSubCategory.toString();
@@ -144,12 +155,17 @@ class _EditLeadState extends State<EditLead> {
         assignUserval.text = leadDetails!.data!.staffName.toString();
         priorityVal.text = leadDetails!.data!.priority.toString();
         code = leadDetails!.data!.countryCode.toString();
-        for (int i = 0;
-            i < leadDetailsAdditional!.data.additionalFields.length;
-            i++) {
+        for (
+          int i = 0;
+          i < leadDetailsAdditional!.data.additionalFields.length;
+          i++
+        ) {
           _controllers.add(TextEditingController());
-          _controllers[i].text =
-              leadDetailsAdditional!.data.additionalFields[i].value.toString();
+          _controllers[i].text = leadDetailsAdditional!
+              .data
+              .additionalFields[i]
+              .value
+              .toString();
         }
       });
     }
@@ -160,17 +176,19 @@ class _EditLeadState extends State<EditLead> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.08,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 10,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -186,8 +204,9 @@ class _EditLeadState extends State<EditLead> {
                         height: 25,
                         width: 25,
                         decoration: BoxDecoration(
-                            border: Border.all(color: Colors.white),
-                            shape: BoxShape.circle),
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
                         child: const Icon(
                           Icons.arrow_back_ios_outlined,
                           color: Colors.white,
@@ -195,9 +214,7 @@ class _EditLeadState extends State<EditLead> {
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      width: 25,
-                    ),
+                    const SizedBox(width: 25),
                     const Text(
                       'Edit Lead',
                       style: TextStyle(color: Colors.white, fontSize: 18),
@@ -220,7 +237,10 @@ class _EditLeadState extends State<EditLead> {
                     multiBranch == 'true' && roleId == '2'
                         ? Padding(
                             padding: const EdgeInsets.only(
-                                left: 20, right: 20, top: 20),
+                              left: 20,
+                              right: 20,
+                              top: 20,
+                            ),
                             child: DropdownButtonFormField(
                               value: branch,
                               onChanged: (value) {
@@ -231,9 +251,7 @@ class _EditLeadState extends State<EditLead> {
                               items: commonDetails!.data.branch.map((data) {
                                 return DropdownMenuItem<String>(
                                   value: data.branchId.toString(),
-                                  child: Text(
-                                    data.branchName.toString(),
-                                  ),
+                                  child: Text(data.branchName.toString()),
                                 );
                               }).toList(),
                               decoration: InputDecoration(
@@ -243,18 +261,25 @@ class _EditLeadState extends State<EditLead> {
                                 ),
                                 labelText: 'Select Branch',
                                 prefixIcon: const Icon(
-                                    Icons.arrow_drop_down_circle_outlined,
-                                    color: Colors.grey),
+                                  Icons.arrow_drop_down_circle_outlined,
+                                  color: Colors.grey,
+                                ),
                                 labelStyle: const TextStyle(color: Colors.grey),
                                 contentPadding: const EdgeInsets.only(
-                                    left: 10, top: 2, bottom: 2),
+                                  left: 10,
+                                  top: 2,
+                                  bottom: 2,
+                                ),
                               ),
                             ),
                           )
                         : const SizedBox(),
                     Padding(
-                      padding:
-                          const EdgeInsets.only(left: 20, right: 20, top: 20),
+                      padding: const EdgeInsets.only(
+                        left: 20,
+                        right: 20,
+                        top: 20,
+                      ),
                       child: InputTextField(
                         hintText: 'Customer Name',
                         hintTextColor: Colors.white,
@@ -264,9 +289,7 @@ class _EditLeadState extends State<EditLead> {
                         iconData: Icons.person,
                       ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),
                       child: SizedBox(
@@ -275,88 +298,91 @@ class _EditLeadState extends State<EditLead> {
                           controller: leadTypeVal,
                           onTap: () {
                             showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  return AlertDialog(
-                                    scrollable: true,
-                                    title: const Text('Lead Category'),
-                                    content: SizedBox(
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              .2,
-                                      width:
-                                          MediaQuery.of(context).size.height *
-                                              .8,
-                                      child: ListView.builder(
-                                        shrinkWrap: true,
-                                        itemCount: commonDetails!
-                                            .data.leadCategory.length,
-                                        itemBuilder: (context, ind) {
-                                          return InkWell(
-                                            onTap: () async {
-                                              leadSubTypeList =
-                                                  await HttpService.leadSubType(
-                                                      commonDetails!
-                                                          .data
-                                                          .leadCategory[ind]
-                                                          .leadCategoryId
-                                                          .toString());
-                                              setState(() {
-                                                leadSubType =
-                                                    'Lead Sub Category';
-                                                leadSubTypeId = '';
-                                                leadTypeVal.text =
-                                                    commonDetails!
-                                                        .data
-                                                        .leadCategory[ind]
-                                                        .leadCategory
-                                                        .toString();
-                                                leadType = commonDetails!
-                                                    .data
-                                                    .leadCategory[ind]
-                                                    .leadCategory
-                                                    .toString();
-                                                leadTypeId = commonDetails!
-                                                    .data
-                                                    .leadCategory[ind]
-                                                    .leadCategoryId
-                                                    .toString();
-                                                Navigator.pop(context, true);
-                                              });
-                                            },
-                                            child: SizedBox(
-                                              height: 50,
-                                              child: Text(
-                                                commonDetails!
-                                                    .data
-                                                    .leadCategory[ind]
-                                                    .leadCategory
-                                                    .toString(),
-                                                style: const TextStyle(
-                                                    fontSize: 18),
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  scrollable: true,
+                                  title: const Text('Lead Category'),
+                                  content: SizedBox(
+                                    height:
+                                        MediaQuery.of(context).size.height * .2,
+                                    width:
+                                        MediaQuery.of(context).size.height * .8,
+                                    child: ListView.builder(
+                                      shrinkWrap: true,
+                                      itemCount: commonDetails!
+                                          .data
+                                          .leadCategory
+                                          .length,
+                                      itemBuilder: (context, ind) {
+                                        return InkWell(
+                                          onTap: () async {
+                                            leadSubTypeList =
+                                                await HttpService.leadSubType(
+                                                  commonDetails!
+                                                      .data
+                                                      .leadCategory[ind]
+                                                      .leadCategoryId
+                                                      .toString(),
+                                                );
+                                            setState(() {
+                                              leadSubType = 'Lead Sub Category';
+                                              leadSubTypeId = '';
+                                              leadTypeVal.text = commonDetails!
+                                                  .data
+                                                  .leadCategory[ind]
+                                                  .leadCategory
+                                                  .toString();
+                                              leadType = commonDetails!
+                                                  .data
+                                                  .leadCategory[ind]
+                                                  .leadCategory
+                                                  .toString();
+                                              leadTypeId = commonDetails!
+                                                  .data
+                                                  .leadCategory[ind]
+                                                  .leadCategoryId
+                                                  .toString();
+                                              Navigator.pop(context, true);
+                                            });
+                                          },
+                                          child: SizedBox(
+                                            height: 50,
+                                            child: Text(
+                                              commonDetails!
+                                                  .data
+                                                  .leadCategory[ind]
+                                                  .leadCategory
+                                                  .toString(),
+                                              style: const TextStyle(
+                                                fontSize: 18,
                                               ),
                                             ),
-                                          );
-                                        },
-                                      ),
+                                          ),
+                                        );
+                                      },
                                     ),
-                                  );
-                                });
+                                  ),
+                                );
+                              },
+                            );
                           },
                           maxLines: 1,
                           readOnly: true,
                           decoration: const InputDecoration(
-                              labelText: 'Lead Category',
-                              fillColor: Colors.white,
-                              filled: true,
-                              prefixIcon: Icon(
-                                  Icons.arrow_drop_down_circle_outlined,
-                                  color: Colors.grey),
-                              border: OutlineInputBorder(),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey)),
+                            labelText: 'Lead Category',
+                            fillColor: Colors.white,
+                            filled: true,
+                            prefixIcon: Icon(
+                              Icons.arrow_drop_down_circle_outlined,
+                              color: Colors.grey,
+                            ),
+                            border: OutlineInputBorder(),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: TextStyle(color: Colors.grey),
+                          ),
                         ),
                       ),
                     ),
@@ -457,9 +483,7 @@ class _EditLeadState extends State<EditLead> {
                     //                   BorderSide(color: Colors.purple.shade100),
                     //               borderRadius: BorderRadius.circular(10)))),
                     // ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                     leadSubTypeList != null && leadSubTypeList!.data!.isNotEmpty
                         ? Padding(
                             padding: const EdgeInsets.only(bottom: 20),
@@ -469,7 +493,9 @@ class _EditLeadState extends State<EditLead> {
                               children: [
                                 Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 20, right: 20),
+                                    left: 20,
+                                    right: 20,
+                                  ),
                                   child: SizedBox(
                                     height: 50,
                                     child: TextFormField(
@@ -481,46 +507,45 @@ class _EditLeadState extends State<EditLead> {
                                             return AlertDialog(
                                               scrollable: true,
                                               title: const Text(
-                                                  'Lead Sub Category'),
+                                                'Lead Sub Category',
+                                              ),
                                               content: SingleChildScrollView(
                                                 child: ConstrainedBox(
                                                   constraints: BoxConstraints(
-                                                    maxHeight: MediaQuery.of(
-                                                                context)
-                                                            .size
-                                                            .height *
+                                                    maxHeight:
+                                                        MediaQuery.of(
+                                                          context,
+                                                        ).size.height *
                                                         0.5, // Adjust as needed
                                                   ),
                                                   child: ListView.builder(
                                                     shrinkWrap: true,
                                                     itemCount: leadSubTypeList!
-                                                        .data!.length,
-                                                    itemBuilder:
-                                                        (context, subIndex) {
+                                                        .data!
+                                                        .length,
+                                                    itemBuilder: (context, subIndex) {
                                                       return InkWell(
                                                         onTap: () {
                                                           setState(() {
                                                             leadSubType =
                                                                 leadSubTypeList!
-                                                                    .data![
-                                                                        subIndex]
+                                                                    .data![subIndex]
                                                                     .leadSubCategory
                                                                     .toString();
                                                             leadSubTypeId =
                                                                 leadSubTypeList!
-                                                                    .data![
-                                                                        subIndex]
+                                                                    .data![subIndex]
                                                                     .leadSubCategoryId
                                                                     .toString();
                                                             leadSubTypeVal
-                                                                    .text =
-                                                                leadSubTypeList!
-                                                                    .data![
-                                                                        subIndex]
-                                                                    .leadSubCategory
-                                                                    .toString();
+                                                                .text = leadSubTypeList!
+                                                                .data![subIndex]
+                                                                .leadSubCategory
+                                                                .toString();
                                                             Navigator.pop(
-                                                                context, true);
+                                                              context,
+                                                              true,
+                                                            );
                                                           });
                                                         },
                                                         child: SizedBox(
@@ -532,8 +557,8 @@ class _EditLeadState extends State<EditLead> {
                                                                 .toString(),
                                                             style:
                                                                 const TextStyle(
-                                                                    fontSize:
-                                                                        18),
+                                                                  fontSize: 18,
+                                                                ),
                                                           ),
                                                         ),
                                                       );
@@ -548,20 +573,23 @@ class _EditLeadState extends State<EditLead> {
                                       maxLines: 1,
                                       readOnly: true,
                                       decoration: const InputDecoration(
-                                          labelText: 'Lead Sub Category',
-                                          fillColor: Colors.white,
-                                          filled: true,
-                                          prefixIcon: Icon(
-                                              Icons
-                                                  .arrow_drop_down_circle_outlined,
-                                              color: Colors.grey),
-                                          border: OutlineInputBorder(),
-                                          focusedBorder: OutlineInputBorder(
-                                            borderSide:
-                                                BorderSide(color: Colors.grey),
+                                        labelText: 'Lead Sub Category',
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        prefixIcon: Icon(
+                                          Icons.arrow_drop_down_circle_outlined,
+                                          color: Colors.grey,
+                                        ),
+                                        border: OutlineInputBorder(),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: Colors.grey,
                                           ),
-                                          labelStyle:
-                                              TextStyle(color: Colors.grey)),
+                                        ),
+                                        labelStyle: TextStyle(
+                                          color: Colors.grey,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -575,77 +603,86 @@ class _EditLeadState extends State<EditLead> {
                         controller: leadSourceVal,
                         onTap: () {
                           showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return AlertDialog(
-                                  scrollable: true,
-                                  title: const Text('Lead Source'),
-                                  content: SizedBox(
-                                    width:
-                                        MediaQuery.of(context).size.width * .8,
-                                    height: MediaQuery.of(context).size.height *
-                                        .46,
-                                    child: ListView.builder(
-                                      shrinkWrap: true,
-                                      itemCount:
-                                          commonDetails!.data.leadSource.length,
-                                      itemBuilder: (context, ind) {
-                                        return InkWell(
-                                          onTap: () async {
-                                            setState(() {
-                                              leadSource = commonDetails!.data
-                                                  .leadSource[ind].leadSource
-                                                  .toString();
-                                              leadSourceId = commonDetails!.data
-                                                  .leadSource[ind].leadSourceId
-                                                  .toString();
-                                              leadSourceVal.text =
-                                                  commonDetails!
-                                                      .data
-                                                      .leadSource[ind]
-                                                      .leadSource
-                                                      .toString();
-                                              Navigator.pop(context, true);
-                                            });
-                                          },
-                                          child: SizedBox(
-                                            height: 50,
-                                            child: Text(
-                                              commonDetails!.data
-                                                  .leadSource[ind].leadSource
-                                                  .toString(),
-                                              style:
-                                                  const TextStyle(fontSize: 18),
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                scrollable: true,
+                                title: const Text('Lead Source'),
+                                content: SizedBox(
+                                  width: MediaQuery.of(context).size.width * .8,
+                                  height:
+                                      MediaQuery.of(context).size.height * .46,
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount:
+                                        commonDetails!.data.leadSource.length,
+                                    itemBuilder: (context, ind) {
+                                      return InkWell(
+                                        onTap: () async {
+                                          setState(() {
+                                            leadSource = commonDetails!
+                                                .data
+                                                .leadSource[ind]
+                                                .leadSource
+                                                .toString();
+                                            leadSourceId = commonDetails!
+                                                .data
+                                                .leadSource[ind]
+                                                .leadSourceId
+                                                .toString();
+                                            leadSourceVal.text = commonDetails!
+                                                .data
+                                                .leadSource[ind]
+                                                .leadSource
+                                                .toString();
+                                            Navigator.pop(context, true);
+                                          });
+                                        },
+                                        child: SizedBox(
+                                          height: 50,
+                                          child: Text(
+                                            commonDetails!
+                                                .data
+                                                .leadSource[ind]
+                                                .leadSource
+                                                .toString(),
+                                            style: const TextStyle(
+                                              fontSize: 18,
                                             ),
                                           ),
-                                        );
-                                      },
-                                    ),
+                                        ),
+                                      );
+                                    },
                                   ),
-                                );
-                              });
+                                ),
+                              );
+                            },
+                          );
                         },
                         maxLines: 1,
                         readOnly: true,
                         decoration: const InputDecoration(
-                            contentPadding:
-                                EdgeInsets.only(left: 10, top: 2, bottom: 2),
-                            labelText: 'Lead Source',
-                            fillColor: Colors.white,
-                            filled: true,
-                            prefixIcon: Icon(
-                                Icons.arrow_drop_down_circle_outlined,
-                                color: Colors.grey),
-                            border: OutlineInputBorder(),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: Colors.grey),
-                            ),
-                            labelStyle: TextStyle(color: Colors.grey)),
+                          contentPadding: EdgeInsets.only(
+                            left: 10,
+                            top: 2,
+                            bottom: 2,
+                          ),
+                          labelText: 'Lead Source',
+                          fillColor: Colors.white,
+                          filled: true,
+                          prefixIcon: Icon(
+                            Icons.arrow_drop_down_circle_outlined,
+                            color: Colors.grey,
+                          ),
+                          border: OutlineInputBorder(),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.grey),
+                          ),
+                          labelStyle: TextStyle(color: Colors.grey),
+                        ),
                       ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),
                       child: SizedBox(
@@ -653,42 +690,45 @@ class _EditLeadState extends State<EditLead> {
                         child: TextFormField(
                           controller: contactNo,
                           decoration: InputDecoration(
-                              labelText: 'Contact Number',
-                              fillColor: Colors.white,
-                              filled: true,
-                              prefix: GestureDetector(
-                                onTap: () {
-                                  showCountryPicker(
-                                    context: context,
-                                    searchAutofocus: false,
-                                    showPhoneCode: true,
-                                    // optional. Shows phone code before the country name.
-                                    onSelect: (Country country) {
-                                      setState(() {
-                                        code = country.phoneCode;
-                                      });
+                            labelText: 'Contact Number',
+                            fillColor: Colors.white,
+                            filled: true,
+                            prefix: GestureDetector(
+                              onTap: () {
+                                showCountryPicker(
+                                  context: context,
+                                  searchAutofocus: false,
+                                  showPhoneCode: true,
+                                  // optional. Shows phone code before the country name.
+                                  onSelect: (Country country) {
+                                    setState(() {
+                                      code = country.phoneCode;
+                                    });
 
-                                      // flag = country.flagEmoji;
-                                      // print(countryPickerController.code.value);
-                                      // print(flag);
-                                    },
-                                  );
-                                },
-                                child: SizedBox(
-                                  // color: Colors.blue,
-                                  width: 70,
-                                  // width: MediaQuery.of(context).size.width/3.5,
-                                  child: Row(children: [
+                                    // flag = country.flagEmoji;
+                                    // print(countryPickerController.code.value);
+                                    // print(flag);
+                                  },
+                                );
+                              },
+                              child: SizedBox(
+                                // color: Colors.blue,
+                                width: 70,
+                                // width: MediaQuery.of(context).size.width/3.5,
+                                child: Row(
+                                  children: [
                                     Text("+$code"),
                                     const Icon(Icons.arrow_drop_down),
-                                  ]),
+                                  ],
                                 ),
                               ),
-                              border: const OutlineInputBorder(),
-                              focusedBorder: const OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: const TextStyle(color: Colors.grey)),
+                            ),
+                            border: const OutlineInputBorder(),
+                            focusedBorder: const OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: const TextStyle(color: Colors.grey),
+                          ),
                         ),
                       ),
                     ),
@@ -705,9 +745,7 @@ class _EditLeadState extends State<EditLead> {
                     //     iconData: Icons.phone_android,
                     //   ),
                     // ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),
                       child: SizedBox(
@@ -716,91 +754,106 @@ class _EditLeadState extends State<EditLead> {
                           controller: assignUserval,
                           onTap: () {
                             showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  return AlertDialog(
-                                    scrollable: true,
-                                    title: const Text('Assign Staff'),
-                                    content: SizedBox(
-                                      width:
-                                          MediaQuery.of(context).size.height *
-                                              .8,
-                                      child: ListView.builder(
-                                        shrinkWrap: true,
-                                        itemCount:
-                                            commonDetails!.data.staff.length,
-                                        itemBuilder: (context, ind) {
-                                          return InkWell(
-                                            onTap: () {
-                                              setState(() {
-                                                assignUserval.text =
-                                                    commonDetails!.data
-                                                        .staff[ind].staffName
-                                                        .toString();
-                                                assignStaff = commonDetails!
-                                                    .data.staff[ind].staffName
-                                                    .toString();
-                                                assignStaffId = commonDetails!
-                                                    .data.staff[ind].userId
-                                                    .toString();
-                                                Navigator.pop(context, true);
-                                              });
-                                            },
-                                            child: SizedBox(
-                                              height: 50,
-                                              child: Text(
-                                                commonDetails!
-                                                    .data.staff[ind].staffName
-                                                    .toString(),
-                                                style: const TextStyle(
-                                                    fontSize: 18),
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  scrollable: true,
+                                  title: const Text('Assign Staff'),
+                                  content: SizedBox(
+                                    width:
+                                        MediaQuery.of(context).size.height * .8,
+                                    child: ListView.builder(
+                                      shrinkWrap: true,
+                                      itemCount:
+                                          commonDetails!.data.staff.length,
+                                      itemBuilder: (context, ind) {
+                                        return InkWell(
+                                          onTap: () {
+                                            setState(() {
+                                              assignUserval.text =
+                                                  commonDetails!
+                                                      .data
+                                                      .staff[ind]
+                                                      .staffName
+                                                      .toString();
+                                              assignStaff = commonDetails!
+                                                  .data
+                                                  .staff[ind]
+                                                  .staffName
+                                                  .toString();
+                                              assignStaffId = commonDetails!
+                                                  .data
+                                                  .staff[ind]
+                                                  .userId
+                                                  .toString();
+                                              Navigator.pop(context, true);
+                                            });
+                                          },
+                                          child: SizedBox(
+                                            height: 50,
+                                            child: Text(
+                                              commonDetails!
+                                                  .data
+                                                  .staff[ind]
+                                                  .staffName
+                                                  .toString(),
+                                              style: const TextStyle(
+                                                fontSize: 18,
                                               ),
                                             ),
-                                          );
-                                        },
-                                      ),
+                                          ),
+                                        );
+                                      },
                                     ),
-                                  );
-                                });
+                                  ),
+                                );
+                              },
+                            );
                           },
                           maxLines: 1,
                           readOnly: true,
                           decoration: const InputDecoration(
-                              labelText: 'Assign Staff',
-                              fillColor: Colors.white,
-                              filled: true,
-                              prefixIcon: Icon(
-                                  Icons.arrow_drop_down_circle_outlined,
-                                  color: Colors.grey),
-                              border: OutlineInputBorder(),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey)),
+                            labelText: 'Assign Staff',
+                            fillColor: Colors.white,
+                            filled: true,
+                            prefixIcon: Icon(
+                              Icons.arrow_drop_down_circle_outlined,
+                              color: Colors.grey,
+                            ),
+                            border: OutlineInputBorder(),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: TextStyle(color: Colors.grey),
+                          ),
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),
                       child: TextFormField(
                         controller: cost,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
-                            contentPadding:
-                                EdgeInsets.only(left: 10, top: 2, bottom: 2),
-                            labelText: 'Cost',
-                            fillColor: Colors.white,
-                            filled: true,
-                            prefixIcon:
-                                Icon(Icons.currency_rupee, color: Colors.grey),
-                            border: OutlineInputBorder(),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: Colors.grey),
-                            ),
-                            labelStyle: TextStyle(color: Colors.grey)),
+                          contentPadding: EdgeInsets.only(
+                            left: 10,
+                            top: 2,
+                            bottom: 2,
+                          ),
+                          labelText: 'Cost',
+                          fillColor: Colors.white,
+                          filled: true,
+                          prefixIcon: Icon(
+                            Icons.currency_rupee,
+                            color: Colors.grey,
+                          ),
+                          border: OutlineInputBorder(),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.grey),
+                          ),
+                          labelStyle: TextStyle(color: Colors.grey),
+                        ),
                       ),
 
                       // InputTextField(
@@ -813,9 +866,7 @@ class _EditLeadState extends State<EditLead> {
                       //   iconData: Icons.currency_rupee,
                       // ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),
                       child: SizedBox(
@@ -824,76 +875,84 @@ class _EditLeadState extends State<EditLead> {
                           controller: priorityVal,
                           onTap: () {
                             showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  return AlertDialog(
-                                    scrollable: true,
-                                    title: const Text('Priority'),
-                                    content: SizedBox(
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              .24,
-                                      width:
-                                          MediaQuery.of(context).size.height *
-                                              .8,
-                                      child: ListView.builder(
-                                        shrinkWrap: true,
-                                        itemCount:
-                                            commonDetails!.data.priority.length,
-                                        itemBuilder: (context, ind) {
-                                          return InkWell(
-                                            onTap: () {
-                                              setState(() {
-                                                priorityVal.text =
-                                                    commonDetails!.data
-                                                        .priority[ind].priority
-                                                        .toString();
-                                                priority = commonDetails!
-                                                    .data.priority[ind].priority
-                                                    .toString();
-                                                priorityId = commonDetails!.data
-                                                    .priority[ind].priorityId
-                                                    .toString();
-                                                Navigator.pop(context, true);
-                                              });
-                                            },
-                                            child: SizedBox(
-                                              height: 50,
-                                              child: Text(
-                                                commonDetails!
-                                                    .data.priority[ind].priority
-                                                    .toString(),
-                                                style: const TextStyle(
-                                                    fontSize: 18),
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  scrollable: true,
+                                  title: const Text('Priority'),
+                                  content: SizedBox(
+                                    height:
+                                        MediaQuery.of(context).size.height *
+                                        .24,
+                                    width:
+                                        MediaQuery.of(context).size.height * .8,
+                                    child: ListView.builder(
+                                      shrinkWrap: true,
+                                      itemCount:
+                                          commonDetails!.data.priority.length,
+                                      itemBuilder: (context, ind) {
+                                        return InkWell(
+                                          onTap: () {
+                                            setState(() {
+                                              priorityVal.text = commonDetails!
+                                                  .data
+                                                  .priority[ind]
+                                                  .priority
+                                                  .toString();
+                                              priority = commonDetails!
+                                                  .data
+                                                  .priority[ind]
+                                                  .priority
+                                                  .toString();
+                                              priorityId = commonDetails!
+                                                  .data
+                                                  .priority[ind]
+                                                  .priorityId
+                                                  .toString();
+                                              Navigator.pop(context, true);
+                                            });
+                                          },
+                                          child: SizedBox(
+                                            height: 50,
+                                            child: Text(
+                                              commonDetails!
+                                                  .data
+                                                  .priority[ind]
+                                                  .priority
+                                                  .toString(),
+                                              style: const TextStyle(
+                                                fontSize: 18,
                                               ),
                                             ),
-                                          );
-                                        },
-                                      ),
+                                          ),
+                                        );
+                                      },
                                     ),
-                                  );
-                                });
+                                  ),
+                                );
+                              },
+                            );
                           },
                           maxLines: 1,
                           readOnly: true,
                           decoration: const InputDecoration(
-                              labelText: 'Priority',
-                              fillColor: Colors.white,
-                              filled: true,
-                              prefixIcon: Icon(
-                                  Icons.arrow_drop_down_circle_outlined,
-                                  color: Colors.grey),
-                              border: OutlineInputBorder(),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey)),
+                            labelText: 'Priority',
+                            fillColor: Colors.white,
+                            filled: true,
+                            prefixIcon: Icon(
+                              Icons.arrow_drop_down_circle_outlined,
+                              color: Colors.grey,
+                            ),
+                            border: OutlineInputBorder(),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: TextStyle(color: Colors.grey),
+                          ),
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),
                       child: InputTextField(
@@ -906,9 +965,7 @@ class _EditLeadState extends State<EditLead> {
                         maxLine: 2,
                       ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),
                       child: InputTextField(
@@ -921,9 +978,8 @@ class _EditLeadState extends State<EditLead> {
                         maxLine: 2,
                       ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
+
                     // Padding(
                     //   padding: const EdgeInsets.only(left: 20, right: 20),
                     //   child: TextFormField(
@@ -997,18 +1053,13 @@ class _EditLeadState extends State<EditLead> {
                     // const SizedBox(
                     //   height: 20,
                     // ),
-
                     ListView.builder(
                       itemCount:
                           leadDetailsAdditional!.data.additionalFields.length,
                       shrinkWrap: true,
                       physics: const ScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return Column(
-                          children: [
-                            decriptionUi(index),
-                          ],
-                        );
+                        return Column(children: [decriptionUi(index)]);
                       },
                     ),
                     InkWell(
@@ -1016,9 +1067,10 @@ class _EditLeadState extends State<EditLead> {
                         if (globalKey.currentState!.validate()) {
                           globalKey.currentState!.save();
                           descriptions.removeWhere(
-                              (item) => ["", null, false, 0].contains(item));
-                          final connectivityResult =
-                              await (Connectivity().checkConnectivity());
+                            (item) => ["", null, false, 0].contains(item),
+                          );
+                          final connectivityResult = await (Connectivity()
+                              .checkConnectivity());
                           if (connectivityResult == ConnectivityResult.mobile ||
                               connectivityResult == ConnectivityResult.wifi) {
                             if (multiBranch == 'true' &&
@@ -1027,57 +1079,76 @@ class _EditLeadState extends State<EditLead> {
                               Common.toastMessaage('Choose Branch', Colors.red);
                             } else if (clientName.text.isEmpty) {
                               Common.toastMessaage(
-                                  'Customer Name cannot be empty', Colors.red);
+                                'Customer Name cannot be empty',
+                                Colors.red,
+                              );
                             } else if (contactNo.text.isEmpty) {
                               Common.toastMessaage(
-                                  'Contact Number cannot be empty', Colors.red);
+                                'Contact Number cannot be empty',
+                                Colors.red,
+                              );
                             } else if (code == '') {
                               Common.toastMessaage(
-                                  'Select country code', Colors.red);
+                                'Select country code',
+                                Colors.red,
+                              );
                             } else if (code == '91' &&
                                 contactNo.text.length != 10) {
                               Common.toastMessaage(
-                                  'Phone Number must be 10 digit', Colors.red);
+                                'Phone Number must be 10 digit',
+                                Colors.red,
+                              );
                             } else if (assignStaffId == '') {
                               Common.toastMessaage(
-                                  'Staff cannot be empty', Colors.red);
+                                'Staff cannot be empty',
+                                Colors.red,
+                              );
                             } else if (cost.text.isEmpty) {
                               Common.toastMessaage(
-                                  'Cost cannot be empty', Colors.red);
+                                'Cost cannot be empty',
+                                Colors.red,
+                              );
                             } else if (priorityId == '') {
                               Common.toastMessaage(
-                                  'Priority cannot be empty', Colors.red);
+                                'Priority cannot be empty',
+                                Colors.red,
+                              );
                             } else {
                               if (context.mounted) {
                                 Common.showProgressDialog(context, "Loading..");
                               }
                               EditLeadModel object =
                                   await HttpService.editLeads(
-                                      widget.token,
-                                      widget.callMasterId,
-                                      branch,
-                                      clientName.text,
-                                      leadTypeId,
-                                      leadSubTypeId,
-                                      contactNo.text,
-                                      assignStaffId,
-                                      cost.text,
-                                      priorityId,
-                                      address.text,
-                                      remark.text,
-                                      descriptions,
-                                      code,
-                                      leadSourceId);
+                                    widget.token,
+                                    widget.callMasterId,
+                                    branch,
+                                    clientName.text,
+                                    leadTypeId,
+                                    leadSubTypeId,
+                                    contactNo.text,
+                                    assignStaffId,
+                                    cost.text,
+                                    priorityId,
+                                    address.text,
+                                    remark.text,
+                                    descriptions,
+                                    code,
+                                    leadSourceId,
+                                  );
                               if (object.status == true) {
                                 Common.toastMessaage(
-                                    object.message, Colors.green);
+                                  object.message,
+                                  Colors.green,
+                                );
                                 if (context.mounted) {
                                   Navigator.pop(context);
                                   Navigator.pop(context);
                                 }
                               } else {
                                 Common.toastMessaage(
-                                    object.message, Colors.red);
+                                  object.message,
+                                  Colors.red,
+                                );
                                 if (context.mounted) {
                                   Navigator.pop(context);
                                 }
@@ -1088,7 +1159,8 @@ class _EditLeadState extends State<EditLead> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                   content: Text(
-                                      'No Network Found..Try Again Later..'),
+                                    'No Network Found..Try Again Later..',
+                                  ),
                                   backgroundColor: Colors.redAccent,
                                   elevation: 10,
                                   behavior: SnackBarBehavior.floating,
@@ -1108,18 +1180,19 @@ class _EditLeadState extends State<EditLead> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Center(
-                            child: Text('Submit',
-                                style: TextStyle(
-                                    fontSize: 18,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w500)),
+                            child: Text(
+                              'Submit',
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),
@@ -1145,7 +1218,7 @@ class _EditLeadState extends State<EditLead> {
                   "id": leadDetailsAdditional!.data.additionalFields[index].id,
                   "name":
                       leadDetailsAdditional!.data.additionalFields[index].name,
-                  "value": val
+                  "value": val,
                 };
               },
               onFieldSubmitted: (v) {
@@ -1154,24 +1227,28 @@ class _EditLeadState extends State<EditLead> {
                 });
               },
               decoration: InputDecoration(
-                  contentPadding:
-                      const EdgeInsets.only(left: 10, top: 2, bottom: 2),
-                  labelText:
-                      leadDetailsAdditional!.data.additionalFields[index].name,
-                  fillColor: Colors.white,
-                  filled: true,
-                  prefixIcon: const Icon(Icons.arrow_drop_down_circle,
-                      color: Colors.grey),
-                  border: const OutlineInputBorder(),
-                  focusedBorder: const OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.grey),
-                  ),
-                  labelStyle: const TextStyle(color: Colors.grey)),
+                contentPadding: const EdgeInsets.only(
+                  left: 10,
+                  top: 2,
+                  bottom: 2,
+                ),
+                labelText:
+                    leadDetailsAdditional!.data.additionalFields[index].name,
+                fillColor: Colors.white,
+                filled: true,
+                prefixIcon: const Icon(
+                  Icons.arrow_drop_down_circle,
+                  color: Colors.grey,
+                ),
+                border: const OutlineInputBorder(),
+                focusedBorder: const OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey),
+                ),
+                labelStyle: const TextStyle(color: Colors.grey),
+              ),
             ),
           ),
-          const SizedBox(
-            height: 20,
-          ),
+          const SizedBox(height: 20),
         ],
       ),
     );

@@ -8,6 +8,7 @@ import 'package:login2/models/expense/exp_list.dart';
 import 'package:login2/models/expense/exp_master_data.dart';
 import 'package:login2/models/expense/expense_post.dart';
 import 'package:login2/service/service.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class EditExpense extends StatefulWidget {
   Expense data;
@@ -97,13 +98,14 @@ class _EditExpenseState extends State<EditExpense> {
 
   updateExpense() async {
     updateResponse = await HttpService.updateExpense(
-        expId,
-        categoryId,
-        amountController.text,
-        fromAcId,
-        toAcId,
-        date.toString(),
-        remarkController.text);
+      expId,
+      categoryId,
+      amountController.text,
+      fromAcId,
+      toAcId,
+      date.toString(),
+      remarkController.text,
+    );
     if (updateResponse != null && updateResponse!.status == true) {
       Common.toastMessaage(updateResponse!.message, Colors.green);
       if (mounted) {
@@ -123,51 +125,53 @@ class _EditExpenseState extends State<EditExpense> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.28),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.28,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 0),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 0,
+            ),
             child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      InkWell(
-                        onTap: () async {
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          height: 25,
-                          width: 25,
-                          decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white),
-                              shape: BoxShape.circle),
-                          child: const Icon(
-                            Icons.arrow_back_ios_outlined,
-                            color: Colors.white,
-                            size: 16,
-                          ),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      onTap: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        height: 25,
+                        width: 25,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back_ios_outlined,
+                          color: Colors.white,
+                          size: 16,
                         ),
                       ),
-                      const SizedBox(
-                        width: 25,
-                      ),
-                      const Text(
-                        "Edit Expense",
-                        style: TextStyle(color: Colors.white, fontSize: 18),
-                      ),
-                    ],
-                  ),
-                ]),
+                    ),
+                    const SizedBox(width: 25),
+                    const Text(
+                      "Edit Expense",
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -179,11 +183,10 @@ class _EditExpenseState extends State<EditExpense> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Date : ',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w500,
-                      )),
+                  const Text(
+                    'Date : ',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                  ),
                   SizedBox(
                     width: 100,
                     height: 50,
@@ -218,9 +221,7 @@ class _EditExpenseState extends State<EditExpense> {
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -237,30 +238,32 @@ class _EditExpenseState extends State<EditExpense> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0, vertical: 14.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                              vertical: 14.0,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.35,
                                   child: Text(
                                     fromAcName,
                                     overflow: TextOverflow.ellipsis,
-                                  )),
-                            ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -277,30 +280,32 @@ class _EditExpenseState extends State<EditExpense> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0, vertical: 14.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                              vertical: 14.0,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.35,
                                   child: Text(
                                     categoryName,
                                     overflow: TextOverflow.ellipsis,
-                                  )),
-                            ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -312,24 +317,24 @@ class _EditExpenseState extends State<EditExpense> {
                       keyboardType: TextInputType.number,
                       maxLines: 1,
                       decoration: InputDecoration(
-                          contentPadding:
-                              const EdgeInsets.symmetric(horizontal: 8),
-                          hintText: "Amount",
-                          fillColor: Colors.grey[300],
-                          filled: true,
-                          //prefixIcon: Icon(myIcon, color: prefixIconColor),
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
-                          ),
-                          labelStyle: const TextStyle(color: Colors.black)),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                        ),
+                        hintText: "Amount",
+                        fillColor: Colors.grey[300],
+                        filled: true,
+                        //prefixIcon: Icon(myIcon, color: prefixIconColor),
+                        border: const OutlineInputBorder(
+                          borderSide: BorderSide.none,
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                        labelStyle: const TextStyle(color: Colors.black),
+                      ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -346,30 +351,32 @@ class _EditExpenseState extends State<EditExpense> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0, vertical: 14.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                              vertical: 14.0,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.35,
                                   child: Text(
                                     toAcName,
                                     overflow: TextOverflow.ellipsis,
-                                  )),
-                            ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -380,15 +387,16 @@ class _EditExpenseState extends State<EditExpense> {
                       controller: remarkController,
                       maxLines: 2,
                       decoration: InputDecoration(
-                          hintText: "Remarks",
-                          fillColor: Colors.grey[300],
-                          filled: true,
-                          //prefixIcon: Icon(myIcon, color: prefixIconColor),
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
-                          ),
-                          labelStyle: const TextStyle(color: Colors.black)),
+                        hintText: "Remarks",
+                        fillColor: Colors.grey[300],
+                        filled: true,
+                        //prefixIcon: Icon(myIcon, color: prefixIconColor),
+                        border: const OutlineInputBorder(
+                          borderSide: BorderSide.none,
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                        labelStyle: const TextStyle(color: Colors.black),
+                      ),
                     ),
                   ),
                   Center(
@@ -398,16 +406,24 @@ class _EditExpenseState extends State<EditExpense> {
                         onTap: () {
                           if (fromAcId == "") {
                             Common.toastMessaage(
-                                'Please select from account', Colors.red);
+                              'Please select from account',
+                              Colors.red,
+                            );
                           } else if (categoryId == "") {
                             Common.toastMessaage(
-                                ' Please select category', Colors.red);
+                              ' Please select category',
+                              Colors.red,
+                            );
                           } else if (amountController.text == "") {
                             Common.toastMessaage(
-                                ' Please enter valid amount', Colors.red);
+                              ' Please enter valid amount',
+                              Colors.red,
+                            );
                           } else if (toAcId == "") {
                             Common.toastMessaage(
-                                'Please select to account', Colors.red);
+                              'Please select to account',
+                              Colors.red,
+                            );
                           } else {
                             if (context.mounted) {
                               Common.showProgressDialog(context, "Loading..");
@@ -423,11 +439,14 @@ class _EditExpenseState extends State<EditExpense> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Center(
-                            child: Text('Submit',
-                                style: TextStyle(
-                                    fontSize: 18,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w500)),
+                            child: Text(
+                              'Submit',
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -446,43 +465,46 @@ class _EditExpenseState extends State<EditExpense> {
     return showDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return AlertDialog(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: TextField(
-                    controller: searchController,
-                    autocorrect: false,
-                    keyboardType: TextInputType.visiblePassword,
-                    autofocus: true,
-                    onChanged: (value) {
-                      setState(() {
-                        filteredAccounts = accountHeads
-                            .where((item) => item.accountName
-                                .toLowerCase()
-                                .contains(value.toLowerCase()))
-                            .toList();
-                      });
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.all(8),
-                      hintText: 'Search',
-                      prefixIcon: Icon(Icons.search),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: TextField(
+                      controller: searchController,
+                      autocorrect: false,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofocus: true,
+                      onChanged: (value) {
+                        setState(() {
+                          filteredAccounts = accountHeads
+                              .where(
+                                (item) => item.accountName
+                                    .toLowerCase()
+                                    .contains(value.toLowerCase()),
+                              )
+                              .toList();
+                        });
+                      },
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.all(8),
+                        hintText: 'Search',
+                        prefixIcon: Icon(Icons.search),
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .3,
-                  width: MediaQuery.of(context).size.width * .8,
-                  child: ListView.builder(
-                    itemCount: filteredAccounts.length,
-                    physics: const ScrollPhysics(),
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return ListTile(
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * .3,
+                    width: MediaQuery.of(context).size.width * .8,
+                    child: ListView.builder(
+                      itemCount: filteredAccounts.length,
+                      physics: const ScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return ListTile(
                           onTap: () {
                             if (type == "from") {
                               fromAcName = filteredAccounts[index].accountName;
@@ -499,14 +521,15 @@ class _EditExpenseState extends State<EditExpense> {
                               Navigator.pop(context);
                             }
                           },
-                          title: Text(filteredAccounts[index].accountName));
-                    },
+                          title: Text(filteredAccounts[index].accountName),
+                        );
+                      },
+                    ),
                   ),
-                )
-              ],
-            ),
-            actions: [
-              TextButton(
+                ],
+              ),
+              actions: [
+                TextButton(
                   onPressed: () {
                     searchController.clear();
                     filteredAccounts.clear();
@@ -515,10 +538,12 @@ class _EditExpenseState extends State<EditExpense> {
                       Navigator.pop(context);
                     }
                   },
-                  child: const Text("Close")),
-            ],
-          );
-        });
+                  child: const Text("Close"),
+                ),
+              ],
+            );
+          },
+        );
       },
     );
   }
@@ -527,43 +552,46 @@ class _EditExpenseState extends State<EditExpense> {
     return showDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return AlertDialog(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: TextField(
-                    controller: searchController,
-                    autocorrect: false,
-                    keyboardType: TextInputType.visiblePassword,
-                    autofocus: true,
-                    onChanged: (value) {
-                      setState(() {
-                        filteredCategories = categories
-                            .where((item) => item.expCatName
-                                .toLowerCase()
-                                .contains(value.toLowerCase()))
-                            .toList();
-                      });
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.all(8),
-                      hintText: 'Search',
-                      prefixIcon: Icon(Icons.search),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: TextField(
+                      controller: searchController,
+                      autocorrect: false,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofocus: true,
+                      onChanged: (value) {
+                        setState(() {
+                          filteredCategories = categories
+                              .where(
+                                (item) => item.expCatName
+                                    .toLowerCase()
+                                    .contains(value.toLowerCase()),
+                              )
+                              .toList();
+                        });
+                      },
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.all(8),
+                        hintText: 'Search',
+                        prefixIcon: Icon(Icons.search),
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .3,
-                  width: MediaQuery.of(context).size.width * .8,
-                  child: ListView.builder(
-                    itemCount: filteredCategories.length,
-                    physics: const ScrollPhysics(),
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return ListTile(
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * .3,
+                    width: MediaQuery.of(context).size.width * .8,
+                    child: ListView.builder(
+                      itemCount: filteredCategories.length,
+                      physics: const ScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return ListTile(
                           onTap: () {
                             categoryName = filteredCategories[index].expCatName;
                             categoryId = filteredCategories[index].expCatId;
@@ -575,14 +603,15 @@ class _EditExpenseState extends State<EditExpense> {
                               Navigator.pop(context);
                             }
                           },
-                          title: Text(filteredCategories[index].expCatName));
-                    },
+                          title: Text(filteredCategories[index].expCatName),
+                        );
+                      },
+                    ),
                   ),
-                )
-              ],
-            ),
-            actions: [
-              TextButton(
+                ],
+              ),
+              actions: [
+                TextButton(
                   onPressed: () {
                     searchController.clear();
                     filteredCategories.clear();
@@ -591,10 +620,12 @@ class _EditExpenseState extends State<EditExpense> {
                       Navigator.pop(context);
                     }
                   },
-                  child: const Text("Close")),
-            ],
-          );
-        });
+                  child: const Text("Close"),
+                ),
+              ],
+            );
+          },
+        );
       },
     );
   }

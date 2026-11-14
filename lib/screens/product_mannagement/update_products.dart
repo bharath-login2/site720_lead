@@ -10,6 +10,7 @@ import 'package:login2/models/product_mannagement/product_categories.dart';
 import 'package:login2/models/product_mannagement/products_by_id_model.dart';
 import 'package:login2/models/product_mannagement/sub_categories.dart';
 import 'package:login2/service/service.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class UpdateProducts extends StatefulWidget {
   String productId;
@@ -84,40 +85,39 @@ class _UpdateProductsState extends State<UpdateProducts> {
     }
   }
 
-  void filterCategories(
-    String query,
-  ) {
+  void filterCategories(String query) {
     filteredCategories = categories!.data
-        .where((map) =>
-            map.categoryName.toLowerCase().contains(query.toLowerCase()))
+        .where(
+          (map) => map.categoryName.toLowerCase().contains(query.toLowerCase()),
+        )
         .toList();
   }
 
-  void filterSubCategories(
-    String query,
-  ) {
+  void filterSubCategories(String query) {
     filteredSubCategories = subCategories!.data
-        .where((map) =>
-            map.subCategory.toLowerCase().contains(query.toLowerCase()))
+        .where(
+          (map) => map.subCategory.toLowerCase().contains(query.toLowerCase()),
+        )
         .toList();
   }
 
   updateProduct() async {
     postResponse = await HttpService.updateProduct(
-        contentId.text,
-        categoryId,
-        subCategoryId,
-        productName.text,
-        productCode.text,
-        mrp.text,
-        noOfDays.text,
-        remindBefore.text,
-        sellingPrice.text,
-        tax.text,
-        totalAmount.text,
-        description.text,
-        productImage,
-        widget.productId);
+      contentId.text,
+      categoryId,
+      subCategoryId,
+      productName.text,
+      productCode.text,
+      mrp.text,
+      noOfDays.text,
+      remindBefore.text,
+      sellingPrice.text,
+      tax.text,
+      totalAmount.text,
+      description.text,
+      productImage,
+      widget.productId,
+    );
     if (postResponse != null && postResponse!.status == true) {
       Navigator.pop(context);
       Navigator.pop(context);
@@ -138,60 +138,58 @@ class _UpdateProductsState extends State<UpdateProducts> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.3),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.3,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 10,
+            ),
             child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          height: 25,
-                          width: 25,
-                          decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white),
-                              shape: BoxShape.circle),
-                          child: const Icon(
-                            Icons.arrow_back_ios_outlined,
-                            color: Colors.white,
-                            size: 16,
-                          ),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        height: 25,
+                        width: 25,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back_ios_outlined,
+                          color: Colors.white,
+                          size: 16,
                         ),
                       ),
-                      const SizedBox(
-                        width: 25,
-                      ),
-                      const Text(
-                        "Update",
-                        style: TextStyle(color: Colors.white, fontSize: 18),
-                      ),
-                    ],
-                  ),
-                ]),
+                    ),
+                    const SizedBox(width: 25),
+                    const Text(
+                      "Update",
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
       body: isLoading == true
-          ? const Center(
-              child: CircularProgressIndicator(
-                color: Colors.grey,
-              ),
-            )
+          ? const Center(child: CircularProgressIndicator(color: Colors.grey))
           : SafeArea(
               child: SingleChildScrollView(
                 child: Form(
@@ -205,9 +203,7 @@ class _UpdateProductsState extends State<UpdateProducts> {
                           children: [
                             Text(
                               "Product Image *",
-                              style: TextStyle(
-                                fontSize: 18,
-                              ),
+                              style: TextStyle(fontSize: 18),
                             ),
                           ],
                         ),
@@ -240,16 +236,12 @@ class _UpdateProductsState extends State<UpdateProducts> {
                                     borderRadius: BorderRadius.circular(8),
                                     image: DecorationImage(
                                       fit: BoxFit.fitWidth,
-                                      image: FileImage(
-                                        File(productImage!),
-                                      ),
+                                      image: FileImage(File(productImage!)),
                                     ),
                                   ),
                                 ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           validator: (value) {
                             if (value!.isEmpty) {
@@ -268,15 +260,15 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             labelStyle: TextStyle(color: Colors.grey),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           controller: productCode,
                           decoration: const InputDecoration(
                             labelText: 'Product Code',
-                            prefixIcon:
-                                Icon(Icons.terminal, color: Colors.grey),
+                            prefixIcon: Icon(
+                              Icons.terminal,
+                              color: Colors.grey,
+                            ),
                             border: OutlineInputBorder(),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.grey),
@@ -292,14 +284,17 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             dropDialog(context, "category");
                           }),
                           decoration: const InputDecoration(
-                              labelText: 'Category ',
-                              prefixIcon:
-                                  Icon(Icons.category, color: Colors.grey),
-                              border: OutlineInputBorder(),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey)),
+                            labelText: 'Category ',
+                            prefixIcon: Icon(
+                              Icons.category,
+                              color: Colors.grey,
+                            ),
+                            border: OutlineInputBorder(),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: TextStyle(color: Colors.grey),
+                          ),
                         ),
                         Visibility(
                           visible: categoryId != "",
@@ -312,20 +307,21 @@ class _UpdateProductsState extends State<UpdateProducts> {
                                 dropDialog(context, "sub category");
                               }),
                               decoration: const InputDecoration(
-                                  labelText: 'Sub Category ',
-                                  prefixIcon:
-                                      Icon(Icons.category, color: Colors.grey),
-                                  border: OutlineInputBorder(),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderSide: BorderSide(color: Colors.grey),
-                                  ),
-                                  labelStyle: TextStyle(color: Colors.grey)),
+                                labelText: 'Sub Category ',
+                                prefixIcon: Icon(
+                                  Icons.category,
+                                  color: Colors.grey,
+                                ),
+                                border: OutlineInputBorder(),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(color: Colors.grey),
+                                ),
+                                labelStyle: TextStyle(color: Colors.grey),
+                              ),
                             ),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           onChanged: (value) {
                             setState(() {
@@ -337,8 +333,8 @@ class _UpdateProductsState extends State<UpdateProducts> {
                               }
                               double taxVal = double.parse(tax.text);
                               double val = double.parse(value);
-                              totalAmount.text =
-                                  (val + val * (taxVal / 100)).toString();
+                              totalAmount.text = (val + val * (taxVal / 100))
+                                  .toString();
                             });
                           },
                           keyboardType: TextInputType.number,
@@ -351,8 +347,10 @@ class _UpdateProductsState extends State<UpdateProducts> {
                           controller: sellingPrice,
                           decoration: const InputDecoration(
                             labelText: 'Selling Price *',
-                            prefixIcon:
-                                Icon(Icons.currency_rupee, color: Colors.grey),
+                            prefixIcon: Icon(
+                              Icons.currency_rupee,
+                              color: Colors.grey,
+                            ),
                             border: OutlineInputBorder(),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.grey),
@@ -360,9 +358,7 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             labelStyle: TextStyle(color: Colors.grey),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           onChanged: ((value) {
                             setState(() {
@@ -371,16 +367,18 @@ class _UpdateProductsState extends State<UpdateProducts> {
                               }
                               double amt = double.parse(sellingPrice.text);
                               double val = double.parse(value);
-                              totalAmount.text =
-                                  (amt + amt * (val / 100)).toString();
+                              totalAmount.text = (amt + amt * (val / 100))
+                                  .toString();
                             });
                           }),
                           keyboardType: TextInputType.number,
                           controller: tax,
                           decoration: const InputDecoration(
                             labelText: 'Tax in(%)',
-                            prefixIcon:
-                                Icon(Icons.terminal, color: Colors.grey),
+                            prefixIcon: Icon(
+                              Icons.terminal,
+                              color: Colors.grey,
+                            ),
                             border: OutlineInputBorder(),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.grey),
@@ -388,17 +386,17 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             labelStyle: TextStyle(color: Colors.grey),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           readOnly: true,
                           keyboardType: TextInputType.number,
                           controller: totalAmount,
                           decoration: const InputDecoration(
                             labelText: 'Total Amount',
-                            prefixIcon:
-                                Icon(Icons.currency_rupee, color: Colors.grey),
+                            prefixIcon: Icon(
+                              Icons.currency_rupee,
+                              color: Colors.grey,
+                            ),
                             border: OutlineInputBorder(),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.grey),
@@ -406,9 +404,7 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             labelStyle: TextStyle(color: Colors.grey),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           keyboardType: TextInputType.number,
                           validator: (value) {
@@ -425,15 +421,18 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             if (double.parse(value) <
                                 double.parse(totalAmount.text)) {
                               Common.toastMessaage(
-                                  "MRP should not be lower than the selling price",
-                                  Colors.red);
+                                "MRP should not be lower than the selling price",
+                                Colors.red,
+                              );
                             }
                           },
                           controller: mrp,
                           decoration: const InputDecoration(
                             labelText: 'MRP *',
-                            prefixIcon:
-                                Icon(Icons.currency_rupee, color: Colors.grey),
+                            prefixIcon: Icon(
+                              Icons.currency_rupee,
+                              color: Colors.grey,
+                            ),
                             border: OutlineInputBorder(),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.grey),
@@ -441,9 +440,7 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             labelStyle: TextStyle(color: Colors.grey),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           controller: contentId,
                           decoration: const InputDecoration(
@@ -456,9 +453,7 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             labelStyle: TextStyle(color: Colors.grey),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           keyboardType: TextInputType.number,
                           validator: (value) {
@@ -470,8 +465,10 @@ class _UpdateProductsState extends State<UpdateProducts> {
                           controller: noOfDays,
                           decoration: const InputDecoration(
                             labelText: 'Validity *',
-                            prefixIcon:
-                                Icon(Icons.calendar_month, color: Colors.grey),
+                            prefixIcon: Icon(
+                              Icons.calendar_month,
+                              color: Colors.grey,
+                            ),
                             border: OutlineInputBorder(),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.grey),
@@ -479,16 +476,16 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             labelStyle: TextStyle(color: Colors.grey),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           keyboardType: TextInputType.number,
                           controller: remindBefore,
                           decoration: const InputDecoration(
                             labelText: 'Days Before Reminder',
-                            prefixIcon:
-                                Icon(Icons.edit_calendar, color: Colors.grey),
+                            prefixIcon: Icon(
+                              Icons.edit_calendar,
+                              color: Colors.grey,
+                            ),
                             border: OutlineInputBorder(),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.grey),
@@ -496,16 +493,16 @@ class _UpdateProductsState extends State<UpdateProducts> {
                             labelStyle: TextStyle(color: Colors.grey),
                           ),
                         ),
-                        const SizedBox(
-                          height: 14,
-                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           maxLines: 3,
                           controller: description,
                           decoration: const InputDecoration(
                             labelText: 'Description',
-                            prefixIcon:
-                                Icon(Icons.description, color: Colors.grey),
+                            prefixIcon: Icon(
+                              Icons.description,
+                              color: Colors.grey,
+                            ),
                             border: OutlineInputBorder(),
                             focusedBorder: OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.grey),
@@ -533,7 +530,7 @@ class _UpdateProductsState extends State<UpdateProducts> {
                               style: TextStyle(color: Colors.white),
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -547,93 +544,97 @@ class _UpdateProductsState extends State<UpdateProducts> {
     return showDialog(
       context: context,
       builder: (context) {
-        return Builder(builder: (context) {
-          return StatefulBuilder(builder: (context, setState) {
-            return AlertDialog(
-                scrollable: true,
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * .6,
-                      height: 40,
-                      child: TextFormField(
-                        autofocus: true,
-                        decoration: const InputDecoration(
-                          contentPadding: EdgeInsets.only(left: 8),
-                          labelStyle: TextStyle(
-                            color: Colors.grey,
+        return Builder(
+          builder: (context) {
+            return StatefulBuilder(
+              builder: (context, setState) {
+                return AlertDialog(
+                  scrollable: true,
+                  title: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width * .6,
+                        height: 40,
+                        child: TextFormField(
+                          autofocus: true,
+                          decoration: const InputDecoration(
+                            contentPadding: EdgeInsets.only(left: 8),
+                            labelStyle: TextStyle(color: Colors.grey),
+                            labelText: 'Search...',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(10.0),
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(10.0),
+                              ),
+                            ),
                           ),
-                          labelText: 'Search...',
-                          border: OutlineInputBorder(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(10.0)),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.black),
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(10.0)),
-                          ),
+                          onChanged: ((value) {
+                            setState(() {
+                              filterCategories(value);
+                            });
+                          }),
                         ),
-                        onChanged: ((value) {
-                          setState(() {
-                            filterCategories(value);
-                          });
-                        }),
                       ),
-                    )
-                  ],
-                ),
-                content: SizedBox(
-                  height: MediaQuery.of(context).size.height * .32,
-                  width: MediaQuery.of(context).size.height * .8,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: title == "category"
-                        ? filteredCategories.length
-                        : filteredSubCategories.length,
-                    itemBuilder: (context, index) {
-                      return ListTile(
-                        onTap: (() {
-                          if (title == "category") {
-                            category.text =
-                                filteredCategories[index].categoryName;
-                            categoryId = filteredCategories[index].id;
-                            Navigator.pop(context);
-                            setState(() {});
-                            filterCategories("");
-                            getProductSubCategory();
-                          } else {
-                            subCategory.text =
-                                filteredSubCategories[index].subCategory;
-                            subCategoryId = filteredSubCategories[index].id;
-                            Navigator.pop(context);
-                            setState(() {});
-                            filterSubCategories("");
-                          }
-                        }),
-                        title: SizedBox(
-                          width: 200,
-                          child: Text(
-                            title == "category"
-                                ? filteredCategories[index]
-                                    .categoryName
-                                    .toString()
-                                : filteredSubCategories[index]
-                                    .subCategory
-                                    .toString(),
-                            style: const TextStyle(
+                    ],
+                  ),
+                  content: SizedBox(
+                    height: MediaQuery.of(context).size.height * .32,
+                    width: MediaQuery.of(context).size.height * .8,
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: title == "category"
+                          ? filteredCategories.length
+                          : filteredSubCategories.length,
+                      itemBuilder: (context, index) {
+                        return ListTile(
+                          onTap: (() {
+                            if (title == "category") {
+                              category.text =
+                                  filteredCategories[index].categoryName;
+                              categoryId = filteredCategories[index].id;
+                              Navigator.pop(context);
+                              setState(() {});
+                              filterCategories("");
+                              getProductSubCategory();
+                            } else {
+                              subCategory.text =
+                                  filteredSubCategories[index].subCategory;
+                              subCategoryId = filteredSubCategories[index].id;
+                              Navigator.pop(context);
+                              setState(() {});
+                              filterSubCategories("");
+                            }
+                          }),
+                          title: SizedBox(
+                            width: 200,
+                            child: Text(
+                              title == "category"
+                                  ? filteredCategories[index].categoryName
+                                        .toString()
+                                  : filteredSubCategories[index].subCategory
+                                        .toString(),
+                              style: const TextStyle(
                                 color: Colors.black,
                                 fontWeight: FontWeight.w400,
-                                fontSize: 14),
+                                fontSize: 14,
+                              ),
+                            ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
-                ));
-          });
-        });
+                );
+              },
+            );
+          },
+        );
       },
     );
   }
@@ -657,47 +658,33 @@ class _UpdateProductsState extends State<UpdateProducts> {
         return Container(
           height: 100.0,
           width: MediaQuery.of(context).size.width * 1,
-          margin: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 20,
-          ),
+          margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Column(
             children: <Widget>[
-              const Text(
-                "Choose  photo",
-                style: TextStyle(
-                  fontSize: 20.0,
-                ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
+              const Text("Choose  photo", style: TextStyle(fontSize: 20.0)),
+              const SizedBox(height: 20),
               Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    InkWell(
-                      onTap: () async {
-                        await pickImage(context, ImageSource.camera);
-                      },
-                      child: const Column(
-                        children: [Icon(Icons.camera), Text('Camera')],
-                      ),
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  InkWell(
+                    onTap: () async {
+                      await pickImage(context, ImageSource.camera);
+                    },
+                    child: const Column(
+                      children: [Icon(Icons.camera), Text('Camera')],
                     ),
-                    const SizedBox(
-                      width: 30,
+                  ),
+                  const SizedBox(width: 30),
+                  InkWell(
+                    onTap: () async {
+                      await pickImage(context, ImageSource.gallery);
+                    },
+                    child: const Column(
+                      children: [Icon(Icons.image), Text('Gallery')],
                     ),
-                    InkWell(
-                      onTap: () async {
-                        await pickImage(context, ImageSource.gallery);
-                      },
-                      child: const Column(
-                        children: [
-                          Icon(Icons.image),
-                          Text('Gallery'),
-                        ],
-                      ),
-                    ),
-                  ])
+                  ),
+                ],
+              ),
             ],
           ),
         );

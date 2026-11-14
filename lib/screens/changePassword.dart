@@ -5,6 +5,7 @@ import '../../service/service.dart';
 import 'package:flutter/material.dart';
 import '../models/removeUserModel.dart';
 import '../widgets/inputTextFeildWidget.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class UserChangePassword extends StatefulWidget {
   String? token;
@@ -22,17 +23,19 @@ class _UserChangePasswordState extends State<UserChangePassword> {
     return Scaffold(
       backgroundColor: Colors.grey.shade200,
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.08,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 10,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -48,8 +51,9 @@ class _UserChangePasswordState extends State<UserChangePassword> {
                         height: 25,
                         width: 25,
                         decoration: BoxDecoration(
-                            border: Border.all(color: Colors.white),
-                            shape: BoxShape.circle),
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
                         child: const Icon(
                           Icons.arrow_back_ios_outlined,
                           color: Colors.white,
@@ -57,9 +61,7 @@ class _UserChangePasswordState extends State<UserChangePassword> {
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      width: 25,
-                    ),
+                    const SizedBox(width: 25),
                     const Text(
                       'Change Password',
                       style: TextStyle(color: Colors.white, fontSize: 18),
@@ -67,59 +69,55 @@ class _UserChangePasswordState extends State<UserChangePassword> {
                   ],
                 ),
                 PopupMenuButton(
-                    child: const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Icon(
-                        Icons.more_vert,
-                        color: Colors.white,
+                  child: const Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: Icon(Icons.more_vert, color: Colors.white),
+                  ),
+                  itemBuilder: (context) {
+                    return [
+                      const PopupMenuItem<int>(
+                        value: 0,
+                        child: Row(children: [Text('Remove User')]),
                       ),
-                    ),
-                    itemBuilder: (context) {
-                      return [
-                        const PopupMenuItem<int>(
-                            value: 0,
-                            child: Row(
-                              children: [
-                                Text('Remove User'),
-                              ],
-                            )),
-                      ];
-                    },
-                    onSelected: (value) {
-                      if (value == 0) {}
-                      showDialog(
-                          context: context,
-                          builder: (BuildContext ctx) {
-                            return AlertDialog(
-                              title: const Text('Please Confirm'),
-                              content: const Text('Are you sure to Remove?'),
-                              actions: [
-                                TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context).pop();
-                                    },
-                                    child: const Text('No')),
-                                TextButton(
-                                    onPressed: () async {
-                                      RemoveUserModel object =
-                                          await HttpService.removeUser(
-                                              widget.token);
-                                      if (object.data == true) {
-                                        Common.clearSharedPref();
-                                        Navigator.of(context)
-                                            .pushAndRemoveUntil(
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const Login()),
-                                                (Route<dynamic> route) =>
-                                                    false);
-                                      }
-                                    },
-                                    child: const Text('Yes')),
-                              ],
-                            );
-                          });
-                    })
+                    ];
+                  },
+                  onSelected: (value) {
+                    if (value == 0) {}
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext ctx) {
+                        return AlertDialog(
+                          title: const Text('Please Confirm'),
+                          content: const Text('Are you sure to Remove?'),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text('No'),
+                            ),
+                            TextButton(
+                              onPressed: () async {
+                                RemoveUserModel object =
+                                    await HttpService.removeUser(widget.token);
+                                if (object.data == true) {
+                                  Common.clearSharedPref();
+                                  Navigator.of(context).pushAndRemoveUntil(
+                                    MaterialPageRoute(
+                                      builder: (context) => const Login(),
+                                    ),
+                                    (Route<dynamic> route) => false,
+                                  );
+                                }
+                              },
+                              child: const Text('Yes'),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                ),
               ],
             ),
           ),
@@ -129,9 +127,7 @@ class _UserChangePasswordState extends State<UserChangePassword> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.only(left: 15, right: 15),
               child: InputTextField(
@@ -144,9 +140,7 @@ class _UserChangePasswordState extends State<UserChangePassword> {
                 obscureText: true,
               ),
             ),
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.only(left: 15, right: 15),
               child: InputTextField(
@@ -268,22 +262,24 @@ class _UserChangePasswordState extends State<UserChangePassword> {
             //             borderRadius: BorderRadius.circular(10))),
             //   ),
             // ),
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
 
             InkWell(
               onTap: () async {
                 if (newPassword.text.isEmpty) {
                   Common.toastMessaage(
-                      'New Password cannot be empty', Colors.red);
+                    'New Password cannot be empty',
+                    Colors.red,
+                  );
                 } else if (newPassword.text != confirmPass.text) {
                   Common.toastMessaage('Password not match', Colors.red);
                 } else {
                   Common.showProgressDialog(context, "Loading..");
                   UserChangePasswordModel object =
                       await HttpService.changeUserPassword(
-                          widget.token, newPassword.text);
+                        widget.token,
+                        newPassword.text,
+                      );
                   if (object.data == true) {
                     Common.toastMessaage(object.message, Colors.green);
                     if (context.mounted) {
@@ -306,17 +302,18 @@ class _UserChangePasswordState extends State<UserChangePassword> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Center(
-                  child: Text('Submit',
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500)),
+                  child: Text(
+                    'Submit',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ),
               ),
             ),
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
           ],
         ),
       ),

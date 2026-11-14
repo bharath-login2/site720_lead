@@ -33,6 +33,7 @@ import 'package:login2/screens/officialWhatsapp/colorConst.dart';
 import 'package:login2/screens/product_mannagement/product_list.dart';
 import 'package:login2/screens/search/search.dart';
 import 'package:login2/screens/staff_reports/staff_dashboard.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shimmer/shimmer.dart';
@@ -73,6 +74,7 @@ import '../accounts/clients/receiptList.dart';
 import '../fileManager/fileManagerList.dart';
 import '../officialWhatsapp/chat_home_screen.dart';
 import '../userManagement/viewUsers.dart';
+import 'package:login2/widgets/lead_stat_card.dart';
 import 'notification_page.dart';
 
 // ignore: must_be_immutable
@@ -115,8 +117,11 @@ class _DashboardState extends State<Dashboard> {
 
   var fromdate = DateTime.now();
   var todate = DateTime.now();
-  var fromdate1 =
-      DateTime(DateTime.now().year, DateTime.now().month, 1).toString();
+  var fromdate1 = DateTime(
+    DateTime.now().year,
+    DateTime.now().month,
+    1,
+  ).toString();
   var todate1 = DateTime.now();
   var outputFormat = DateFormat('dd-MM-yyyy');
   String name = '';
@@ -181,10 +186,12 @@ class _DashboardState extends State<Dashboard> {
   LeadProgressbarModel? object1;
   bool isLoading = true;
   AccountDashboardModel? accountDashboard;
-  String fDate = DateFormat('dd-MM-yyyy')
-      .format(DateTime(DateTime.now().year, DateTime.now().month, 1));
-  String tDate = DateFormat('dd-MM-yyyy')
-      .format(DateTime(DateTime.now().year, DateTime.now().month + 1, 0));
+  String fDate = DateFormat(
+    'dd-MM-yyyy',
+  ).format(DateTime(DateTime.now().year, DateTime.now().month, 1));
+  String tDate = DateFormat(
+    'dd-MM-yyyy',
+  ).format(DateTime(DateTime.now().year, DateTime.now().month + 1, 0));
   bool toggle = false;
   List list = [
     "Invoices",
@@ -192,7 +199,7 @@ class _DashboardState extends State<Dashboard> {
     "Receipts",
     "Expense",
     "Customers",
-    "Account Head"
+    "Account Head",
   ];
   List tabColors = [
     Colors.green,
@@ -362,8 +369,70 @@ class _DashboardState extends State<Dashboard> {
   }
 
   getLeadProgressbar(token, fromDate, toDate, callStatus) async {
-    object1 =
-        await HttpService.leadProgressbar(token, fromDate, toDate, callStatus);
+    object1 = await HttpService.leadProgressbar(
+      token,
+      fromDate,
+      toDate,
+      callStatus,
+    );
+  }
+
+  Future<void> _loadConfigure(token) async {
+    try {
+      configure = await HttpService.configure(token);
+      if (configure != null) {
+        isExpired = configure!.data!.isExpired!;
+      }
+      if (mounted) setState(() {});
+    } catch (e) {
+      log('configure error: $e');
+    }
+  }
+
+  Future<void> _loadLeadDashboard(token) async {
+    try {
+      leadDashboard = await HttpService.leadDashboard(
+        token,
+        fromdate,
+        todate,
+        fromdate1,
+        todate1,
+      );
+      if (mounted) {
+        setState(() {
+          notificationCount = leadDashboard!.data.unreadNotification;
+        });
+      }
+    } catch (e) {
+      log('leadDashboard error: $e');
+      if (mounted) setState(() => timeOut = true); // keeps your retry screen
+    }
+  }
+
+  Future<void> _loadWorkStatusData() async {
+    try {
+      workStatus = await HttpService.getWorkStatus();
+      if (workStatus!.data.isNotEmpty) {
+        createdAt = DateTime.parse(workStatus!.data.first.createdAt);
+      }
+      if (mounted) setState(() {});
+    } catch (e) {
+      log('workStatus error: $e');
+    }
+  }
+
+  Future<void> _loadUserDashboard() async {
+    try {
+      userDashboard = await HttpService.mainDashboard(widget.token);
+      Common.saveSharedPref("profile_pic", userDashboard!.data.profilePic);
+      Common.saveSharedPref(
+        "whatsapp",
+        userDashboard!.data.isWhatsappConfigured.toString(),
+      );
+      if (mounted) setState(() {});
+    } catch (e) {
+      log('userDashboard error: $e');
+    }
   }
 
   getData(token, fromDate, toDate) async {
@@ -407,31 +476,38 @@ class _DashboardState extends State<Dashboard> {
       unOfficialWhatsapp = await Common.getSharedPref("unofficialWhatsApp");
       createLeadPermission = await Common.getSharedPref("createLeadPermission");
       viewLeadPermission = await Common.getSharedPref("viewLeadPermission");
-      viewAllWorkPermission =
-          await Common.getSharedPref("viewAllWorkPermission");
+      viewAllWorkPermission = await Common.getSharedPref(
+        "viewAllWorkPermission",
+      );
       addWorkPermission = await Common.getSharedPref("addWorkPermission");
-      viewWorkReportPermission =
-          await Common.getSharedPref("viewWorkReportPermission");
-      startAndStopWorkPermission =
-          await Common.getSharedPref("startAndStopWorkPermission");
+      viewWorkReportPermission = await Common.getSharedPref(
+        "viewWorkReportPermission",
+      );
+      startAndStopWorkPermission = await Common.getSharedPref(
+        "startAndStopWorkPermission",
+      );
       adminCheckPermission = await Common.getSharedPref("adminCheckPermission");
       multipleUsersCheck = await Common.getSharedPref("multipleUsers");
       multipleWorksCheck = await Common.getSharedPref("multipleWorks");
       hasPhonecallAccess = await Common.getSharedPref("hasPhonecallAccess");
       updateLeadPermission = await Common.getSharedPref("updateLeadPermission");
       deleteLeadPermission = await Common.getSharedPref("deleteLeadPermission");
-      phoneCallLogPermission =
-          await Common.getSharedPref("phoneCallLogPermission");
-      accessCallHistoryPermission =
-          await Common.getSharedPref("accessCallHistoryPermission");
-      viewLeadCategoryPermission =
-          await Common.getSharedPref("viewLeadCategoryPermission");
+      phoneCallLogPermission = await Common.getSharedPref(
+        "phoneCallLogPermission",
+      );
+      accessCallHistoryPermission = await Common.getSharedPref(
+        "accessCallHistoryPermission",
+      );
+      viewLeadCategoryPermission = await Common.getSharedPref(
+        "viewLeadCategoryPermission",
+      );
       cloudCallPermission = await Common.getSharedPref("cloudCallPermission");
       createLeadCategory = await Common.getSharedPref("createLeadCategory");
       updateLeadCategory = await Common.getSharedPref("updateLeadCategory");
       deleteLeadCategory = await Common.getSharedPref("deleteLeadCategory");
-      accessCallRecordingPermission =
-          await Common.getSharedPref("accessCallRecordingPermission");
+      accessCallRecordingPermission = await Common.getSharedPref(
+        "accessCallRecordingPermission",
+      );
       visibleP = await Common.getSharedPref("isVisible");
       if (visibleP == 'true') {
         // isVisible = true;
@@ -464,31 +540,28 @@ class _DashboardState extends State<Dashboard> {
         accessCallRecordingPermission1 = true;
       }
       firebaseToken = await FirebaseMessaging.instance.getToken();
-      LoginCheckModel? loginCheck =
-          await HttpService.loginCheck(token, firebaseToken!);
+      LoginCheckModel? loginCheck = await HttpService.loginCheck(
+        token,
+        firebaseToken!,
+      );
       log(firebaseToken.toString());
       if (loginCheck!.data == false) {
         Common.toastMessaage('Token Expired', Colors.red);
         if (mounted) {
           Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (context) => const Login()),
-              (Route<dynamic> route) => false);
+            MaterialPageRoute(builder: (context) => const Login()),
+            (Route<dynamic> route) => false,
+          );
         }
       } else {
-        configure = await HttpService.configure(token);
-        if (configure != null) {
-          isExpired = configure!.data!.isExpired!;
-          setState(() {});
-        }
-        leadDashboard = await HttpService.leadDashboard(
-            token, fromdate, todate, fromdate1, todate1);
-        projectList = await HttpService.getProjectList();
-        workStatus = await HttpService.getWorkStatus();
-        if (workStatus!.data.isNotEmpty) {
-          createdAt = DateTime.parse(workStatus!.data.first.createdAt);
-        } else {
-          print("No work status data available.");
-        }
+        _loadConfigure(token);
+        _loadLeadDashboard(token);
+        _loadWorkStatusData();
+        _loadUserDashboard();
+        getAccountDash();
+        getRenewalDashboard();
+
+        // projectList = await HttpService.getProjectList();
 
         // loginOrNot = await HttpService.getLoginorNot(widget.token);
         // if (loginOrNot?.data == true) {
@@ -499,15 +572,17 @@ class _DashboardState extends State<Dashboard> {
         //   });
         // }
 
-        userDashboard = await HttpService.mainDashboard(widget.token);
-        Common.saveSharedPref("profile_pic", userDashboard!.data.profilePic);
-        setState(() {
-          notificationCount = leadDashboard!.data.unreadNotification;
-        });
-        Common.saveSharedPref(
-            "whatsapp", userDashboard!.data.isWhatsappConfigured.toString());
-        getAccountDash();
-        getRenewalDashboard();
+        // userDashboard = await HttpService.mainDashboard(widget.token);
+        // Common.saveSharedPref("profile_pic", userDashboard!.data.profilePic);
+        // setState(() {
+        //   notificationCount = leadDashboard!.data.unreadNotification;
+        // });
+        // Common.saveSharedPref(
+        //   "whatsapp",
+        //   userDashboard!.data.isWhatsappConfigured.toString(),
+        // );
+        // getAccountDash();
+        // getRenewalDashboard();
       }
       setState(() {
         timeOut = false;
@@ -549,145 +624,147 @@ class _DashboardState extends State<Dashboard> {
               },
             ),
             ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
-                ),
-                child: const Text("Yes"),
-                // onPressed: () async {
-                //   Navigator.of(dialogContext).pop();
-                //   final now = DateTime.now();
-                //   final res = await HttpService.startWork(now);
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+              child: const Text("Yes"),
+              // onPressed: () async {
+              //   Navigator.of(dialogContext).pop();
+              //   final now = DateTime.now();
+              //   final res = await HttpService.startWork(now);
 
-                //   if (res != null && res.status == true) {
-                //     if (!context.mounted) return;
-                //       Navigator.push(
-                //         context,
-                //         MaterialPageRoute(
-                //           builder: (_) =>  Dashboard(widget.token),
-                //         ),
-                //       );
-                //   } else {
-                //     if (!context.mounted) return;
+              //   if (res != null && res.status == true) {
+              //     if (!context.mounted) return;
+              //       Navigator.push(
+              //         context,
+              //         MaterialPageRoute(
+              //           builder: (_) =>  Dashboard(widget.token),
+              //         ),
+              //       );
+              //   } else {
+              //     if (!context.mounted) return;
 
-                //     ScaffoldMessenger.of(context).showSnackBar(
-                //       const SnackBar(content: Text("Failed to start work.")),
-                //     );
-                //   }
-                // },
+              //     ScaffoldMessenger.of(context).showSnackBar(
+              //       const SnackBar(content: Text("Failed to start work.")),
+              //     );
+              //   }
+              // },
 
-                // onPressed: () async {
-                //   Navigator.of(dialogContext).pop();
+              // onPressed: () async {
+              //   Navigator.of(dialogContext).pop();
 
-                //   try {
+              //   try {
 
-                //     final position = await Geolocator.getCurrentPosition(
-                //       desiredAccuracy: LocationAccuracy.high,
-                //     );
+              //     final position = await Geolocator.getCurrentPosition(
+              //       desiredAccuracy: LocationAccuracy.high,
+              //     );
 
-                //     final now = DateTime.now();
+              //     final now = DateTime.now();
 
-                //     final res = await HttpService.startWork(
-                //       now,
-                //       latitude: position.latitude,
-                //       longitude: position.longitude,
-                //     );
+              //     final res = await HttpService.startWork(
+              //       now,
+              //       latitude: position.latitude,
+              //       longitude: position.longitude,
+              //     );
 
-                //     if (res != null && res.status == true) {
-                //       if (!context.mounted) return;
-                //       Navigator.push(
-                //         context,
-                //         MaterialPageRoute(
-                //           builder: (_) => Dashboard(widget.token),
-                //         ),
-                //       );
-                //     } else {
-                //       if (!context.mounted) return;
-                //       ScaffoldMessenger.of(context).showSnackBar(
-                //         const SnackBar(content: Text("Failed to start work.")),
-                //       );
-                //     }
-                //   } catch (e) {
-                //     if (!context.mounted) return;
-                //     ScaffoldMessenger.of(context).showSnackBar(
-                //       SnackBar(content: Text("Location error: $e")),
-                //     );
-                //   }
-                // },
-                onPressed: () async {
-                  Navigator.of(dialogContext).pop();
-                  showDialog(
-                    context: context,
-                    barrierDismissible: false,
-                    builder: (_) => const AlertDialog(
-                      content: Row(
-                        children: [
-                          CircularProgressIndicator(),
-                          SizedBox(width: 16),
-                          Text("Fetching Location..."),
-                        ],
-                      ),
+              //     if (res != null && res.status == true) {
+              //       if (!context.mounted) return;
+              //       Navigator.push(
+              //         context,
+              //         MaterialPageRoute(
+              //           builder: (_) => Dashboard(widget.token),
+              //         ),
+              //       );
+              //     } else {
+              //       if (!context.mounted) return;
+              //       ScaffoldMessenger.of(context).showSnackBar(
+              //         const SnackBar(content: Text("Failed to start work.")),
+              //       );
+              //     }
+              //   } catch (e) {
+              //     if (!context.mounted) return;
+              //     ScaffoldMessenger.of(context).showSnackBar(
+              //       SnackBar(content: Text("Location error: $e")),
+              //     );
+              //   }
+              // },
+              onPressed: () async {
+                Navigator.of(dialogContext).pop();
+                showDialog(
+                  context: context,
+                  barrierDismissible: false,
+                  builder: (_) => const AlertDialog(
+                    content: Row(
+                      children: [
+                        CircularProgressIndicator(),
+                        SizedBox(width: 16),
+                        Text("Fetching Location..."),
+                      ],
                     ),
-                  );
+                  ),
+                );
 
-                  try {
-                    LocationPermission permission =
-                        await Geolocator.checkPermission();
+                try {
+                  LocationPermission permission =
+                      await Geolocator.checkPermission();
+                  if (permission == LocationPermission.denied) {
+                    permission = await Geolocator.requestPermission();
                     if (permission == LocationPermission.denied) {
-                      permission = await Geolocator.requestPermission();
-                      if (permission == LocationPermission.denied) {
-                        Navigator.of(context).pop();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text("Location permission denied.")),
-                        );
-                        return;
-                      }
-                    }
-
-                    if (permission == LocationPermission.deniedForever) {
                       Navigator.of(context).pop();
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                            content: Text(
-                                "Location permission permanently denied. Please enable it from settings.")),
+                          content: Text("Location permission denied."),
+                        ),
                       );
                       return;
                     }
-                    final position = await Geolocator.getCurrentPosition(
-                      desiredAccuracy: LocationAccuracy.high,
-                    );
+                  }
 
-                    final now = DateTime.now();
-                    final res = await HttpService.startWork(
-                      now,
-                      latitude: position.latitude,
-                      longitude: position.longitude,
-                    );
-
+                  if (permission == LocationPermission.deniedForever) {
                     Navigator.of(context).pop();
-
-                    if (res != null && res.status == true) {
-                      if (!context.mounted) return;
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => Dashboard(widget.token),
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          "Location permission permanently denied. Please enable it from settings.",
                         ),
-                      );
-                    } else {
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text("Failed to start work.")),
-                      );
-                    }
-                  } catch (e) {
-                    Navigator.of(context).pop();
+                      ),
+                    );
+                    return;
+                  }
+                  final position = await Geolocator.getCurrentPosition(
+                    desiredAccuracy: LocationAccuracy.high,
+                  );
+
+                  final now = DateTime.now();
+                  final res = await HttpService.startWork(
+                    now,
+                    latitude: position.latitude,
+                    longitude: position.longitude,
+                  );
+
+                  Navigator.of(context).pop();
+
+                  if (res != null && res.status == true) {
+                    if (!context.mounted) return;
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => Dashboard(widget.token),
+                      ),
+                    );
+                  } else {
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Location error: $e")),
+                      const SnackBar(content: Text("Failed to start work.")),
                     );
                   }
-                }),
+                } catch (e) {
+                  Navigator.of(context).pop();
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text("Location error: $e")));
+                }
+              },
+            ),
           ],
         );
       },
@@ -725,13 +802,21 @@ class _DashboardState extends State<Dashboard> {
       moreloading = true;
     });
     staffWise = await HttpService.leadDashboard1(
-        widget.token, fromdate, todate, fromdate1, todate1);
+      widget.token,
+      fromdate,
+      todate,
+      fromdate1,
+      todate1,
+    );
     setState(() {
       data.clear();
       for (int i = 0; i < staffWise!.data!.categoryGraph!.length; i++) {
         data.addAll({
-          staffWise!.data!.categoryGraph![i].categoryName.toString():
-              staffWise!.data!.categoryGraph![i].categoryCount!.toDouble(),
+          staffWise!.data!.categoryGraph![i].categoryName.toString(): staffWise!
+              .data!
+              .categoryGraph![i]
+              .categoryCount!
+              .toDouble(),
         });
       }
       catNew = 0;
@@ -745,33 +830,48 @@ class _DashboardState extends State<Dashboard> {
       stfRejected = 0;
       stfClosed = 0;
       for (int i = 0; i < staffWise!.data!.categoryLeads!.length; i++) {
-        catNew = int.parse(catNew.toString()) +
+        catNew =
+            int.parse(catNew.toString()) +
             int.parse(staffWise!.data!.categoryLeads![i].newCount.toString());
-        catPending = int.parse(catPending.toString()) +
+        catPending =
+            int.parse(catPending.toString()) +
             int.parse(
-                staffWise!.data!.categoryLeads![i].pendingCount.toString());
-        catFollowup = int.parse(catFollowup.toString()) +
+              staffWise!.data!.categoryLeads![i].pendingCount.toString(),
+            );
+        catFollowup =
+            int.parse(catFollowup.toString()) +
             int.parse(
-                staffWise!.data!.categoryLeads![i].followupCount.toString());
-        catRejected = int.parse(catRejected.toString()) +
+              staffWise!.data!.categoryLeads![i].followupCount.toString(),
+            );
+        catRejected =
+            int.parse(catRejected.toString()) +
             int.parse(
-                staffWise!.data!.categoryLeads![i].rejectedCount.toString());
-        catClosed = int.parse(catClosed.toString()) +
+              staffWise!.data!.categoryLeads![i].rejectedCount.toString(),
+            );
+        catClosed =
+            int.parse(catClosed.toString()) +
             int.parse(
-                staffWise!.data!.categoryLeads![i].confirmedCount.toString());
+              staffWise!.data!.categoryLeads![i].confirmedCount.toString(),
+            );
       }
       for (int i = 0; i < staffWise!.data!.staffLeads!.length; i++) {
-        stfNew = int.parse(stfNew.toString()) +
+        stfNew =
+            int.parse(stfNew.toString()) +
             int.parse(staffWise!.data!.staffLeads![i].newCount.toString());
-        stfPending = int.parse(stfPending.toString()) +
+        stfPending =
+            int.parse(stfPending.toString()) +
             int.parse(staffWise!.data!.staffLeads![i].pendingCount.toString());
-        stfFollowup = int.parse(stfFollowup.toString()) +
+        stfFollowup =
+            int.parse(stfFollowup.toString()) +
             int.parse(staffWise!.data!.staffLeads![i].followupCount.toString());
-        stfRejected = int.parse(stfRejected.toString()) +
+        stfRejected =
+            int.parse(stfRejected.toString()) +
             int.parse(staffWise!.data!.staffLeads![i].rejectedCount.toString());
-        stfClosed = int.parse(stfClosed.toString()) +
+        stfClosed =
+            int.parse(stfClosed.toString()) +
             int.parse(
-                staffWise!.data!.staffLeads![i].confirmedCount.toString());
+              staffWise!.data!.staffLeads![i].confirmedCount.toString(),
+            );
       }
     });
     setState(() {
@@ -817,7 +917,10 @@ class _DashboardState extends State<Dashboard> {
           );
           final filteredLogs = result.where((entry) {
             return isLogAllowed(
-                entry.timestamp ?? 0, entry.callType!, toggleHistory);
+              entry.timestamp ?? 0,
+              entry.callType!,
+              toggleHistory,
+            );
           }).toList();
 
           // getSimDetails();
@@ -825,10 +928,14 @@ class _DashboardState extends State<Dashboard> {
               await HiveUtil.getAllCallLogs();
           log('hiveData 1: $hiveData');
           log('hiveData 0: ${hiveData.length}');
-          log('================================== HIVE DATA IN GET SHARED DATA ========================================');
+          log(
+            '================================== HIVE DATA IN GET SHARED DATA ========================================',
+          );
           log('hiveData LENGTH 1 : ${hiveData.length}');
           for (var datassss in hiveData) {
-            log('hiveData LENGTH 2 : ${datassss.name} || ${datassss.phoneNumber} || ${datassss.isUploaded}');
+            log(
+              'hiveData LENGTH 2 : ${datassss.name} || ${datassss.phoneNumber} || ${datassss.isUploaded}',
+            );
           }
 
           // setState(() {
@@ -843,8 +950,9 @@ class _DashboardState extends State<Dashboard> {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       List<HiveCaallHistoryModel> callLogData = <HiveCaallHistoryModel>[];
       callLogData.clear();
-      final String dateTimeFrom =
-          prefs.getString('callLogsStartingTime').toString();
+      final String dateTimeFrom = prefs
+          .getString('callLogsStartingTime')
+          .toString();
       //  List<String> callTypesQ = prefs.getStringList('callTypes') ?? [];
       //       log('callTypes : $callTypesQ');
       if (callLogCount == 0) {
@@ -859,8 +967,9 @@ class _DashboardState extends State<Dashboard> {
           dateTo: to,
         );
         final List<CallLogEntry> filteredLogs = result.where((entry) {
-          final DateTime callTime =
-              DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
+          final DateTime callTime = DateTime.fromMillisecondsSinceEpoch(
+            entry.timestamp ?? 0,
+          );
 
           // Only logs AFTER startingTime + pass your custom toggle filter
           return callTime.isAfter(startingTime);
@@ -884,25 +993,28 @@ class _DashboardState extends State<Dashboard> {
             log('isAllowed : $isAllowed');
 
             HiveCaallHistoryModel hiveCallLog = HiveCaallHistoryModel(
-                id: callLog.timestamp.toString(),
-                name: callLog.name.toString(),
-                phoneNumber: callLog.number.toString(),
-                callType: callLog.callType
-                    .toString()
-                    .substring(callLog.callType.toString().indexOf('.') + 1),
-                duration: callLog.duration.toString(),
-                timeStamp: callLog.timestamp!.toString(),
-                // timeStamp: '${DateTime.fromMillisecondsSinceEpoch(callLog.timestamp!)}',
-                simSlot: callLog.simDisplayName ?? "NIL",
-                callRecordFilePath: "",
-                isUploaded: false,
-                isDeleted: false,
-                isEnabled: isAllowed);
+              id: callLog.timestamp.toString(),
+              name: callLog.name.toString(),
+              phoneNumber: callLog.number.toString(),
+              callType: callLog.callType.toString().substring(
+                callLog.callType.toString().indexOf('.') + 1,
+              ),
+              duration: callLog.duration.toString(),
+              timeStamp: callLog.timestamp!.toString(),
+              // timeStamp: '${DateTime.fromMillisecondsSinceEpoch(callLog.timestamp!)}',
+              simSlot: callLog.simDisplayName ?? "NIL",
+              callRecordFilePath: "",
+              isUploaded: false,
+              isDeleted: false,
+              isEnabled: isAllowed,
+            );
             listOfCallLogNeedToAddHive.add(hiveCallLog);
           }
 
           log('listOfCallLogNeedToAddHive : $listOfCallLogNeedToAddHive');
-          log('listOfCallLogNeedToAddHive : ${listOfCallLogNeedToAddHive.length}');
+          log(
+            'listOfCallLogNeedToAddHive : ${listOfCallLogNeedToAddHive.length}',
+          );
           // Filter list to include only allowed call logs
           List<HiveCaallHistoryModel> allowedCallLogs =
               listOfCallLogNeedToAddHive
@@ -939,8 +1051,9 @@ class _DashboardState extends State<Dashboard> {
         log('call logs found in Hive.');
 
         callLogData.clear();
-        final String dateTimeFrom =
-            prefs.getString('callLogsStartingTime').toString();
+        final String dateTimeFrom = prefs
+            .getString('callLogsStartingTime')
+            .toString();
         final DateTime startingTime = DateTime.parse(dateTimeFrom);
 
         // final List<CallLogToggleEvent> toggleHistory = await ToggleStorage.getToggleHistory();
@@ -951,8 +1064,9 @@ class _DashboardState extends State<Dashboard> {
         );
         //!
         final List<CallLogEntry> callLogsFromDevice = result.where((entry) {
-          final DateTime callTime =
-              DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
+          final DateTime callTime = DateTime.fromMillisecondsSinceEpoch(
+            entry.timestamp ?? 0,
+          );
 
           // Only logs AFTER startingTime + pass your custom toggle filter
           return callTime.isAfter(startingTime);
@@ -975,18 +1089,22 @@ class _DashboardState extends State<Dashboard> {
           return;
         }
 
-        final deviceLatestCallLogTime =
-            parseCallLogTime(callLogsFromDevice.first.timestamp.toString());
+        final deviceLatestCallLogTime = parseCallLogTime(
+          callLogsFromDevice.first.timestamp.toString(),
+        );
 
         final List<HiveCaallHistoryModel> hiveData =
             await HiveUtil.getAllCallLogs();
 
         final HiveCaallHistoryModel latestHiveCallLog2 =
             await HiveUtil.getLatestCallLogByTime() ?? hiveData.first;
-        log('latestHiveCallLog2 : ${latestHiveCallLog2.name} || ${latestHiveCallLog2.phoneNumber} || ${latestHiveCallLog2.isUploaded} || ${latestHiveCallLog2.isEnabled}');
+        log(
+          'latestHiveCallLog2 : ${latestHiveCallLog2.name} || ${latestHiveCallLog2.phoneNumber} || ${latestHiveCallLog2.isUploaded} || ${latestHiveCallLog2.isEnabled}',
+        );
 
-        final hiveLatestDateTime =
-            parseCallLogTime(latestHiveCallLog2.timeStamp);
+        final hiveLatestDateTime = parseCallLogTime(
+          latestHiveCallLog2.timeStamp,
+        );
 
         if (hiveLatestDateTime == deviceLatestCallLogTime) {
           log('Latest Hive Call Log and Device Call Log are same.');
@@ -1010,14 +1128,16 @@ class _DashboardState extends State<Dashboard> {
             dateTo: to,
           );
           log('result : ${result.length}');
-          final List<CallLogEntry> allCallLogsAfterHiveLatestData =
-              result.where((entry) {
-            final DateTime callTime =
-                DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
+          final List<CallLogEntry> allCallLogsAfterHiveLatestData = result
+              .where((entry) {
+                final DateTime callTime = DateTime.fromMillisecondsSinceEpoch(
+                  entry.timestamp ?? 0,
+                );
 
-            // Only logs AFTER startingTime + pass your custom toggle filter
-            return callTime.isAfter(startingTime);
-          }).toList();
+                // Only logs AFTER startingTime + pass your custom toggle filter
+                return callTime.isAfter(startingTime);
+              })
+              .toList();
           // final List<CallLogEntry> allCallLogsAfterHiveLatestData = result.where((entry) {
           //   final DateTime callTime = DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
 
@@ -1025,8 +1145,12 @@ class _DashboardState extends State<Dashboard> {
           //   return callTime.isAfter(startingTime) &&
           //         isLogAllowed(entry.timestamp ?? 0, entry.callType!, toggleHistory);
           // }).toList();
-          log('Call logs from device after latest hive data : $allCallLogsAfterHiveLatestData');
-          log('Call logs from length after latest hive data : ${allCallLogsAfterHiveLatestData.length}');
+          log(
+            'Call logs from device after latest hive data : $allCallLogsAfterHiveLatestData',
+          );
+          log(
+            'Call logs from length after latest hive data : ${allCallLogsAfterHiveLatestData.length}',
+          );
           // callLogData.addAll(hiveData);
           // history.clear();
           callLogData.clear();
@@ -1052,9 +1176,9 @@ class _DashboardState extends State<Dashboard> {
                 id: callLog.timestamp.toString(),
                 name: callLog.name.toString(),
                 phoneNumber: callLog.number.toString(),
-                callType: callLog.callType
-                    .toString()
-                    .substring(callLog.callType.toString().indexOf('.') + 1),
+                callType: callLog.callType.toString().substring(
+                  callLog.callType.toString().indexOf('.') + 1,
+                ),
                 duration: callLog.duration.toString(),
                 timeStamp: callLog.timestamp!
                     .toString(), //'${DateTime.fromMillisecondsSinceEpoch(callLog.timestamp!)}',
@@ -1095,35 +1219,45 @@ class _DashboardState extends State<Dashboard> {
             for (var item in callLogData) {
               String uniqueKey = "${item.phoneNumber}_${item.timeStamp}";
               if (!existingItems.containsKey(uniqueKey)) {
-                log('Unique item found: ${item.phoneNumber} - ${item.timeStamp}');
+                log(
+                  'Unique item found: ${item.phoneNumber} - ${item.timeStamp}',
+                );
                 nonDuplicates.add(item);
               } else {
-                log('Duplicate item found: ${item.phoneNumber} - ${item.timeStamp}');
+                log(
+                  'Duplicate item found: ${item.phoneNumber} - ${item.timeStamp}',
+                );
               }
             }
 
             log('nonDuplicates: $nonDuplicates');
             log('nonDuplicates length: ${nonDuplicates.length}');
             for (var item in callLogData) {
-              log('item main : ${item.name} || ${item.isDeleted} || ${item.isUploaded}');
+              log(
+                'item main : ${item.name} || ${item.isDeleted} || ${item.isUploaded}',
+              );
             }
 
-            nonDuplicates =
-                nonDuplicates.where((log) => log.isDeleted != true).toList();
+            nonDuplicates = nonDuplicates
+                .where((log) => log.isDeleted != true)
+                .toList();
             //  callLogData = callLogData.where((log) => log.isDeleted != true).toList();
-            nonDuplicates =
-                nonDuplicates.where((log) => log.isUploaded != true).toList();
+            nonDuplicates = nonDuplicates
+                .where((log) => log.isUploaded != true)
+                .toList();
             nonDuplicates = nonDuplicates.reversed.toList();
 
             log('callLogData        : $callLogData');
             log('callLogData length : ${callLogData.length}');
 
-            List<HiveCaallHistoryModel> notUploadedCallLogs =
-                callLogData.where((log) => log.isUploaded != true).toList();
+            List<HiveCaallHistoryModel> notUploadedCallLogs = callLogData
+                .where((log) => log.isUploaded != true)
+                .toList();
             log('notUploadedCallLogs : ${notUploadedCallLogs.length}');
 
-            List<HiveCaallHistoryModel> allowedCallLogs =
-                nonDuplicates.where((log) => log.isEnabled == true).toList();
+            List<HiveCaallHistoryModel> allowedCallLogs = nonDuplicates
+                .where((log) => log.isEnabled == true)
+                .toList();
 
             // Debug
             log('allowedCallLogs (for upload): ${allowedCallLogs.length}');
@@ -1167,33 +1301,32 @@ class _DashboardState extends State<Dashboard> {
 
   void start_work(DateTime startTime, double latitude, double longitude) {
     print("Work started at: $startTime");
-    HttpService.startWork(
-      startTime,
-      latitude: latitude,
-      longitude: longitude,
-    );
+    HttpService.startWork(startTime, latitude: latitude, longitude: longitude);
   }
 
   Future<void> uploadMissingLogsToServer(
-      List<HiveCaallHistoryModel> callLogData) async {
+    List<HiveCaallHistoryModel> callLogData,
+  ) async {
     log("uploadMissingLogsToServer function called");
 
     List<Map<String, dynamic>> missingLogs = callLogData
-        .map((log) => {
-              "name": log.name,
-              "phone_number": log.phoneNumber,
-              "callTypes": log.callType
-                  .toString()
-                  .substring(log.callType.toString().indexOf('.') + 1),
-              // "time": DateTime.parse(log.timeStamp).toString(),
-              "time":
-                  DateTime.fromMillisecondsSinceEpoch(int.parse(log.timeStamp))
-                      .toString(), // log.timestamp,
-              // "time": log.timeStamp.toString(), // log.timestamp,
-              "duration": log.duration,
-              "simName": log.simSlot ?? "NIL",
-              "timeStamp": log.timeStamp,
-            })
+        .map(
+          (log) => {
+            "name": log.name,
+            "phone_number": log.phoneNumber,
+            "callTypes": log.callType.toString().substring(
+              log.callType.toString().indexOf('.') + 1,
+            ),
+            // "time": DateTime.parse(log.timeStamp).toString(),
+            "time": DateTime.fromMillisecondsSinceEpoch(
+              int.parse(log.timeStamp),
+            ).toString(), // log.timestamp,
+            // "time": log.timeStamp.toString(), // log.timestamp,
+            "duration": log.duration,
+            "simName": log.simSlot ?? "NIL",
+            "timeStamp": log.timeStamp,
+          },
+        )
         .toList();
 
     log("⚠️ Found ${missingLogs.length} missing logs.");
@@ -1246,10 +1379,11 @@ class _DashboardState extends State<Dashboard> {
                     ? 3
                     : 2,
                 child: Scaffold(
-                    key: _scaffoldKey,
-                    backgroundColor: Colors.white,
-                    body: renewalPermission == "true" || accPermission == "true"
-                        ? TabBarView(children: [
+                  key: _scaffoldKey,
+                  backgroundColor: AppColors.screenBg,
+                  body: renewalPermission == "true" || accPermission == "true"
+                      ? TabBarView(
+                          children: [
                             if (renewalPermission == "true")
                               isLoading == true
                                   ? accDashShimmer()
@@ -1259,28 +1393,33 @@ class _DashboardState extends State<Dashboard> {
                               isLoading == true
                                   ? accDashShimmer()
                                   : accountDashboardView(context),
-                          ])
-                        : leadDashboardView(context),
-                    endDrawer: DraweScreen(widget.token!),
-                    floatingActionButtonLocation:
-                        FloatingActionButtonLocation.centerDocked,
-                    floatingActionButton: FloatingActionButton(
-                      backgroundColor: Colors.black,
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => Dashboard(widget.token)),
-                        );
-                      },
-                      child: Image.asset("assets/icons/menu.png", width: 25),
-                    ),
-                    bottomNavigationBar: configure != null
-                        ? BottomNavigation(widget.token!,
-                            phoneCallLogPermission: phoneCallLogPermission,
-                            name: name,
-                            userId: userId)
-                        : const SizedBox()),
+                          ],
+                        )
+                      : leadDashboardView(context),
+                  endDrawer: DraweScreen(widget.token!),
+                  floatingActionButtonLocation:
+                      FloatingActionButtonLocation.centerDocked,
+                  floatingActionButton: FloatingActionButton(
+                    backgroundColor: Colors.black,
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Dashboard(widget.token),
+                        ),
+                      );
+                    },
+                    child: Image.asset("assets/icons/menu.png", width: 25),
+                  ),
+                  bottomNavigationBar: configure != null
+                      ? BottomNavigation(
+                          widget.token!,
+                          phoneCallLogPermission: phoneCallLogPermission,
+                          name: name,
+                          userId: userId,
+                        )
+                      : const SizedBox(),
+                ),
               )
             : Scaffold(
                 backgroundColor: Colors.white,
@@ -1306,11 +1445,11 @@ class _DashboardState extends State<Dashboard> {
                             : 'No Network Found !',
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold),
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                      const SizedBox(
-                        height: 35,
-                      ),
+                      const SizedBox(height: 35),
                       InkWell(
                         onTap: () {
                           getData(widget.token, fromdate, todate);
@@ -1329,9 +1468,10 @@ class _DashboardState extends State<Dashboard> {
                                 child: Text(
                                   'Try Again',
                                   style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
+                                    color: Colors.black,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             ),
@@ -1340,42 +1480,42 @@ class _DashboardState extends State<Dashboard> {
                       ),
                     ],
                   ),
-                )),
+                ),
+              ),
       ),
     );
   }
 
   SafeArea renewalDashboardView(BuildContext context) {
     return SafeArea(
-        child: RefreshIndicator(
-      onRefresh: () async {
-        getRenewalDashboard();
-      },
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              InkWell(
-                onTap: () {
-                  Navigator.push(
+      child: RefreshIndicator(
+        onRefresh: () async {
+          getRenewalDashboard();
+        },
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                InkWell(
+                  onTap: () {
+                    Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => RenewalFollowupList(
-                          clientId: "",
-                          clientName: "",
-                        ),
-                      )).then((_) {
-                    getData(widget.token, fromdate, todate);
-                    if (loadmore == true) {
-                      getStaffwise();
-                    }
-                  });
-                },
-                child: Container(
-                  width: MediaQuery.of(context).size.width * .95,
-                  decoration: BoxDecoration(
+                        builder: (context) =>
+                            RenewalFollowupList(clientId: "", clientName: ""),
+                      ),
+                    ).then((_) {
+                      getData(widget.token, fromdate, todate);
+                      if (loadmore == true) {
+                        getStaffwise();
+                      }
+                    });
+                  },
+                  child: Container(
+                    width: MediaQuery.of(context).size.width * .95,
+                    decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(5),
                       color: Colors.white,
                       boxShadow: [
@@ -1383,140 +1523,173 @@ class _DashboardState extends State<Dashboard> {
                           blurRadius: 2,
                           color: Colors.grey.shade600,
                           offset: const Offset(0, 2.0),
-                        )
-                      ]),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text("Upcoming Renewals :",
+                        ),
+                      ],
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Text(
+                                "Upcoming Renewals :",
                                 style: TextStyle(
-                                    color: Colors.blue.shade900,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold)),
-                            Text(
-                              renewalDashboard!.data.upcomingRenewals,
-                              style: TextStyle(
+                                  color: Colors.blue.shade900,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                renewalDashboard!.data.upcomingRenewals,
+                                style: TextStyle(
                                   color: Colors.blue.shade900,
                                   fontSize: 25,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                          ],
-                        ),
-                        ElevatedButton.icon(
-                          onPressed: () {
-                            Navigator.push(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          ElevatedButton.icon(
+                            onPressed: () {
+                              Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) => CustomRenewal(),
-                                )).then((_) {
-                              getData(widget.token, fromdate, todate);
-                              if (loadmore == true) {
-                                getStaffwise();
-                              }
-                            });
-                          },
-                          label: const Text(
-                            "Add Renewal",
-                            style: TextStyle(
+                                ),
+                              ).then((_) {
+                                getData(widget.token, fromdate, todate);
+                                if (loadmore == true) {
+                                  getStaffwise();
+                                }
+                              });
+                            },
+                            label: const Text(
+                              "Add Renewal",
+                              style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 15,
-                                fontWeight: FontWeight.bold),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              elevation: 1,
+                              backgroundColor: Colors.blue,
+                            ),
                           ),
-                          style: ElevatedButton.styleFrom(
-                              elevation: 1, backgroundColor: Colors.blue),
-                        )
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              SizedBox(
-                height: MediaQuery.of(context).size.height * .2,
-                width: MediaQuery.of(context).size.width,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  // gridDelegate:
-                  //     const SliverGridDelegateWithFixedCrossAxisCount(
-                  //   crossAxisCount: 2,
-                  //   crossAxisSpacing: 10.0,
-                  //   mainAxisSpacing: 10.0,
-                  //   childAspectRatio: 1.2,
-                  // ),
-                  shrinkWrap: true,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
+                const SizedBox(height: 15),
+                SizedBox(
+                  height: MediaQuery.of(context).size.height * .2,
+                  width: MediaQuery.of(context).size.width,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    // gridDelegate:
+                    //     const SliverGridDelegateWithFixedCrossAxisCount(
+                    //   crossAxisCount: 2,
+                    //   crossAxisSpacing: 10.0,
+                    //   mainAxisSpacing: 10.0,
+                    //   childAspectRatio: 1.2,
+                    // ),
+                    shrinkWrap: true,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => RenewalList(
                                 title: "Current Month",
                                 searchKey: "current_month",
                                 searchMonth: "",
-                                renewed: int.parse(renewalDashboard!
-                                    .data.currentMonthData.paidCount),
+                                renewed: int.parse(
+                                  renewalDashboard!
+                                      .data
+                                      .currentMonthData
+                                      .paidCount,
+                                ),
                               ),
-                            ));
-                      },
-                      child: RenewalGridItem(
-                        title: "Current Month",
-                        paidAmount: renewalDashboard!
-                            .data.currentMonthData.paidAmount
-                            .toString(),
-                        paidCount: renewalDashboard!
-                            .data.currentMonthData.paidCount
-                            .toString(),
-                        totalAmount: renewalDashboard!
-                            .data.currentMonthData.totalAmount
-                            .toString(),
-                        totalCount: renewalDashboard!
-                            .data.currentMonthData.totalCount
-                            .toString(),
-                        color: const Color(0xFF2a86c9),
+                            ),
+                          );
+                        },
+                        child: RenewalGridItem(
+                          title: "Current Month",
+                          paidAmount: renewalDashboard!
+                              .data
+                              .currentMonthData
+                              .paidAmount
+                              .toString(),
+                          paidCount: renewalDashboard!
+                              .data
+                              .currentMonthData
+                              .paidCount
+                              .toString(),
+                          totalAmount: renewalDashboard!
+                              .data
+                              .currentMonthData
+                              .totalAmount
+                              .toString(),
+                          totalCount: renewalDashboard!
+                              .data
+                              .currentMonthData
+                              .totalCount
+                              .toString(),
+                          color: const Color(0xFF2a86c9),
+                        ),
                       ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => RenewalList(
                                 title: "Next Month",
                                 searchKey: "next_month",
                                 searchMonth: "",
-                                renewed: int.parse(renewalDashboard!
-                                    .data.nextMonthData.paidCount),
+                                renewed: int.parse(
+                                  renewalDashboard!
+                                      .data
+                                      .nextMonthData
+                                      .paidCount,
+                                ),
                               ),
-                            ));
-                      },
-                      child: RenewalGridItem(
-                        title: "Next Month",
-                        paidAmount: renewalDashboard!
-                            .data.nextMonthData.paidAmount
-                            .toString(),
-                        paidCount: renewalDashboard!
-                            .data.nextMonthData.paidCount
-                            .toString(),
-                        totalAmount: renewalDashboard!
-                            .data.nextMonthData.totalAmount
-                            .toString(),
-                        totalCount: renewalDashboard!
-                            .data.nextMonthData.totalCount
-                            .toString(),
-                        color: const Color(0xFF2a86c9),
+                            ),
+                          );
+                        },
+                        child: RenewalGridItem(
+                          title: "Next Month",
+                          paidAmount: renewalDashboard!
+                              .data
+                              .nextMonthData
+                              .paidAmount
+                              .toString(),
+                          paidCount: renewalDashboard!
+                              .data
+                              .nextMonthData
+                              .paidCount
+                              .toString(),
+                          totalAmount: renewalDashboard!
+                              .data
+                              .nextMonthData
+                              .totalAmount
+                              .toString(),
+                          totalCount: renewalDashboard!
+                              .data
+                              .nextMonthData
+                              .totalCount
+                              .toString(),
+                          color: const Color(0xFF2a86c9),
+                        ),
                       ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => RenewalList(
@@ -1524,63 +1697,77 @@ class _DashboardState extends State<Dashboard> {
                                 searchKey: "current_year",
                                 searchMonth: "",
                                 renewed: int.parse(
-                                    renewalDashboard!.data.allData.paidCount),
+                                  renewalDashboard!.data.allData.paidCount,
+                                ),
                               ),
-                            ));
-                      },
-                      child: RenewalGridItem(
-                        title: "Current Year",
-                        paidAmount: renewalDashboard!.data.allData.paidAmount
-                            .toString(),
-                        paidCount:
-                            renewalDashboard!.data.allData.paidCount.toString(),
-                        totalAmount: renewalDashboard!.data.allData.totalAmount
-                            .toString(),
-                        totalCount: renewalDashboard!.data.allData.totalCount
-                            .toString(),
-                        color: const Color(0xFF2a86c9),
+                            ),
+                          );
+                        },
+                        child: RenewalGridItem(
+                          title: "Current Year",
+                          paidAmount: renewalDashboard!.data.allData.paidAmount
+                              .toString(),
+                          paidCount: renewalDashboard!.data.allData.paidCount
+                              .toString(),
+                          totalAmount: renewalDashboard!
+                              .data
+                              .allData
+                              .totalAmount
+                              .toString(),
+                          totalCount: renewalDashboard!.data.allData.totalCount
+                              .toString(),
+                          color: const Color(0xFF2a86c9),
+                        ),
                       ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => RenewalList(
                                 title: "Expired",
                                 searchMonth: "",
                                 searchKey: "expired",
-                                renewed: int.parse(renewalDashboard!
-                                    .data.expiredData.paidCount),
+                                renewed: int.parse(
+                                  renewalDashboard!.data.expiredData.paidCount,
+                                ),
                               ),
-                            ));
-                      },
-                      child: RenewalGridItem(
+                            ),
+                          );
+                        },
+                        child: RenewalGridItem(
                           title: "Expired",
                           paidAmount: renewalDashboard!
-                              .data.expiredData.paidAmount
+                              .data
+                              .expiredData
+                              .paidAmount
                               .toString(),
                           paidCount: renewalDashboard!
-                              .data.expiredData.paidCount
+                              .data
+                              .expiredData
+                              .paidCount
                               .toString(),
                           totalAmount: renewalDashboard!
-                              .data.expiredData.totalAmount
+                              .data
+                              .expiredData
+                              .totalAmount
                               .toString(),
                           totalCount: renewalDashboard!
-                              .data.expiredData.totalCount
+                              .data
+                              .expiredData
+                              .totalCount
                               .toString(),
-                          color: Colors.red.shade200),
-                    ),
-                  ],
+                          color: Colors.red.shade200,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Container(
-                  decoration: BoxDecoration(
+                const SizedBox(height: 15),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Container(
+                    decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(8),
                       boxShadow: [
@@ -1588,110 +1775,135 @@ class _DashboardState extends State<Dashboard> {
                           blurRadius: 2,
                           color: Colors.grey.shade600,
                           offset: const Offset(0, 2.0),
-                        )
-                      ]),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                            gradient: LinearGradient(colors: [
-                              Colors.blue.shade600,
-                              Colors.blue.shade500,
-                            ]),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                Colors.blue.shade600,
+                                Colors.blue.shade500,
+                              ],
+                            ),
                             borderRadius: const BorderRadius.only(
                               topLeft: Radius.circular(8),
                               topRight: Radius.circular(8),
-                            )),
-                        child: const Center(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 8.0),
-                            child: Text(
-                              "Renewal Reports",
-                              style:
-                                  TextStyle(fontSize: 18, color: Colors.white),
+                            ),
+                          ),
+                          child: const Center(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 8.0),
+                              child: Text(
+                                "Renewal Reports",
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 16.0, top: 16.0),
-                        child: SizedBox(
-                          width: MediaQuery.of(context).size.width * .9,
-                          child: ListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount:
-                                renewalDashboard!.data.monthReport.length,
-                            itemBuilder: (context, index) {
-                              return GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: 16.0,
+                            top: 16.0,
+                          ),
+                          child: SizedBox(
+                            width: MediaQuery.of(context).size.width * .9,
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount:
+                                  renewalDashboard!.data.monthReport.length,
+                              itemBuilder: (context, index) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    Navigator.push(
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) => RenewalList(
                                           title: renewalDashboard!
-                                              .data.monthReport[index].label,
+                                              .data
+                                              .monthReport[index]
+                                              .label,
                                           searchKey: "",
-                                          searchMonth: renewalDashboard!.data
-                                              .monthReport[index].searchMonth
+                                          searchMonth: renewalDashboard!
+                                              .data
+                                              .monthReport[index]
+                                              .searchMonth
                                               .toString(),
                                           renewed: 0,
                                         ),
-                                      ));
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
+                                      ),
+                                    );
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
                                       top: 10.0,
                                       bottom: 10.0,
                                       left: 20.0,
-                                      right: 20.0),
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(renewalDashboard!
-                                              .data.monthReport[index].label),
-                                          Text(
-                                            " ${renewalDashboard!.data.monthReport[index].amount.toString()}",
-                                            style:
-                                                const TextStyle(fontSize: 12),
+                                      right: 20.0,
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              renewalDashboard!
+                                                  .data
+                                                  .monthReport[index]
+                                                  .label,
+                                            ),
+                                            Text(
+                                              " ${renewalDashboard!.data.monthReport[index].amount.toString()}",
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        LinearProgressIndicator(
+                                          borderRadius: BorderRadius.circular(
+                                            8,
                                           ),
-                                        ],
-                                      ),
-                                      LinearProgressIndicator(
-                                        borderRadius: BorderRadius.circular(8),
-                                        backgroundColor: Colors.grey,
-                                        value: renewalDashboard!.data
-                                                .monthReport[index].percentage /
-                                            100,
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                                Colors.blue.shade400),
-                                        minHeight: 6,
-                                      ),
-                                    ],
+                                          backgroundColor: Colors.grey,
+                                          value:
+                                              renewalDashboard!
+                                                  .data
+                                                  .monthReport[index]
+                                                  .percentage /
+                                              100,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                Colors.blue.shade400,
+                                              ),
+                                          minHeight: 6,
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
+                                );
+                              },
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-            ],
+                const SizedBox(height: 15),
+              ],
+            ),
           ),
         ),
       ),
-    ));
+    );
   }
 
   SafeArea accountDashboardView(BuildContext context) {
@@ -1706,8 +1918,10 @@ class _DashboardState extends State<Dashboard> {
             child: Column(
               children: [
                 Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 20.0, horizontal: 8),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 20.0,
+                    horizontal: 8,
+                  ),
                   child: GestureDetector(
                     onTap: () {
                       setState(() {
@@ -1719,7 +1933,8 @@ class _DashboardState extends State<Dashboard> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
                         gradient: const LinearGradient(
-                            colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                          colors: [Color(0xFF2a86c9), Color(0xFF406dbe)],
+                        ),
                       ),
                       child: Column(
                         children: [
@@ -1730,34 +1945,31 @@ class _DashboardState extends State<Dashboard> {
                           //       image: DecorationImage(
                           //           image: AssetImage("assets/main/logo.png"))),
                           // ),
-                          const SizedBox(
-                            height: 20,
-                          ),
+                          const SizedBox(height: 20),
                           const Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-                              SizedBox(
-                                width: 20,
-                              ),
+                              SizedBox(width: 20),
                               Text(
                                 "Account Management",
                                 style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 25,
-                                    shadows: [
-                                      Shadow(
-                                        offset: Offset(2.0, 2.0),
-                                        blurRadius: 5.0,
-                                        color: Colors.grey,
-                                      ),
-                                    ]),
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 25,
+                                  shadows: [
+                                    Shadow(
+                                      offset: Offset(2.0, 2.0),
+                                      blurRadius: 5.0,
+                                      color: Colors.grey,
+                                    ),
+                                  ],
+                                ),
                               ),
                               Icon(
                                 Icons.arrow_drop_down_circle_outlined,
                                 color: Colors.white,
                                 size: 25,
-                              )
+                              ),
                             ],
                           ),
                           toggle
@@ -1774,68 +1986,78 @@ class _DashboardState extends State<Dashboard> {
                                       itemCount: list.length,
                                       gridDelegate:
                                           const SliverGridDelegateWithFixedCrossAxisCount(
-                                              crossAxisCount: 2,
-                                              mainAxisSpacing: 15,
-                                              crossAxisSpacing: 15,
-                                              childAspectRatio: 3),
+                                            crossAxisCount: 2,
+                                            mainAxisSpacing: 15,
+                                            crossAxisSpacing: 15,
+                                            childAspectRatio: 3,
+                                          ),
                                       itemBuilder: (context, i) {
                                         return InkWell(
                                           onTap: () {
                                             if (list[i] == "Expense") {
                                               Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        ExpenseList(),
-                                                  ));
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      ExpenseList(),
+                                                ),
+                                              );
                                             } else if (list[i] == "Invoices") {
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        InvoiceList(widget.token
-                                                            .toString())),
+                                                  builder: (context) =>
+                                                      InvoiceList(
+                                                        widget.token.toString(),
+                                                      ),
+                                                ),
                                               );
                                             } else if (list[i] ==
                                                 "Pending Invoices") {
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        PendingInvoice(widget
-                                                            .token
-                                                            .toString())),
+                                                  builder: (context) =>
+                                                      PendingInvoice(
+                                                        widget.token.toString(),
+                                                      ),
+                                                ),
                                               );
                                             } else if (list[i] == "Receipts") {
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        ReceiptList(widget.token
-                                                            .toString())),
+                                                  builder: (context) =>
+                                                      ReceiptList(
+                                                        widget.token.toString(),
+                                                      ),
+                                                ),
                                               );
                                             } else if (list[i] ==
                                                 "Account Head") {
                                               if (accountDashboard!
-                                                  .data.isViewAccHead) {
+                                                  .data
+                                                  .isViewAccHead) {
                                                 Navigator.push(
                                                   context,
                                                   MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          const AccountHead()),
+                                                    builder: (context) =>
+                                                        const AccountHead(),
+                                                  ),
                                                 );
                                               } else {
                                                 Common.toastMessaage(
-                                                    "No permission",
-                                                    Colors.red);
+                                                  "No permission",
+                                                  Colors.red,
+                                                );
                                               }
                                             } else {
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        ClientList(
-                                                            widget.token!)),
+                                                  builder: (context) =>
+                                                      ClientList(widget.token!),
+                                                ),
                                               );
                                             }
                                           },
@@ -1849,9 +2071,10 @@ class _DashboardState extends State<Dashboard> {
                                               child: Text(
                                                 list[i],
                                                 style: TextStyle(
-                                                    color: tabColors[i],
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 15),
+                                                  color: tabColors[i],
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 15,
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -1860,9 +2083,7 @@ class _DashboardState extends State<Dashboard> {
                                     ),
                                   ),
                                 )
-                              : const SizedBox(
-                                  height: 20,
-                                ),
+                              : const SizedBox(height: 20),
                         ],
                       ),
                     ),
@@ -1875,185 +2096,216 @@ class _DashboardState extends State<Dashboard> {
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: 15,
-                            crossAxisSpacing: 15,
-                            childAspectRatio: 1.5),
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 15,
+                          crossAxisSpacing: 15,
+                          childAspectRatio: 1.5,
+                        ),
                     children: [
                       InkWell(
                         onTap: () {
                           if (accountDashboard!.data.bankAccCount == "1") {
                             if (accountDashboard!.data.isViewBankAcc) {
                               Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => BankAccount(
-                                      accId:
-                                          accountDashboard!.data.bankAccountId,
-                                      accName: accountDashboard!
-                                          .data.bankAccountName,
-                                    ),
-                                  ));
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => BankAccount(
+                                    accId: accountDashboard!.data.bankAccountId,
+                                    accName:
+                                        accountDashboard!.data.bankAccountName,
+                                  ),
+                                ),
+                              );
                             } else {
                               Common.toastMessaage("No permission", Colors.red);
                             }
                           } else if (accountDashboard!.data.bankAccCount ==
                               "0") {
                             Common.toastMessaage(
-                                "Please add a 'BANK ACCOUNT'", Colors.red);
+                              "Please add a 'BANK ACCOUNT'",
+                              Colors.red,
+                            );
                           } else {
                             if (accountDashboard!.data.isViewBankAcc) {
                               if (accountDashboard!.data.isViewPendingExpense) {
                                 Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => PendingExpense(
-                                        status: "1",
-                                      ),
-                                    ));
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        PendingExpense(status: "1"),
+                                  ),
+                                );
                               } else {
                                 Common.toastMessaage(
-                                    "No permission", Colors.red);
+                                  "No permission",
+                                  Colors.red,
+                                );
                               }
                             } else {}
                           }
                         },
                         child: gridItem(
-                            "BANK ACCOUNT",
-                            accountDashboard!.data.bankAccount,
-                            Colors.green,
-                            colorList[0]),
+                          "BANK ACCOUNT",
+                          accountDashboard!.data.bankAccount,
+                          Colors.green,
+                          colorList[0],
+                        ),
                       ),
                       InkWell(
                         onTap: () {
                           if (accountDashboard!.data.isViewPendingExpense) {
                             Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => PendingExpense(
-                                    status: "2",
-                                  ),
-                                ));
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    PendingExpense(status: "2"),
+                              ),
+                            );
                           } else {
                             Common.toastMessaage("No permission", Colors.red);
                           }
                         },
                         child: gridItem(
-                            "PENDING EXPENSE",
-                            accountDashboard!.data.pendingExpense,
-                            Colors.red,
-                            colorList[1]),
+                          "PENDING EXPENSE",
+                          accountDashboard!.data.pendingExpense,
+                          Colors.red,
+                          colorList[1],
+                        ),
                       ),
                       InkWell(
                         onTap: () {
                           Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ReceiptList(
-                                  widget.token!,
-                                  fdate: DateFormat('dd-MM-yyyy')
-                                      .format(DateTime.now()),
-                                  tdate: DateFormat('dd-MM-yyyy')
-                                      .format(DateTime.now()),
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ReceiptList(
+                                widget.token!,
+                                fdate: DateFormat(
+                                  'dd-MM-yyyy',
+                                ).format(DateTime.now()),
+                                tdate: DateFormat(
+                                  'dd-MM-yyyy',
+                                ).format(DateTime.now()),
+                              ),
+                            ),
+                          );
+                        },
+                        child: gridItem(
+                          "TODAYS INCOME",
+                          accountDashboard!.data.todaysIncome,
+                          Colors.black,
+                          colorList[2],
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ExpenseList(
+                                fdate: DateFormat(
+                                  'dd-MM-yyyy',
+                                ).format(DateTime.now()),
+                                tdate: DateFormat(
+                                  'dd-MM-yyyy',
+                                ).format(DateTime.now()),
+                              ),
+                            ),
+                          );
+                        },
+                        child: gridItem(
+                          "TODAYS EXPENSE",
+                          accountDashboard!.data.todayExpense,
+                          Colors.black,
+                          colorList[3],
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ReceiptList(
+                                widget.token!,
+                                fdate: DateFormat('dd-MM-yyyy').format(
+                                  DateTime(
+                                    DateTime.now().year,
+                                    DateTime.now().month,
+                                    1,
+                                  ),
                                 ),
-                              ));
+                                tdate: DateFormat(
+                                  'dd-MM-yyyy',
+                                ).format(DateTime.now()),
+                              ),
+                            ),
+                          );
                         },
                         child: gridItem(
-                            "TODAYS INCOME",
-                            accountDashboard!.data.todaysIncome,
-                            Colors.black,
-                            colorList[2]),
+                          "THIS MONTH INCOME",
+                          accountDashboard!.data.monthlyIncome,
+                          Colors.black,
+                          colorList[4],
+                        ),
                       ),
                       InkWell(
                         onTap: () {
                           Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ExpenseList(
-                                  fdate: DateFormat('dd-MM-yyyy')
-                                      .format(DateTime.now()),
-                                  tdate: DateFormat('dd-MM-yyyy')
-                                      .format(DateTime.now()),
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ExpenseList(
+                                fdate: DateFormat('dd-MM-yyyy').format(
+                                  DateTime(
+                                    DateTime.now().year,
+                                    DateTime.now().month,
+                                    1,
+                                  ),
                                 ),
-                              ));
+                                tdate: DateFormat(
+                                  'dd-MM-yyyy',
+                                ).format(DateTime.now()),
+                              ),
+                            ),
+                          );
                         },
                         child: gridItem(
-                            "TODAYS EXPENSE",
-                            accountDashboard!.data.todayExpense,
-                            Colors.black,
-                            colorList[3]),
+                          "THIS MONTH EXPENSE",
+                          accountDashboard!.data.monthlyExpense,
+                          Colors.black,
+                          colorList[5],
+                        ),
                       ),
                       InkWell(
                         onTap: () {
                           Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ReceiptList(
-                                  widget.token!,
-                                  fdate: DateFormat('dd-MM-yyyy').format(
-                                      DateTime(DateTime.now().year,
-                                          DateTime.now().month, 1)),
-                                  tdate: DateFormat('dd-MM-yyyy')
-                                      .format(DateTime.now()),
-                                ),
-                              ));
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  PendingInvoice(widget.token!),
+                            ),
+                          );
                         },
                         child: gridItem(
-                            "THIS MONTH INCOME",
-                            accountDashboard!.data.monthlyIncome,
-                            Colors.black,
-                            colorList[4]),
+                          "PENDING INVOICE",
+                          accountDashboard!.data.pendingIncome,
+                          Colors.black,
+                          colorList[6],
+                        ),
                       ),
                       InkWell(
                         onTap: () {
                           Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ExpenseList(
-                                  fdate: DateFormat('dd-MM-yyyy').format(
-                                      DateTime(DateTime.now().year,
-                                          DateTime.now().month, 1)),
-                                  tdate: DateFormat('dd-MM-yyyy')
-                                      .format(DateTime.now()),
-                                ),
-                              ));
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => PendingExpense(status: "3"),
+                            ),
+                          );
                         },
                         child: gridItem(
-                            "THIS MONTH EXPENSE",
-                            accountDashboard!.data.monthlyExpense,
-                            Colors.black,
-                            colorList[5]),
-                      ),
-                      InkWell(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    PendingInvoice(widget.token!),
-                              ));
-                        },
-                        child: gridItem(
-                            "PENDING INVOICE",
-                            accountDashboard!.data.pendingIncome,
-                            Colors.black,
-                            colorList[6]),
-                      ),
-                      InkWell(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => PendingExpense(
-                                  status: "3",
-                                ),
-                              ));
-                        },
-                        child: gridItem(
-                            "ADVANCE AMOUNT",
-                            accountDashboard!.data.advanceAmount,
-                            Colors.green,
-                            colorList[7]),
+                          "ADVANCE AMOUNT",
+                          accountDashboard!.data.advanceAmount,
+                          Colors.green,
+                          colorList[7],
+                        ),
                       ),
                     ],
                   ),
@@ -2074,7 +2326,11 @@ class _DashboardState extends State<Dashboard> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(
-                              top: 26.0, bottom: 16, left: 16.0, right: 16.0),
+                            top: 26.0,
+                            bottom: 16,
+                            left: 16.0,
+                            right: 16.0,
+                          ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -2082,14 +2338,18 @@ class _DashboardState extends State<Dashboard> {
                                 onTap: () async {
                                   final selctedDatetimetemp =
                                       await showDatePicker(
-                                    context: context,
-                                    initialDate: DateTime(DateTime.now().year,
-                                        DateTime.now().month, 1),
-                                    firstDate: DateTime(2000),
-                                    lastDate: DateTime.now(),
-                                  );
-                                  fDate = DateFormat('dd-MM-yyyy')
-                                      .format(selctedDatetimetemp!);
+                                        context: context,
+                                        initialDate: DateTime(
+                                          DateTime.now().year,
+                                          DateTime.now().month,
+                                          1,
+                                        ),
+                                        firstDate: DateTime(2000),
+                                        lastDate: DateTime.now(),
+                                      );
+                                  fDate = DateFormat(
+                                    'dd-MM-yyyy',
+                                  ).format(selctedDatetimetemp!);
                                   getAccountDash();
                                   setState(() {});
                                 },
@@ -2098,21 +2358,24 @@ class _DashboardState extends State<Dashboard> {
                                       MediaQuery.of(context).size.width * 0.37,
                                   height: 45,
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      boxShadow: [
-                                        BoxShadow(
-                                            blurRadius: 0.5,
-                                            color: Colors.grey.shade300,
-                                            offset: const Offset(2.5, 2.5))
-                                      ],
-                                      color: Colors.white),
+                                    borderRadius: BorderRadius.circular(5),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        blurRadius: 0.5,
+                                        color: Colors.grey.shade300,
+                                        offset: const Offset(2.5, 2.5),
+                                      ),
+                                    ],
+                                    color: Colors.white,
+                                  ),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Padding(
-                                        padding:
-                                            const EdgeInsets.only(left: 10),
+                                        padding: const EdgeInsets.only(
+                                          left: 10,
+                                        ),
                                         child: Text(
                                           fDate,
                                           style: const TextStyle(
@@ -2126,23 +2389,21 @@ class _DashboardState extends State<Dashboard> {
                                         width: 40,
                                         height: 40,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(2),
+                                          borderRadius: BorderRadius.circular(
+                                            2,
+                                          ),
                                           color: Colors.white,
                                         ),
                                         child: const Icon(
                                           Icons.calendar_month,
                                           color: Colors.grey,
                                         ),
-                                      )
+                                      ),
                                     ],
                                   ),
                                 ),
                               ),
-                              const Icon(
-                                Icons.arrow_forward,
-                                size: 16,
-                              ),
+                              const Icon(Icons.arrow_forward, size: 16),
                               GestureDetector(
                                 onTap: () async {
                                   final toDateSelectTemp = await showDatePicker(
@@ -2151,8 +2412,9 @@ class _DashboardState extends State<Dashboard> {
                                     firstDate: DateTime(2000),
                                     lastDate: DateTime(2100),
                                   );
-                                  tDate = DateFormat('dd-MM-yyyy')
-                                      .format(toDateSelectTemp!);
+                                  tDate = DateFormat(
+                                    'dd-MM-yyyy',
+                                  ).format(toDateSelectTemp!);
                                   getAccountDash();
                                   setState(() {});
                                 },
@@ -2161,38 +2423,40 @@ class _DashboardState extends State<Dashboard> {
                                       MediaQuery.of(context).size.width * 0.37,
                                   height: 45,
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: Colors.white,
-                                      boxShadow: [
-                                        BoxShadow(
-                                            blurRadius: 0.5,
-                                            color: Colors.grey.shade300,
-                                            offset: const Offset(2.5, 2.5))
-                                      ]),
+                                    borderRadius: BorderRadius.circular(5),
+                                    color: Colors.white,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        blurRadius: 0.5,
+                                        color: Colors.grey.shade300,
+                                        offset: const Offset(2.5, 2.5),
+                                      ),
+                                    ],
+                                  ),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Padding(
-                                        padding:
-                                            const EdgeInsets.only(left: 10),
-                                        child: Text(
-                                          tDate,
+                                        padding: const EdgeInsets.only(
+                                          left: 10,
                                         ),
+                                        child: Text(tDate),
                                       ),
                                       Container(
                                         width: 40,
                                         height: 40,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
+                                          borderRadius: BorderRadius.circular(
+                                            5,
+                                          ),
                                           color: Colors.white,
                                         ),
                                         child: const Icon(
                                           Icons.calendar_month,
                                           color: Colors.grey,
                                         ),
-                                      )
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -2205,45 +2469,62 @@ class _DashboardState extends State<Dashboard> {
                           children: [
                             const Padding(
                               padding: EdgeInsets.only(
-                                  bottom: 16.0, left: 16.0, right: 16.0),
+                                bottom: 16.0,
+                                left: 16.0,
+                                right: 16.0,
+                              ),
                               child: Text(
                                 "Income",
                                 style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 25),
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 25,
+                                ),
                               ),
                             ),
                             if (accountDashboard!.data.incomeGraph.isNotEmpty)
                               ListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount:
-                                      accountDashboard!.data.incomeGraph.length,
-                                  itemBuilder: (context, i) {
-                                    return GestureDetector(
-                                      onTap: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) => ReceiptList(
-                                                    widget.token.toString(),
-                                                    type: accountDashboard!.data
-                                                        .incomeGraph[i].type,
-                                                    fdate: fDate,
-                                                    tdate: tDate,
-                                                  )),
-                                        );
-                                      },
-                                      child: progressItem(
-                                          accountDashboard!
-                                              .data.incomeGraph[i].category,
-                                          accountDashboard!
-                                              .data.incomeGraph[i].totalExpense,
-                                          double.parse(accountDashboard!
-                                              .data.incomeGraph[i].perc)),
-                                    );
-                                  })
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount:
+                                    accountDashboard!.data.incomeGraph.length,
+                                itemBuilder: (context, i) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ReceiptList(
+                                            widget.token.toString(),
+                                            type: accountDashboard!
+                                                .data
+                                                .incomeGraph[i]
+                                                .type,
+                                            fdate: fDate,
+                                            tdate: tDate,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: progressItem(
+                                      accountDashboard!
+                                          .data
+                                          .incomeGraph[i]
+                                          .category,
+                                      accountDashboard!
+                                          .data
+                                          .incomeGraph[i]
+                                          .totalExpense,
+                                      double.parse(
+                                        accountDashboard!
+                                            .data
+                                            .incomeGraph[i]
+                                            .perc,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              )
                             else
                               const Padding(
                                 padding: EdgeInsets.only(bottom: 26.0),
@@ -2260,47 +2541,65 @@ class _DashboardState extends State<Dashboard> {
                             children: [
                               const Padding(
                                 padding: EdgeInsets.symmetric(
-                                    vertical: 16.0, horizontal: 16.0),
+                                  vertical: 16.0,
+                                  horizontal: 16.0,
+                                ),
                                 child: Text(
                                   "Expense",
                                   style: TextStyle(
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 25),
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 25,
+                                  ),
                                 ),
                               ),
                               ListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: accountDashboard!
-                                      .data.expenseGraph.length,
-                                  itemBuilder: (context, i) {
-                                    return GestureDetector(
-                                      onTap: () {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) => ExpenseList(
-                                                catId: accountDashboard!.data
-                                                    .expenseGraph[i].expCatid,
-                                                catName: accountDashboard!.data
-                                                    .expenseGraph[i].expCatName,
-                                                fdate: fDate,
-                                                tdate: tDate,
-                                              ),
-                                            ));
-                                      },
-                                      child: progressItem(
-                                          accountDashboard!
-                                              .data.expenseGraph[i].expCatName,
-                                          accountDashboard!.data.expenseGraph[i]
-                                              .totalExpense,
-                                          double.parse(accountDashboard!
-                                              .data.expenseGraph[i].perc)),
-                                    );
-                                  }),
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount:
+                                    accountDashboard!.data.expenseGraph.length,
+                                itemBuilder: (context, i) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ExpenseList(
+                                            catId: accountDashboard!
+                                                .data
+                                                .expenseGraph[i]
+                                                .expCatid,
+                                            catName: accountDashboard!
+                                                .data
+                                                .expenseGraph[i]
+                                                .expCatName,
+                                            fdate: fDate,
+                                            tdate: tDate,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: progressItem(
+                                      accountDashboard!
+                                          .data
+                                          .expenseGraph[i]
+                                          .expCatName,
+                                      accountDashboard!
+                                          .data
+                                          .expenseGraph[i]
+                                          .totalExpense,
+                                      double.parse(
+                                        accountDashboard!
+                                            .data
+                                            .expenseGraph[i]
+                                            .perc,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
                             ],
-                          )
+                          ),
                       ],
                     ),
                   ),
@@ -2327,275 +2626,296 @@ class _DashboardState extends State<Dashboard> {
           child: Column(
             children: [
               appBarWidget(context, "lead"),
-              Align(
-                alignment: Alignment.topRight,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      workStatus != null && workStatus!.data.isNotEmpty
-                          ? Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 6),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(5),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.grey.withOpacity(0.3),
-                                    blurRadius: 3,
-                                    offset: const Offset(1, 1),
-                                  )
-                                ],
-                              ),
-                              // child: StreamBuilder<DateTime>(
-                              //   stream: Stream.periodic(Duration(seconds: 1),
-                              //       (_) => DateTime.now()),
-                              //   builder: (context, snapshot) {
-                              //     if (!snapshot.hasData) return SizedBox();
-
-                              //     final now = snapshot.data!;
-                              //     final createdAt = DateTime.parse(
-                              //         workStatus!.data.first.createdAt);
-                              //     final diff = now.difference(createdAt);
-
-                              //     String timeSince =
-                              //         "${diff.inHours}h ${diff.inMinutes % 60}m ${diff.inSeconds % 60}s";
-
-                              //     return Text(
-                              //       timeSince,
-                              //       style: TextStyle(
-                              //         fontSize: 14,
-                              //         fontWeight: FontWeight.w500,
-                              //         color:
-                              //             const Color.fromARGB(255, 255, 5, 5),
-                              //       ),
-                              //     );
-                              //   },
-                              // )
-                              child:
-                                  //  StreamBuilder<DateTime>(
-
-                                  //     stream: Stream.periodic(Duration(seconds: 1), (_) => DateTime.now()),
-                                  //     builder: (context, snapshot) {
-                                  //       if (!snapshot.hasData || createdAt == null) return SizedBox();
-
-                                  //       final now = snapshot.data!;
-                                  //       final diff = now.difference(createdAt!);
-
-                                  //       String timeSince =
-                                  //           "${diff.inHours}h ${diff.inMinutes % 60}m ${diff.inSeconds % 60}s";
-
-                                  //       return Text(
-                                  //         timeSince,
-                                  //         style: TextStyle(
-                                  //           fontSize: 14,
-                                  //           fontWeight: FontWeight.w500,
-                                  //           color: const Color.fromARGB(255, 255, 5, 5),
-                                  //         ),
-                                  //       );
-                                  //     },
-                                  //   )
-                                  StreamBuilder<DateTime>(
-                                stream: Stream.periodic(
-                                    const Duration(seconds: 1),
-                                    (_) => DateTime.now()),
-                                builder: (context, snapshot) {
-                                  if (!snapshot.hasData || createdAt == null) {
-                                    return const SizedBox();
-                                  }
-
-                                  final now = snapshot.data!;
-                                  final diff = now.difference(createdAt!);
-
-                                  String timeSince =
-                                      "${diff.inHours}h ${diff.inMinutes % 60}m ${diff.inSeconds % 60}s";
-
-                                  return GestureDetector(
-                                    onTap: () async {
-                                      final workStatusModel =
-                                          await HttpService.getWorkStatus();
-
-                                      WorkStatus? existingWork;
-                                      if (workStatusModel != null &&
-                                          workStatusModel.data.isNotEmpty) {
-                                        existingWork =
-                                            workStatusModel.data.first;
-                                      }
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) => AddWorkPage(
-                                            existingWork: existingWork,
-                                            onSuccess: () {
-                                              setState(() {
-                                                getData(widget.token, fromdate,
-                                                    todate);
-                                              });
-                                            },
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                    child: Text(
-                                      timeSince,
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                        color: Color.fromARGB(255, 255, 5, 5),
-                                      ),
+              Transform.translate(
+                offset: const Offset(0, -25),
+                child: Align(
+                  alignment: Alignment.topRight,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        workStatus != null && workStatus!.data.isNotEmpty
+                            ? Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 6,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(5),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.grey.withOpacity(0.3),
+                                      blurRadius: 3,
+                                      offset: const Offset(1, 1),
                                     ),
-                                  );
-                                },
-                              ))
-                          : const SizedBox(),
-                      const SizedBox(width: 10),
-                      // startAndStopWorkPermission =="true" && userDashboard != null
-                      //     ? InkWell(
-                      //         onTap: () async {
-                      //           final now = DateTime.now();
+                                  ],
+                                ),
+                                // child: StreamBuilder<DateTime>(
+                                //   stream: Stream.periodic(Duration(seconds: 1),
+                                //       (_) => DateTime.now()),
+                                //   builder: (context, snapshot) {
+                                //     if (!snapshot.hasData) return SizedBox();
 
-                      //           if (userDashboard!.data.loginCheck == false) {
-                      //             // Start Work
-                      //             final response =
-                      //                 await HttpService.startWork(now);
-                      //             if (response != null &&
-                      //                 response.status == true) {
-                      //               setState(() {
-                      //                 userDashboard!.data.loginCheck = true;
-                      //               });
-                      //               await Common.saveSharedPref(
-                      //                   "is_work_started", "true");
-                      //               ScaffoldMessenger.of(context).showSnackBar(
-                      //                 SnackBar(
-                      //                   content: Text(
-                      //                     "Work started at ${now.toLocal()}",
-                      //                     style: TextStyle(color: Colors.white),
-                      //                   ),
-                      //                   backgroundColor: Colors.green,
-                      //                 ),
-                      //               );
-                      //             } else {
-                      //               ScaffoldMessenger.of(context).showSnackBar(
-                      //                 SnackBar(
-                      //                   content: Text(response?.message ??
-                      //                       "Failed to start work"),
-                      //                   backgroundColor: Colors.red,
-                      //                 ),
-                      //               );
-                      //             }
-                      //           } else {
-                      //             final response =
-                      //                 await HttpService.stopWork(now);
-                      //             if (response != null &&
-                      //                 response.status == true) {
-                      //               setState(() {
-                      //                 userDashboard!.data.loginCheck = false;
-                      //               });
-                      //               await Common.saveSharedPref(
-                      //                   "is_work_started", "false");
-                      //               ScaffoldMessenger.of(context).showSnackBar(
-                      //                 SnackBar(
-                      //                   content: Text(
-                      //                     "Work stopped at ${now.toLocal()}",
-                      //                     style: TextStyle(color: Colors.white),
-                      //                   ),
-                      //                   backgroundColor: Colors.green,
-                      //                 ),
-                      //               );
-                      //             } else {
-                      //               ScaffoldMessenger.of(context).showSnackBar(
-                      //                 SnackBar(
-                      //                   content: Text("Failed to stop work"),
-                      //                   backgroundColor: Colors.red,
-                      //                 ),
-                      //               );
-                      //             }
-                      //           }
-                      //         },
-                      //         child: Container(
-                      //           width: 50,
-                      //           height: 32,
-                      //           padding: EdgeInsets.symmetric(
-                      //               horizontal: 15, vertical: 5),
-                      //           decoration: BoxDecoration(
-                      //             border:
-                      //                 Border.all(color: Colors.white, width: 0),
-                      //             boxShadow: [
-                      //               BoxShadow(
-                      //                 color: Colors.grey,
-                      //                 blurRadius: 5,
-                      //                 offset: Offset(1, 1),
-                      //               ),
-                      //             ],
-                      //             color: userDashboard!.data.loginCheck
-                      //                 ? Colors.red
-                      //                 : const Color.fromARGB(255, 24, 158, 64),
-                      //             borderRadius:
-                      //                 BorderRadius.all(Radius.circular(5)),
-                      //           ),
-                      //           child: Icon(
-                      //             userDashboard!.data.loginCheck
-                      //                 ? Icons.stop
-                      //                 : Icons.play_arrow,
-                      //             color: Colors.white,
-                      //           ),
-                      //         ),
-                      //       )
-                      //     : const SizedBox(),
-                      // startAndStopWorkPermission == "true" &&
-                      //         userDashboard != null
-                      //     ? StartStopToggle(
-                      //         initialStatus: userDashboard!.data.loginCheck,
-                      //         onToggle: (bool started) {
-                      //           setState(() {
-                      //             userDashboard!.data.loginCheck = started;
-                      //           });
-                      //         },
-                      //       )
-                      //     : SizedBox(),
+                                //     final now = snapshot.data!;
+                                //     final createdAt = DateTime.parse(
+                                //         workStatus!.data.first.createdAt);
+                                //     final diff = now.difference(createdAt);
 
-                      const SizedBox(width: 10),
-                      InkWell(
-                        onTap: () {
-                          if (isVisible == true) {
-                            Common.saveSharedPref("isVisible", 'false');
-                            isVisible = false;
-                          } else {
-                            Common.saveSharedPref("isVisible", 'true');
-                            isVisible = true;
-                          }
-                          setState(() {});
-                        },
-                        child: Container(
-                          width: 50,
-                          height: 39,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 15, vertical: 5),
-                          decoration: BoxDecoration(
+                                //     String timeSince =
+                                //         "${diff.inHours}h ${diff.inMinutes % 60}m ${diff.inSeconds % 60}s";
+
+                                //     return Text(
+                                //       timeSince,
+                                //       style: TextStyle(
+                                //         fontSize: 14,
+                                //         fontWeight: FontWeight.w500,
+                                //         color:
+                                //             const Color.fromARGB(255, 255, 5, 5),
+                                //       ),
+                                //     );
+                                //   },
+                                // )
+                                child:
+                                    //  StreamBuilder<DateTime>(
+                                    //     stream: Stream.periodic(Duration(seconds: 1), (_) => DateTime.now()),
+                                    //     builder: (context, snapshot) {
+                                    //       if (!snapshot.hasData || createdAt == null) return SizedBox();
+                                    //       final now = snapshot.data!;
+                                    //       final diff = now.difference(createdAt!);
+                                    //       String timeSince =
+                                    //           "${diff.inHours}h ${diff.inMinutes % 60}m ${diff.inSeconds % 60}s";
+                                    //       return Text(
+                                    //         timeSince,
+                                    //         style: TextStyle(
+                                    //           fontSize: 14,
+                                    //           fontWeight: FontWeight.w500,
+                                    //           color: const Color.fromARGB(255, 255, 5, 5),
+                                    //         ),
+                                    //       );
+                                    //     },
+                                    //   )
+                                    StreamBuilder<DateTime>(
+                                      stream: Stream.periodic(
+                                        const Duration(seconds: 1),
+                                        (_) => DateTime.now(),
+                                      ),
+                                      builder: (context, snapshot) {
+                                        if (!snapshot.hasData ||
+                                            createdAt == null) {
+                                          return const SizedBox();
+                                        }
+
+                                        final now = snapshot.data!;
+                                        final diff = now.difference(createdAt!);
+
+                                        String timeSince =
+                                            "${diff.inHours}h ${diff.inMinutes % 60}m ${diff.inSeconds % 60}s";
+
+                                        return GestureDetector(
+                                          onTap: () async {
+                                            final workStatusModel =
+                                                await HttpService.getWorkStatus();
+
+                                            WorkStatus? existingWork;
+                                            if (workStatusModel != null &&
+                                                workStatusModel
+                                                    .data
+                                                    .isNotEmpty) {
+                                              existingWork =
+                                                  workStatusModel.data.first;
+                                            }
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    AddWorkPage(
+                                                      existingWork:
+                                                          existingWork,
+                                                      onSuccess: () {
+                                                        setState(() {
+                                                          getData(
+                                                            widget.token,
+                                                            fromdate,
+                                                            todate,
+                                                          );
+                                                        });
+                                                      },
+                                                    ),
+                                              ),
+                                            );
+                                          },
+                                          child: Text(
+                                            timeSince,
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                              color: Color.fromARGB(
+                                                255,
+                                                255,
+                                                5,
+                                                5,
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                              )
+                            : const SizedBox(),
+                        const SizedBox(width: 10),
+
+                        // startAndStopWorkPermission =="true" && userDashboard != null
+                        //     ? InkWell(
+                        //         onTap: () async {
+                        //           final now = DateTime.now();
+
+                        //           if (userDashboard!.data.loginCheck == false) {
+                        //             // Start Work
+                        //             final response =
+                        //                 await HttpService.startWork(now);
+                        //             if (response != null &&
+                        //                 response.status == true) {
+                        //               setState(() {
+                        //                 userDashboard!.data.loginCheck = true;
+                        //               });
+                        //               await Common.saveSharedPref(
+                        //                   "is_work_started", "true");
+                        //               ScaffoldMessenger.of(context).showSnackBar(
+                        //                 SnackBar(
+                        //                   content: Text(
+                        //                     "Work started at ${now.toLocal()}",
+                        //                     style: TextStyle(color: Colors.white),
+                        //                   ),
+                        //                   backgroundColor: Colors.green,
+                        //                 ),
+                        //               );
+                        //             } else {
+                        //               ScaffoldMessenger.of(context).showSnackBar(
+                        //                 SnackBar(
+                        //                   content: Text(response?.message ??
+                        //                       "Failed to start work"),
+                        //                   backgroundColor: Colors.red,
+                        //                 ),
+                        //               );
+                        //             }
+                        //           } else {
+                        //             final response =
+                        //                 await HttpService.stopWork(now);
+                        //             if (response != null &&
+                        //                 response.status == true) {
+                        //               setState(() {
+                        //                 userDashboard!.data.loginCheck = false;
+                        //               });
+                        //               await Common.saveSharedPref(
+                        //                   "is_work_started", "false");
+                        //               ScaffoldMessenger.of(context).showSnackBar(
+                        //                 SnackBar(
+                        //                   content: Text(
+                        //                     "Work stopped at ${now.toLocal()}",
+                        //                     style: TextStyle(color: Colors.white),
+                        //                   ),
+                        //                   backgroundColor: Colors.green,
+                        //                 ),
+                        //               );
+                        //             } else {
+                        //               ScaffoldMessenger.of(context).showSnackBar(
+                        //                 SnackBar(
+                        //                   content: Text("Failed to stop work"),
+                        //                   backgroundColor: Colors.red,
+                        //                 ),
+                        //               );
+                        //             }
+                        //           }
+                        //         },
+                        //         child: Container(
+                        //           width: 50,
+                        //           height: 32,
+                        //           padding: EdgeInsets.symmetric(
+                        //               horizontal: 15, vertical: 5),
+                        //           decoration: BoxDecoration(
+                        //             border:
+                        //                 Border.all(color: Colors.white, width: 0),
+                        //             boxShadow: [
+                        //               BoxShadow(
+                        //                 color: Colors.grey,
+                        //                 blurRadius: 5,
+                        //                 offset: Offset(1, 1),
+                        //               ),
+                        //             ],
+                        //             color: userDashboard!.data.loginCheck
+                        //                 ? Colors.red
+                        //                 : const Color.fromARGB(255, 24, 158, 64),
+                        //             borderRadius:
+                        //                 BorderRadius.all(Radius.circular(5)),
+                        //           ),
+                        //           child: Icon(
+                        //             userDashboard!.data.loginCheck
+                        //                 ? Icons.stop
+                        //                 : Icons.play_arrow,
+                        //             color: Colors.white,
+                        //           ),
+                        //         ),
+                        //       )
+                        //     : const SizedBox(),
+                        // startAndStopWorkPermission == "true" &&
+                        //         userDashboard != null
+                        //     ? StartStopToggle(
+                        //         initialStatus: userDashboard!.data.loginCheck,
+                        //         onToggle: (bool started) {
+                        //           setState(() {
+                        //             userDashboard!.data.loginCheck = started;
+                        //           });
+                        //         },
+                        //       )
+                        //     : SizedBox(),
+                        const SizedBox(width: 10),
+                        InkWell(
+                          onTap: () {
+                            if (isVisible == true) {
+                              Common.saveSharedPref("isVisible", 'false');
+                              isVisible = false;
+                            } else {
+                              Common.saveSharedPref("isVisible", 'true');
+                              isVisible = true;
+                            }
+                            setState(() {});
+                          },
+                          child: Container(
+                            width: 50,
+                            height: 39,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 15,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
                               border: Border.all(color: Colors.white, width: 0),
                               boxShadow: const [
                                 BoxShadow(
-                                    color: Colors.grey,
-                                    blurRadius: 5,
-                                    offset: Offset(1, 1)),
+                                  color: Colors.grey,
+                                  blurRadius: 5,
+                                  offset: Offset(1, 1),
+                                ),
                               ],
                               color: Colors.white,
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(5))),
-                          child: Icon(isVisible == true
-                              ? Icons.keyboard_arrow_down
-                              : Icons.keyboard_arrow_up),
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(5),
+                              ),
+                            ),
+                            child: Icon(
+                              isVisible == true
+                                  ? Icons.keyboard_arrow_down
+                                  : Icons.keyboard_arrow_up,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 5,
-              ),
+              const SizedBox(height: 5),
               isExpired == false
                   ? Visibility(
                       visible: isVisible,
@@ -2608,265 +2928,305 @@ class _DashboardState extends State<Dashboard> {
                         child: SizedBox(
                           height: 100,
                           child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              shrinkWrap: true,
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 5, vertical: 1),
-                              itemCount: userDashboard != null
-                                  ? userDashboard!.data.modules.length
-                                  : 5,
-                              itemBuilder: (BuildContext context, int i) {
-                                return GestureDetector(
-                                  onTap: () async {
-                                    log(userDashboard!.data.modules[i].menuName
-                                        .toString());
-                                    if (isExpired == true) {
-                                      _upgrade(context);
-                                    } else {
-                                      if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'call_management') {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  Dashboard(widget.token)),
-                                        );
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'Staff_management') {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  ViewUsers(widget.token)),
-                                        );
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'whatsapp') {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  const ChatHomeScreen()),
-                                        );
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'Settings') {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  WhatsappSettings(
-                                                      widget.token)),
-                                        );
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'file_manager') {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  FileMangerList(widget.token)),
-                                        );
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'customers') {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  ClientList(widget.token!)),
-                                        );
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'invoices') {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  AccountsDashboard(
+                            scrollDirection: Axis.horizontal,
+                            shrinkWrap: true,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 5,
+                              vertical: 1,
+                            ),
+                            itemCount: userDashboard != null
+                                ? userDashboard!.data.modules.length
+                                : 5,
+                            itemBuilder: (BuildContext context, int i) {
+                              return GestureDetector(
+                                onTap: () async {
+                                  log(
+                                    userDashboard!.data.modules[i].menuName
+                                        .toString(),
+                                  );
+                                  if (isExpired == true) {
+                                    _upgrade(context);
+                                  } else {
+                                    if (userDashboard!.data.modules[i].menuName ==
+                                        'call_management') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              Dashboard(widget.token),
+                                        ),
+                                      );
+                                    } else if (userDashboard!
+                                            .data
+                                            .modules[i]
+                                            .menuName ==
+                                        'Staff_management') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              ViewUsers(widget.token),
+                                        ),
+                                      );
+                                    } else if (userDashboard!
+                                            .data
+                                            .modules[i]
+                                            .menuName ==
+                                        'whatsapp') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const ChatHomeScreen(),
+                                        ),
+                                      );
+                                    } else if (userDashboard!
+                                            .data
+                                            .modules[i]
+                                            .menuName ==
+                                        'Settings') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              WhatsappSettings(widget.token),
+                                        ),
+                                      );
+                                    } else if (userDashboard!
+                                            .data
+                                            .modules[i]
+                                            .menuName ==
+                                        'file_manager') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              FileMangerList(widget.token),
+                                        ),
+                                      );
+                                    } else if (userDashboard!
+                                            .data
+                                            .modules[i]
+                                            .menuName ==
+                                        'customers') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              ClientList(widget.token!),
+                                        ),
+                                      );
+                                    } else if (userDashboard!
+                                            .data
+                                            .modules[i]
+                                            .menuName ==
+                                        'invoices') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              AccountsDashboard(
                                                 token: widget.token.toString(),
                                               ),
-                                            )).then((_) {
-                                          getData(
-                                              widget.token, fromdate, todate);
-                                          if (loadmore == true) {
-                                            getStaffwise();
-                                          }
-                                        });
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'reports') {
-                                        viewReportsDialog(context);
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'renewal') {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    const RenewalDashboard()));
-                                      } else if (userDashboard!
-                                                  .data.modules[i].menuName ==
-                                              'Work' &&
-                                          adminCheckPermission == "true") {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const ViewCompanyWorkPage(),
-                                            settings: const RouteSettings(
-                                              arguments: {
-                                                //  "staffId": staffId
-                                              },
-                                            ),
+                                        ),
+                                      ).then((_) {
+                                        getData(widget.token, fromdate, todate);
+                                        if (loadmore == true) {
+                                          getStaffwise();
+                                        }
+                                      });
+                                    } else if (userDashboard!
+                                            .data
+                                            .modules[i]
+                                            .menuName ==
+                                        'reports') {
+                                      viewReportsDialog(context);
+                                    } else if (userDashboard!
+                                            .data
+                                            .modules[i]
+                                            .menuName ==
+                                        'renewal') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const RenewalDashboard(),
+                                        ),
+                                      );
+                                    } else if (userDashboard!
+                                                .data
+                                                .modules[i]
+                                                .menuName ==
+                                            'Work' &&
+                                        adminCheckPermission == "true") {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const ViewCompanyWorkPage(),
+                                          settings: const RouteSettings(
+                                            arguments: {
+                                              //  "staffId": staffId
+                                            },
                                           ),
-                                        );
-                                      } else if (userDashboard!
-                                                  .data.modules[i].menuName ==
-                                              'Work' &&
-                                          adminCheckPermission == "false") {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const ViewWorkPage(
-                                              staffId: '',
-                                            ),
-                                            settings: RouteSettings(
-                                              arguments: {"staffId": staffId},
-                                            ),
+                                        ),
+                                      );
+                                    } else if (userDashboard!.data.modules[i].menuName ==
+                                            'Work' &&
+                                        adminCheckPermission == "false") {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const ViewWorkPage(staffId: ''),
+                                          settings: RouteSettings(
+                                            arguments: {"staffId": staffId},
                                           ),
-                                        );
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'complaints') {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    const ComplaintListScreen()));
-                                      } else if (userDashboard!
-                                              .data.modules[i].menuName ==
-                                          'products') {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) => ProductList(
-                                                catId: "widget.catId",
-                                                subCatId: "11",
-                                                title: "",
-                                                subCat: " widget.title",
-                                              ),
-                                            ));
-                                      } else {
-                                        _dialogue(context,
-                                            'Access ${userDashboard!.data.modules[i].categoryName}');
-                                      }
+                                        ),
+                                      );
+                                    } else if (userDashboard!.data.modules[i].menuName ==
+                                        'complaints') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const ComplaintListScreen(),
+                                        ),
+                                      );
+                                    } else if (userDashboard!.data.modules[i].menuName ==
+                                        'products') {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ProductList(
+                                            catId: "widget.catId",
+                                            subCatId: "11",
+                                            title: "",
+                                            subCat: " widget.title",
+                                          ),
+                                        ),
+                                      );
+                                    } else {
+                                      _dialogue(
+                                        context,
+                                        'Access ${userDashboard!.data.modules[i].categoryName}',
+                                      );
                                     }
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 15),
-                                    child: Container(
-                                      constraints: const BoxConstraints(
-                                        maxHeight: 81,
-                                      ),
-                                      child: Column(
-                                        children: [
-                                          Container(
-                                              constraints: const BoxConstraints(
-                                                minHeight: 60,
-                                                minWidth: 60,
-                                                maxHeight: 70,
-                                                maxWidth: 70,
+                                  }
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 15),
+                                  child: Container(
+                                    constraints: const BoxConstraints(
+                                      maxHeight: 81,
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        Container(
+                                          constraints: const BoxConstraints(
+                                            minHeight: 60,
+                                            minWidth: 60,
+                                            maxHeight: 70,
+                                            maxWidth: 70,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                              color: Colors.white,
+                                              width: 0,
+                                            ),
+                                            boxShadow: const [
+                                              BoxShadow(
+                                                color: Colors.grey,
+                                                blurRadius: 5,
+                                                offset: Offset(1, 1),
                                               ),
-                                              decoration: BoxDecoration(
-                                                border: Border.all(
-                                                    color: Colors.white,
-                                                    width: 0),
-                                                boxShadow: const [
-                                                  BoxShadow(
-                                                      color: Colors.grey,
-                                                      blurRadius: 5,
-                                                      offset: Offset(1, 1)),
-                                                ],
-                                                color: Colors.white,
-                                                shape: BoxShape.rectangle,
+                                            ],
+                                            color: Colors.white,
+                                            shape: BoxShape.rectangle,
 
-                                                // image: AssetImage(
-                                                //     'assets/images/img.jpeg')),
-                                              ),
-                                              // child: userDashboard != null
-                                              //     ? CachedNetworkImage(
-                                              //         fit: BoxFit.fill,
-                                              //         imageUrl: userDashboard!
-                                              //             .data.modules[i].image
-                                              //             .toString(),
-                                              //         placeholder:
-                                              //             (context, url) =>
-                                              //                 const Padding(
-                                              //           padding: EdgeInsets.all(
-                                              //               25.0),
-                                              //           child:
-                                              //               CircularProgressIndicator(
-                                              //             color: Colors.grey,
-                                              //           ),
-                                              //         ),
-                                              //         errorWidget: (context,
-                                              //                 url, error) =>
-                                              //             const Icon(
-                                              //                 Icons.error),
-                                              //       )
-                                              //     : const SizedBox()),
-                                              child: userDashboard != null
-                                                  ? ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10),
-                                                      child: CachedNetworkImage(
-                                                        fit: BoxFit.cover,
-                                                        imageUrl: userDashboard!
-                                                            .data
-                                                            .modules[i]
-                                                            .image
-                                                            .toString(),
-                                                        placeholder:
-                                                            (context, url) =>
-                                                                const Padding(
+                                            // image: AssetImage(
+                                            //     'assets/images/img.jpeg')),
+                                          ),
+                                          // child: userDashboard != null
+                                          //     ? CachedNetworkImage(
+                                          //         fit: BoxFit.fill,
+                                          //         imageUrl: userDashboard!
+                                          //             .data.modules[i].image
+                                          //             .toString(),
+                                          //         placeholder:
+                                          //             (context, url) =>
+                                          //                 const Padding(
+                                          //           padding: EdgeInsets.all(
+                                          //               25.0),
+                                          //           child:
+                                          //               CircularProgressIndicator(
+                                          //             color: Colors.grey,
+                                          //           ),
+                                          //         ),
+                                          //         errorWidget: (context,
+                                          //                 url, error) =>
+                                          //             const Icon(
+                                          //                 Icons.error),
+                                          //       )
+                                          //     : const SizedBox()),
+                                          child: userDashboard != null
+                                              ? ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                  child: CachedNetworkImage(
+                                                    fit: BoxFit.cover,
+                                                    imageUrl: userDashboard!
+                                                        .data
+                                                        .modules[i]
+                                                        .image
+                                                        .toString(),
+                                                    placeholder:
+                                                        (
+                                                          context,
+                                                          url,
+                                                        ) => const Padding(
                                                           padding:
                                                               EdgeInsets.all(
-                                                                  25.0),
+                                                                25.0,
+                                                              ),
                                                           child:
                                                               CircularProgressIndicator(
-                                                            color: Colors.grey,
-                                                          ),
+                                                                color:
+                                                                    Colors.grey,
+                                                              ),
                                                         ),
-                                                        errorWidget: (context,
-                                                                url, error) =>
+                                                    errorWidget:
+                                                        (context, url, error) =>
                                                             const Icon(
-                                                                Icons.error),
-                                                      ),
-                                                    )
-                                                  : const SizedBox()),
-                                          const SizedBox(
-                                            height: 4,
-                                          ),
-                                          const Expanded(
-                                            child: Text(
-                                              '',
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.bold),
+                                                              Icons.error,
+                                                            ),
+                                                  ),
+                                                )
+                                              : const SkeletonBox(
+                                                  width: 64,
+                                                  height: 64,
+                                                  radius: 14,
+                                                ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        const Expanded(
+                                          child: Text(
+                                            '',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
                                             ),
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                );
-                              }),
+                                ),
+                              );
+                            },
+                          ),
                         ),
-                      ))
+                      ),
+                    )
                   : const SizedBox(),
               if (isExpired != false)
                 Padding(
@@ -2902,8 +3262,12 @@ class _DashboardState extends State<Dashboard> {
                                 ),
                                 // Add a container with padding that contains the card's title, text, and buttons
                                 Container(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(15, 15, 15, 0),
+                                  padding: const EdgeInsets.fromLTRB(
+                                    15,
+                                    15,
+                                    15,
+                                    0,
+                                  ),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.center,
@@ -2924,9 +3288,7 @@ class _DashboardState extends State<Dashboard> {
 
                                           // Add a text button labeled "EXPLORE" with transparent foreground color and an accent color for the text
                                           TextButton(
-                                            child: const Text(
-                                              "UPGRADE",
-                                            ),
+                                            child: const Text("UPGRADE"),
                                             onPressed: () {
                                               _upgrade(context);
                                             },
@@ -2950,2556 +3312,2895 @@ class _DashboardState extends State<Dashboard> {
                 Column(
                   children: [
                     Padding(
-                        padding: const EdgeInsets.only(left: 20, right: 20),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    createLeadPermission == 'true'
-                                        ? Navigator.push(
+                      padding: const EdgeInsets.only(left: 20, right: 20),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              AddLeadButton(
+                                onTap: () {
+                                  createLeadPermission == 'true'
+                                      ? Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                AddLeads(widget.token),
+                                          ),
+                                        ).then((r) {
+                                          getData(
+                                            widget.token,
+                                            fromdate,
+                                            todate,
+                                          );
+                                          if (loadmore == true) {
+                                            getStaffwise();
+                                          }
+                                        })
+                                      : _dialogue(context, 'Add Leads');
+                                },
+                              ),
+                              const SizedBox(width: 10),
+                              Row(
+                                children: [
+                                  // accessCallHistoryPermission == 'true'
+                                  //     ?
+                                  Row(
+                                    children: [
+                                      // InkWell(
+                                      //   onTap: () {
+                                      //     // Navigator.push(
+                                      //     //   context,
+                                      //     //   MaterialPageRoute(builder: (context) => SearchPage(widget.token, updateLeadPermission1, deleteLeadPermission1, cloudCallPermission1, '')),
+                                      //     // ).then((r) {
+                                      //     //   getData(widget.token, fromdate, todate);
+                                      //     //   if (loadmore == true) {
+                                      //     //     getStaffwise();
+                                      //     //   }
+                                      //     // });
+                                      //     // Navigator.push(
+                                      //     //   context,
+                                      //     //   PageRouteBuilder(
+                                      //     //     pageBuilder: (context,
+                                      //     //             animation,
+                                      //     //             secondaryAnimation) =>
+                                      //     //         Search(
+                                      //     //       token: widget.token!,
+                                      //     //       editLead:
+                                      //     //           updateLeadPermission1,
+                                      //     //       deleteLead:
+                                      //     //           deleteLeadPermission1,
+                                      //     //       cloudCall:
+                                      //     //           cloudCallPermission1,
+                                      //     //     ),
+                                      //     //     transitionsBuilder:
+                                      //     //         (context,
+                                      //     //             animation,
+                                      //     //             secondaryAnimation,
+                                      //     //             child) {
+                                      //     //       const begin = Offset(0.0, 1.0); // Slide from the right
+                                      //     //       const end = Offset.zero;
+                                      //     //       const curve =
+                                      //     //           Curves.easeInOut;
+
+                                      //     //       var tween = Tween(
+                                      //     //               begin: begin,
+                                      //     //               end: end)
+                                      //     //           .chain(CurveTween(
+                                      //     //               curve: curve));
+                                      //     //       var offsetAnimation =
+                                      //     //           animation
+                                      //     //               .drive(tween);
+
+                                      //     //       return SlideTransition(
+                                      //     //         position:
+                                      //     //             offsetAnimation,
+                                      //     //         child: child,
+                                      //     //       );
+                                      //     //     },
+                                      //     //   ),
+                                      //     // ).then((r) {
+                                      //     //   getData(widget.token,
+                                      //     //       fromdate, todate);
+                                      //     //   if (loadmore == true) {
+                                      //     //     getStaffwise();
+                                      //     //   }
+                                      //     // });
+                                      //     Navigator.push(
+                                      //       context,
+                                      //       MaterialPageRoute(
+                                      //         builder: (context) => Search(
+                                      //           token: widget.token!,
+                                      //           editLead: updateLeadPermission1,
+                                      //           deleteLead:
+                                      //               deleteLeadPermission1,
+                                      //           cloudCall: cloudCallPermission1,
+                                      //           leadType: '',
+                                      //         ),
+                                      //       ),
+                                      //     ).then((r) {
+                                      //       getData(
+                                      //         widget.token,
+                                      //         fromdate,
+                                      //         todate,
+                                      //       );
+                                      //       if (loadmore == true) {
+                                      //         getStaffwise();
+                                      //       }
+                                      //     });
+                                      //   },
+                                      //   child: Container(
+                                      //     width: 50,
+                                      //     height: 32,
+                                      //     padding: const EdgeInsets.symmetric(
+                                      //       horizontal: 15,
+                                      //       vertical: 5,
+                                      //     ),
+                                      //     decoration: BoxDecoration(
+                                      //       border: Border.all(
+                                      //         color: Colors.white,
+                                      //         width: 0,
+                                      //       ),
+                                      //       boxShadow: const [
+                                      //         BoxShadow(
+                                      //           color: Colors.grey,
+                                      //           blurRadius: 5,
+                                      //           offset: Offset(1, 1),
+                                      //         ),
+                                      //       ],
+                                      //       color: Colors.white,
+                                      //       borderRadius:
+                                      //           const BorderRadius.all(
+                                      //             Radius.circular(5),
+                                      //           ),
+                                      //     ),
+                                      //     child: const Icon(Icons.search),
+                                      //   ),
+                                      // ),
+                                      ActionIconButton(
+                                        onTap: () {
+                                          Navigator.push(
                                             context,
                                             MaterialPageRoute(
-                                                builder: (context) =>
-                                                    AddLeads(widget.token)),
+                                              builder: (context) => Search(
+                                                token: widget.token!,
+                                                editLead: updateLeadPermission1,
+                                                deleteLead:
+                                                    deleteLeadPermission1,
+                                                cloudCall: cloudCallPermission1,
+                                                leadType: '',
+                                              ),
+                                            ),
                                           ).then((r) {
                                             getData(
-                                                widget.token, fromdate, todate);
+                                              widget.token,
+                                              fromdate,
+                                              todate,
+                                            );
                                             if (loadmore == true) {
                                               getStaffwise();
                                             }
-                                          })
-                                        : _dialogue(context, 'Add Leads');
-                                  },
-                                  child: Container(
-                                    width:
-                                        MediaQuery.of(context).size.width * .3,
-                                    height: 30,
-                                    decoration: const BoxDecoration(
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.grey,
-                                            offset: Offset(0, 2.0),
-                                          )
-                                        ],
-                                        color: Color(0xFFf7f7f7),
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(6))),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        Container(
-                                          width: 32,
-                                          height: 32,
-                                          decoration: const BoxDecoration(
-                                              color: Color(0xFFe7e7e7),
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(6))),
-                                          child: const Icon(
-                                            Icons.add,
-                                            color: Color(0xFF7a7a7a),
-                                            size: 20,
-                                          ),
+                                          });
+                                        },
+                                        child: const Icon(
+                                          Icons.search,
+                                          color: AppColors.primaryColor,
+                                          size: 20,
                                         ),
-                                        const SizedBox(
-                                          width: 5,
+                                      ),
+                                      const SizedBox(width: 10),
+                                      // InkWell(
+                                      //   onTap: () {
+                                      //     // Navigator.push(
+                                      //     //   context,
+                                      //     //   MaterialPageRoute(
+                                      //     //       builder: (context) =>
+                                      //     //           CallHistoryPage(
+                                      //     //               widget.token!,
+                                      //     //               name,
+                                      //     //               userId,
+                                      //     //               accessCallRecordingPermission1)),
+                                      //     // );
+
+                                      //     accessCallHistoryPermission == 'true'
+                                      //         ? Navigator.push(
+                                      //             context,
+                                      //             MaterialPageRoute(
+                                      //               builder: (context) =>
+                                      //                   CallHistoryPage(
+                                      //                     widget.token!,
+                                      //                     name,
+                                      //                     userId,
+                                      //                     accessCallRecordingPermission1,
+                                      //                   ),
+                                      //             ),
+                                      //           )
+                                      //         : _dialogue(
+                                      //             context,
+                                      //             'Call History',
+                                      //           );
+                                      //   },
+                                      //   child: Container(
+                                      //     width: 50,
+                                      //     height: 32,
+                                      //     padding: const EdgeInsets.symmetric(
+                                      //       horizontal: 15,
+                                      //       vertical: 5,
+                                      //     ),
+                                      //     decoration: BoxDecoration(
+                                      //       border: Border.all(
+                                      //         color: Colors.white,
+                                      //         width: 0,
+                                      //       ),
+                                      //       boxShadow: const [
+                                      //         BoxShadow(
+                                      //           color: Colors.grey,
+                                      //           blurRadius: 5,
+                                      //           offset: Offset(1, 1),
+                                      //         ),
+                                      //       ],
+                                      //       color: Colors.white,
+                                      //       borderRadius:
+                                      //           const BorderRadius.all(
+                                      //             Radius.circular(5),
+                                      //           ),
+                                      //     ),
+                                      //     child: const Icon(
+                                      //       Icons.phone_in_talk_rounded,
+                                      //       size: 20,
+                                      //     ),
+                                      //   ),
+                                      // ),
+                                      ActionIconButton(
+                                        onTap: () {
+                                          accessCallHistoryPermission == 'true'
+                                              ? Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        CallHistoryPage(
+                                                          widget.token!,
+                                                          name,
+                                                          userId,
+                                                          accessCallRecordingPermission1,
+                                                        ),
+                                                  ),
+                                                )
+                                              : _dialogue(
+                                                  context,
+                                                  'Call History',
+                                                );
+                                        },
+                                        child: const Icon(
+                                          Icons.phone_in_talk_rounded,
+                                          color: AppColors.primaryColor,
+                                          size: 20,
                                         ),
-                                        const Text(
-                                          'Add Leads',
-                                          style: TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 12),
-                                        ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                const SizedBox(width: 10),
-                                Row(
-                                  children: [
-                                    // accessCallHistoryPermission == 'true'
-                                    //     ?
-                                    Row(
-                                      children: [
-                                        InkWell(
-                                          onTap: () {
-                                            // Navigator.push(
-                                            //   context,
-                                            //   MaterialPageRoute(builder: (context) => SearchPage(widget.token, updateLeadPermission1, deleteLeadPermission1, cloudCallPermission1, '')),
-                                            // ).then((r) {
-                                            //   getData(widget.token, fromdate, todate);
-                                            //   if (loadmore == true) {
-                                            //     getStaffwise();
-                                            //   }
-                                            // });
-                                            // Navigator.push(
-                                            //   context,
-                                            //   PageRouteBuilder(
-                                            //     pageBuilder: (context,
-                                            //             animation,
-                                            //             secondaryAnimation) =>
-                                            //         Search(
-                                            //       token: widget.token!,
-                                            //       editLead:
-                                            //           updateLeadPermission1,
-                                            //       deleteLead:
-                                            //           deleteLeadPermission1,
-                                            //       cloudCall:
-                                            //           cloudCallPermission1,
-                                            //     ),
-                                            //     transitionsBuilder:
-                                            //         (context,
-                                            //             animation,
-                                            //             secondaryAnimation,
-                                            //             child) {
-                                            //       const begin = Offset(0.0, 1.0); // Slide from the right
-                                            //       const end = Offset.zero;
-                                            //       const curve =
-                                            //           Curves.easeInOut;
+                                  // : const SizedBox(),
 
-                                            //       var tween = Tween(
-                                            //               begin: begin,
-                                            //               end: end)
-                                            //           .chain(CurveTween(
-                                            //               curve: curve));
-                                            //       var offsetAnimation =
-                                            //           animation
-                                            //               .drive(tween);
-
-                                            //       return SlideTransition(
-                                            //         position:
-                                            //             offsetAnimation,
-                                            //         child: child,
-                                            //       );
-                                            //     },
-                                            //   ),
-                                            // ).then((r) {
-                                            //   getData(widget.token,
-                                            //       fromdate, todate);
-                                            //   if (loadmore == true) {
-                                            //     getStaffwise();
-                                            //   }
-                                            // });
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) => Search(
-                                                        token: widget.token!,
-                                                        editLead:
-                                                            updateLeadPermission1,
-                                                        deleteLead:
-                                                            deleteLeadPermission1,
-                                                        cloudCall:
-                                                            cloudCallPermission1,
-                                                        leadType: '',
-                                                      )),
-                                            ).then((r) {
-                                              getData(widget.token, fromdate,
-                                                  todate);
-                                              if (loadmore == true) {
-                                                getStaffwise();
-                                              }
-                                            });
-                                          },
-                                          child: Container(
-                                              width: 50,
-                                              height: 32,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 15,
-                                                      vertical: 5),
-                                              decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                      color: Colors.white,
-                                                      width: 0),
-                                                  boxShadow: const [
-                                                    BoxShadow(
-                                                        color: Colors.grey,
-                                                        blurRadius: 5,
-                                                        offset: Offset(1, 1)),
-                                                  ],
+                                  // InkWell(
+                                  //     onTap: () {
+                                  //       // Navigator.push(
+                                  //       //   context,
+                                  //       //   MaterialPageRoute(
+                                  //       //       builder: (context) => SearchPage(
+                                  //       //           widget.token,
+                                  //       //           updateLeadPermission1,
+                                  //       //           deleteLeadPermission1,
+                                  //       //           cloudCallPermission1,
+                                  //       //           '')),
+                                  //       // ).then((r) {
+                                  //       //   getData(widget.token, fromdate,
+                                  //       //       todate);
+                                  //       //   if (loadmore == true) {
+                                  //       //     getStaffwise();
+                                  //       //   }
+                                  //       // });
+                                  //     },
+                                  //     child: Container(
+                                  //         width: 110,
+                                  //         height: 32,
+                                  //         padding:
+                                  //             const EdgeInsets.symmetric(
+                                  //                 horizontal: 15,
+                                  //                 vertical: 5),
+                                  //         decoration: BoxDecoration(
+                                  //             border: Border.all(
+                                  //                 color: Colors.white,
+                                  //                 width: 0),
+                                  //             boxShadow: const [
+                                  //               BoxShadow(
+                                  //                   color: Colors.grey,
+                                  //                   blurRadius: 5,
+                                  //                   offset: Offset(1, 1)),
+                                  //             ],
+                                  //             color: Colors.white,
+                                  //             borderRadius:
+                                  //                 const BorderRadius.all(
+                                  //                     Radius.circular(
+                                  //                         5))),
+                                  //         child: Row(
+                                  //           mainAxisAlignment:
+                                  //               MainAxisAlignment.start,
+                                  //           children: [
+                                  //             const Icon(Icons.search),
+                                  //             Expanded(
+                                  //               child: Container(
+                                  //                 margin: const EdgeInsets
+                                  //                     .only(left: 10),
+                                  //                 child: const Text(
+                                  //                     'Search'),
+                                  //               ),
+                                  //             ),
+                                  //           ],
+                                  //         )),
+                                  //   ),
+                                  const SizedBox(width: 10),
+                                  ActionIconButton(
+                                    // was: InkWell(
+                                    onTap: () {
+                                      showGeneralDialog(
+                                        barrierLabel: "showGeneralDialog",
+                                        barrierDismissible: true,
+                                        barrierColor: Colors.black.withOpacity(
+                                          0.6,
+                                        ),
+                                        transitionDuration: const Duration(
+                                          milliseconds: 400,
+                                        ),
+                                        context: context,
+                                        pageBuilder: (context, _, __) {
+                                          return Align(
+                                            alignment: Alignment.bottomCenter,
+                                            child: IntrinsicHeight(
+                                              child: Container(
+                                                width: double.maxFinite,
+                                                clipBehavior: Clip.antiAlias,
+                                                padding: const EdgeInsets.all(
+                                                  16,
+                                                ),
+                                                decoration: const BoxDecoration(
                                                   color: Colors.white,
                                                   borderRadius:
-                                                      const BorderRadius.all(
-                                                          Radius.circular(5))),
-                                              child: const Icon(Icons.search)),
-                                        ),
-                                        const SizedBox(width: 10),
-                                        InkWell(
-                                          onTap: () {
-                                            // Navigator.push(
-                                            //   context,
-                                            //   MaterialPageRoute(
-                                            //       builder: (context) =>
-                                            //           CallHistoryPage(
-                                            //               widget.token!,
-                                            //               name,
-                                            //               userId,
-                                            //               accessCallRecordingPermission1)),
-                                            // );
+                                                      BorderRadius.only(
+                                                        topLeft:
+                                                            Radius.circular(16),
+                                                        topRight:
+                                                            Radius.circular(16),
+                                                      ),
+                                                ),
+                                                child: Material(
+                                                  child: Column(
+                                                    children: [
+                                                      const SizedBox(
+                                                        height: 20,
+                                                      ),
+                                                      const Text(
+                                                        'Filter By Date Range',
+                                                        style: TextStyle(
+                                                          fontSize: 18,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(
+                                                        height: 20,
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          SizedBox(
+                                                            width:
+                                                                MediaQuery.of(
+                                                                  context,
+                                                                ).size.width *
+                                                                0.25,
+                                                            child: const Text(
+                                                              'From Date',
+                                                              style: TextStyle(
+                                                                fontSize: 15,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          const SizedBox(
+                                                            width: 10,
+                                                          ),
+                                                          SizedBox(
+                                                            height: 50,
+                                                            width:
+                                                                MediaQuery.of(
+                                                                  context,
+                                                                ).size.width *
+                                                                0.6,
+                                                            child: Center(
+                                                              child: DateTimePicker(
+                                                                decoration: InputDecoration(
+                                                                  filled: true,
+                                                                  //<-- SEE HERE
+                                                                  fillColor:
+                                                                      Colors
+                                                                          .white,
+                                                                  prefixIcon: const Icon(
+                                                                    Icons
+                                                                        .arrow_right,
+                                                                    color: Colors
+                                                                        .grey,
+                                                                  ),
+                                                                  counterText:
+                                                                      "",
+                                                                  hintText:
+                                                                      'From Date',
+                                                                  isDense: true,
+                                                                  border: OutlineInputBorder(
+                                                                    borderSide: BorderSide(
+                                                                      color: Colors
+                                                                          .purple
+                                                                          .shade100,
+                                                                    ),
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
+                                                                          5,
+                                                                        ),
+                                                                  ),
+                                                                ),
+                                                                initialValue:
+                                                                    fromdate
+                                                                        .toString(),
+                                                                type:
+                                                                    DateTimePickerType
+                                                                        .date,
 
-                                            accessCallHistoryPermission ==
-                                                    'true'
-                                                ? Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            CallHistoryPage(
+                                                                //controller: fromDate,
+                                                                firstDate:
+                                                                    DateTime(
+                                                                      1995,
+                                                                    ),
+                                                                lastDate:
+                                                                    DateTime.now().add(
+                                                                      const Duration(
+                                                                        days:
+                                                                            365,
+                                                                      ),
+                                                                    ),
+                                                                // This will add one year from current date
+                                                                validator:
+                                                                    (value) {
+                                                                      return null;
+                                                                    },
+                                                                onChanged: (value) {
+                                                                  if (value
+                                                                      .isNotEmpty) {
+                                                                    setState(() {
+                                                                      fromdate =
+                                                                          DateTime.parse(
+                                                                            value,
+                                                                          );
+                                                                    });
+                                                                  }
+                                                                },
+                                                                // We can also use onSaved
+                                                                onSaved: (value) {
+                                                                  if (value!
+                                                                      .isNotEmpty) {
+                                                                    fromdate =
+                                                                        DateTime.parse(
+                                                                          value,
+                                                                        );
+                                                                  }
+                                                                },
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      const SizedBox(
+                                                        height: 10,
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          SizedBox(
+                                                            width:
+                                                                MediaQuery.of(
+                                                                  context,
+                                                                ).size.width *
+                                                                0.25,
+                                                            child: const Text(
+                                                              'To Date',
+                                                              style: TextStyle(
+                                                                fontSize: 15,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          const SizedBox(
+                                                            width: 10,
+                                                          ),
+                                                          SizedBox(
+                                                            height: 50,
+                                                            width:
+                                                                MediaQuery.of(
+                                                                  context,
+                                                                ).size.width *
+                                                                0.6,
+                                                            child: Center(
+                                                              child: DateTimePicker(
+                                                                decoration: InputDecoration(
+                                                                  filled: true,
+                                                                  //<-- SEE HERE
+                                                                  fillColor:
+                                                                      Colors
+                                                                          .white,
+                                                                  prefixIcon: const Icon(
+                                                                    Icons
+                                                                        .arrow_right,
+                                                                    color: Colors
+                                                                        .grey,
+                                                                  ),
+                                                                  counterText:
+                                                                      "",
+                                                                  hintText:
+                                                                      'To date',
+                                                                  isDense: true,
+                                                                  border: OutlineInputBorder(
+                                                                    borderSide: BorderSide(
+                                                                      color: Colors
+                                                                          .purple
+                                                                          .shade100,
+                                                                    ),
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
+                                                                          5,
+                                                                        ),
+                                                                  ),
+                                                                ),
+                                                                initialValue: todate
+                                                                    .toString(),
+                                                                type:
+                                                                    DateTimePickerType
+                                                                        .date,
+
+                                                                //controller: fromDate,
+                                                                firstDate:
+                                                                    DateTime(
+                                                                      1995,
+                                                                    ),
+                                                                lastDate:
+                                                                    DateTime.now().add(
+                                                                      const Duration(
+                                                                        days:
+                                                                            365,
+                                                                      ),
+                                                                    ),
+                                                                // This will add one year from current date
+                                                                validator:
+                                                                    (value) {
+                                                                      return null;
+                                                                    },
+                                                                onChanged: (value) {
+                                                                  if (value
+                                                                      .isNotEmpty) {
+                                                                    setState(() {
+                                                                      todate =
+                                                                          DateTime.parse(
+                                                                            value,
+                                                                          );
+                                                                    });
+                                                                  }
+                                                                },
+                                                                // We can also use onSaved
+                                                                onSaved: (value) {
+                                                                  if (value!
+                                                                      .isNotEmpty) {
+                                                                    todate =
+                                                                        DateTime.parse(
+                                                                          value,
+                                                                        );
+                                                                  }
+                                                                },
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      const SizedBox(
+                                                        height: 16,
+                                                      ),
+                                                      Container(
+                                                        height: 40,
+                                                        width: double.maxFinite,
+                                                        decoration:
+                                                            const BoxDecoration(
+                                                              color: Color(
+                                                                0xFF3375e0,
+                                                              ),
+                                                              borderRadius:
+                                                                  BorderRadius.all(
+                                                                    Radius.circular(
+                                                                      8,
+                                                                    ),
+                                                                  ),
+                                                            ),
+                                                        child: RawMaterialButton(
+                                                          onPressed: () {
+                                                            setState(() {
+                                                              data.remove(data);
+                                                            });
+                                                            getStaffwise();
+                                                            getData(
+                                                              widget.token,
+                                                              fromdate,
+                                                              todate,
+                                                            );
+                                                            Navigator.of(
+                                                              context,
+                                                              rootNavigator:
+                                                                  true,
+                                                            ).pop();
+                                                          },
+                                                          child: const Center(
+                                                            child: Text(
+                                                              'Continue',
+                                                              style: TextStyle(
+                                                                color: Colors
+                                                                    .white,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                        transitionBuilder:
+                                            (_, animation1, __, child) {
+                                              return SlideTransition(
+                                                position: Tween(
+                                                  begin: const Offset(0, 1),
+                                                  end: const Offset(0, 0),
+                                                ).animate(animation1),
+                                                child: child,
+                                              );
+                                            },
+                                      );
+                                    },
+                                    child: Image.asset(
+                                      // was: child: Container(...)
+                                      "assets/icons/calendar.png",
+                                      width: 22,
+                                      color: AppColors.primaryColor,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  if (configure != null)
+                                    isExpired == false && leadDashboard != null
+                                        ? PopupMenuButton(
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                            ),
+                                            color: Colors.white,
+                                            elevation: 6,
+                                            child: Container(
+                                              width: 40,
+                                              height: 40,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(14),
+                                                border: Border.all(
+                                                  color: AppColors.primaryColor
+                                                      .withOpacity(0.15),
+                                                ),
+                                              ),
+                                              child: Padding(
+                                                padding: const EdgeInsets.all(
+                                                  10,
+                                                ),
+                                                child: Image.asset(
+                                                  "assets/icons/settings.png",
+                                                  color: AppColors.primaryColor,
+                                                ),
+                                              ),
+                                            ),
+                                            itemBuilder: (context) {
+                                              return [
+                                                const PopupMenuItem<int>(
+                                                  value: 11,
+                                                  child: Row(
+                                                    children: [
+                                                      SizedBox(
+                                                        width: 20,
+                                                        height: 20,
+                                                        child: Icon(
+                                                          Icons.upload_outlined,
+                                                        ),
+                                                      ),
+                                                      SizedBox(width: 10),
+                                                      Text('Upload Logs'),
+                                                    ],
+                                                  ),
+                                                ),
+                                                PopupMenuItem<int>(
+                                                  value: 9,
+                                                  child: Row(
+                                                    children: [
+                                                      SizedBox(
+                                                        width: 20,
+                                                        height: 20,
+                                                        child: Image.asset(
+                                                          "assets/icons/all_reports.png",
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 10),
+                                                      const Text('All Report'),
+                                                    ],
+                                                  ),
+                                                ),
+                                                PopupMenuItem<int>(
+                                                  value: 2,
+                                                  child: Row(
+                                                    children: [
+                                                      SizedBox(
+                                                        width: 20,
+                                                        height: 20,
+                                                        child: Image.asset(
+                                                          "assets/icons/leadCategory.png",
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 10),
+                                                      const Text(
+                                                        'Lead Category',
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                PopupMenuItem<int>(
+                                                  value: 6,
+                                                  child: Row(
+                                                    children: [
+                                                      SizedBox(
+                                                        width: 20,
+                                                        height: 20,
+                                                        child: Image.asset(
+                                                          "assets/icons/callHistory.png",
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 10),
+                                                      const Text(
+                                                        'Call History',
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+
+                                                // PopupMenuItem<int>(
+                                                //   // value: 6,
+                                                //   // onTap: () {
+                                                //   //   Future.delayed(
+                                                //   //       Duration.zero, () {
+                                                //   //     showAddWorkDialog(
+                                                //   //         context);
+                                                //   //   });
+                                                //   // },
+                                                //   onTap: () async {
+                                                //     final workStatusModel =
+                                                //         await HttpService
+                                                //             .getWorkStatus();
+
+                                                //     WorkStatus? existingWork;
+                                                //     if (workStatusModel !=
+                                                //             null &&
+                                                //         workStatusModel.data
+                                                //             .isNotEmpty) {
+                                                //       existingWork =
+                                                //           workStatusModel
+                                                //               .data.first;
+                                                //     }
+
+                                                //     Navigator.push(
+                                                //       context,
+                                                //       MaterialPageRoute(
+                                                //         builder: (context) =>
+                                                //             AddWorkPage(
+                                                //           existingWork:
+                                                //               existingWork, // null if no work in progress
+                                                //           onSuccess: () {
+                                                //             setState(() {
+                                                //               getData(
+                                                //                   widget
+                                                //                       .token,
+                                                //                   fromdate,
+                                                //                   todate);
+                                                //             });
+                                                //           },
+                                                //         ),
+                                                //       ),
+                                                //     );
+                                                //   },
+
+                                                //   child: Row(
+                                                //     children: const [
+                                                //       Icon(
+                                                //           Icons
+                                                //               .call_made_outlined,
+                                                //           size: 20),
+                                                //       SizedBox(width: 10),
+                                                //       Text('Add Work'),
+                                                //     ],
+                                                //   ),
+                                                // ),
+                                                // adminCheckPermission == "true"
+                                                //     ? PopupMenuItem<int>(
+                                                //         // value: 6,
+                                                //         // onTap: () {
+                                                //         //   Future.delayed(
+                                                //         //       Duration.zero, () {
+                                                //         //     showAddWorkDialog(
+                                                //         //         context);
+                                                //         //   });
+                                                //         // },
+                                                //         onTap: () async {
+                                                //           final workStatusModel =
+                                                //               await HttpService
+                                                //                   .getWorkStatus();
+
+                                                //           WorkStatus?
+                                                //               existingWork;
+                                                //           if (workStatusModel !=
+                                                //                   null &&
+                                                //               workStatusModel
+                                                //                   .data
+                                                //                   .isNotEmpty) {
+                                                //             existingWork =
+                                                //                 workStatusModel
+                                                //                     .data
+                                                //                     .first;
+                                                //           }
+
+                                                //           Navigator.push(
+                                                //             context,
+                                                //             MaterialPageRoute(
+                                                //               builder:
+                                                //                   (context) =>
+                                                //                       const ViewCompanyWorkPage(),
+                                                //               settings:
+                                                //                   const RouteSettings(
+                                                //                 arguments: {
+                                                //                   //  "staffId": staffId
+                                                //                 },
+                                                //               ),
+                                                //             ),
+                                                //           );
+                                                //         },
+
+                                                //         child: const Row(
+                                                //           children: [
+                                                //             Icon(
+                                                //                 Icons
+                                                //                     .view_agenda,
+                                                //                 size: 20),
+                                                //             SizedBox(
+                                                //                 width: 10),
+                                                //             Text(
+                                                //                 'View Works'),
+                                                //           ],
+                                                //         ),
+                                                //       )
+                                                //     : const PopupMenuItem<
+                                                //         int>(
+                                                //         enabled: false,
+                                                //         height: 0,
+                                                //         child:
+                                                //             SizedBox.shrink(),
+                                                //       ),
+
+                                                // PopupMenuItem<int>(
+                                                //   onTap: () async {
+                                                //     Navigator.push(
+                                                //       context,
+                                                //       MaterialPageRoute(
+                                                //         builder: (context) =>
+                                                //             const ViewCalendarPage(),
+                                                //       ),
+                                                //     );
+                                                //   },
+                                                //   child: const Row(
+                                                //     children: [
+                                                //       Icon(
+                                                //           Icons
+                                                //               .calendar_month,
+                                                //           size: 20),
+                                                //       SizedBox(width: 10),
+                                                //       Text('Add Attendance'),
+                                                //     ],
+                                                //   ),
+                                                // ),
+
+                                                // PopupMenuItem<int>(
+                                                //   onTap: () async {
+                                                //     Navigator.push(
+                                                //       context,
+                                                //       MaterialPageRoute(
+                                                //         builder: (context) =>
+                                                //             const SalaryReportPage(),
+                                                //       ),
+                                                //     );
+                                                //   },
+                                                //   child: const Row(
+                                                //     children: [
+                                                //       Icon(Icons.attach_money,
+                                                //           size: 20),
+                                                //       SizedBox(width: 10),
+                                                //       Text('Salary Report'),
+                                                //     ],
+                                                //   ),
+                                                // ),
+                                                // // PopupMenuItem<int>(
+                                                // //   onTap: () async {
+                                                // //     Navigator.push(
+                                                // //       context,
+                                                // //       MaterialPageRoute(
+                                                // //         builder: (context) =>
+                                                // //             const PendingWorkPage(),
+                                                // //       ),
+                                                // //     );
+                                                // //   },
+                                                // //   child: const Row(
+                                                // //     children: [
+                                                // //       Icon(Icons.attach_money,
+                                                // //           size: 20),
+                                                // //       SizedBox(width: 10),
+                                                // //       Text('Pending Report'),
+                                                // //     ],
+                                                // //   ),
+                                                // // ),
+                                                // adminCheckPermission ==
+                                                //         "false"
+                                                //     ? PopupMenuItem<int>(
+                                                //         // onTap: () async {
+                                                //         //   final workStatusModel =
+                                                //         //       await HttpService
+                                                //         //           .getWorkStatus();
+                                                //         //   WorkStatus?
+                                                //         //       existingWork;
+                                                //         //   if (workStatusModel !=
+                                                //         //           null &&
+                                                //         //       workStatusModel
+                                                //         //           .data
+                                                //         //           .isNotEmpty) {
+                                                //         //     existingWork =
+                                                //         //         workStatusModel
+                                                //         //             .data
+                                                //         //             .first;
+                                                //         //   }
+                                                //         //   Navigator.push(
+                                                //         //     context,
+                                                //         //     MaterialPageRoute(
+                                                //         //       builder:
+                                                //         //           (context) =>
+                                                //         //               const ViewWorkPage(
+                                                //         //         staffId: '',
+                                                //         //       ),
+                                                //         //       settings:
+                                                //         //           RouteSettings(
+                                                //         //         arguments: {
+                                                //         //           "staffId":
+                                                //         //               staffId
+                                                //         //         },
+                                                //         //       ),
+                                                //         //     ),
+                                                //         //   );
+                                                //         // },
+                                                //         onTap: () async {
+                                                //           final workStatusModel =
+                                                //               await HttpService
+                                                //                   .getWorkStatus();
+                                                //           WorkStatus?
+                                                //               existingWork;
+                                                //           if (workStatusModel !=
+                                                //                   null &&
+                                                //               workStatusModel
+                                                //                   .data
+                                                //                   .isNotEmpty) {
+                                                //             existingWork =
+                                                //                 workStatusModel
+                                                //                     .data
+                                                //                     .first;
+                                                //           }
+
+                                                //           if (multipleWorksCheck ==
+                                                //               "true") {
+                                                //             showDialog(
+                                                //               context:
+                                                //                   context,
+                                                //               builder:
+                                                //                   (context) {
+                                                //                 return AlertDialog(
+                                                //                   title: const Text(
+                                                //                       "Phone Call Log"),
+                                                //                   content:
+                                                //                       const Text(
+                                                //                           "Choose an action below"),
+                                                //                   actions: [
+                                                //                     TextButton(
+                                                //                       onPressed:
+                                                //                           () {
+                                                //                         Navigator.pop(
+                                                //                             context);
+                                                //                         Navigator
+                                                //                             .push(
+                                                //                           context,
+                                                //                           MaterialPageRoute(
+                                                //                             builder: (_) => ViewWorkPage(staffId: staffId),
+                                                //                           ),
+                                                //                         );
+                                                //                       },
+                                                //                       child: const Text(
+                                                //                           "Works"),
+                                                //                     ),
+                                                //                     TextButton(
+                                                //                       onPressed:
+                                                //                           () {
+                                                //                         Navigator.pop(
+                                                //                             context);
+                                                //                         Navigator
+                                                //                             .push(
+                                                //                           context,
+                                                //                           MaterialPageRoute(
+                                                //                             builder: (_) => const TimelinePage(),
+                                                //                             settings: RouteSettings(
+                                                //                               arguments: {
+                                                //                                 "staffId": userId
+                                                //                               },
+                                                //                             ),
+                                                //                           ),
+                                                //                         );
+                                                //                       },
+                                                //                       child: const Text(
+                                                //                           "Call Log"),
+                                                //                     ),
+                                                //                   ],
+                                                //                 );
+                                                //               },
+                                                //             );
+                                                //           } else if (multipleWorksCheck ==
+                                                //               "phone") {
+                                                //             // case: "phone"
+                                                //             Navigator.push(
+                                                //               context,
+                                                //               MaterialPageRoute(
+                                                //                 builder: (_) =>
+                                                //                     const TimelinePage(),
+                                                //                 settings:
+                                                //                     RouteSettings(
+                                                //                         arguments: {
+                                                //                       "staffId":
+                                                //                           staffId
+                                                //                     }),
+                                                //               ),
+                                                //             );
+                                                //           } else {
+                                                //             // case: "work"
+                                                //             Navigator.push(
+                                                //               context,
+                                                //               MaterialPageRoute(
+                                                //                 builder: (_) =>
+                                                //                     ViewWorkPage(
+                                                //                         staffId:
+                                                //                             staffId),
+                                                //               ),
+                                                //             );
+                                                //           }
+                                                //         },
+
+                                                //         child: const Row(
+                                                //           children: [
+                                                //             Icon(
+                                                //                 Icons
+                                                //                     .view_agenda,
+                                                //                 size: 20),
+                                                //             SizedBox(
+                                                //                 width: 10),
+                                                //             Text('View Work'),
+                                                //           ],
+                                                //         ),
+                                                //       )
+                                                //     : const PopupMenuItem<
+                                                //         int>(
+                                                //         enabled: false,
+                                                //         height: 0,
+                                                //         child:
+                                                //             SizedBox.shrink(),
+                                                //       ),
+
+                                                // viewWorkReportPermission ==
+                                                //             "true" &&
+                                                //         adminCheckPermission !=
+                                                //             "true"
+                                                //     ? PopupMenuItem<int>(
+                                                //         onTap: () {
+                                                //           Future.delayed(
+                                                //               Duration.zero,
+                                                //               () {
+                                                //             print(
+                                                //                 "Navigating with staffId: $userId");
+                                                //             Navigator.push(
+                                                //               context,
+                                                //               MaterialPageRoute(
+                                                //                 builder:
+                                                //                     (context) =>
+                                                //                         const TimelinePage(),
+                                                //                 settings:
+                                                //                     RouteSettings(
+                                                //                   arguments: {
+                                                //                     "staffId":
+                                                //                         userId,
+                                                //                   },
+                                                //                 ),
+                                                //               ),
+                                                //             );
+                                                //           });
+                                                //         },
+                                                //         child: Row(
+                                                //           children: const [
+                                                //             Icon(Icons.report,
+                                                //                 size: 20),
+                                                //             SizedBox(
+                                                //                 width: 10),
+                                                //             Text(
+                                                //                 'View Work Report'),
+                                                //           ],
+                                                //         ),
+                                                //       )
+                                                //     : const PopupMenuItem<
+                                                //         int>(
+                                                //         enabled: false,
+                                                //         height: 0,
+                                                //         child:
+                                                //             SizedBox.shrink(),
+                                                //       ),
+                                              ];
+                                            },
+                                            onSelected: (value) async {
+                                              if (value == 11) {
+                                                // todo : show loader
+                                                // todo : upload call logs
+                                                // todo : hide loader
+
+                                                setState(() {
+                                                  isLoading = true;
+                                                });
+                                                await getSharedData();
+                                                setState(() {
+                                                  isLoading = false;
+                                                });
+                                              }
+                                              if (value == 1) {}
+                                              if (value == 2) {
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        ViewLeadCategory(
+                                                          widget.token!,
+                                                          createLeadCategory1,
+                                                          updateLeadCategory1,
+                                                          deleteLeadCategory1,
+                                                        ),
+                                                  ),
+                                                );
+                                              }
+                                              if (value == 3) {
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        WhatsappSettings(
+                                                          widget.token,
+                                                        ),
+                                                  ),
+                                                );
+                                              }
+                                              if (value == 4) {
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const NotificationTemplateSettings(),
+                                                  ),
+                                                );
+                                              }
+                                              if (value == 5) {
+                                                Common.saveSharedPref(
+                                                  "statusWise",
+                                                  'no',
+                                                );
+                                                viewLeadPermission == 'true'
+                                                    ? Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) => ViewLeads(
+                                                            widget.token,
+                                                            updateLeadPermission1,
+                                                            deleteLeadPermission1,
+                                                            cloudCallPermission1,
+                                                            pageName:
+                                                                'View Leads',
+                                                            fromDate: fromdate
+                                                                .toString(),
+                                                            toDate: todate
+                                                                .toString(),
+                                                          ),
+                                                        ),
+                                                      ).then((r) {
+                                                        getData(
+                                                          widget.token,
+                                                          fromdate,
+                                                          todate,
+                                                        );
+                                                        if (loadmore == true) {
+                                                          getStaffwise();
+                                                        }
+                                                      })
+                                                    : _dialogue(
+                                                        context,
+                                                        'View Leads',
+                                                      );
+                                              }
+                                              if (value == 6) {
+                                                accessCallHistoryPermission ==
+                                                        'true'
+                                                    ? Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              CallHistoryPage(
                                                                 widget.token!,
                                                                 name,
                                                                 userId,
-                                                                accessCallRecordingPermission1)),
-                                                  )
-                                                : _dialogue(
-                                                    context, 'Call History');
-                                          },
-                                          child: Container(
-                                              width: 50,
-                                              height: 32,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 15,
-                                                      vertical: 5),
-                                              decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                      color: Colors.white,
-                                                      width: 0),
-                                                  boxShadow: const [
-                                                    BoxShadow(
-                                                        color: Colors.grey,
-                                                        blurRadius: 5,
-                                                        offset: Offset(1, 1)),
-                                                  ],
-                                                  color: Colors.white,
-                                                  borderRadius:
-                                                      const BorderRadius.all(
-                                                          Radius.circular(5))),
-                                              child: const Icon(
-                                                Icons.phone_in_talk_rounded,
-                                                size: 20,
-                                              )),
-                                        ),
-                                      ],
-                                    )
-                                    // : const SizedBox(),
-
-                                    // InkWell(
-                                    //     onTap: () {
-                                    //       // Navigator.push(
-                                    //       //   context,
-                                    //       //   MaterialPageRoute(
-                                    //       //       builder: (context) => SearchPage(
-                                    //       //           widget.token,
-                                    //       //           updateLeadPermission1,
-                                    //       //           deleteLeadPermission1,
-                                    //       //           cloudCallPermission1,
-                                    //       //           '')),
-                                    //       // ).then((r) {
-                                    //       //   getData(widget.token, fromdate,
-                                    //       //       todate);
-                                    //       //   if (loadmore == true) {
-                                    //       //     getStaffwise();
-                                    //       //   }
-                                    //       // });
-                                    //     },
-                                    //     child: Container(
-                                    //         width: 110,
-                                    //         height: 32,
-                                    //         padding:
-                                    //             const EdgeInsets.symmetric(
-                                    //                 horizontal: 15,
-                                    //                 vertical: 5),
-                                    //         decoration: BoxDecoration(
-                                    //             border: Border.all(
-                                    //                 color: Colors.white,
-                                    //                 width: 0),
-                                    //             boxShadow: const [
-                                    //               BoxShadow(
-                                    //                   color: Colors.grey,
-                                    //                   blurRadius: 5,
-                                    //                   offset: Offset(1, 1)),
-                                    //             ],
-                                    //             color: Colors.white,
-                                    //             borderRadius:
-                                    //                 const BorderRadius.all(
-                                    //                     Radius.circular(
-                                    //                         5))),
-                                    //         child: Row(
-                                    //           mainAxisAlignment:
-                                    //               MainAxisAlignment.start,
-                                    //           children: [
-                                    //             const Icon(Icons.search),
-                                    //             Expanded(
-                                    //               child: Container(
-                                    //                 margin: const EdgeInsets
-                                    //                     .only(left: 10),
-                                    //                 child: const Text(
-                                    //                     'Search'),
-                                    //               ),
-                                    //             ),
-                                    //           ],
-                                    //         )),
-                                    //   ),
-                                    ,
-                                    const SizedBox(width: 10),
-                                    InkWell(
-                                      onTap: () {
-                                        showGeneralDialog(
-                                          barrierLabel: "showGeneralDialog",
-                                          barrierDismissible: true,
-                                          barrierColor:
-                                              Colors.black.withOpacity(0.6),
-                                          transitionDuration:
-                                              const Duration(milliseconds: 400),
-                                          context: context,
-                                          pageBuilder: (context, _, __) {
-                                            return Align(
-                                              alignment: Alignment.bottomCenter,
-                                              child: IntrinsicHeight(
-                                                child: Container(
-                                                  width: double.maxFinite,
-                                                  clipBehavior: Clip.antiAlias,
-                                                  padding:
-                                                      const EdgeInsets.all(16),
-                                                  decoration:
-                                                      const BoxDecoration(
-                                                    color: Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.only(
-                                                      topLeft:
-                                                          Radius.circular(16),
-                                                      topRight:
-                                                          Radius.circular(16),
-                                                    ),
-                                                  ),
-                                                  child: Material(
-                                                    child: Column(
-                                                      children: [
-                                                        const SizedBox(
-                                                            height: 20),
-                                                        const Text(
-                                                          'Filter By Date Range',
-                                                          style: TextStyle(
-                                                            fontSize: 18,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                          ),
-                                                        ),
-                                                        const SizedBox(
-                                                            height: 20),
-                                                        Row(
-                                                          children: [
-                                                            SizedBox(
-                                                                width: MediaQuery.of(
-                                                                            context)
-                                                                        .size
-                                                                        .width *
-                                                                    0.25,
-                                                                child:
-                                                                    const Text(
-                                                                  'From Date',
-                                                                  style:
-                                                                      TextStyle(
-                                                                    fontSize:
-                                                                        15,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                  ),
-                                                                )),
-                                                            const SizedBox(
-                                                              width: 10,
-                                                            ),
-                                                            SizedBox(
-                                                              height: 50,
-                                                              width: MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .width *
-                                                                  0.6,
-                                                              child: Center(
-                                                                child:
-                                                                    DateTimePicker(
-                                                                  decoration: InputDecoration(
-                                                                      filled: true,
-                                                                      //<-- SEE HERE
-                                                                      fillColor: Colors.white,
-                                                                      prefixIcon: const Icon(
-                                                                        Icons
-                                                                            .arrow_right,
-                                                                        color: Colors
-                                                                            .grey,
-                                                                      ),
-                                                                      counterText: "",
-                                                                      hintText: 'From Date',
-                                                                      isDense: true,
-                                                                      border: OutlineInputBorder(borderSide: BorderSide(color: Colors.purple.shade100), borderRadius: BorderRadius.circular(5))),
-                                                                  initialValue:
-                                                                      fromdate
-                                                                          .toString(),
-                                                                  type:
-                                                                      DateTimePickerType
-                                                                          .date,
-
-                                                                  //controller: fromDate,
-                                                                  firstDate:
-                                                                      DateTime(
-                                                                          1995),
-                                                                  lastDate: DateTime
-                                                                          .now()
-                                                                      .add(const Duration(
-                                                                          days:
-                                                                              365)),
-                                                                  // This will add one year from current date
-                                                                  validator:
-                                                                      (value) {
-                                                                    return null;
-                                                                  },
-                                                                  onChanged:
-                                                                      (value) {
-                                                                    if (value
-                                                                        .isNotEmpty) {
-                                                                      setState(
-                                                                          () {
-                                                                        fromdate =
-                                                                            DateTime.parse(value);
-                                                                      });
-                                                                    }
-                                                                  },
-                                                                  // We can also use onSaved
-                                                                  onSaved:
-                                                                      (value) {
-                                                                    if (value!
-                                                                        .isNotEmpty) {
-                                                                      fromdate =
-                                                                          DateTime.parse(
-                                                                              value);
-                                                                    }
-                                                                  },
-                                                                ),
+                                                                accessCallRecordingPermission1,
                                                               ),
-                                                            ),
-                                                          ],
                                                         ),
-                                                        const SizedBox(
-                                                          height: 10,
-                                                        ),
-                                                        Row(
-                                                          children: [
-                                                            SizedBox(
-                                                                width: MediaQuery.of(
-                                                                            context)
-                                                                        .size
-                                                                        .width *
-                                                                    0.25,
-                                                                child:
-                                                                    const Text(
-                                                                  'To Date',
-                                                                  style:
-                                                                      TextStyle(
-                                                                    fontSize:
-                                                                        15,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                  ),
-                                                                )),
-                                                            const SizedBox(
-                                                              width: 10,
-                                                            ),
-                                                            SizedBox(
-                                                              height: 50,
-                                                              width: MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .width *
-                                                                  0.6,
-                                                              child: Center(
-                                                                child:
-                                                                    DateTimePicker(
-                                                                  decoration: InputDecoration(
-                                                                      filled: true,
-                                                                      //<-- SEE HERE
-                                                                      fillColor: Colors.white,
-                                                                      prefixIcon: const Icon(
-                                                                        Icons
-                                                                            .arrow_right,
-                                                                        color: Colors
-                                                                            .grey,
-                                                                      ),
-                                                                      counterText: "",
-                                                                      hintText: 'To date',
-                                                                      isDense: true,
-                                                                      border: OutlineInputBorder(borderSide: BorderSide(color: Colors.purple.shade100), borderRadius: BorderRadius.circular(5))),
-                                                                  initialValue:
-                                                                      todate
-                                                                          .toString(),
-                                                                  type:
-                                                                      DateTimePickerType
-                                                                          .date,
-
-                                                                  //controller: fromDate,
-                                                                  firstDate:
-                                                                      DateTime(
-                                                                          1995),
-                                                                  lastDate: DateTime
-                                                                          .now()
-                                                                      .add(const Duration(
-                                                                          days:
-                                                                              365)),
-                                                                  // This will add one year from current date
-                                                                  validator:
-                                                                      (value) {
-                                                                    return null;
-                                                                  },
-                                                                  onChanged:
-                                                                      (value) {
-                                                                    if (value
-                                                                        .isNotEmpty) {
-                                                                      setState(
-                                                                          () {
-                                                                        todate =
-                                                                            DateTime.parse(value);
-                                                                      });
-                                                                    }
-                                                                  },
-                                                                  // We can also use onSaved
-                                                                  onSaved:
-                                                                      (value) {
-                                                                    if (value!
-                                                                        .isNotEmpty) {
-                                                                      todate = DateTime
-                                                                          .parse(
-                                                                              value);
-                                                                    }
-                                                                  },
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        const SizedBox(
-                                                            height: 16),
-                                                        Container(
-                                                          height: 40,
-                                                          width:
-                                                              double.maxFinite,
-                                                          decoration:
-                                                              const BoxDecoration(
-                                                            color: Color(
-                                                                0xFF3375e0),
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .all(Radius
-                                                                        .circular(
-                                                                            8)),
-                                                          ),
-                                                          child:
-                                                              RawMaterialButton(
-                                                            onPressed: () {
-                                                              setState(() {
-                                                                data.remove(
-                                                                    data);
-                                                              });
-                                                              getStaffwise();
-                                                              getData(
-                                                                  widget.token,
-                                                                  fromdate,
-                                                                  todate);
-                                                              Navigator.of(
-                                                                      context,
-                                                                      rootNavigator:
-                                                                          true)
-                                                                  .pop();
-                                                            },
-                                                            child: const Center(
-                                                              child: Text(
-                                                                'Continue',
-                                                                style:
-                                                                    TextStyle(
-                                                                  color: Colors
-                                                                      .white,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500,
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                          transitionBuilder:
-                                              (_, animation1, __, child) {
-                                            return SlideTransition(
-                                              position: Tween(
-                                                begin: const Offset(0, 1),
-                                                end: const Offset(0, 0),
-                                              ).animate(animation1),
-                                              child: child,
-                                            );
-                                          },
-                                        );
-                                      },
-                                      child: Container(
-                                        width: 32,
-                                        height: 32,
-                                        decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(5)),
-                                        child: Center(
-                                          child: Center(
-                                              child: Image.asset(
-                                                  "assets/icons/calendar.png",
-                                                  width: 32)),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    if (configure != null)
-                                      isExpired == false &&
-                                              leadDashboard != null
-                                          ? PopupMenuButton(
-                                              child: Container(
-                                                width: 35,
-                                                height: 35,
-                                                decoration: BoxDecoration(
-                                                    boxShadow: [
-                                                      BoxShadow(
-                                                        blurRadius: 3,
-                                                        color: Colors
-                                                            .grey.shade800,
                                                       )
-                                                    ],
-                                                    shape: BoxShape.circle,
-                                                    color: Colors.white),
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(8.0),
-                                                  child: Image.asset(
-                                                    "assets/icons/settings.png",
+                                                    : _dialogue(
+                                                        context,
+                                                        'Call History',
+                                                      );
+                                              }
+                                              if (value == 7) {
+                                                Common.saveSharedPref(
+                                                  "statusWise",
+                                                  'no',
+                                                );
+                                                viewLeadPermission == 'true'
+                                                    ? Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) => ViewLeads(
+                                                            widget.token,
+                                                            updateLeadPermission1,
+                                                            deleteLeadPermission1,
+                                                            cloudCallPermission1,
+                                                            pageName:
+                                                                'Missed Leads',
+                                                            fromDate: fromdate
+                                                                .toString(),
+                                                            toDate: todate
+                                                                .toString(),
+                                                            leadType: '1',
+                                                            callStatus: "-1",
+                                                          ),
+                                                        ),
+                                                      ).then((r) {
+                                                        getData(
+                                                          widget.token,
+                                                          fromdate,
+                                                          todate,
+                                                        );
+                                                        if (loadmore == true) {
+                                                          getStaffwise();
+                                                        }
+                                                      })
+                                                    : _dialogue(
+                                                        context,
+                                                        'View Leads',
+                                                      );
+                                              }
+                                              if (value == 8) {
+                                                Common.saveSharedPref(
+                                                  "statusWise",
+                                                  'no',
+                                                );
+                                                viewLeadPermission == 'true'
+                                                    ? Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) => ViewLeads(
+                                                            widget.token,
+                                                            updateLeadPermission1,
+                                                            deleteLeadPermission1,
+                                                            cloudCallPermission1,
+                                                            pageName:
+                                                                'Transfer Leads',
+                                                            fromDate: fromdate
+                                                                .toString(),
+                                                            toDate: todate
+                                                                .toString(),
+                                                            leadType: '2',
+                                                          ),
+                                                        ),
+                                                      ).then((r) {
+                                                        getData(
+                                                          widget.token,
+                                                          fromdate,
+                                                          todate,
+                                                        );
+                                                        if (loadmore == true) {
+                                                          getStaffwise();
+                                                        }
+                                                      })
+                                                    : _dialogue(
+                                                        context,
+                                                        'View Leads',
+                                                      );
+                                              }
+                                              if (value == 9) {
+                                                Common.saveSharedPref(
+                                                  "statusWise",
+                                                  'no',
+                                                );
+                                                viewLeadPermission == 'true'
+                                                    ? Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) => AllReport(
+                                                            widget.token!,
+                                                            updateLeadPermission1,
+                                                            deleteLeadPermission1,
+                                                            cloudCallPermission1,
+                                                            pageName:
+                                                                'AllLeads',
+                                                          ),
+                                                        ),
+                                                      )
+                                                    : _dialogue(
+                                                        context,
+                                                        'View Leads',
+                                                      );
+                                              }
+                                              if (value == 10) {
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        CallLogs(
+                                                          widget.token,
+                                                          name,
+                                                          userId,
+                                                        ),
                                                   ),
-                                                ),
-                                              ),
-                                              itemBuilder: (context) {
-                                                return [
-                                                  const PopupMenuItem<int>(
-                                                      value: 11,
-                                                      child: Row(
-                                                        children: [
-                                                          SizedBox(
-                                                            width: 20,
-                                                            height: 20,
-                                                            child: Icon(
-                                                              Icons
-                                                                  .upload_outlined,
-                                                            ),
-                                                          ),
-                                                          SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          Text('Upload Logs'),
-                                                        ],
-                                                      )),
-                                                  PopupMenuItem<int>(
-                                                      value: 9,
-                                                      child: Row(
-                                                        children: [
-                                                          SizedBox(
-                                                            width: 20,
-                                                            height: 20,
-                                                            child: Image.asset(
-                                                              "assets/icons/all_reports.png",
-                                                            ),
-                                                          ),
-                                                          const SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          const Text(
-                                                              'All Report'),
-                                                        ],
-                                                      )),
-                                                  PopupMenuItem<int>(
-                                                      value: 2,
-                                                      child: Row(
-                                                        children: [
-                                                          SizedBox(
-                                                            width: 20,
-                                                            height: 20,
-                                                            child: Image.asset(
-                                                              "assets/icons/leadCategory.png",
-                                                            ),
-                                                          ),
-                                                          const SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          const Text(
-                                                              'Lead Category'),
-                                                        ],
-                                                      )),
-                                                  PopupMenuItem<int>(
-                                                      value: 6,
-                                                      child: Row(
-                                                        children: [
-                                                          SizedBox(
-                                                            width: 20,
-                                                            height: 20,
-                                                            child: Image.asset(
-                                                              "assets/icons/callHistory.png",
-                                                            ),
-                                                          ),
-                                                          const SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          const Text(
-                                                              'Call History'),
-                                                        ],
-                                                      )),
-
-                                                  // PopupMenuItem<int>(
-                                                  //   // value: 6,
-                                                  //   // onTap: () {
-                                                  //   //   Future.delayed(
-                                                  //   //       Duration.zero, () {
-                                                  //   //     showAddWorkDialog(
-                                                  //   //         context);
-                                                  //   //   });
-                                                  //   // },
-                                                  //   onTap: () async {
-                                                  //     final workStatusModel =
-                                                  //         await HttpService
-                                                  //             .getWorkStatus();
-
-                                                  //     WorkStatus? existingWork;
-                                                  //     if (workStatusModel !=
-                                                  //             null &&
-                                                  //         workStatusModel.data
-                                                  //             .isNotEmpty) {
-                                                  //       existingWork =
-                                                  //           workStatusModel
-                                                  //               .data.first;
-                                                  //     }
-
-                                                  //     Navigator.push(
-                                                  //       context,
-                                                  //       MaterialPageRoute(
-                                                  //         builder: (context) =>
-                                                  //             AddWorkPage(
-                                                  //           existingWork:
-                                                  //               existingWork, // null if no work in progress
-                                                  //           onSuccess: () {
-                                                  //             setState(() {
-                                                  //               getData(
-                                                  //                   widget
-                                                  //                       .token,
-                                                  //                   fromdate,
-                                                  //                   todate);
-                                                  //             });
-                                                  //           },
-                                                  //         ),
-                                                  //       ),
-                                                  //     );
-                                                  //   },
-
-                                                  //   child: Row(
-                                                  //     children: const [
-                                                  //       Icon(
-                                                  //           Icons
-                                                  //               .call_made_outlined,
-                                                  //           size: 20),
-                                                  //       SizedBox(width: 10),
-                                                  //       Text('Add Work'),
-                                                  //     ],
-                                                  //   ),
-                                                  // ),
-                                                  // adminCheckPermission == "true"
-                                                  //     ? PopupMenuItem<int>(
-                                                  //         // value: 6,
-                                                  //         // onTap: () {
-                                                  //         //   Future.delayed(
-                                                  //         //       Duration.zero, () {
-                                                  //         //     showAddWorkDialog(
-                                                  //         //         context);
-                                                  //         //   });
-                                                  //         // },
-                                                  //         onTap: () async {
-                                                  //           final workStatusModel =
-                                                  //               await HttpService
-                                                  //                   .getWorkStatus();
-
-                                                  //           WorkStatus?
-                                                  //               existingWork;
-                                                  //           if (workStatusModel !=
-                                                  //                   null &&
-                                                  //               workStatusModel
-                                                  //                   .data
-                                                  //                   .isNotEmpty) {
-                                                  //             existingWork =
-                                                  //                 workStatusModel
-                                                  //                     .data
-                                                  //                     .first;
-                                                  //           }
-
-                                                  //           Navigator.push(
-                                                  //             context,
-                                                  //             MaterialPageRoute(
-                                                  //               builder:
-                                                  //                   (context) =>
-                                                  //                       const ViewCompanyWorkPage(),
-                                                  //               settings:
-                                                  //                   const RouteSettings(
-                                                  //                 arguments: {
-                                                  //                   //  "staffId": staffId
-                                                  //                 },
-                                                  //               ),
-                                                  //             ),
-                                                  //           );
-                                                  //         },
-
-                                                  //         child: const Row(
-                                                  //           children: [
-                                                  //             Icon(
-                                                  //                 Icons
-                                                  //                     .view_agenda,
-                                                  //                 size: 20),
-                                                  //             SizedBox(
-                                                  //                 width: 10),
-                                                  //             Text(
-                                                  //                 'View Works'),
-                                                  //           ],
-                                                  //         ),
-                                                  //       )
-                                                  //     : const PopupMenuItem<
-                                                  //         int>(
-                                                  //         enabled: false,
-                                                  //         height: 0,
-                                                  //         child:
-                                                  //             SizedBox.shrink(),
-                                                  //       ),
-
-                                                  // PopupMenuItem<int>(
-                                                  //   onTap: () async {
-                                                  //     Navigator.push(
-                                                  //       context,
-                                                  //       MaterialPageRoute(
-                                                  //         builder: (context) =>
-                                                  //             const ViewCalendarPage(),
-                                                  //       ),
-                                                  //     );
-                                                  //   },
-                                                  //   child: const Row(
-                                                  //     children: [
-                                                  //       Icon(
-                                                  //           Icons
-                                                  //               .calendar_month,
-                                                  //           size: 20),
-                                                  //       SizedBox(width: 10),
-                                                  //       Text('Add Attendance'),
-                                                  //     ],
-                                                  //   ),
-                                                  // ),
-
-                                                  // PopupMenuItem<int>(
-                                                  //   onTap: () async {
-                                                  //     Navigator.push(
-                                                  //       context,
-                                                  //       MaterialPageRoute(
-                                                  //         builder: (context) =>
-                                                  //             const SalaryReportPage(),
-                                                  //       ),
-                                                  //     );
-                                                  //   },
-                                                  //   child: const Row(
-                                                  //     children: [
-                                                  //       Icon(Icons.attach_money,
-                                                  //           size: 20),
-                                                  //       SizedBox(width: 10),
-                                                  //       Text('Salary Report'),
-                                                  //     ],
-                                                  //   ),
-                                                  // ),
-                                                  // // PopupMenuItem<int>(
-                                                  // //   onTap: () async {
-                                                  // //     Navigator.push(
-                                                  // //       context,
-                                                  // //       MaterialPageRoute(
-                                                  // //         builder: (context) =>
-                                                  // //             const PendingWorkPage(),
-                                                  // //       ),
-                                                  // //     );
-                                                  // //   },
-                                                  // //   child: const Row(
-                                                  // //     children: [
-                                                  // //       Icon(Icons.attach_money,
-                                                  // //           size: 20),
-                                                  // //       SizedBox(width: 10),
-                                                  // //       Text('Pending Report'),
-                                                  // //     ],
-                                                  // //   ),
-                                                  // // ),
-                                                  // adminCheckPermission ==
-                                                  //         "false"
-                                                  //     ? PopupMenuItem<int>(
-                                                  //         // onTap: () async {
-                                                  //         //   final workStatusModel =
-                                                  //         //       await HttpService
-                                                  //         //           .getWorkStatus();
-                                                  //         //   WorkStatus?
-                                                  //         //       existingWork;
-                                                  //         //   if (workStatusModel !=
-                                                  //         //           null &&
-                                                  //         //       workStatusModel
-                                                  //         //           .data
-                                                  //         //           .isNotEmpty) {
-                                                  //         //     existingWork =
-                                                  //         //         workStatusModel
-                                                  //         //             .data
-                                                  //         //             .first;
-                                                  //         //   }
-                                                  //         //   Navigator.push(
-                                                  //         //     context,
-                                                  //         //     MaterialPageRoute(
-                                                  //         //       builder:
-                                                  //         //           (context) =>
-                                                  //         //               const ViewWorkPage(
-                                                  //         //         staffId: '',
-                                                  //         //       ),
-                                                  //         //       settings:
-                                                  //         //           RouteSettings(
-                                                  //         //         arguments: {
-                                                  //         //           "staffId":
-                                                  //         //               staffId
-                                                  //         //         },
-                                                  //         //       ),
-                                                  //         //     ),
-                                                  //         //   );
-                                                  //         // },
-                                                  //         onTap: () async {
-                                                  //           final workStatusModel =
-                                                  //               await HttpService
-                                                  //                   .getWorkStatus();
-                                                  //           WorkStatus?
-                                                  //               existingWork;
-                                                  //           if (workStatusModel !=
-                                                  //                   null &&
-                                                  //               workStatusModel
-                                                  //                   .data
-                                                  //                   .isNotEmpty) {
-                                                  //             existingWork =
-                                                  //                 workStatusModel
-                                                  //                     .data
-                                                  //                     .first;
-                                                  //           }
-
-                                                  //           if (multipleWorksCheck ==
-                                                  //               "true") {
-                                                  //             showDialog(
-                                                  //               context:
-                                                  //                   context,
-                                                  //               builder:
-                                                  //                   (context) {
-                                                  //                 return AlertDialog(
-                                                  //                   title: const Text(
-                                                  //                       "Phone Call Log"),
-                                                  //                   content:
-                                                  //                       const Text(
-                                                  //                           "Choose an action below"),
-                                                  //                   actions: [
-                                                  //                     TextButton(
-                                                  //                       onPressed:
-                                                  //                           () {
-                                                  //                         Navigator.pop(
-                                                  //                             context);
-                                                  //                         Navigator
-                                                  //                             .push(
-                                                  //                           context,
-                                                  //                           MaterialPageRoute(
-                                                  //                             builder: (_) => ViewWorkPage(staffId: staffId),
-                                                  //                           ),
-                                                  //                         );
-                                                  //                       },
-                                                  //                       child: const Text(
-                                                  //                           "Works"),
-                                                  //                     ),
-                                                  //                     TextButton(
-                                                  //                       onPressed:
-                                                  //                           () {
-                                                  //                         Navigator.pop(
-                                                  //                             context);
-                                                  //                         Navigator
-                                                  //                             .push(
-                                                  //                           context,
-                                                  //                           MaterialPageRoute(
-                                                  //                             builder: (_) => const TimelinePage(),
-                                                  //                             settings: RouteSettings(
-                                                  //                               arguments: {
-                                                  //                                 "staffId": userId
-                                                  //                               },
-                                                  //                             ),
-                                                  //                           ),
-                                                  //                         );
-                                                  //                       },
-                                                  //                       child: const Text(
-                                                  //                           "Call Log"),
-                                                  //                     ),
-                                                  //                   ],
-                                                  //                 );
-                                                  //               },
-                                                  //             );
-                                                  //           } else if (multipleWorksCheck ==
-                                                  //               "phone") {
-                                                  //             // case: "phone"
-                                                  //             Navigator.push(
-                                                  //               context,
-                                                  //               MaterialPageRoute(
-                                                  //                 builder: (_) =>
-                                                  //                     const TimelinePage(),
-                                                  //                 settings:
-                                                  //                     RouteSettings(
-                                                  //                         arguments: {
-                                                  //                       "staffId":
-                                                  //                           staffId
-                                                  //                     }),
-                                                  //               ),
-                                                  //             );
-                                                  //           } else {
-                                                  //             // case: "work"
-                                                  //             Navigator.push(
-                                                  //               context,
-                                                  //               MaterialPageRoute(
-                                                  //                 builder: (_) =>
-                                                  //                     ViewWorkPage(
-                                                  //                         staffId:
-                                                  //                             staffId),
-                                                  //               ),
-                                                  //             );
-                                                  //           }
-                                                  //         },
-
-                                                  //         child: const Row(
-                                                  //           children: [
-                                                  //             Icon(
-                                                  //                 Icons
-                                                  //                     .view_agenda,
-                                                  //                 size: 20),
-                                                  //             SizedBox(
-                                                  //                 width: 10),
-                                                  //             Text('View Work'),
-                                                  //           ],
-                                                  //         ),
-                                                  //       )
-                                                  //     : const PopupMenuItem<
-                                                  //         int>(
-                                                  //         enabled: false,
-                                                  //         height: 0,
-                                                  //         child:
-                                                  //             SizedBox.shrink(),
-                                                  //       ),
-
-                                                  // viewWorkReportPermission ==
-                                                  //             "true" &&
-                                                  //         adminCheckPermission !=
-                                                  //             "true"
-                                                  //     ? PopupMenuItem<int>(
-                                                  //         onTap: () {
-                                                  //           Future.delayed(
-                                                  //               Duration.zero,
-                                                  //               () {
-                                                  //             print(
-                                                  //                 "Navigating with staffId: $userId");
-                                                  //             Navigator.push(
-                                                  //               context,
-                                                  //               MaterialPageRoute(
-                                                  //                 builder:
-                                                  //                     (context) =>
-                                                  //                         const TimelinePage(),
-                                                  //                 settings:
-                                                  //                     RouteSettings(
-                                                  //                   arguments: {
-                                                  //                     "staffId":
-                                                  //                         userId,
-                                                  //                   },
-                                                  //                 ),
-                                                  //               ),
-                                                  //             );
-                                                  //           });
-                                                  //         },
-                                                  //         child: Row(
-                                                  //           children: const [
-                                                  //             Icon(Icons.report,
-                                                  //                 size: 20),
-                                                  //             SizedBox(
-                                                  //                 width: 10),
-                                                  //             Text(
-                                                  //                 'View Work Report'),
-                                                  //           ],
-                                                  //         ),
-                                                  //       )
-                                                  //     : const PopupMenuItem<
-                                                  //         int>(
-                                                  //         enabled: false,
-                                                  //         height: 0,
-                                                  //         child:
-                                                  //             SizedBox.shrink(),
-                                                  //       ),
-                                                ];
-                                              },
-                                              onSelected: (value) async {
-                                                if (value == 11) {
-                                                  // todo : show loader
-                                                  // todo : upload call logs
-                                                  // todo : hide loader
-
-                                                  setState(() {
-                                                    isLoading = true;
-                                                  });
-                                                  await getSharedData();
-                                                  setState(() {
-                                                    isLoading = false;
-                                                  });
-                                                }
-                                                if (value == 1) {}
-                                                if (value == 2) {
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            ViewLeadCategory(
-                                                                widget.token!,
-                                                                createLeadCategory1,
-                                                                updateLeadCategory1,
-                                                                deleteLeadCategory1)),
+                                                ).then((r) {
+                                                  getData(
+                                                    widget.token,
+                                                    fromdate,
+                                                    todate,
                                                   );
-                                                }
-                                                if (value == 3) {
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            WhatsappSettings(
-                                                                widget.token)),
-                                                  );
-                                                }
-                                                if (value == 4) {
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            const NotificationTemplateSettings()),
-                                                  );
-                                                }
-                                                if (value == 5) {
-                                                  Common.saveSharedPref(
-                                                      "statusWise", 'no');
-                                                  viewLeadPermission == 'true'
-                                                      ? Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder:
-                                                                  (context) =>
-                                                                      ViewLeads(
-                                                                        widget
-                                                                            .token,
-                                                                        updateLeadPermission1,
-                                                                        deleteLeadPermission1,
-                                                                        cloudCallPermission1,
-                                                                        pageName:
-                                                                            'View Leads',
-                                                                        fromDate:
-                                                                            fromdate.toString(),
-                                                                        toDate:
-                                                                            todate.toString(),
-                                                                      )),
-                                                        ).then((r) {
-                                                          getData(widget.token,
-                                                              fromdate, todate);
-                                                          if (loadmore ==
-                                                              true) {
-                                                            getStaffwise();
-                                                          }
-                                                        })
-                                                      : _dialogue(context,
-                                                          'View Leads');
-                                                }
-                                                if (value == 6) {
-                                                  accessCallHistoryPermission ==
-                                                          'true'
-                                                      ? Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder: (context) =>
-                                                                  CallHistoryPage(
-                                                                      widget
-                                                                          .token!,
-                                                                      name,
-                                                                      userId,
-                                                                      accessCallRecordingPermission1)),
-                                                        )
-                                                      : _dialogue(context,
-                                                          'Call History');
-                                                }
-                                                if (value == 7) {
-                                                  Common.saveSharedPref(
-                                                      "statusWise", 'no');
-                                                  viewLeadPermission == 'true'
-                                                      ? Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder:
-                                                                  (context) =>
-                                                                      ViewLeads(
-                                                                        widget
-                                                                            .token,
-                                                                        updateLeadPermission1,
-                                                                        deleteLeadPermission1,
-                                                                        cloudCallPermission1,
-                                                                        pageName:
-                                                                            'Missed Leads',
-                                                                        fromDate:
-                                                                            fromdate.toString(),
-                                                                        toDate:
-                                                                            todate.toString(),
-                                                                        leadType:
-                                                                            '1',
-                                                                        callStatus:
-                                                                            "-1",
-                                                                      )),
-                                                        ).then((r) {
-                                                          getData(widget.token,
-                                                              fromdate, todate);
-                                                          if (loadmore ==
-                                                              true) {
-                                                            getStaffwise();
-                                                          }
-                                                        })
-                                                      : _dialogue(context,
-                                                          'View Leads');
-                                                }
-                                                if (value == 8) {
-                                                  Common.saveSharedPref(
-                                                      "statusWise", 'no');
-                                                  viewLeadPermission == 'true'
-                                                      ? Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder: (context) => ViewLeads(
-                                                                  widget.token,
-                                                                  updateLeadPermission1,
-                                                                  deleteLeadPermission1,
-                                                                  cloudCallPermission1,
-                                                                  pageName:
-                                                                      'Transfer Leads',
-                                                                  fromDate: fromdate
-                                                                      .toString(),
-                                                                  toDate: todate
-                                                                      .toString(),
-                                                                  leadType:
-                                                                      '2')),
-                                                        ).then((r) {
-                                                          getData(widget.token,
-                                                              fromdate, todate);
-                                                          if (loadmore ==
-                                                              true) {
-                                                            getStaffwise();
-                                                          }
-                                                        })
-                                                      : _dialogue(context,
-                                                          'View Leads');
-                                                }
-                                                if (value == 9) {
-                                                  Common.saveSharedPref(
-                                                      "statusWise", 'no');
-                                                  viewLeadPermission == 'true'
-                                                      ? Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder:
-                                                                  (context) =>
-                                                                      AllReport(
-                                                                        widget
-                                                                            .token!,
-                                                                        updateLeadPermission1,
-                                                                        deleteLeadPermission1,
-                                                                        cloudCallPermission1,
-                                                                        pageName:
-                                                                            'AllLeads',
-                                                                      )),
-                                                        )
-                                                      : _dialogue(context,
-                                                          'View Leads');
-                                                }
-                                                if (value == 10) {
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            CallLogs(
-                                                              widget.token,
-                                                              name,
-                                                              userId,
-                                                            )),
-                                                  ).then((r) {
-                                                    getData(widget.token,
-                                                        fromdate, todate);
-                                                    if (loadmore == true) {
-                                                      getStaffwise();
-                                                    }
-                                                  });
-                                                }
-                                              })
-                                          : const SizedBox()
-                                  ],
-                                )
-                              ],
-                            ),
-                            const SizedBox(height: 20),
-                            Row(
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    Common.saveSharedPref("statusWise", 'no');
-                                    viewLeadPermission == 'true'
-                                        ? Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) => ViewLeads(
-                                                      widget.token,
-                                                      updateLeadPermission1,
-                                                      deleteLeadPermission1,
-                                                      cloudCallPermission1,
-                                                      pageName: 'New Leads',
-                                                      fromDate:
-                                                          fromdate.toString(),
-                                                      toDate: todate.toString(),
-                                                      status: '1',
-                                                    )),
-                                          ).then((r) {
-                                            getData(
-                                                widget.token, fromdate, todate);
-                                            if (loadmore == true) {
-                                              getStaffwise();
-                                            }
-                                          })
-                                        : _dialogue(context, 'View Leads');
-                                  },
-                                  child: Container(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.42,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.15,
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFf0ebef),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10, top: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                const Text(
-                                                  "New Leads",
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Colors.black),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    dynamic toolTip =
-                                                        _toolTipKey
-                                                            .currentState;
-                                                    toolTip
-                                                        .ensureTooltipVisible();
-                                                  },
-                                                  child: Tooltip(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            10),
-                                                    message:
-                                                        'The combined count of new leads \n and  unattended leads',
-                                                    key: _toolTipKey,
-                                                    child: Container(
-                                                      width: 20,
-                                                      height: 20,
-                                                      decoration:
-                                                          const BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              color:
-                                                                  Colors.white),
-                                                      child: Center(
-                                                          child: Text(
-                                                        '?',
-                                                        style: TextStyle(
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: Colors
-                                                                .grey.shade700),
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 10),
-                                            child: leadDashboard != null
-                                                ? Text(
-                                                    leadDashboard!.data.newLeads
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors.black,
-                                                        fontSize: 20),
-                                                  )
-                                                : SizedBox(
-                                                    height: 15,
-                                                    width: 15,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                    )),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                              children: [
-                                                const Text(
-                                                  "View Leads",
-                                                  style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.black),
-                                                ),
-                                                InkWell(
-                                                  onTap: () async {
-                                                    Common.showProgressDialog(
-                                                        context, "Loading..");
-                                                    Common.saveSharedPref(
-                                                        "statusWise", 'no');
-                                                    await getLeadProgressbar(
-                                                        widget.token,
-                                                        fromdate,
-                                                        todate,
-                                                        '1');
-                                                    if (object1!.status ==
-                                                        true) {
-                                                      if (context.mounted) {
-                                                        Navigator.pop(context);
-                                                        leadProgressbarDialog(
-                                                            context,
-                                                            "New Leads",
-                                                            "1",
-                                                            "");
-                                                      }
-                                                    }
-                                                  },
-                                                  child: Container(
-                                                    width: 30,
-                                                    height: 30,
-                                                    decoration: BoxDecoration(
-                                                        boxShadow: [
-                                                          BoxShadow(
-                                                              color: Colors.grey
-                                                                  .shade500,
-                                                              offset:
-                                                                  const Offset(
-                                                                      0, 2.0))
-                                                        ],
-                                                        color: Colors.white,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5)),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              4),
-                                                      child: Center(
-                                                          child: Image.asset(
-                                                        "assets/icons/lineSegment.png",
-                                                      )),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
+                                                  if (loadmore == true) {
+                                                    getStaffwise();
+                                                  }
+                                                });
+                                              }
+                                            },
                                           )
-                                        ],
-                                      )),
+                                        : const SizedBox(),
+                                ],
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 20),
+                          GridView.count(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            crossAxisCount: 2,
+                            mainAxisSpacing: 14,
+                            crossAxisSpacing: 14,
+                            childAspectRatio: 1.25,
+                            children: [
+                              _leadCard(
+                                title: "New Leads",
+                                tip:
+                                    'The combined count of new leads \n and  unattended leads',
+                                tipKey: _toolTipKey,
+                                value: leadDashboard?.data.newLeads.toString(),
+                                colors: const [
+                                  Color(0xFF6C2C39),
+                                  Color(0xFF8E4A58),
+                                ],
+                                progressArg: '1',
+                                dialogStatus: "1",
+                                dialogType: "",
+                                page: () => ViewLeads(
+                                  widget.token,
+                                  updateLeadPermission1,
+                                  deleteLeadPermission1,
+                                  cloudCallPermission1,
+                                  pageName: 'New Leads',
+                                  fromDate: fromdate.toString(),
+                                  toDate: todate.toString(),
+                                  status: '1',
                                 ),
-                                const SizedBox(
-                                  width: 15,
+                              ),
+                              _leadCard(
+                                title: "Followup Leads",
+                                tip:
+                                    'The current count of leads \n assigned for today including \n missed follow up leads',
+                                tipKey: _toolTipKey1,
+                                value: leadDashboard?.data.followupLeads
+                                    .toString(),
+                                colors: const [
+                                  Color(0xFFB5651D),
+                                  Color(0xFFD68A3C),
+                                ],
+                                progressArg: '2',
+                                dialogStatus: "2",
+                                dialogType: "",
+                                page: () => ViewLeads(
+                                  widget.token,
+                                  updateLeadPermission1,
+                                  deleteLeadPermission1,
+                                  cloudCallPermission1,
+                                  pageName: 'Followup Leads',
+                                  fromDate: DateTime(
+                                    DateTime.now().year,
+                                    DateTime.now().month - 3,
+                                    DateTime.now().day,
+                                  ).toString(),
+                                  toDate: todate.toString(),
+                                  status: '2',
                                 ),
-                                InkWell(
-                                  onTap: () {
-                                    Common.saveSharedPref("statusWise", 'no');
-                                    viewLeadPermission == 'true'
-                                        ? Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) => ViewLeads(
-                                                    widget.token,
-                                                    updateLeadPermission1,
-                                                    deleteLeadPermission1,
-                                                    cloudCallPermission1,
-                                                    pageName: 'Followup Leads',
-                                                    fromDate: DateTime(
-                                                            DateTime.now().year,
-                                                            DateTime.now()
-                                                                    .month -
-                                                                3,
-                                                            DateTime.now().day)
-                                                        .toString(),
-                                                    toDate: todate.toString(),
-                                                    status: '2')),
-                                          ).then((r) {
-                                            getData(
-                                                widget.token, fromdate, todate);
-                                            if (loadmore == true) {
-                                              getStaffwise();
-                                            }
-                                          })
-                                        : _dialogue(context, 'View Leads');
-                                  },
-                                  child: Container(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.42,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.15,
-                                      decoration: BoxDecoration(
-                                        color: const Color.fromARGB(
-                                            255, 204, 211, 224),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10, top: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                const Text(
-                                                  "Followup Leads",
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Colors.black),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    dynamic toolTip1 =
-                                                        _toolTipKey1
-                                                            .currentState;
-                                                    toolTip1
-                                                        .ensureTooltipVisible();
-                                                  },
-                                                  child: Tooltip(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            10),
-                                                    message:
-                                                        'The current count of leads \n assigned for today including \n missed follow up leads',
-                                                    key: _toolTipKey1,
-                                                    child: Container(
-                                                      width: 20,
-                                                      height: 20,
-                                                      decoration:
-                                                          const BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              color:
-                                                                  Colors.white),
-                                                      child: Center(
-                                                          child: Text(
-                                                        '?',
-                                                        style: TextStyle(
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: Colors
-                                                                .grey.shade700),
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 10),
-                                            child: leadDashboard != null
-                                                ? Text(
-                                                    leadDashboard!
-                                                        .data.followupLeads
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors.black,
-                                                        fontSize: 20),
-                                                  )
-                                                : SizedBox(
-                                                    height: 15,
-                                                    width: 15,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                    )),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                              children: [
-                                                const Text(
-                                                  "View Leads",
-                                                  style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.black),
-                                                ),
-                                                InkWell(
-                                                  onTap: () async {
-                                                    Common.showProgressDialog(
-                                                        context, "Loading..");
-                                                    Common.saveSharedPref(
-                                                        "statusWise", 'no');
-                                                    await getLeadProgressbar(
-                                                        widget.token,
-                                                        fromdate,
-                                                        todate,
-                                                        '2');
-                                                    if (object1!.status ==
-                                                        true) {
-                                                      if (context.mounted) {
-                                                        Navigator.pop(context);
-                                                        leadProgressbarDialog(
-                                                            context,
-                                                            "Followup Leads",
-                                                            "2",
-                                                            "");
-                                                      }
-                                                    }
-                                                  },
-                                                  child: Container(
-                                                    width: 30,
-                                                    height: 30,
-                                                    decoration: BoxDecoration(
-                                                        boxShadow: [
-                                                          BoxShadow(
-                                                              color: Colors.grey
-                                                                  .shade500,
-                                                              offset:
-                                                                  const Offset(
-                                                                      0, 2.0))
-                                                        ],
-                                                        color: Colors.white,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5)),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              4),
-                                                      child: Center(
-                                                          child: Image.asset(
-                                                        "assets/icons/lineSegment.png",
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                        ],
-                                      )),
+                              ),
+                              _leadCard(
+                                title: "Closed Leads",
+                                tip:
+                                    'Closed leads can be filtered \n using a specific date range to \n determine the count of closed \n leads within that period',
+                                tipKey: _toolTipKey2,
+                                value: leadDashboard?.data.closedLeads
+                                    .toString(),
+                                colors: const [
+                                  Color(0xFF2F6B5E),
+                                  Color(0xFF4C8F7F),
+                                ],
+                                progressArg: '4',
+                                dialogStatus: "4",
+                                dialogType: "",
+                                page: () => ViewLeads(
+                                  widget.token,
+                                  updateLeadPermission1,
+                                  deleteLeadPermission1,
+                                  cloudCallPermission1,
+                                  pageName: 'Closed Leads',
+                                  fromDate: fromdate.toString(),
+                                  toDate: todate.toString(),
+                                  status: '4',
                                 ),
-                              ],
-                            ),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            Row(
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    Common.saveSharedPref("statusWise", 'no');
-                                    viewLeadPermission == 'true'
-                                        ? Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) => ViewLeads(
-                                                    widget.token,
-                                                    updateLeadPermission1,
-                                                    deleteLeadPermission1,
-                                                    cloudCallPermission1,
-                                                    pageName: 'Closed Leads',
-                                                    fromDate:
-                                                        fromdate.toString(),
-                                                    toDate: todate.toString(),
-                                                    status: '4')),
-                                          ).then((r) {
-                                            getData(
-                                                widget.token, fromdate, todate);
-                                            if (loadmore == true) {
-                                              getStaffwise();
-                                            }
-                                          })
-                                        : _dialogue(context, 'View Leads');
-                                  },
-                                  child: Container(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.42,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.15,
-                                      decoration: BoxDecoration(
-                                        color: const Color.fromARGB(
-                                            255, 206, 243, 240),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10, top: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                const Text(
-                                                  "Closed Leads",
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Colors.black),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    dynamic toolTip2 =
-                                                        _toolTipKey2
-                                                            .currentState;
-                                                    toolTip2
-                                                        .ensureTooltipVisible();
-                                                  },
-                                                  child: Tooltip(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            10),
-                                                    message:
-                                                        'Closed leads can be filtered \n using a specific date range to \n determine the count of closed \n leads within that period',
-                                                    key: _toolTipKey2,
-                                                    child: Container(
-                                                      width: 20,
-                                                      height: 20,
-                                                      decoration:
-                                                          const BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              color:
-                                                                  Colors.white),
-                                                      child: Center(
-                                                          child: Text(
-                                                        '?',
-                                                        style: TextStyle(
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: Colors
-                                                                .grey.shade700),
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 10),
-                                            child: leadDashboard != null
-                                                ? Text(
-                                                    leadDashboard!
-                                                        .data.closedLeads
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors.black,
-                                                        fontSize: 20),
-                                                  )
-                                                : SizedBox(
-                                                    height: 15,
-                                                    width: 15,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                    )),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                              children: [
-                                                const Text(
-                                                  "View Leads",
-                                                  style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.black),
-                                                ),
-                                                InkWell(
-                                                  onTap: () async {
-                                                    Common.showProgressDialog(
-                                                        context, "Loading..");
-                                                    Common.saveSharedPref(
-                                                        "statusWise", 'no');
-                                                    await getLeadProgressbar(
-                                                        widget.token,
-                                                        fromdate,
-                                                        todate,
-                                                        '4');
-                                                    if (object1!.status ==
-                                                        true) {
-                                                      if (context.mounted) {
-                                                        Navigator.pop(context);
-                                                        leadProgressbarDialog(
-                                                            context,
-                                                            "Closed Leads",
-                                                            "4",
-                                                            "");
-                                                      }
-                                                    }
-                                                  },
-                                                  child: Container(
-                                                    width: 30,
-                                                    height: 30,
-                                                    decoration: BoxDecoration(
-                                                        boxShadow: [
-                                                          BoxShadow(
-                                                              color: Colors.grey
-                                                                  .shade500,
-                                                              offset:
-                                                                  const Offset(
-                                                                      0, 2.0))
-                                                        ],
-                                                        color: Colors.white,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5)),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              4),
-                                                      child: Center(
-                                                          child: Image.asset(
-                                                        "assets/icons/lineSegment.png",
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                        ],
-                                      )),
+                              ),
+                              _leadCard(
+                                title: "Total Called",
+                                tip:
+                                    'Total called can be filtered \n using a specific date range to \n determine the count of total leads \n within that period',
+                                tipKey: _toolTipKey3,
+                                value: leadDashboard?.data.totalCalled
+                                    .toString(),
+                                colors: const [
+                                  Color(0xFFA66A75),
+                                  Color(0xFFC48B96),
+                                ],
+                                progressArg: '-1',
+                                dialogStatus: "",
+                                dialogType: "-1",
+                                page: () => ViewLeads(
+                                  widget.token,
+                                  updateLeadPermission1,
+                                  deleteLeadPermission1,
+                                  cloudCallPermission1,
+                                  pageName: 'Total Called',
+                                  fromDate: fromdate.toString(),
+                                  toDate: todate.toString(),
+                                  leadType: "-1",
+                                  callStatus: "1",
+                                  status: '0',
                                 ),
-                                const SizedBox(
-                                  width: 15,
+                              ),
+                              _leadCard(
+                                title: "Transferred Leads",
+                                tip:
+                                    'Transferred leads can be filtered \n using a specific date range to \n determine the count of Transferred \n leads within that period',
+                                tipKey: _toolTipKey4,
+                                value: leadDashboard?.data.transferLeads
+                                    .toString(),
+                                colors: const [
+                                  Color(0xFF3F4C6B),
+                                  Color(0xFF5E6E94),
+                                ],
+                                progressArg: '-2',
+                                dialogStatus: "",
+                                dialogType: "2",
+                                page: () => ViewLeads(
+                                  widget.token,
+                                  updateLeadPermission1,
+                                  deleteLeadPermission1,
+                                  cloudCallPermission1,
+                                  pageName: 'Transferred Leads',
+                                  leadType: "2",
+                                  callStatus: "-2",
                                 ),
-                                InkWell(
-                                  onTap: () {
-                                    Common.saveSharedPref("statusWise", 'no');
-                                    viewLeadPermission == 'true'
-                                        ? Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) => ViewLeads(
-                                                    widget.token,
-                                                    updateLeadPermission1,
-                                                    deleteLeadPermission1,
-                                                    cloudCallPermission1,
-                                                    pageName: 'Total Called',
-                                                    fromDate:
-                                                        fromdate.toString(),
-                                                    toDate: todate.toString(),
-                                                    leadType: "-1",
-                                                    callStatus: "1",
-                                                    status: '0')),
-                                          ).then((r) {
-                                            getData(
-                                                widget.token, fromdate, todate);
-                                            if (loadmore == true) {
-                                              getStaffwise();
-                                            }
-                                          })
-                                        : _dialogue(context, 'View Leads');
-                                  },
-                                  child: Container(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.42,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.15,
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFb4c2dd),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10, top: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                const Text(
-                                                  "Total Called",
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Colors.black),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    dynamic toolTip3 =
-                                                        _toolTipKey3
-                                                            .currentState;
-                                                    toolTip3
-                                                        .ensureTooltipVisible();
-                                                  },
-                                                  child: Tooltip(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            10),
-                                                    message:
-                                                        'Total called can be filtered \n using a specific date range to \n determine the count of total leads \n within that period',
-                                                    key: _toolTipKey3,
-                                                    child: Container(
-                                                      width: 20,
-                                                      height: 20,
-                                                      decoration:
-                                                          const BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              color:
-                                                                  Colors.white),
-                                                      child: Center(
-                                                          child: Text(
-                                                        '?',
-                                                        style: TextStyle(
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: Colors
-                                                                .grey.shade700),
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 10),
-                                            child: leadDashboard != null
-                                                ? Text(
-                                                    leadDashboard!
-                                                        .data.totalCalled
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors.black,
-                                                        fontSize: 20),
-                                                  )
-                                                : SizedBox(
-                                                    height: 15,
-                                                    width: 15,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                    )),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                              children: [
-                                                const Text(
-                                                  "View Leads",
-                                                  style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.black),
-                                                ),
-                                                InkWell(
-                                                  onTap: () async {
-                                                    Common.showProgressDialog(
-                                                        context, "Loading..");
-                                                    Common.saveSharedPref(
-                                                        "statusWise", 'no');
-                                                    await getLeadProgressbar(
-                                                        widget.token,
-                                                        fromdate,
-                                                        todate,
-                                                        '-1');
-                                                    if (object1!.status ==
-                                                        true) {
-                                                      if (context.mounted) {
-                                                        Navigator.pop(context);
-                                                        leadProgressbarDialog(
-                                                            context,
-                                                            "Total Called",
-                                                            "",
-                                                            "-1");
-                                                      }
-                                                    }
-                                                  },
-                                                  child: Container(
-                                                    width: 30,
-                                                    height: 30,
-                                                    decoration: BoxDecoration(
-                                                        boxShadow: [
-                                                          BoxShadow(
-                                                              color: Colors.grey
-                                                                  .shade500,
-                                                              offset:
-                                                                  const Offset(
-                                                                      0, 2.0))
-                                                        ],
-                                                        color: Colors.white,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5)),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              4),
-                                                      child: Center(
-                                                          child: Image.asset(
-                                                        "assets/icons/lineSegment.png",
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                        ],
-                                      )),
+                              ),
+                              _leadCard(
+                                title: "Missed Leads",
+                                tip:
+                                    'Missed Leads can be filtered \n using a specific date range to \n determine the count of missed \n leads within that period',
+                                tipKey: _toolTipKey5,
+                                value: leadDashboard?.data.missedLeads
+                                    .toString(),
+                                colors: const [
+                                  Color(0xFFA3262F),
+                                  Color(0xFFC8454F),
+                                ],
+                                progressArg: '-3',
+                                dialogStatus: "",
+                                dialogType: "1",
+                                page: () => ViewLeads(
+                                  widget.token,
+                                  updateLeadPermission1,
+                                  deleteLeadPermission1,
+                                  cloudCallPermission1,
+                                  pageName: 'Missed Leads',
+                                  leadType: "1",
+                                  callStatus: "-1",
                                 ),
-                              ],
-                            ),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            Row(
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    Common.saveSharedPref("statusWise", 'no');
-                                    viewLeadPermission == 'true'
-                                        ? Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) => ViewLeads(
-                                                      widget.token,
-                                                      updateLeadPermission1,
-                                                      deleteLeadPermission1,
-                                                      cloudCallPermission1,
-                                                      pageName:
-                                                          'Transferred Leads',
-                                                      leadType: "2",
-                                                      callStatus: "-2",
-                                                    )),
-                                          ).then((r) {
-                                            getData(
-                                                widget.token, fromdate, todate);
-                                            if (loadmore == true) {
-                                              getStaffwise();
-                                            }
-                                          })
-                                        : _dialogue(context, 'View Leads');
-                                  },
-                                  child: Container(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.42,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.15,
-                                      decoration: BoxDecoration(
-                                        color: const Color.fromARGB(
-                                            255, 189, 226, 249),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10, top: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                const Text(
-                                                  "Transferred Leads",
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Colors.black),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    dynamic toolTip4 =
-                                                        _toolTipKey4
-                                                            .currentState;
-                                                    toolTip4
-                                                        .ensureTooltipVisible();
-                                                  },
-                                                  child: Tooltip(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            10),
-                                                    message:
-                                                        'Transferred leads can be filtered \n using a specific date range to \n determine the count of Transferred \n leads within that period',
-                                                    key: _toolTipKey4,
-                                                    child: Container(
-                                                      width: 20,
-                                                      height: 20,
-                                                      decoration:
-                                                          const BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              color:
-                                                                  Colors.white),
-                                                      child: Center(
-                                                          child: Text(
-                                                        '?',
-                                                        style: TextStyle(
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: Colors
-                                                                .grey.shade700),
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 10),
-                                            child: leadDashboard != null
-                                                ? Text(
-                                                    leadDashboard!
-                                                        .data.transferLeads
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors.black,
-                                                        fontSize: 20),
-                                                  )
-                                                : SizedBox(
-                                                    height: 15,
-                                                    width: 15,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                    )),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                              children: [
-                                                const Text(
-                                                  "View Leads",
-                                                  style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.black),
-                                                ),
-                                                InkWell(
-                                                  onTap: () async {
-                                                    Common.showProgressDialog(
-                                                        context, "Loading..");
-                                                    Common.saveSharedPref(
-                                                        "statusWise", 'no');
-                                                    await getLeadProgressbar(
-                                                        widget.token,
-                                                        fromdate,
-                                                        todate,
-                                                        '-2');
-                                                    if (object1!.status ==
-                                                        true) {
-                                                      if (context.mounted) {
-                                                        Navigator.pop(context);
-                                                        leadProgressbarDialog(
-                                                            context,
-                                                            "Transferred Leads",
-                                                            "",
-                                                            "2");
-                                                      }
-                                                    }
-                                                  },
-                                                  child: Container(
-                                                    width: 30,
-                                                    height: 30,
-                                                    decoration: BoxDecoration(
-                                                        boxShadow: [
-                                                          BoxShadow(
-                                                              color: Colors.grey
-                                                                  .shade500,
-                                                              offset:
-                                                                  const Offset(
-                                                                      0, 2.0))
-                                                        ],
-                                                        color: Colors.white,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5)),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              4),
-                                                      child: Center(
-                                                          child: Image.asset(
-                                                        "assets/icons/lineSegment.png",
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                        ],
-                                      )),
-                                ),
-                                const SizedBox(
-                                  width: 15,
-                                ),
-                                InkWell(
-                                  onTap: () {
-                                    Common.saveSharedPref("statusWise", 'no');
-                                    viewLeadPermission == 'true'
-                                        ? Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) => ViewLeads(
-                                                      widget.token,
-                                                      updateLeadPermission1,
-                                                      deleteLeadPermission1,
-                                                      cloudCallPermission1,
-                                                      pageName: 'Missed Leads',
-                                                      leadType: "1",
-                                                      callStatus: "-1",
-                                                    )),
-                                          ).then((r) {
-                                            getData(
-                                                widget.token, fromdate, todate);
-                                            if (loadmore == true) {
-                                              getStaffwise();
-                                            }
-                                          })
-                                        : _dialogue(context, 'View Leads');
-                                  },
-                                  child: Container(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.42,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.15,
-                                      decoration: BoxDecoration(
-                                        color: const Color.fromARGB(
-                                            255, 239, 210, 214),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10, top: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                const Text(
-                                                  "Missed Leads",
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Colors.black),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    dynamic toolTip5 =
-                                                        _toolTipKey5
-                                                            .currentState;
-                                                    toolTip5
-                                                        .ensureTooltipVisible();
-                                                  },
-                                                  child: Tooltip(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            10),
-                                                    message:
-                                                        'Missed Leads can be filtered \n using a specific date range to \n determine the count of missed \n leads within that period',
-                                                    key: _toolTipKey5,
-                                                    child: Container(
-                                                      width: 20,
-                                                      height: 20,
-                                                      decoration:
-                                                          const BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              color:
-                                                                  Colors.white),
-                                                      child: Center(
-                                                          child: Text(
-                                                        '?',
-                                                        style: TextStyle(
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: Colors
-                                                                .grey.shade700),
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 10),
-                                            child: leadDashboard != null
-                                                ? Text(
-                                                    leadDashboard!
-                                                        .data.missedLeads
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors.black,
-                                                        fontSize: 20),
-                                                  )
-                                                : SizedBox(
-                                                    height: 15,
-                                                    width: 15,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                    )),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 10, right: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                              children: [
-                                                const Text(
-                                                  "View Leads",
-                                                  style: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.black),
-                                                ),
-                                                InkWell(
-                                                  onTap: () async {
-                                                    Common.showProgressDialog(
-                                                        context, "Loading..");
-                                                    Common.saveSharedPref(
-                                                        "statusWise", 'no');
-                                                    await getLeadProgressbar(
-                                                        widget.token,
-                                                        fromdate,
-                                                        todate,
-                                                        '-3');
-                                                    if (object1!.status ==
-                                                        true) {
-                                                      if (context.mounted) {
-                                                        Navigator.pop(context);
-                                                        leadProgressbarDialog(
-                                                            context,
-                                                            "Missed Leads",
-                                                            "",
-                                                            "1");
-                                                      }
-                                                    }
-                                                  },
-                                                  child: Container(
-                                                    width: 30,
-                                                    height: 30,
-                                                    decoration: BoxDecoration(
-                                                        boxShadow: [
-                                                          BoxShadow(
-                                                              color: Colors.grey
-                                                                  .shade500,
-                                                              offset:
-                                                                  const Offset(
-                                                                      0, 2.0))
-                                                        ],
-                                                        color: Colors.white,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5)),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              4),
-                                                      child: Center(
-                                                          child: Image.asset(
-                                                        "assets/icons/lineSegment.png",
-                                                      )),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 10,
-                                          ),
-                                        ],
-                                      )),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                          ],
-                        )),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 20),
+                          // start
+                          // const SizedBox(height: 20),
+                          // Row(
+                          //   children: [
+                          //     InkWell(
+                          //       onTap: () {
+                          //         Common.saveSharedPref("statusWise", 'no');
+                          //         viewLeadPermission == 'true'
+                          //             ? Navigator.push(
+                          //                 context,
+                          //                 MaterialPageRoute(
+                          //                   builder: (context) => ViewLeads(
+                          //                     widget.token,
+                          //                     updateLeadPermission1,
+                          //                     deleteLeadPermission1,
+                          //                     cloudCallPermission1,
+                          //                     pageName: 'New Leads',
+                          //                     fromDate: fromdate.toString(),
+                          //                     toDate: todate.toString(),
+                          //                     status: '1',
+                          //                   ),
+                          //                 ),
+                          //               ).then((r) {
+                          //                 getData(
+                          //                   widget.token,
+                          //                   fromdate,
+                          //                   todate,
+                          //                 );
+                          //                 if (loadmore == true) {
+                          //                   getStaffwise();
+                          //                 }
+                          //               })
+                          //             : _dialogue(context, 'View Leads');
+                          //       },
+                          //       child: Container(
+                          //         width:
+                          //             MediaQuery.of(context).size.width * 0.42,
+                          //         height:
+                          //             MediaQuery.of(context).size.height * 0.15,
+                          //         decoration: BoxDecoration(
+                          //           color: const Color(0xFFf0ebef),
+                          //           borderRadius: BorderRadius.circular(10),
+                          //         ),
+                          //         child: Column(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           crossAxisAlignment:
+                          //               CrossAxisAlignment.start,
+                          //           children: [
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //                 top: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "New Leads",
+                          //                     style: TextStyle(
+                          //                       fontWeight: FontWeight.w500,
+                          //                       fontSize: 13,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   GestureDetector(
+                          //                     onTap: () {
+                          //                       dynamic toolTip =
+                          //                           _toolTipKey.currentState;
+                          //                       toolTip.ensureTooltipVisible();
+                          //                     },
+                          //                     child: Tooltip(
+                          //                       padding: const EdgeInsets.all(
+                          //                         10,
+                          //                       ),
+                          //                       message:
+                          //                           'The combined count of new leads \n and  unattended leads',
+                          //                       key: _toolTipKey,
+                          //                       child: Container(
+                          //                         width: 20,
+                          //                         height: 20,
+                          //                         decoration:
+                          //                             const BoxDecoration(
+                          //                               shape: BoxShape.circle,
+                          //                               color: Colors.white,
+                          //                             ),
+                          //                         child: Center(
+                          //                           child: Text(
+                          //                             '?',
+                          //                             style: TextStyle(
+                          //                               fontSize: 13,
+                          //                               fontWeight:
+                          //                                   FontWeight.bold,
+                          //                               color: Colors
+                          //                                   .grey
+                          //                                   .shade700,
+                          //                             ),
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //               ),
+                          //               child: leadDashboard != null
+                          //                   ? Text(
+                          //                       leadDashboard!.data.newLeads
+                          //                           .toString(),
+                          //                       style: const TextStyle(
+                          //                         fontWeight: FontWeight.bold,
+                          //                         color: Colors.black,
+                          //                         fontSize: 20,
+                          //                       ),
+                          //                     )
+                          //                   : SizedBox(
+                          //                       height: 15,
+                          //                       width: 15,
+                          //                       child:
+                          //                           CircularProgressIndicator(
+                          //                             color:
+                          //                                 Colors.grey.shade600,
+                          //                           ),
+                          //                     ),
+                          //             ),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 crossAxisAlignment:
+                          //                     CrossAxisAlignment.end,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "View Leads",
+                          //                     style: TextStyle(
+                          //                       fontSize: 12,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   InkWell(
+                          //                     onTap: () async {
+                          //                       Common.showProgressDialog(
+                          //                         context,
+                          //                         "Loading..",
+                          //                       );
+                          //                       Common.saveSharedPref(
+                          //                         "statusWise",
+                          //                         'no',
+                          //                       );
+                          //                       await getLeadProgressbar(
+                          //                         widget.token,
+                          //                         fromdate,
+                          //                         todate,
+                          //                         '1',
+                          //                       );
+                          //                       if (object1!.status == true) {
+                          //                         if (context.mounted) {
+                          //                           Navigator.pop(context);
+                          //                           leadProgressbarDialog(
+                          //                             context,
+                          //                             "New Leads",
+                          //                             "1",
+                          //                             "",
+                          //                           );
+                          //                         }
+                          //                       }
+                          //                     },
+                          //                     child: Container(
+                          //                       width: 30,
+                          //                       height: 30,
+                          //                       decoration: BoxDecoration(
+                          //                         boxShadow: [
+                          //                           BoxShadow(
+                          //                             color:
+                          //                                 Colors.grey.shade500,
+                          //                             offset: const Offset(
+                          //                               0,
+                          //                               2.0,
+                          //                             ),
+                          //                           ),
+                          //                         ],
+                          //                         color: Colors.white,
+                          //                         borderRadius:
+                          //                             BorderRadius.circular(5),
+                          //                       ),
+                          //                       child: Padding(
+                          //                         padding: const EdgeInsets.all(
+                          //                           4,
+                          //                         ),
+                          //                         child: Center(
+                          //                           child: Image.asset(
+                          //                             "assets/icons/lineSegment.png",
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //     const SizedBox(width: 15),
+                          //     InkWell(
+                          //       onTap: () {
+                          //         Common.saveSharedPref("statusWise", 'no');
+                          //         viewLeadPermission == 'true'
+                          //             ? Navigator.push(
+                          //                 context,
+                          //                 MaterialPageRoute(
+                          //                   builder: (context) => ViewLeads(
+                          //                     widget.token,
+                          //                     updateLeadPermission1,
+                          //                     deleteLeadPermission1,
+                          //                     cloudCallPermission1,
+                          //                     pageName: 'Followup Leads',
+                          //                     fromDate: DateTime(
+                          //                       DateTime.now().year,
+                          //                       DateTime.now().month - 3,
+                          //                       DateTime.now().day,
+                          //                     ).toString(),
+                          //                     toDate: todate.toString(),
+                          //                     status: '2',
+                          //                   ),
+                          //                 ),
+                          //               ).then((r) {
+                          //                 getData(
+                          //                   widget.token,
+                          //                   fromdate,
+                          //                   todate,
+                          //                 );
+                          //                 if (loadmore == true) {
+                          //                   getStaffwise();
+                          //                 }
+                          //               })
+                          //             : _dialogue(context, 'View Leads');
+                          //       },
+                          //       child: Container(
+                          //         width:
+                          //             MediaQuery.of(context).size.width * 0.42,
+                          //         height:
+                          //             MediaQuery.of(context).size.height * 0.15,
+                          //         decoration: BoxDecoration(
+                          //           color: const Color.fromARGB(
+                          //             255,
+                          //             204,
+                          //             211,
+                          //             224,
+                          //           ),
+                          //           borderRadius: BorderRadius.circular(10),
+                          //         ),
+                          //         child: Column(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           crossAxisAlignment:
+                          //               CrossAxisAlignment.start,
+                          //           children: [
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //                 top: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "Followup Leads",
+                          //                     style: TextStyle(
+                          //                       fontWeight: FontWeight.w500,
+                          //                       fontSize: 13,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   GestureDetector(
+                          //                     onTap: () {
+                          //                       dynamic toolTip1 =
+                          //                           _toolTipKey1.currentState;
+                          //                       toolTip1.ensureTooltipVisible();
+                          //                     },
+                          //                     child: Tooltip(
+                          //                       padding: const EdgeInsets.all(
+                          //                         10,
+                          //                       ),
+                          //                       message:
+                          //                           'The current count of leads \n assigned for today including \n missed follow up leads',
+                          //                       key: _toolTipKey1,
+                          //                       child: Container(
+                          //                         width: 20,
+                          //                         height: 20,
+                          //                         decoration:
+                          //                             const BoxDecoration(
+                          //                               shape: BoxShape.circle,
+                          //                               color: Colors.white,
+                          //                             ),
+                          //                         child: Center(
+                          //                           child: Text(
+                          //                             '?',
+                          //                             style: TextStyle(
+                          //                               fontSize: 13,
+                          //                               fontWeight:
+                          //                                   FontWeight.bold,
+                          //                               color: Colors
+                          //                                   .grey
+                          //                                   .shade700,
+                          //                             ),
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //               ),
+                          //               child: leadDashboard != null
+                          //                   ? Text(
+                          //                       leadDashboard!
+                          //                           .data
+                          //                           .followupLeads
+                          //                           .toString(),
+                          //                       style: const TextStyle(
+                          //                         fontWeight: FontWeight.bold,
+                          //                         color: Colors.black,
+                          //                         fontSize: 20,
+                          //                       ),
+                          //                     )
+                          //                   : SizedBox(
+                          //                       height: 15,
+                          //                       width: 15,
+                          //                       child:
+                          //                           CircularProgressIndicator(
+                          //                             color:
+                          //                                 Colors.grey.shade600,
+                          //                           ),
+                          //                     ),
+                          //             ),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 crossAxisAlignment:
+                          //                     CrossAxisAlignment.end,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "View Leads",
+                          //                     style: TextStyle(
+                          //                       fontSize: 12,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   InkWell(
+                          //                     onTap: () async {
+                          //                       Common.showProgressDialog(
+                          //                         context,
+                          //                         "Loading..",
+                          //                       );
+                          //                       Common.saveSharedPref(
+                          //                         "statusWise",
+                          //                         'no',
+                          //                       );
+                          //                       await getLeadProgressbar(
+                          //                         widget.token,
+                          //                         fromdate,
+                          //                         todate,
+                          //                         '2',
+                          //                       );
+                          //                       if (object1!.status == true) {
+                          //                         if (context.mounted) {
+                          //                           Navigator.pop(context);
+                          //                           leadProgressbarDialog(
+                          //                             context,
+                          //                             "Followup Leads",
+                          //                             "2",
+                          //                             "",
+                          //                           );
+                          //                         }
+                          //                       }
+                          //                     },
+                          //                     child: Container(
+                          //                       width: 30,
+                          //                       height: 30,
+                          //                       decoration: BoxDecoration(
+                          //                         boxShadow: [
+                          //                           BoxShadow(
+                          //                             color:
+                          //                                 Colors.grey.shade500,
+                          //                             offset: const Offset(
+                          //                               0,
+                          //                               2.0,
+                          //                             ),
+                          //                           ),
+                          //                         ],
+                          //                         color: Colors.white,
+                          //                         borderRadius:
+                          //                             BorderRadius.circular(5),
+                          //                       ),
+                          //                       child: Padding(
+                          //                         padding: const EdgeInsets.all(
+                          //                           4,
+                          //                         ),
+                          //                         child: Center(
+                          //                           child: Image.asset(
+                          //                             "assets/icons/lineSegment.png",
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
+                          // const SizedBox(height: 20),
+                          // Row(
+                          //   children: [
+                          //     InkWell(
+                          //       onTap: () {
+                          //         Common.saveSharedPref("statusWise", 'no');
+                          //         viewLeadPermission == 'true'
+                          //             ? Navigator.push(
+                          //                 context,
+                          //                 MaterialPageRoute(
+                          //                   builder: (context) => ViewLeads(
+                          //                     widget.token,
+                          //                     updateLeadPermission1,
+                          //                     deleteLeadPermission1,
+                          //                     cloudCallPermission1,
+                          //                     pageName: 'Closed Leads',
+                          //                     fromDate: fromdate.toString(),
+                          //                     toDate: todate.toString(),
+                          //                     status: '4',
+                          //                   ),
+                          //                 ),
+                          //               ).then((r) {
+                          //                 getData(
+                          //                   widget.token,
+                          //                   fromdate,
+                          //                   todate,
+                          //                 );
+                          //                 if (loadmore == true) {
+                          //                   getStaffwise();
+                          //                 }
+                          //               })
+                          //             : _dialogue(context, 'View Leads');
+                          //       },
+                          //       child: Container(
+                          //         width:
+                          //             MediaQuery.of(context).size.width * 0.42,
+                          //         height:
+                          //             MediaQuery.of(context).size.height * 0.15,
+                          //         decoration: BoxDecoration(
+                          //           color: const Color.fromARGB(
+                          //             255,
+                          //             206,
+                          //             243,
+                          //             240,
+                          //           ),
+                          //           borderRadius: BorderRadius.circular(10),
+                          //         ),
+                          //         child: Column(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           crossAxisAlignment:
+                          //               CrossAxisAlignment.start,
+                          //           children: [
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //                 top: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "Closed Leads",
+                          //                     style: TextStyle(
+                          //                       fontWeight: FontWeight.w500,
+                          //                       fontSize: 13,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   GestureDetector(
+                          //                     onTap: () {
+                          //                       dynamic toolTip2 =
+                          //                           _toolTipKey2.currentState;
+                          //                       toolTip2.ensureTooltipVisible();
+                          //                     },
+                          //                     child: Tooltip(
+                          //                       padding: const EdgeInsets.all(
+                          //                         10,
+                          //                       ),
+                          //                       message:
+                          //                           'Closed leads can be filtered \n using a specific date range to \n determine the count of closed \n leads within that period',
+                          //                       key: _toolTipKey2,
+                          //                       child: Container(
+                          //                         width: 20,
+                          //                         height: 20,
+                          //                         decoration:
+                          //                             const BoxDecoration(
+                          //                               shape: BoxShape.circle,
+                          //                               color: Colors.white,
+                          //                             ),
+                          //                         child: Center(
+                          //                           child: Text(
+                          //                             '?',
+                          //                             style: TextStyle(
+                          //                               fontSize: 13,
+                          //                               fontWeight:
+                          //                                   FontWeight.bold,
+                          //                               color: Colors
+                          //                                   .grey
+                          //                                   .shade700,
+                          //                             ),
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //               ),
+                          //               child: leadDashboard != null
+                          //                   ? Text(
+                          //                       leadDashboard!.data.closedLeads
+                          //                           .toString(),
+                          //                       style: const TextStyle(
+                          //                         fontWeight: FontWeight.bold,
+                          //                         color: Colors.black,
+                          //                         fontSize: 20,
+                          //                       ),
+                          //                     )
+                          //                   : SizedBox(
+                          //                       height: 15,
+                          //                       width: 15,
+                          //                       child:
+                          //                           CircularProgressIndicator(
+                          //                             color:
+                          //                                 Colors.grey.shade600,
+                          //                           ),
+                          //                     ),
+                          //             ),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 crossAxisAlignment:
+                          //                     CrossAxisAlignment.end,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "View Leads",
+                          //                     style: TextStyle(
+                          //                       fontSize: 12,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   InkWell(
+                          //                     onTap: () async {
+                          //                       Common.showProgressDialog(
+                          //                         context,
+                          //                         "Loading..",
+                          //                       );
+                          //                       Common.saveSharedPref(
+                          //                         "statusWise",
+                          //                         'no',
+                          //                       );
+                          //                       await getLeadProgressbar(
+                          //                         widget.token,
+                          //                         fromdate,
+                          //                         todate,
+                          //                         '4',
+                          //                       );
+                          //                       if (object1!.status == true) {
+                          //                         if (context.mounted) {
+                          //                           Navigator.pop(context);
+                          //                           leadProgressbarDialog(
+                          //                             context,
+                          //                             "Closed Leads",
+                          //                             "4",
+                          //                             "",
+                          //                           );
+                          //                         }
+                          //                       }
+                          //                     },
+                          //                     child: Container(
+                          //                       width: 30,
+                          //                       height: 30,
+                          //                       decoration: BoxDecoration(
+                          //                         boxShadow: [
+                          //                           BoxShadow(
+                          //                             color:
+                          //                                 Colors.grey.shade500,
+                          //                             offset: const Offset(
+                          //                               0,
+                          //                               2.0,
+                          //                             ),
+                          //                           ),
+                          //                         ],
+                          //                         color: Colors.white,
+                          //                         borderRadius:
+                          //                             BorderRadius.circular(5),
+                          //                       ),
+                          //                       child: Padding(
+                          //                         padding: const EdgeInsets.all(
+                          //                           4,
+                          //                         ),
+                          //                         child: Center(
+                          //                           child: Image.asset(
+                          //                             "assets/icons/lineSegment.png",
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //     const SizedBox(width: 15),
+                          //     InkWell(
+                          //       onTap: () {
+                          //         Common.saveSharedPref("statusWise", 'no');
+                          //         viewLeadPermission == 'true'
+                          //             ? Navigator.push(
+                          //                 context,
+                          //                 MaterialPageRoute(
+                          //                   builder: (context) => ViewLeads(
+                          //                     widget.token,
+                          //                     updateLeadPermission1,
+                          //                     deleteLeadPermission1,
+                          //                     cloudCallPermission1,
+                          //                     pageName: 'Total Called',
+                          //                     fromDate: fromdate.toString(),
+                          //                     toDate: todate.toString(),
+                          //                     leadType: "-1",
+                          //                     callStatus: "1",
+                          //                     status: '0',
+                          //                   ),
+                          //                 ),
+                          //               ).then((r) {
+                          //                 getData(
+                          //                   widget.token,
+                          //                   fromdate,
+                          //                   todate,
+                          //                 );
+                          //                 if (loadmore == true) {
+                          //                   getStaffwise();
+                          //                 }
+                          //               })
+                          //             : _dialogue(context, 'View Leads');
+                          //       },
+                          //       child: Container(
+                          //         width:
+                          //             MediaQuery.of(context).size.width * 0.42,
+                          //         height:
+                          //             MediaQuery.of(context).size.height * 0.15,
+                          //         decoration: BoxDecoration(
+                          //           color: const Color(0xFFb4c2dd),
+                          //           borderRadius: BorderRadius.circular(10),
+                          //         ),
+                          //         child: Column(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           crossAxisAlignment:
+                          //               CrossAxisAlignment.start,
+                          //           children: [
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //                 top: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "Total Called",
+                          //                     style: TextStyle(
+                          //                       fontWeight: FontWeight.w500,
+                          //                       fontSize: 13,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   GestureDetector(
+                          //                     onTap: () {
+                          //                       dynamic toolTip3 =
+                          //                           _toolTipKey3.currentState;
+                          //                       toolTip3.ensureTooltipVisible();
+                          //                     },
+                          //                     child: Tooltip(
+                          //                       padding: const EdgeInsets.all(
+                          //                         10,
+                          //                       ),
+                          //                       message:
+                          //                           'Total called can be filtered \n using a specific date range to \n determine the count of total leads \n within that period',
+                          //                       key: _toolTipKey3,
+                          //                       child: Container(
+                          //                         width: 20,
+                          //                         height: 20,
+                          //                         decoration:
+                          //                             const BoxDecoration(
+                          //                               shape: BoxShape.circle,
+                          //                               color: Colors.white,
+                          //                             ),
+                          //                         child: Center(
+                          //                           child: Text(
+                          //                             '?',
+                          //                             style: TextStyle(
+                          //                               fontSize: 13,
+                          //                               fontWeight:
+                          //                                   FontWeight.bold,
+                          //                               color: Colors
+                          //                                   .grey
+                          //                                   .shade700,
+                          //                             ),
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //               ),
+                          //               child: leadDashboard != null
+                          //                   ? Text(
+                          //                       leadDashboard!.data.totalCalled
+                          //                           .toString(),
+                          //                       style: const TextStyle(
+                          //                         fontWeight: FontWeight.bold,
+                          //                         color: Colors.black,
+                          //                         fontSize: 20,
+                          //                       ),
+                          //                     )
+                          //                   : SizedBox(
+                          //                       height: 15,
+                          //                       width: 15,
+                          //                       child:
+                          //                           CircularProgressIndicator(
+                          //                             color:
+                          //                                 Colors.grey.shade600,
+                          //                           ),
+                          //                     ),
+                          //             ),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 crossAxisAlignment:
+                          //                     CrossAxisAlignment.end,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "View Leads",
+                          //                     style: TextStyle(
+                          //                       fontSize: 12,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   InkWell(
+                          //                     onTap: () async {
+                          //                       Common.showProgressDialog(
+                          //                         context,
+                          //                         "Loading..",
+                          //                       );
+                          //                       Common.saveSharedPref(
+                          //                         "statusWise",
+                          //                         'no',
+                          //                       );
+                          //                       await getLeadProgressbar(
+                          //                         widget.token,
+                          //                         fromdate,
+                          //                         todate,
+                          //                         '-1',
+                          //                       );
+                          //                       if (object1!.status == true) {
+                          //                         if (context.mounted) {
+                          //                           Navigator.pop(context);
+                          //                           leadProgressbarDialog(
+                          //                             context,
+                          //                             "Total Called",
+                          //                             "",
+                          //                             "-1",
+                          //                           );
+                          //                         }
+                          //                       }
+                          //                     },
+                          //                     child: Container(
+                          //                       width: 30,
+                          //                       height: 30,
+                          //                       decoration: BoxDecoration(
+                          //                         boxShadow: [
+                          //                           BoxShadow(
+                          //                             color:
+                          //                                 Colors.grey.shade500,
+                          //                             offset: const Offset(
+                          //                               0,
+                          //                               2.0,
+                          //                             ),
+                          //                           ),
+                          //                         ],
+                          //                         color: Colors.white,
+                          //                         borderRadius:
+                          //                             BorderRadius.circular(5),
+                          //                       ),
+                          //                       child: Padding(
+                          //                         padding: const EdgeInsets.all(
+                          //                           4,
+                          //                         ),
+                          //                         child: Center(
+                          //                           child: Image.asset(
+                          //                             "assets/icons/lineSegment.png",
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
+                          // const SizedBox(height: 20),
+                          // Row(
+                          //   children: [
+                          //     InkWell(
+                          //       onTap: () {
+                          //         Common.saveSharedPref("statusWise", 'no');
+                          //         viewLeadPermission == 'true'
+                          //             ? Navigator.push(
+                          //                 context,
+                          //                 MaterialPageRoute(
+                          //                   builder: (context) => ViewLeads(
+                          //                     widget.token,
+                          //                     updateLeadPermission1,
+                          //                     deleteLeadPermission1,
+                          //                     cloudCallPermission1,
+                          //                     pageName: 'Transferred Leads',
+                          //                     leadType: "2",
+                          //                     callStatus: "-2",
+                          //                   ),
+                          //                 ),
+                          //               ).then((r) {
+                          //                 getData(
+                          //                   widget.token,
+                          //                   fromdate,
+                          //                   todate,
+                          //                 );
+                          //                 if (loadmore == true) {
+                          //                   getStaffwise();
+                          //                 }
+                          //               })
+                          //             : _dialogue(context, 'View Leads');
+                          //       },
+                          //       child: Container(
+                          //         width:
+                          //             MediaQuery.of(context).size.width * 0.42,
+                          //         height:
+                          //             MediaQuery.of(context).size.height * 0.15,
+                          //         decoration: BoxDecoration(
+                          //           color: const Color.fromARGB(
+                          //             255,
+                          //             189,
+                          //             226,
+                          //             249,
+                          //           ),
+                          //           borderRadius: BorderRadius.circular(10),
+                          //         ),
+                          //         child: Column(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           crossAxisAlignment:
+                          //               CrossAxisAlignment.start,
+                          //           children: [
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //                 top: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "Transferred Leads",
+                          //                     style: TextStyle(
+                          //                       fontWeight: FontWeight.w500,
+                          //                       fontSize: 13,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   GestureDetector(
+                          //                     onTap: () {
+                          //                       dynamic toolTip4 =
+                          //                           _toolTipKey4.currentState;
+                          //                       toolTip4.ensureTooltipVisible();
+                          //                     },
+                          //                     child: Tooltip(
+                          //                       padding: const EdgeInsets.all(
+                          //                         10,
+                          //                       ),
+                          //                       message:
+                          //                           'Transferred leads can be filtered \n using a specific date range to \n determine the count of Transferred \n leads within that period',
+                          //                       key: _toolTipKey4,
+                          //                       child: Container(
+                          //                         width: 20,
+                          //                         height: 20,
+                          //                         decoration:
+                          //                             const BoxDecoration(
+                          //                               shape: BoxShape.circle,
+                          //                               color: Colors.white,
+                          //                             ),
+                          //                         child: Center(
+                          //                           child: Text(
+                          //                             '?',
+                          //                             style: TextStyle(
+                          //                               fontSize: 13,
+                          //                               fontWeight:
+                          //                                   FontWeight.bold,
+                          //                               color: Colors
+                          //                                   .grey
+                          //                                   .shade700,
+                          //                             ),
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //               ),
+                          //               child: leadDashboard != null
+                          //                   ? Text(
+                          //                       leadDashboard!
+                          //                           .data
+                          //                           .transferLeads
+                          //                           .toString(),
+                          //                       style: const TextStyle(
+                          //                         fontWeight: FontWeight.bold,
+                          //                         color: Colors.black,
+                          //                         fontSize: 20,
+                          //                       ),
+                          //                     )
+                          //                   : SizedBox(
+                          //                       height: 15,
+                          //                       width: 15,
+                          //                       child:
+                          //                           CircularProgressIndicator(
+                          //                             color:
+                          //                                 Colors.grey.shade600,
+                          //                           ),
+                          //                     ),
+                          //             ),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 crossAxisAlignment:
+                          //                     CrossAxisAlignment.end,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "View Leads",
+                          //                     style: TextStyle(
+                          //                       fontSize: 12,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   InkWell(
+                          //                     onTap: () async {
+                          //                       Common.showProgressDialog(
+                          //                         context,
+                          //                         "Loading..",
+                          //                       );
+                          //                       Common.saveSharedPref(
+                          //                         "statusWise",
+                          //                         'no',
+                          //                       );
+                          //                       await getLeadProgressbar(
+                          //                         widget.token,
+                          //                         fromdate,
+                          //                         todate,
+                          //                         '-2',
+                          //                       );
+                          //                       if (object1!.status == true) {
+                          //                         if (context.mounted) {
+                          //                           Navigator.pop(context);
+                          //                           leadProgressbarDialog(
+                          //                             context,
+                          //                             "Transferred Leads",
+                          //                             "",
+                          //                             "2",
+                          //                           );
+                          //                         }
+                          //                       }
+                          //                     },
+                          //                     child: Container(
+                          //                       width: 30,
+                          //                       height: 30,
+                          //                       decoration: BoxDecoration(
+                          //                         boxShadow: [
+                          //                           BoxShadow(
+                          //                             color:
+                          //                                 Colors.grey.shade500,
+                          //                             offset: const Offset(
+                          //                               0,
+                          //                               2.0,
+                          //                             ),
+                          //                           ),
+                          //                         ],
+                          //                         color: Colors.white,
+                          //                         borderRadius:
+                          //                             BorderRadius.circular(5),
+                          //                       ),
+                          //                       child: Padding(
+                          //                         padding: const EdgeInsets.all(
+                          //                           4,
+                          //                         ),
+                          //                         child: Center(
+                          //                           child: Image.asset(
+                          //                             "assets/icons/lineSegment.png",
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //     const SizedBox(width: 15),
+                          //     InkWell(
+                          //       onTap: () {
+                          //         Common.saveSharedPref("statusWise", 'no');
+                          //         viewLeadPermission == 'true'
+                          //             ? Navigator.push(
+                          //                 context,
+                          //                 MaterialPageRoute(
+                          //                   builder: (context) => ViewLeads(
+                          //                     widget.token,
+                          //                     updateLeadPermission1,
+                          //                     deleteLeadPermission1,
+                          //                     cloudCallPermission1,
+                          //                     pageName: 'Missed Leads',
+                          //                     leadType: "1",
+                          //                     callStatus: "-1",
+                          //                   ),
+                          //                 ),
+                          //               ).then((r) {
+                          //                 getData(
+                          //                   widget.token,
+                          //                   fromdate,
+                          //                   todate,
+                          //                 );
+                          //                 if (loadmore == true) {
+                          //                   getStaffwise();
+                          //                 }
+                          //               })
+                          //             : _dialogue(context, 'View Leads');
+                          //       },
+                          //       child: Container(
+                          //         width:
+                          //             MediaQuery.of(context).size.width * 0.42,
+                          //         height:
+                          //             MediaQuery.of(context).size.height * 0.15,
+                          //         decoration: BoxDecoration(
+                          //           color: const Color.fromARGB(
+                          //             255,
+                          //             239,
+                          //             210,
+                          //             214,
+                          //           ),
+                          //           borderRadius: BorderRadius.circular(10),
+                          //         ),
+                          //         child: Column(
+                          //           mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //           crossAxisAlignment:
+                          //               CrossAxisAlignment.start,
+                          //           children: [
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //                 top: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "Missed Leads",
+                          //                     style: TextStyle(
+                          //                       fontWeight: FontWeight.w500,
+                          //                       fontSize: 13,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   GestureDetector(
+                          //                     onTap: () {
+                          //                       dynamic toolTip5 =
+                          //                           _toolTipKey5.currentState;
+                          //                       toolTip5.ensureTooltipVisible();
+                          //                     },
+                          //                     child: Tooltip(
+                          //                       padding: const EdgeInsets.all(
+                          //                         10,
+                          //                       ),
+                          //                       message:
+                          //                           'Missed Leads can be filtered \n using a specific date range to \n determine the count of missed \n leads within that period',
+                          //                       key: _toolTipKey5,
+                          //                       child: Container(
+                          //                         width: 20,
+                          //                         height: 20,
+                          //                         decoration:
+                          //                             const BoxDecoration(
+                          //                               shape: BoxShape.circle,
+                          //                               color: Colors.white,
+                          //                             ),
+                          //                         child: Center(
+                          //                           child: Text(
+                          //                             '?',
+                          //                             style: TextStyle(
+                          //                               fontSize: 13,
+                          //                               fontWeight:
+                          //                                   FontWeight.bold,
+                          //                               color: Colors
+                          //                                   .grey
+                          //                                   .shade700,
+                          //                             ),
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //               ),
+                          //               child: leadDashboard != null
+                          //                   ? Text(
+                          //                       leadDashboard!.data.missedLeads
+                          //                           .toString(),
+                          //                       style: const TextStyle(
+                          //                         fontWeight: FontWeight.bold,
+                          //                         color: Colors.black,
+                          //                         fontSize: 20,
+                          //                       ),
+                          //                     )
+                          //                   : SizedBox(
+                          //                       height: 15,
+                          //                       width: 15,
+                          //                       child:
+                          //                           CircularProgressIndicator(
+                          //                             color:
+                          //                                 Colors.grey.shade600,
+                          //                           ),
+                          //                     ),
+                          //             ),
+                          //             Padding(
+                          //               padding: const EdgeInsets.only(
+                          //                 left: 10,
+                          //                 right: 10,
+                          //               ),
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 crossAxisAlignment:
+                          //                     CrossAxisAlignment.end,
+                          //                 children: [
+                          //                   const Text(
+                          //                     "View Leads",
+                          //                     style: TextStyle(
+                          //                       fontSize: 12,
+                          //                       color: Colors.black,
+                          //                     ),
+                          //                   ),
+                          //                   InkWell(
+                          //                     onTap: () async {
+                          //                       Common.showProgressDialog(
+                          //                         context,
+                          //                         "Loading..",
+                          //                       );
+                          //                       Common.saveSharedPref(
+                          //                         "statusWise",
+                          //                         'no',
+                          //                       );
+                          //                       await getLeadProgressbar(
+                          //                         widget.token,
+                          //                         fromdate,
+                          //                         todate,
+                          //                         '-3',
+                          //                       );
+                          //                       if (object1!.status == true) {
+                          //                         if (context.mounted) {
+                          //                           Navigator.pop(context);
+                          //                           leadProgressbarDialog(
+                          //                             context,
+                          //                             "Missed Leads",
+                          //                             "",
+                          //                             "1",
+                          //                           );
+                          //                         }
+                          //                       }
+                          //                     },
+                          //                     child: Container(
+                          //                       width: 30,
+                          //                       height: 30,
+                          //                       decoration: BoxDecoration(
+                          //                         boxShadow: [
+                          //                           BoxShadow(
+                          //                             color:
+                          //                                 Colors.grey.shade500,
+                          //                             offset: const Offset(
+                          //                               0,
+                          //                               2.0,
+                          //                             ),
+                          //                           ),
+                          //                         ],
+                          //                         color: Colors.white,
+                          //                         borderRadius:
+                          //                             BorderRadius.circular(5),
+                          //                       ),
+                          //                       child: Padding(
+                          //                         padding: const EdgeInsets.all(
+                          //                           4,
+                          //                         ),
+                          //                         child: Center(
+                          //                           child: Image.asset(
+                          //                             "assets/icons/lineSegment.png",
+                          //                           ),
+                          //                         ),
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             const SizedBox(height: 10),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
+                          // const SizedBox(height: 20),
+                        ],
+                      ),
+                    ),
                     Visibility(
                       //  visible: loadmore == false,
                       visible: loadmore == false,
@@ -5512,33 +6213,41 @@ class _DashboardState extends State<Dashboard> {
                           child: Visibility(
                             visible: false,
                             child: Container(
-                                height: 32,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 15, vertical: 5),
-                                decoration: BoxDecoration(
-                                    border: Border.all(
-                                        color: Colors.white, width: 0),
-                                    boxShadow: const [
-                                      BoxShadow(
-                                          color: Colors.grey,
-                                          blurRadius: 5,
-                                          offset: Offset(1, 1)),
-                                    ],
-                                    color: Colors.blue,
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(5))),
-                                child: Text(
-                                  moreloading == true
-                                      ? " Loading... "
-                                      : "Show more",
-                                  //  : "Show more",
-                                  style: const TextStyle(color: Colors.white),
-                                )),
+                              height: 32,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 15,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 0,
+                                ),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Colors.grey,
+                                    blurRadius: 5,
+                                    offset: Offset(1, 1),
+                                  ),
+                                ],
+                                color: Colors.blue,
+                                borderRadius: const BorderRadius.all(
+                                  Radius.circular(5),
+                                ),
+                              ),
+                              child: Text(
+                                moreloading == true
+                                    ? " Loading... "
+                                    : "Show more",
+                                //  : "Show more",
+                                style: const TextStyle(color: Colors.white),
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    loadmore == false ? const SizedBox() : const SizedBox()
+                    loadmore == false ? const SizedBox() : const SizedBox(),
                     //  Padding(
                     //     padding: const EdgeInsets.only(left: 20, right: 20),
                     //     child: Column(
@@ -8017,9 +8726,7 @@ class _DashboardState extends State<Dashboard> {
                     //   )
                   ],
                 ),
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
             ],
           ),
         ),
@@ -8029,217 +8736,221 @@ class _DashboardState extends State<Dashboard> {
 
   Future<dynamic> viewReportsDialog(BuildContext context) {
     return showDialog(
-        barrierColor: Colors.white.withOpacity(.4),
-        context: context,
-        builder: (BuildContext context) {
-          return WillPopScope(
-            onWillPop: () async {
-              return true;
-            },
-            child: Material(
-              type: MaterialType.transparency,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 50),
-                child: Center(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Colors.white,
-                    ),
-                    width: MediaQuery.of(context).size.width * 0.9,
-                    height: 300,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 20, right: 20),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            'assets/icons/check.png',
-                            width: 80,
+      barrierColor: Colors.white.withOpacity(.4),
+      context: context,
+      builder: (BuildContext context) {
+        return WillPopScope(
+          onWillPop: () async {
+            return true;
+          },
+          child: Material(
+            type: MaterialType.transparency,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 50),
+              child: Center(
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Colors.white,
+                  ),
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  height: 300,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 20, right: 20),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Image.asset('assets/icons/check.png', width: 80),
+                        const SizedBox(height: 10),
+                        const Text(
+                          'Reports',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
                           ),
-                          const SizedBox(
-                            height: 10,
+                        ),
+                        const SizedBox(height: 5),
+                        const Text(
+                          'Choose Report',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w400,
                           ),
-                          const Text(
-                            'Reports',
-                            style: TextStyle(
-                                fontSize: 18, fontWeight: FontWeight.w400),
-                          ),
-                          const SizedBox(
-                            height: 5,
-                          ),
-                          const Text(
-                            'Choose Report',
-                            style: TextStyle(
-                                fontSize: 15, fontWeight: FontWeight.w400),
-                          ),
-                          const SizedBox(
-                            height: 15,
-                          ),
-                          Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => AllReport(
-                                                  widget.token!,
-                                                  true,
-                                                  true,
-                                                  true,
-                                                  pageName: 'AllLeads',
-                                                )),
-                                      );
-                                    },
-                                    child: Container(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.38,
-                                      //  color: RandomColorModel().getColor(),
-                                      decoration: BoxDecoration(
-                                          color: Colors.green.shade100,
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
-                                      child: const Padding(
-                                        padding: EdgeInsets.all(5),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceEvenly,
-                                          children: [
-                                            Icon(
-                                              Icons.dashboard,
-                                              size: 15,
-                                            ),
-                                            SizedBox(
-                                              height: 5,
-                                            ),
-                                            Text('Lead Report',
-                                                style: TextStyle(
-                                                    fontSize: 13,
-                                                    color: Colors.black),
-                                                textAlign: TextAlign.center),
-                                          ],
+                        ),
+                        const SizedBox(height: 15),
+                        Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => AllReport(
+                                          widget.token!,
+                                          true,
+                                          true,
+                                          true,
+                                          pageName: 'AllLeads',
                                         ),
                                       ),
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                TransferLeadReport(
-                                                  widget.token!,
-                                                  true,
-                                                  true,
-                                                  true,
-                                                  pageName: 'transferLeads',
-                                                )),
-                                      );
-                                    },
-                                    child: Container(
-                                      width: MediaQuery.of(context).size.width *
-                                          0.38,
-                                      decoration: BoxDecoration(
-                                          color: Colors.green.shade100,
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
-                                      child: const Padding(
-                                        padding: EdgeInsets.all(5),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceEvenly,
-                                          children: [
-                                            Icon(
-                                              Icons.list_alt,
-                                              size: 15,
-                                            ),
-                                            SizedBox(
-                                              height: 5,
-                                            ),
-                                            Text('Transfer Report',
-                                                style: TextStyle(
-                                                    fontSize: 13,
-                                                    color: Colors.black),
-                                                textAlign: TextAlign.center),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            StaffReportDashboard(
-                                              id: userId,
-                                            )),
-                                  );
-                                },
-                                child: Container(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.38,
-                                  decoration: BoxDecoration(
+                                    );
+                                  },
+                                  child: Container(
+                                    width:
+                                        MediaQuery.of(context).size.width *
+                                        0.38,
+                                    //  color: RandomColorModel().getColor(),
+                                    decoration: BoxDecoration(
                                       color: Colors.green.shade100,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: const Padding(
-                                    padding: EdgeInsets.all(5),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        Icon(
-                                          Icons.person,
-                                          size: 15,
-                                        ),
-                                        SizedBox(
-                                          height: 5,
-                                        ),
-                                        Text('Staff Dashboard',
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(5),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
+                                        children: [
+                                          Icon(Icons.dashboard, size: 15),
+                                          SizedBox(height: 5),
+                                          Text(
+                                            'Lead Report',
                                             style: TextStyle(
-                                                fontSize: 13,
-                                                color: Colors.black),
-                                            textAlign: TextAlign.center),
-                                      ],
+                                              fontSize: 13,
+                                              color: Colors.black,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
+                                InkWell(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            TransferLeadReport(
+                                              widget.token!,
+                                              true,
+                                              true,
+                                              true,
+                                              pageName: 'transferLeads',
+                                            ),
+                                      ),
+                                    );
+                                  },
+                                  child: Container(
+                                    width:
+                                        MediaQuery.of(context).size.width *
+                                        0.38,
+                                    decoration: BoxDecoration(
+                                      color: Colors.green.shade100,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(5),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
+                                        children: [
+                                          Icon(Icons.list_alt, size: 15),
+                                          SizedBox(height: 5),
+                                          Text(
+                                            'Transfer Report',
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              color: Colors.black,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        StaffReportDashboard(id: userId),
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                width: MediaQuery.of(context).size.width * 0.38,
+                                decoration: BoxDecoration(
+                                  color: Colors.green.shade100,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: const Padding(
+                                  padding: EdgeInsets.all(5),
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      Icon(Icons.person, size: 15),
+                                      SizedBox(height: 5),
+                                      Text(
+                                        'Staff Dashboard',
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          color: Colors.black,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 8,
-                          ),
-                        ],
-                      ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
-          );
-        });
+          ),
+        );
+      },
+    );
   }
 
   Container appBarWidget(BuildContext context, String type) {
     return Container(
-      decoration: const BoxDecoration(color: Colors.blue),
+      decoration: BoxDecoration(
+        gradient: AppColors.primaryGradient,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryColor.withOpacity(0.25),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
       child: Padding(
         padding: EdgeInsets.only(
-            left: 20, top: type == "lead" ? 55 : 15, bottom: 15),
+          left: 20,
+          top: type == "lead" ? 55 : 15,
+          bottom: 15,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -8247,62 +8958,65 @@ class _DashboardState extends State<Dashboard> {
             Row(
               children: [
                 InkWell(
-                    // onTap: () => logout(context),
-                    onTap: () async {
-                      try {
-                        final result = await HttpService.getWorkStatus();
-                        if (result != null && result.data.isNotEmpty) {
-                          showDialog(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                              title: const Text('Logout Blocked'),
-                              content: const Text(
-                                  'Work is in progress. Please close all work before logging out.'),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.of(context).pop(),
-                                  child: const Text('OK'),
-                                ),
-                              ],
+                  // onTap: () => logout(context),
+                  onTap: () async {
+                    try {
+                      final result = await HttpService.getWorkStatus();
+                      if (result != null && result.data.isNotEmpty) {
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('Logout Blocked'),
+                            content: const Text(
+                              'Work is in progress. Please close all work before logging out.',
                             ),
-                          );
-                        } else {
-                          logout(context);
-                        }
-                      } catch (e) {
-                        print('Error checking work status: $e');
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text('Failed to check work status')),
-                        );
-                      }
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              blurRadius: 2,
-                              color: Colors.grey.shade800,
-                              offset: const Offset(0, 2.0),
-                            )
-                          ],
-                          shape: BoxShape.circle,
-                          color: const Color(0xFF2191ce)),
-                      child: userDashboard != null
-                          ? CircleAvatar(
-                              backgroundImage: NetworkImage(
-                                userDashboard!.data.profilePic,
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.of(context).pop(),
+                                child: const Text('OK'),
                               ),
-                            )
-                          : Shimmer.fromColors(
-                              enabled: true,
-                              baseColor: Colors.grey.shade300,
-                              highlightColor: Colors.grey.shade100,
-                              child: const CircleAvatar()),
-                    )),
-                const SizedBox(
-                  width: 15,
+                            ],
+                          ),
+                        );
+                      } else {
+                        logout(context);
+                      }
+                    } catch (e) {
+                      print('Error checking work status: $e');
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Failed to check work status'),
+                        ),
+                      );
+                    }
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          blurRadius: 2,
+                          color: Colors.grey.shade800,
+                          offset: const Offset(0, 2.0),
+                        ),
+                      ],
+                      shape: BoxShape.circle,
+                      color: Colors.white.withOpacity(0.25),
+                    ),
+                    child: userDashboard != null
+                        ? CircleAvatar(
+                            backgroundImage: NetworkImage(
+                              userDashboard!.data.profilePic,
+                            ),
+                          )
+                        : Shimmer.fromColors(
+                            enabled: true,
+                            baseColor: Colors.grey.shade300,
+                            highlightColor: Colors.grey.shade100,
+                            child: const CircleAvatar(),
+                          ),
+                  ),
                 ),
+                const SizedBox(width: 15),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -8310,19 +9024,19 @@ class _DashboardState extends State<Dashboard> {
                     Text(
                       name,
                       style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white),
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
-                    const SizedBox(
-                      height: 2,
-                    ),
+                    const SizedBox(height: 2),
                     Text(
                       role,
                       style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.white),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.white,
+                      ),
                     ),
                   ],
                 ),
@@ -8340,19 +9054,19 @@ class _DashboardState extends State<Dashboard> {
                 //         },
                 //       )
                 //     : const SizedBox(),
-                const SizedBox(
-                  width: 20,
-                ),
+                const SizedBox(width: 20),
                 InkWell(
                   onTap: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => NotificationPage(
-                              widget.token,
-                              createLeadCategory1,
-                              updateLeadCategory1,
-                              deleteLeadCategory1)),
+                        builder: (context) => NotificationPage(
+                          widget.token,
+                          createLeadCategory1,
+                          updateLeadCategory1,
+                          deleteLeadCategory1,
+                        ),
+                      ),
                     ).then((r) {
                       getData(widget.token, fromdate, todate);
                       if (loadmore == true) {
@@ -8364,8 +9078,11 @@ class _DashboardState extends State<Dashboard> {
                     padding: const EdgeInsets.only(right: 20),
                     child: Stack(
                       children: [
-                        Image.asset("assets/icons/notification.png",
-                            width: 20, color: Colors.white),
+                        Image.asset(
+                          "assets/icons/notification.png",
+                          width: 20,
+                          color: Colors.white,
+                        ),
                         notificationCount > 0
                             ? Positioned(
                                 right: 0,
@@ -8381,7 +9098,7 @@ class _DashboardState extends State<Dashboard> {
                                   ),
                                 ),
                               )
-                            : const SizedBox()
+                            : const SizedBox(),
                       ],
                     ),
                   ),
@@ -8404,7 +9121,11 @@ class _DashboardState extends State<Dashboard> {
   }
 
   Future<Object?> leadProgressbarDialog(
-      BuildContext context, String title, String status, String type) {
+    BuildContext context,
+    String title,
+    String status,
+    String type,
+  ) {
     return showGeneralDialog(
       barrierLabel: "showGeneralDialog",
       barrierDismissible: true,
@@ -8435,9 +9156,7 @@ class _DashboardState extends State<Dashboard> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const SizedBox(
-                            width: 25,
-                          ),
+                          const SizedBox(width: 25),
                           Text(
                             title,
                             style: const TextStyle(
@@ -8446,16 +9165,15 @@ class _DashboardState extends State<Dashboard> {
                             ),
                           ),
                           InkWell(
-                            onTap: () => {
-                              Navigator.pop(context),
-                            },
+                            onTap: () => {Navigator.pop(context)},
                             child: Container(
                               width: 25,
                               height: 25,
                               decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Colors.white,
-                                  border: Border.all()),
+                                shape: BoxShape.circle,
+                                color: Colors.white,
+                                border: Border.all(),
+                              ),
                               child: const Center(
                                 child: Icon(
                                   Icons.close,
@@ -8464,7 +9182,7 @@ class _DashboardState extends State<Dashboard> {
                                 ),
                               ),
                             ),
-                          )
+                          ),
                         ],
                       ),
                       const SizedBox(height: 10),
@@ -8495,9 +9213,12 @@ class _DashboardState extends State<Dashboard> {
                           : const SizedBox(),
                       object1!.data!.staffLeads!.isNotEmpty
                           ? SizedBox(
-                              height: 60 *
-                                  double.parse(object1!.data!.staffLeads!.length
-                                      .toString()),
+                              height:
+                                  60 *
+                                  double.parse(
+                                    object1!.data!.staffLeads!.length
+                                        .toString(),
+                                  ),
                               // 70% height
                               child: MediaQuery.removePadding(
                                 context: context,
@@ -8513,25 +9234,34 @@ class _DashboardState extends State<Dashboard> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                              builder: (context) => ViewLeads(
-                                                  widget.token,
-                                                  updateLeadPermission1,
-                                                  deleteLeadPermission1,
-                                                  cloudCallPermission1,
-                                                  pageName: title,
-                                                  fromDate: fromdate.toString(),
-                                                  toDate: todate.toString(),
-                                                  status: status,
-                                                  leadType: type,
-                                                  staffName: object1!.data!
-                                                      .staffLeads![i].staffName,
-                                                  staff: object1!.data!
-                                                      .staffLeads![i].staffId)),
+                                            builder: (context) => ViewLeads(
+                                              widget.token,
+                                              updateLeadPermission1,
+                                              deleteLeadPermission1,
+                                              cloudCallPermission1,
+                                              pageName: title,
+                                              fromDate: fromdate.toString(),
+                                              toDate: todate.toString(),
+                                              status: status,
+                                              leadType: type,
+                                              staffName: object1!
+                                                  .data!
+                                                  .staffLeads![i]
+                                                  .staffName,
+                                              staff: object1!
+                                                  .data!
+                                                  .staffLeads![i]
+                                                  .staffId,
+                                            ),
+                                          ),
                                         ).then((r) async {
                                           // await getLeadProgressbar(widget.token,
                                           //     fromdate, todate, '1');
                                           getData(
-                                              widget.token, fromdate, todate);
+                                            widget.token,
+                                            fromdate,
+                                            todate,
+                                          );
                                           if (loadmore == true) {
                                             getStaffwise();
                                           }
@@ -8542,14 +9272,18 @@ class _DashboardState extends State<Dashboard> {
                                         children: [
                                           Padding(
                                             padding: const EdgeInsets.only(
-                                                left: 15, right: 15),
+                                              left: 15,
+                                              right: 15,
+                                            ),
                                             child: Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: [
                                                 Text(
-                                                  object1!.data!.staffLeads![i]
+                                                  object1!
+                                                      .data!
+                                                      .staffLeads![i]
                                                       .staffName
                                                       .toString(),
                                                   style: const TextStyle(
@@ -8571,30 +9305,37 @@ class _DashboardState extends State<Dashboard> {
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(
-                                                left: 15, right: 15, top: 5),
+                                              left: 15,
+                                              right: 15,
+                                              top: 5,
+                                            ),
                                             child: LinearPercentIndicator(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
                                                   0.82,
                                               animation: true,
                                               lineHeight: 15.0,
                                               animationDuration: 2500,
-                                              percent: double.parse(object1!
-                                                  .data!
-                                                  .staffLeads![i]
-                                                  .staffPercentage
-                                                  .toString()),
-                                              progressColor: object1!.data!
-                                                          .staffLeads!.length >
+                                              percent: double.parse(
+                                                object1!
+                                                    .data!
+                                                    .staffLeads![i]
+                                                    .staffPercentage
+                                                    .toString(),
+                                              ),
+                                              progressColor:
+                                                  object1!
+                                                          .data!
+                                                          .staffLeads!
+                                                          .length >
                                                       _colors.length
                                                   ? Colors.red
                                                   : _colors[i],
                                             ),
                                           ),
-                                          const SizedBox(
-                                            height: 15,
-                                          )
+                                          const SizedBox(height: 15),
                                         ],
                                       ),
                                     );
@@ -8622,10 +9363,12 @@ class _DashboardState extends State<Dashboard> {
                           : const SizedBox(),
                       object1!.data!.categoryLeads!.isNotEmpty
                           ? SizedBox(
-                              height: 60 *
-                                  double.parse(object1!
-                                      .data!.categoryLeads!.length
-                                      .toString()),
+                              height:
+                                  60 *
+                                  double.parse(
+                                    object1!.data!.categoryLeads!.length
+                                        .toString(),
+                                  ),
                               child: MediaQuery.removePadding(
                                 context: context,
                                 removeTop: true,
@@ -8640,28 +9383,33 @@ class _DashboardState extends State<Dashboard> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                              builder: (context) => ViewLeads(
-                                                  widget.token,
-                                                  updateLeadPermission1,
-                                                  deleteLeadPermission1,
-                                                  cloudCallPermission1,
-                                                  pageName: title,
-                                                  fromDate: fromdate.toString(),
-                                                  toDate: todate.toString(),
-                                                  leadType: type,
-                                                  status: status,
-                                                  categoryName: object1!
-                                                      .data!
-                                                      .categoryLeads![i]
-                                                      .categoryName,
-                                                  category: object1!
-                                                      .data!
-                                                      .categoryLeads![i]
-                                                      .categoryId
-                                                      .toString())),
+                                            builder: (context) => ViewLeads(
+                                              widget.token,
+                                              updateLeadPermission1,
+                                              deleteLeadPermission1,
+                                              cloudCallPermission1,
+                                              pageName: title,
+                                              fromDate: fromdate.toString(),
+                                              toDate: todate.toString(),
+                                              leadType: type,
+                                              status: status,
+                                              categoryName: object1!
+                                                  .data!
+                                                  .categoryLeads![i]
+                                                  .categoryName,
+                                              category: object1!
+                                                  .data!
+                                                  .categoryLeads![i]
+                                                  .categoryId
+                                                  .toString(),
+                                            ),
+                                          ),
                                         ).then((r) {
                                           getData(
-                                              widget.token, fromdate, todate);
+                                            widget.token,
+                                            fromdate,
+                                            todate,
+                                          );
                                           if (loadmore == true) {
                                             getStaffwise();
                                           }
@@ -8671,7 +9419,9 @@ class _DashboardState extends State<Dashboard> {
                                         children: [
                                           Padding(
                                             padding: const EdgeInsets.only(
-                                                left: 15, right: 15),
+                                              left: 15,
+                                              right: 15,
+                                            ),
                                             child: Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment
@@ -8702,21 +9452,28 @@ class _DashboardState extends State<Dashboard> {
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(
-                                                left: 15, right: 15, top: 5),
+                                              left: 15,
+                                              right: 15,
+                                              top: 5,
+                                            ),
                                             child: LinearPercentIndicator(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
                                                   0.82,
                                               animation: true,
                                               lineHeight: 15.0,
                                               animationDuration: 2500,
-                                              percent: double.parse(object1!
-                                                  .data!
-                                                  .categoryLeads![i]
-                                                  .categoryPercentage
-                                                  .toString()),
-                                              progressColor: object1!
+                                              percent: double.parse(
+                                                object1!
+                                                    .data!
+                                                    .categoryLeads![i]
+                                                    .categoryPercentage
+                                                    .toString(),
+                                              ),
+                                              progressColor:
+                                                  object1!
                                                           .data!
                                                           .categoryLeads!
                                                           .length >
@@ -8725,9 +9482,7 @@ class _DashboardState extends State<Dashboard> {
                                                   : _colors[i],
                                             ),
                                           ),
-                                          const SizedBox(
-                                            height: 15,
-                                          )
+                                          const SizedBox(height: 15),
                                         ],
                                       ),
                                     );
@@ -8755,10 +9510,12 @@ class _DashboardState extends State<Dashboard> {
                           : const SizedBox(),
                       object1!.data!.missedLeads!.isNotEmpty
                           ? SizedBox(
-                              height: 60 *
-                                  double.parse(object1!
-                                      .data!.missedLeads!.length
-                                      .toString()),
+                              height:
+                                  60 *
+                                  double.parse(
+                                    object1!.data!.missedLeads!.length
+                                        .toString(),
+                                  ),
                               // 70% height
                               child: MediaQuery.removePadding(
                                 context: context,
@@ -8773,30 +9530,34 @@ class _DashboardState extends State<Dashboard> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                              builder: (context) => ViewLeads(
-                                                  widget.token,
-                                                  updateLeadPermission1,
-                                                  deleteLeadPermission1,
-                                                  cloudCallPermission1,
-                                                  pageName: title,
-                                                  // leadType: type,
-                                                  leadType: '1',
-                                                  fromDate: fromdate.toString(),
-                                                  toDate: DateTime(
-                                                          DateTime.now().year,
-                                                          DateTime.now().month,
-                                                          DateTime.now().day -
-                                                              1)
-                                                      .toString(),
-                                                  status: status,
-                                                  staff: object1!
-                                                      .data!
-                                                      .missedLeads![i]
-                                                      .missedstaffId
-                                                      .toString())),
+                                            builder: (context) => ViewLeads(
+                                              widget.token,
+                                              updateLeadPermission1,
+                                              deleteLeadPermission1,
+                                              cloudCallPermission1,
+                                              pageName: title,
+                                              // leadType: type,
+                                              leadType: '1',
+                                              fromDate: fromdate.toString(),
+                                              toDate: DateTime(
+                                                DateTime.now().year,
+                                                DateTime.now().month,
+                                                DateTime.now().day - 1,
+                                              ).toString(),
+                                              status: status,
+                                              staff: object1!
+                                                  .data!
+                                                  .missedLeads![i]
+                                                  .missedstaffId
+                                                  .toString(),
+                                            ),
+                                          ),
                                         ).then((r) {
                                           getData(
-                                              widget.token, fromdate, todate);
+                                            widget.token,
+                                            fromdate,
+                                            todate,
+                                          );
                                           if (loadmore == true) {
                                             getStaffwise();
                                           }
@@ -8806,14 +9567,18 @@ class _DashboardState extends State<Dashboard> {
                                         children: [
                                           Padding(
                                             padding: const EdgeInsets.only(
-                                                left: 15, right: 15),
+                                              left: 15,
+                                              right: 15,
+                                            ),
                                             child: Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: [
                                                 Text(
-                                                  object1!.data!.missedLeads![i]
+                                                  object1!
+                                                      .data!
+                                                      .missedLeads![i]
                                                       .missedstaffName
                                                       .toString(),
                                                   style: const TextStyle(
@@ -8835,30 +9600,37 @@ class _DashboardState extends State<Dashboard> {
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(
-                                                left: 15, right: 15, top: 5),
+                                              left: 15,
+                                              right: 15,
+                                              top: 5,
+                                            ),
                                             child: LinearPercentIndicator(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
                                                   0.82,
                                               animation: true,
                                               lineHeight: 15.0,
                                               animationDuration: 2500,
-                                              percent: double.parse(object1!
-                                                  .data!
-                                                  .missedLeads![i]
-                                                  .missedstaffPercentage
-                                                  .toString()),
-                                              progressColor: object1!.data!
-                                                          .missedLeads!.length >
+                                              percent: double.parse(
+                                                object1!
+                                                    .data!
+                                                    .missedLeads![i]
+                                                    .missedstaffPercentage
+                                                    .toString(),
+                                              ),
+                                              progressColor:
+                                                  object1!
+                                                          .data!
+                                                          .missedLeads!
+                                                          .length >
                                                       _colors.length
                                                   ? Colors.red
                                                   : _colors[i],
                                             ),
                                           ),
-                                          const SizedBox(
-                                            height: 15,
-                                          )
+                                          const SizedBox(height: 15),
                                         ],
                                       ),
                                     );
@@ -8886,10 +9658,12 @@ class _DashboardState extends State<Dashboard> {
                           : const SizedBox(),
                       object1!.data!.statusLeads!.isNotEmpty
                           ? SizedBox(
-                              height: 60 *
-                                  double.parse(object1!
-                                      .data!.statusLeads!.length
-                                      .toString()),
+                              height:
+                                  60 *
+                                  double.parse(
+                                    object1!.data!.statusLeads!.length
+                                        .toString(),
+                                  ),
                               // 70% height
                               child: MediaQuery.removePadding(
                                 context: context,
@@ -8903,13 +9677,17 @@ class _DashboardState extends State<Dashboard> {
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
-                                              left: 15, right: 15),
+                                            left: 15,
+                                            right: 15,
+                                          ),
                                           child: Row(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
                                               Text(
-                                                object1!.data!.statusLeads![i]
+                                                object1!
+                                                    .data!
+                                                    .statusLeads![i]
                                                     .statusName
                                                     .toString(),
                                                 style: const TextStyle(
@@ -8931,57 +9709,70 @@ class _DashboardState extends State<Dashboard> {
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.only(
-                                              left: 15, right: 15, top: 5),
+                                            left: 15,
+                                            right: 15,
+                                            top: 5,
+                                          ),
                                           child: InkWell(
                                             onTap: () {
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                    builder: (context) => ViewLeads(
+                                                  builder: (context) =>
+                                                      ViewLeads(
                                                         widget.token,
                                                         updateLeadPermission1,
                                                         deleteLeadPermission1,
                                                         cloudCallPermission1,
                                                         pageName:
                                                             'Total Called',
-                                                        fromDate:
-                                                            fromdate.toString(),
-                                                        toDate:
-                                                            todate.toString(),
+                                                        fromDate: fromdate
+                                                            .toString(),
+                                                        toDate: todate
+                                                            .toString(),
                                                         callStatus: "1",
-                                                        status: "0")),
+                                                        status: "0",
+                                                      ),
+                                                ),
                                               ).then((r) {
-                                                getData(widget.token, fromdate,
-                                                    todate);
+                                                getData(
+                                                  widget.token,
+                                                  fromdate,
+                                                  todate,
+                                                );
                                                 if (loadmore == true) {
                                                   getStaffwise();
                                                 }
                                               });
                                             },
                                             child: LinearPercentIndicator(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
                                                   0.82,
                                               animation: true,
                                               lineHeight: 15.0,
                                               animationDuration: 2500,
-                                              percent: double.parse(object1!
-                                                  .data!
-                                                  .statusLeads![i]
-                                                  .statusPercentage
-                                                  .toString()),
-                                              progressColor: object1!.data!
-                                                          .statusLeads!.length >
+                                              percent: double.parse(
+                                                object1!
+                                                    .data!
+                                                    .statusLeads![i]
+                                                    .statusPercentage
+                                                    .toString(),
+                                              ),
+                                              progressColor:
+                                                  object1!
+                                                          .data!
+                                                          .statusLeads!
+                                                          .length >
                                                       _colors.length
                                                   ? Colors.red
                                                   : _colors[i],
                                             ),
                                           ),
                                         ),
-                                        const SizedBox(
-                                          height: 15,
-                                        )
+                                        const SizedBox(height: 15),
                                       ],
                                     );
                                   },
@@ -9011,46 +9802,53 @@ class _DashboardState extends State<Dashboard> {
 
   void _dialogue(BuildContext context, title) {
     showDialog(
-        context: context,
-        builder: (BuildContext ctx) {
-          return AlertDialog(
-            title: const Text('Alert !!!'),
-            content: const Text(
-                'You have no permission to access the feature please contact the support team'),
-            actions: [
-              TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text('Close')),
-            ],
-          );
-        });
+      context: context,
+      builder: (BuildContext ctx) {
+        return AlertDialog(
+          title: const Text('Alert !!!'),
+          content: const Text(
+            'You have no permission to access the feature please contact the support team',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Close'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   void _upgrade(BuildContext context) {
     showDialog(
-        context: context,
-        builder: (BuildContext ctx) {
-          return AlertDialog(
-            title: const Text('Upgrade Package !!!'),
-            content: const Text(
-                'Please contact the support team to upgrade your current plan'),
-            actions: [
-              TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text('Close')),
-              TextButton(
-                  onPressed: () async {
-                    String url = 'tel:${configure!.data!.supportTeamNumber}';
-                    await launch(url);
-                  },
-                  child: const Text('Call'))
-            ],
-          );
-        });
+      context: context,
+      builder: (BuildContext ctx) {
+        return AlertDialog(
+          title: const Text('Upgrade Package !!!'),
+          content: const Text(
+            'Please contact the support team to upgrade your current plan',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Close'),
+            ),
+            TextButton(
+              onPressed: () async {
+                String url = 'tel:${configure!.data!.supportTeamNumber}';
+                await launch(url);
+              },
+              child: const Text('Call'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<bool?> _exitApp(BuildContext context) async {
@@ -9077,7 +9875,7 @@ class _DashboardState extends State<Dashboard> {
     );
     return null;
 
-// return false;
+    // return false;
   }
 
   bool toBoolean(String val) {
@@ -9097,16 +9895,18 @@ class _DashboardState extends State<Dashboard> {
                 Text(
                   name,
                   style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.blue.shade900,
-                      fontWeight: FontWeight.bold),
+                    fontSize: 15,
+                    color: Colors.blue.shade900,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 Text(
                   amount,
                   style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.blue.shade900,
-                      fontWeight: FontWeight.bold),
+                    fontSize: 13,
+                    color: Colors.blue.shade900,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -9124,34 +9924,42 @@ class _DashboardState extends State<Dashboard> {
   }
 
   Container gridItem(
-      String name, String value, Color amountColor, Color backGround) {
+    String name,
+    String value,
+    Color amountColor,
+    Color backGround,
+  ) {
     return Container(
       decoration: BoxDecoration(
-          color: backGround,
-          borderRadius: BorderRadius.circular(5),
-          boxShadow: [
-            BoxShadow(
-                blurRadius: 0.5,
-                color: Colors.grey.shade300,
-                offset: const Offset(2.5, 2.5))
-          ]),
+        color: backGround,
+        borderRadius: BorderRadius.circular(5),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 0.5,
+            color: Colors.grey.shade300,
+            offset: const Offset(2.5, 2.5),
+          ),
+        ],
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             name,
             style: TextStyle(
-                color: Colors.grey.shade600,
-                fontWeight: FontWeight.normal,
-                fontSize: 13),
+              color: Colors.grey.shade600,
+              fontWeight: FontWeight.normal,
+              fontSize: 13,
+            ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
+          const SizedBox(height: 10),
           Text(
             value,
             style: TextStyle(
-                color: amountColor, fontWeight: FontWeight.bold, fontSize: 20),
+              color: amountColor,
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+            ),
           ),
         ],
       ),
@@ -9160,74 +9968,127 @@ class _DashboardState extends State<Dashboard> {
 
   Widget accDashShimmer() {
     return Shimmer.fromColors(
-        enabled: true,
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.grey.shade100,
-        child: SingleChildScrollView(
-          physics: const NeverScrollableScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 30.0, left: 10, right: 10),
-                child: Container(
-                  width: MediaQuery.of(context).size.width * .95,
-                  height: MediaQuery.of(context).size.height * .25,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: Colors.black),
+      enabled: true,
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 30.0, left: 10, right: 10),
+              child: Container(
+                width: MediaQuery.of(context).size.width * .95,
+                height: MediaQuery.of(context).size.height * .25,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.black,
                 ),
               ),
-              SizedBox(
-                width: MediaQuery.of(context).size.width * .9,
-                height: MediaQuery.of(context).size.height * .64,
-                child: GridView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 15,
-                      crossAxisSpacing: 15,
-                      childAspectRatio: 1.5),
-                  children: [
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                  ],
+            ),
+            SizedBox(
+              width: MediaQuery.of(context).size.width * .9,
+              height: MediaQuery.of(context).size.height * .64,
+              child: GridView(
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 15,
+                  crossAxisSpacing: 15,
+                  childAspectRatio: 1.5,
                 ),
+                children: [
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                ],
               ),
-            ],
-          ),
-        ));
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
-//not using right now ///////////// working code below////////////////////////
-  void showAddWorkDialog(BuildContext context,
-      {WorkStatus? existingWork}) async {
+  Widget _leadCard({
+    required String title,
+    required String tip,
+    required GlobalKey<State<Tooltip>> tipKey,
+    required String? value,
+    required List<Color> colors, // changed
+    required Widget Function() page,
+    required String progressArg,
+    required String dialogStatus,
+    required String dialogType,
+  }) {
+    return LeadStatCard(
+      title: title,
+      tooltip: tip,
+      tooltipKey: tipKey,
+      value: value,
+      colors: colors,
+
+      onTap: () {
+        Common.saveSharedPref("statusWise", 'no');
+        viewLeadPermission == 'true'
+            ? Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => page()),
+              ).then((r) {
+                getData(widget.token, fromdate, todate);
+                if (loadmore == true) getStaffwise();
+              })
+            : _dialogue(context, 'View Leads');
+      },
+      onProgressTap: () async {
+        Common.showProgressDialog(context, "Loading..");
+        Common.saveSharedPref("statusWise", 'no');
+        await getLeadProgressbar(widget.token, fromdate, todate, progressArg);
+        if (object1!.status == true) {
+          if (context.mounted) {
+            Navigator.pop(context);
+            leadProgressbarDialog(context, title, dialogStatus, dialogType);
+          }
+        }
+      },
+    );
+  }
+
+  //not using right now ///////////// working code below////////////////////////
+  void showAddWorkDialog(
+    BuildContext context, {
+    WorkStatus? existingWork,
+  }) async {
     WorkStatusModel? workStatus;
     if (existingWork == null) {
       workStatus = await HttpService.getWorkStatus();
     }
 
-    final initialWork = existingWork ??
+    final initialWork =
+        existingWork ??
         (workStatus?.data.isNotEmpty == true ? workStatus!.data.first : null);
 
-    final titleController =
-        TextEditingController(text: initialWork?.title ?? '');
+    final titleController = TextEditingController(
+      text: initialWork?.title ?? '',
+    );
     final List<Map<String, dynamic>> tasks = initialWork != null
         ? initialWork.tasks
-            .map((task) => {
+              .map(
+                (task) => {
                   'controller': TextEditingController(text: task.taskName),
                   'status': task.status,
                   'task_id': task.taskId,
-                })
-            .toList()
+                },
+              )
+              .toList()
         : [
-            {'controller': TextEditingController(), 'status': null}
+            {'controller': TextEditingController(), 'status': null},
           ];
 
     final workData = await showDialog<Map<String, dynamic>>(
@@ -9255,8 +10116,9 @@ class _DashboardState extends State<Dashboard> {
                     }
                     projectList = uniqueProjects.values.toList();
                     if (selectedProjectId != null) {
-                      final projectExists =
-                          projectList.any((p) => p.id == selectedProjectId);
+                      final projectExists = projectList.any(
+                        (p) => p.id == selectedProjectId,
+                      );
                       if (!projectExists) {
                         selectedProjectId = null;
                       }
@@ -9324,11 +10186,12 @@ class _DashboardState extends State<Dashboard> {
                                     value: null,
                                     child: Text('Select Project'),
                                   ),
-                                ...projectList
-                                    .map((project) => DropdownMenuItem(
-                                          value: project.id,
-                                          child: Text(project.name),
-                                        ))
+                                ...projectList.map(
+                                  (project) => DropdownMenuItem(
+                                    value: project.id,
+                                    child: Text(project.name),
+                                  ),
+                                ),
                               ],
                               onChanged: (value) {
                                 setState(() {
@@ -9389,10 +10252,12 @@ class _DashboardState extends State<Dashboard> {
                                         child: DropdownButtonFormField<String>(
                                           value: tasks[i]['status'],
                                           items: ['New', 'Pending', 'Complete']
-                                              .map((status) => DropdownMenuItem(
-                                                    value: status,
-                                                    child: Text(status),
-                                                  ))
+                                              .map(
+                                                (status) => DropdownMenuItem(
+                                                  value: status,
+                                                  child: Text(status),
+                                                ),
+                                              )
                                               .toList(),
                                           onChanged: (value) => setState(() {
                                             tasks[i]['status'] = value;
@@ -9416,8 +10281,10 @@ class _DashboardState extends State<Dashboard> {
                                         ),
                                       if (i > 0)
                                         IconButton(
-                                          icon: const Icon(Icons.close,
-                                              color: Colors.red),
+                                          icon: const Icon(
+                                            Icons.close,
+                                            color: Colors.red,
+                                          ),
                                           onPressed: () => setState(() {
                                             tasks.removeAt(i);
                                           }),
@@ -9428,8 +10295,9 @@ class _DashboardState extends State<Dashboard> {
                                   Align(
                                     alignment: Alignment.centerRight,
                                     child: Text(
-                                      DateFormat('hh:mm a')
-                                          .format(DateTime.now()),
+                                      DateFormat(
+                                        'hh:mm a',
+                                      ).format(DateTime.now()),
                                       style: const TextStyle(
                                         fontSize: 12,
                                         color: Colors.grey,
@@ -9444,8 +10312,9 @@ class _DashboardState extends State<Dashboard> {
                       const SizedBox(height: 16),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              initialWork != null ? Colors.red : Colors.green,
+                          backgroundColor: initialWork != null
+                              ? Colors.red
+                              : Colors.green,
                           foregroundColor: Colors.white,
                           minimumSize: const Size(double.infinity, 50),
                         ),
@@ -9466,11 +10335,13 @@ class _DashboardState extends State<Dashboard> {
                             'project_name': selectedProjectName,
                             'title': titleController.text,
                             'tasks': tasks
-                                .map((task) => {
-                                      'task_id': task['task_id'],
-                                      'description': task['controller'].text,
-                                      'status': task['status'],
-                                    })
+                                .map(
+                                  (task) => {
+                                    'task_id': task['task_id'],
+                                    'description': task['controller'].text,
+                                    'status': task['status'],
+                                  },
+                                )
                                 .toList(),
                           };
 
@@ -9497,9 +10368,11 @@ class _DashboardState extends State<Dashboard> {
         if (response.status) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(initialWork != null
-                  ? 'Work stopped successfully!'
-                  : 'Work started successfully!'),
+              content: Text(
+                initialWork != null
+                    ? 'Work stopped successfully!'
+                    : 'Work started successfully!',
+              ),
               backgroundColor: Colors.green,
             ),
           );

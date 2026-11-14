@@ -1,7 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:login2/models/lead_management/viewLeadSubCategoryModel.dart';
 import 'package:lottie/lottie.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import '../../core/common.dart';
 import '../../models/lead_management/addLeadSubCategoryModel.dart';
 import '../../models/lead_management/editLeadSubCategoryModel.dart';
@@ -75,8 +75,7 @@ class _ViewLeadSubCategoryState extends State<ViewLeadSubCategory> {
                     padding: EdgeInsets.only(
                         top: MediaQuery.of(context).padding.top),
                     decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                          colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                        gradient: AppColors.primaryGradient,
                     ),
                     child: Padding(
                       padding: const EdgeInsets.only(

@@ -8,6 +8,7 @@ import '../../models/fileManager/mainFileManagerPermissionModel.dart';
 import '../../service/service.dart';
 import '../leadManagement/audio_controller.dart';
 import '../leadManagement/imageUploadController.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class FileMangerList extends StatefulWidget {
   String? token;
@@ -65,8 +66,7 @@ class _FileMangerListState extends State<FileMangerList> {
           child: Container(
             padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                gradient: AppColors.primaryGradient,
             ),
             child: Padding(
               padding: const EdgeInsets.only(

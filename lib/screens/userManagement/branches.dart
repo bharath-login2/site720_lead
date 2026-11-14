@@ -4,6 +4,7 @@ import 'package:login2/core/common.dart';
 import 'package:login2/models/clients/branchListModel.dart';
 import 'package:login2/models/expense/expense_post.dart';
 import 'package:login2/service/service.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class Branches extends StatefulWidget {
   const Branches({super.key});
@@ -90,117 +91,120 @@ class _BranchesState extends State<Branches> {
     return result == true
         ? Scaffold(
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.28),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.28,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 0),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                    right: 0,
+                  ),
                   child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            InkWell(
-                              onTap: () async {
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                height: 25,
-                                width: 25,
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.white),
-                                    shape: BoxShape.circle),
-                                child: const Icon(
-                                  Icons.arrow_back_ios_outlined,
-                                  color: Colors.white,
-                                  size: 16,
-                                ),
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            onTap: () async {
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              height: 25,
+                              width: 25,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.white),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.arrow_back_ios_outlined,
+                                color: Colors.white,
+                                size: 16,
                               ),
                             ),
-                            const SizedBox(
-                              width: 25,
-                            ),
-                            const Text(
-                              "Branches",
-                              style:
-                                  TextStyle(color: Colors.white, fontSize: 18),
-                            ),
-                          ],
-                        ),
-                        IconButton(
-                            color: Colors.white,
-                            onPressed: () {
-                              branchBottomsheet("Add Branch", "", "");
-                            },
-                            icon: const Icon(Icons.add))
-                      ]),
+                          ),
+                          const SizedBox(width: 25),
+                          const Text(
+                            "Branches",
+                            style: TextStyle(color: Colors.white, fontSize: 18),
+                          ),
+                        ],
+                      ),
+                      IconButton(
+                        color: Colors.white,
+                        onPressed: () {
+                          branchBottomsheet("Add Branch", "", "");
+                        },
+                        icon: const Icon(Icons.add),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
             body: isLoading == true
-                ? LinearProgressIndicator(
-                    color: Colors.blue.shade900,
-                  )
+                ? LinearProgressIndicator(color: Colors.blue.shade900)
                 : branches == null
-                    ? const Center(
-                        child: Text(
-                          "Something went wrong !",
-                          style: TextStyle(color: Colors.red),
+                ? const Center(
+                    child: Text(
+                      "Something went wrong !",
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  )
+                : ListView.builder(
+                    itemCount: branches!.data!.length,
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        shape: const Border(
+                          bottom: BorderSide(color: Colors.grey),
                         ),
-                      )
-                    : ListView.builder(
-                        itemCount: branches!.data!.length,
-                        itemBuilder: (context, index) {
-                          return ListTile(
-                            shape: const Border(
-                              bottom: BorderSide(color: Colors.grey),
+                        leading: CircleAvatar(
+                          radius: 15,
+                          backgroundColor: Colors.grey,
+                          child: Text(
+                            (index + 1).toString(),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
                             ),
-                            leading: CircleAvatar(
-                              radius: 15,
-                              backgroundColor: Colors.grey,
-                              child: Text(
-                                (index + 1).toString(),
-                                style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                            ),
-                            title: Text(
+                          ),
+                        ),
+                        title: Text(
+                          branches!.data![index].branchName!,
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        // subtitle:  Text(
+                        //   "Createdby: ${expenseList!.data[index].typeName}",
+                        //   style: TextStyle(
+                        //       color: Colors.teal,
+                        //       fontWeight: FontWeight.normal),
+                        // ),
+                        trailing: InkWell(
+                          onTap: () {
+                            branchBottomsheet(
+                              "Edit Branch",
                               branches!.data![index].branchName!,
-                              style: const TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                            // subtitle:  Text(
-                            //   "Createdby: ${expenseList!.data[index].typeName}",
-                            //   style: TextStyle(
-                            //       color: Colors.teal,
-                            //       fontWeight: FontWeight.normal),
-                            // ),
-                            trailing: InkWell(
-                              onTap: () {
-                                branchBottomsheet(
-                                    "Edit Branch",
-                                    branches!.data![index].branchName!,
-                                    branches!.data![index].branchId.toString());
-                              },
-                              child: const Icon(
-                                Icons.edit,
-                                color: Colors.blue,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+                              branches!.data![index].branchId.toString(),
+                            );
+                          },
+                          child: const Icon(Icons.edit, color: Colors.blue),
+                        ),
+                      );
+                    },
+                  ),
           )
         : Scaffold(
             backgroundColor: Colors.white,
@@ -224,9 +228,7 @@ class _BranchesState extends State<Branches> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -245,9 +247,10 @@ class _BranchesState extends State<Branches> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -256,7 +259,8 @@ class _BranchesState extends State<Branches> {
                   ),
                 ],
               ),
-            ));
+            ),
+          );
   }
 
   branchBottomsheet(String title, String branch, String branchId) {
@@ -266,71 +270,73 @@ class _BranchesState extends State<Branches> {
       context: context,
       builder: (context) {
         return Padding(
-          padding:
-              EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
           child: SingleChildScrollView(
             child: Form(
-                key: formKey,
-                child: Container(
-                  padding: const EdgeInsets.all(20.0),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(
-                          color: Colors.blue.shade900,
-                          fontSize: 20,
-                          fontStyle: FontStyle.normal,
+              key: formKey,
+              child: Container(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: Colors.blue.shade900,
+                        fontSize: 20,
+                        fontStyle: FontStyle.normal,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    TextFormField(
+                      validator: (value) {
+                        if (value == "") {
+                          return "Enter branch name";
+                        }
+                        return null;
+                      },
+                      controller: branchController,
+                      decoration: const InputDecoration(
+                        labelText: 'Branch *',
+                        prefixIcon: Icon(Icons.category, color: Colors.grey),
+                        border: OutlineInputBorder(),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.grey),
                         ),
+                        labelStyle: TextStyle(color: Colors.grey),
                       ),
-                      const SizedBox(
-                        height: 20,
+                    ),
+                    const SizedBox(height: 20.0),
+                    Container(
+                      height: 40,
+                      width: double.maxFinite,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF3375e0),
+                        borderRadius: BorderRadius.all(Radius.circular(8)),
                       ),
-                      TextFormField(
-                        validator: (value) {
-                          if (value == "") {
-                            return "Enter branch name";
-                          }
-                          return null;
-                        },
-                        controller: branchController,
-                        decoration: const InputDecoration(
-                            labelText: 'Branch *',
-                            prefixIcon:
-                                Icon(Icons.category, color: Colors.grey),
-                            border: OutlineInputBorder(),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: Colors.grey),
-                            ),
-                            labelStyle: TextStyle(color: Colors.grey)),
-                      ),
-                      const SizedBox(height: 20.0),
-                      Container(
-                        height: 40,
-                        width: double.maxFinite,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF3375e0),
-                          borderRadius: BorderRadius.all(Radius.circular(8)),
-                        ),
-                        child: RawMaterialButton(
-                          onPressed: () async {
-                            if (formKey.currentState!.validate()) {
-                              if (title == "Add Branch") {
-                                addBranch(branchController.text);
-                              } else {
-                                updateBranch(branchId, branchController.text);
-                              }
+                      child: RawMaterialButton(
+                        onPressed: () async {
+                          if (formKey.currentState!.validate()) {
+                            if (title == "Add Branch") {
+                              addBranch(branchController.text);
+                            } else {
+                              updateBranch(branchId, branchController.text);
                             }
-                          },
-                          child: const Text("Submit",
-                              style: TextStyle(color: Colors.white)),
+                          }
+                        },
+                        child: const Text(
+                          "Submit",
+                          style: TextStyle(color: Colors.white),
                         ),
-                      )
-                    ],
-                  ),
-                )),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         );
       },

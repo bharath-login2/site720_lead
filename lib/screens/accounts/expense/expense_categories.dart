@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:login2/core/common.dart';
 import 'package:login2/models/expense/exp_category_list.dart';
 import 'package:login2/models/expense/expense_post.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:login2/service/service.dart';
 
 class ExpenseCategories extends StatefulWidget {
@@ -102,140 +103,145 @@ class _ExpenseCategoriesState extends State<ExpenseCategories> {
     return result == true
         ? Scaffold(
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.28),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.28,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 0),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                    right: 0,
+                  ),
                   child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            InkWell(
-                              onTap: () async {
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                height: 25,
-                                width: 25,
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.white),
-                                    shape: BoxShape.circle),
-                                child: const Icon(
-                                  Icons.arrow_back_ios_outlined,
-                                  color: Colors.white,
-                                  size: 16,
-                                ),
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            onTap: () async {
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              height: 25,
+                              width: 25,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.white),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.arrow_back_ios_outlined,
+                                color: Colors.white,
+                                size: 16,
                               ),
                             ),
-                            const SizedBox(
-                              width: 25,
-                            ),
-                            const Text(
-                              "Expense Categories",
-                              style:
-                                  TextStyle(color: Colors.white, fontSize: 18),
-                            ),
-                          ],
-                        ),
-                        IconButton(
-                            color: Colors.white,
-                            onPressed: () {
-                              categoryBottomsheet("Add Category", "", "");
-                            },
-                            icon: const Icon(Icons.add))
-                      ]),
+                          ),
+                          const SizedBox(width: 25),
+                          const Text(
+                            "Expense Categories",
+                            style: TextStyle(color: Colors.white, fontSize: 18),
+                          ),
+                        ],
+                      ),
+                      IconButton(
+                        color: Colors.white,
+                        onPressed: () {
+                          categoryBottomsheet("Add Category", "", "");
+                        },
+                        icon: const Icon(Icons.add),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
             body: isLoading == true
-                ? LinearProgressIndicator(
-                    color: Colors.blue.shade900,
-                  )
+                ? LinearProgressIndicator(color: Colors.blue.shade900)
                 : expenseCategories == null
-                    ? const Center(
-                        child: Text(
-                          "Something went wrong !",
-                          style: TextStyle(color: Colors.red),
+                ? const Center(
+                    child: Text(
+                      "Something went wrong !",
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  )
+                : ListView.builder(
+                    itemCount: expenseCategories!.data.length,
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        shape: const Border(
+                          bottom: BorderSide(color: Colors.grey),
                         ),
-                      )
-                    : ListView.builder(
-                        itemCount: expenseCategories!.data.length,
-                        itemBuilder: (context, index) {
-                          return ListTile(
-                            shape: const Border(
-                              bottom: BorderSide(color: Colors.grey),
+                        leading: CircleAvatar(
+                          radius: 15,
+                          backgroundColor: Colors.grey,
+                          child: Text(
+                            (index + 1).toString(),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
                             ),
-                            leading: CircleAvatar(
-                              radius: 15,
-                              backgroundColor: Colors.grey,
-                              child: Text(
-                                (index + 1).toString(),
-                                style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        title: Text(
+                          expenseCategories!.data[index].typeName,
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        // subtitle:  Text(
+                        //   "Createdby: ${expenseList!.data[index].typeName}",
+                        //   style: TextStyle(
+                        //       color: Colors.teal,
+                        //       fontWeight: FontWeight.normal),
+                        // ),
+                        trailing: SizedBox(
+                          width: MediaQuery.of(context).size.width * .17,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  categoryBottomsheet(
+                                    "Edit Category",
+                                    expenseCategories!.data[index].typeName,
+                                    expenseCategories!.data[index].typeId
+                                        .toString(),
+                                  );
+                                },
+                                child: const Icon(
+                                  Icons.edit,
+                                  color: Colors.blue,
+                                ),
                               ),
-                            ),
-                            title: Text(
-                              expenseCategories!.data[index].typeName,
-                              style: const TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                            // subtitle:  Text(
-                            //   "Createdby: ${expenseList!.data[index].typeName}",
-                            //   style: TextStyle(
-                            //       color: Colors.teal,
-                            //       fontWeight: FontWeight.normal),
-                            // ),
-                            trailing: SizedBox(
-                              width: MediaQuery.of(context).size.width * .17,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      categoryBottomsheet(
-                                          "Edit Category",
-                                          expenseCategories!
-                                              .data[index].typeName,
-                                          expenseCategories!.data[index].typeId
-                                              .toString());
-                                    },
-                                    child: const Icon(
-                                      Icons.edit,
-                                      color: Colors.blue,
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      deleteDialog(
-                                          context,
-                                          expenseCategories!.data[index].typeId
-                                              .toString());
-                                    },
-                                    child: const Icon(
-                                      Icons.delete,
-                                      color: Colors.red,
-                                    ),
-                                  ),
-                                ],
+                              InkWell(
+                                onTap: () {
+                                  deleteDialog(
+                                    context,
+                                    expenseCategories!.data[index].typeId
+                                        .toString(),
+                                  );
+                                },
+                                child: const Icon(
+                                  Icons.delete,
+                                  color: Colors.red,
+                                ),
                               ),
-                            ),
-                          );
-                        },
-                      ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
           )
         : Scaffold(
             backgroundColor: Colors.white,
@@ -259,9 +265,7 @@ class _ExpenseCategoriesState extends State<ExpenseCategories> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -280,9 +284,10 @@ class _ExpenseCategoriesState extends State<ExpenseCategories> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -291,7 +296,8 @@ class _ExpenseCategoriesState extends State<ExpenseCategories> {
                   ),
                 ],
               ),
-            ));
+            ),
+          );
   }
 
   categoryBottomsheet(String title, String cat, String catId) {
@@ -301,71 +307,73 @@ class _ExpenseCategoriesState extends State<ExpenseCategories> {
       context: context,
       builder: (context) {
         return Padding(
-          padding:
-              EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
           child: SingleChildScrollView(
             child: Form(
-                key: formKey,
-                child: Container(
-                  padding: const EdgeInsets.all(20.0),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(
-                          color: Colors.blue.shade900,
-                          fontSize: 20,
-                          fontStyle: FontStyle.normal,
+              key: formKey,
+              child: Container(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: Colors.blue.shade900,
+                        fontSize: 20,
+                        fontStyle: FontStyle.normal,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    TextFormField(
+                      validator: (value) {
+                        if (value == "") {
+                          return "Enter category name";
+                        }
+                        return null;
+                      },
+                      controller: category,
+                      decoration: const InputDecoration(
+                        labelText: 'Category *',
+                        prefixIcon: Icon(Icons.category, color: Colors.grey),
+                        border: OutlineInputBorder(),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.grey),
                         ),
+                        labelStyle: TextStyle(color: Colors.grey),
                       ),
-                      const SizedBox(
-                        height: 20,
+                    ),
+                    const SizedBox(height: 20.0),
+                    Container(
+                      height: 40,
+                      width: double.maxFinite,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF3375e0),
+                        borderRadius: BorderRadius.all(Radius.circular(8)),
                       ),
-                      TextFormField(
-                        validator: (value) {
-                          if (value == "") {
-                            return "Enter category name";
-                          }
-                          return null;
-                        },
-                        controller: category,
-                        decoration: const InputDecoration(
-                            labelText: 'Category *',
-                            prefixIcon:
-                                Icon(Icons.category, color: Colors.grey),
-                            border: OutlineInputBorder(),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: Colors.grey),
-                            ),
-                            labelStyle: TextStyle(color: Colors.grey)),
-                      ),
-                      const SizedBox(height: 20.0),
-                      Container(
-                        height: 40,
-                        width: double.maxFinite,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF3375e0),
-                          borderRadius: BorderRadius.all(Radius.circular(8)),
-                        ),
-                        child: RawMaterialButton(
-                          onPressed: () async {
-                            if (formKey.currentState!.validate()) {
-                              if (title == "Add Category") {
-                                addCategory(category.text);
-                              } else {
-                                updateCategory(catId, category.text);
-                              }
+                      child: RawMaterialButton(
+                        onPressed: () async {
+                          if (formKey.currentState!.validate()) {
+                            if (title == "Add Category") {
+                              addCategory(category.text);
+                            } else {
+                              updateCategory(catId, category.text);
                             }
-                          },
-                          child: const Text("Submit",
-                              style: TextStyle(color: Colors.white)),
+                          }
+                        },
+                        child: const Text(
+                          "Submit",
+                          style: TextStyle(color: Colors.white),
                         ),
-                      )
-                    ],
-                  ),
-                )),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         );
       },
@@ -374,28 +382,28 @@ class _ExpenseCategoriesState extends State<ExpenseCategories> {
 
   Future<dynamic> deleteDialog(BuildContext context, String catId) {
     return showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            scrollable: true,
-            title: const Text('Please Confirm'),
-            content: const Text('Are you sure to Delete?'),
-            actions: [
-              TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text('No')),
-              TextButton(
-                  onPressed: () async {
-                    deleteCategory(catId);
-                  },
-                  child: const Text(
-                    'Yes',
-                    style: TextStyle(color: Colors.red),
-                  )),
-            ],
-          );
-        });
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          scrollable: true,
+          title: const Text('Please Confirm'),
+          content: const Text('Are you sure to Delete?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('No'),
+            ),
+            TextButton(
+              onPressed: () async {
+                deleteCategory(catId);
+              },
+              child: const Text('Yes', style: TextStyle(color: Colors.red)),
+            ),
+          ],
+        );
+      },
+    );
   }
 }

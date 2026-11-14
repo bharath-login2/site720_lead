@@ -7,6 +7,7 @@ import 'package:login2/screens/accounts/clients/viewReceipt.dart';
 import 'package:login2/screens/accounts/renewal_mannagement/renewal_list.dart';
 import 'package:lottie/lottie.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../core/common.dart';
 import '../../../models/clients/receiptDeleteModel.dart';
 import '../../../models/clients/receiptListModel.dart';
@@ -118,8 +119,7 @@ class _ReceiptListState extends State<ReceiptList> {
                 padding:
                     EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(

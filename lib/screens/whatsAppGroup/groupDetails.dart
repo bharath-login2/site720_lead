@@ -4,7 +4,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lottie/lottie.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import '../../core/common.dart';
 import '../../models/contactGroup/contactGroupDeatailsModel.dart';
 import '../../models/contactGroup/sendMessageModel.dart';
@@ -133,8 +133,7 @@ noOfContact=contactGroupDetails!.data!.contactNos.toString();
             padding: EdgeInsets.only(
                 top: MediaQuery.of(context).padding.top),
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+               gradient: AppColors.primaryGradient,
             ),
             child: Padding(
               padding: const EdgeInsets.only(

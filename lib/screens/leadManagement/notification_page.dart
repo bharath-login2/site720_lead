@@ -2,6 +2,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:login2/core/common.dart';
 import 'package:lottie/lottie.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../models/lead_management/delete_notification.dart';
 import '../../models/lead_management/leadNotificationListModel.dart';
 import '../../service/service.dart';
@@ -14,8 +15,13 @@ class NotificationPage extends StatefulWidget {
   bool editLead;
   bool deleteLead;
   bool cloudCall;
-  NotificationPage(this.token, this.editLead, this.deleteLead, this.cloudCall,
-      {super.key});
+  NotificationPage(
+    this.token,
+    this.editLead,
+    this.deleteLead,
+    this.cloudCall, {
+    super.key,
+  });
   @override
   State<NotificationPage> createState() => _NotificationPageState();
 }
@@ -33,8 +39,10 @@ class _NotificationPageState extends State<NotificationPage> {
   }
 
   deleteNotification(String notificationId) async {
-    deleteNotificationModel =
-        await HttpService.deleteNotification(widget.token, notificationId);
+    deleteNotificationModel = await HttpService.deleteNotification(
+      widget.token,
+      notificationId,
+    );
     if (deleteNotificationModel != null &&
         deleteNotificationModel!.data == true) {
       Common.toastMessaage('Deleted', Colors.green);
@@ -78,60 +86,62 @@ class _NotificationPageState extends State<NotificationPage> {
           getData();
         },
         child: Scaffold(
-            backgroundColor: Colors.grey.shade200,
-            appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
-              child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+          backgroundColor: Colors.grey.shade200,
+          appBar: PreferredSize(
+            preferredSize: Size.fromHeight(
+              MediaQuery.of(context).size.height * 0.08,
+            ),
+            child: Container(
+              padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+              decoration: const BoxDecoration(
+                gradient: AppColors.primaryGradient,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  left: 10.0,
+                  top: 10.0,
+                  bottom: 10.0,
+                  right: 10,
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 10),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                            },
-                            child: Container(
-                              height: 25,
-                              width: 25,
-                              decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.white),
-                                  shape: BoxShape.circle),
-                              child: const Icon(
-                                Icons.arrow_back_ios_outlined,
-                                color: Colors.white,
-                                size: 16,
-                              ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                          child: Container(
+                            height: 25,
+                            width: 25,
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.white),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.arrow_back_ios_outlined,
+                              color: Colors.white,
+                              size: 16,
                             ),
                           ),
-                          const SizedBox(
-                            width: 25,
-                          ),
-                          const Text(
-                            'Notification',
-                            style: TextStyle(color: Colors.white, fontSize: 18),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                        ),
+                        const SizedBox(width: 25),
+                        const Text(
+                          'Notification',
+                          style: TextStyle(color: Colors.white, fontSize: 18),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
-            body: isLoading == false
-                ? leadNotification!.data.isNotEmpty
+          ),
+          body: isLoading == false
+              ? leadNotification!.data.isNotEmpty
                     ? Padding(
                         padding: const EdgeInsets.only(left: 10.0, right: 10.0),
                         child: ListView.builder(
@@ -146,13 +156,8 @@ class _NotificationPageState extends State<NotificationPage> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: <Widget>[
-                                      SizedBox(
-                                        width: 20,
-                                      ),
-                                      Icon(
-                                        Icons.delete,
-                                        color: Colors.white,
-                                      ),
+                                      SizedBox(width: 20),
+                                      Icon(Icons.delete, color: Colors.white),
                                       Text(
                                         " Delete",
                                         style: TextStyle(
@@ -172,10 +177,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: <Widget>[
-                                      Icon(
-                                        Icons.delete,
-                                        color: Colors.white,
-                                      ),
+                                      Icon(Icons.delete, color: Colors.white),
                                       Text(
                                         " Delete",
                                         style: TextStyle(
@@ -184,16 +186,16 @@ class _NotificationPageState extends State<NotificationPage> {
                                         ),
                                         textAlign: TextAlign.right,
                                       ),
-                                      SizedBox(
-                                        width: 20,
-                                      ),
+                                      SizedBox(width: 20),
                                     ],
                                   ),
                                 ),
                               ),
                               confirmDismiss: (direction) async {
-                                deleteDialog(context,
-                                    leadNotification!.data[i].notificationId);
+                                deleteDialog(
+                                  context,
+                                  leadNotification!.data[i].notificationId,
+                                );
                                 return null;
                               },
                               child: Padding(
@@ -201,9 +203,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                 child: Column(
                                   children: [
                                     i == 0
-                                        ? const SizedBox(
-                                            height: 10,
-                                          )
+                                        ? const SizedBox(height: 10)
                                         : const SizedBox(),
                                     GestureDetector(
                                       onTap: () async {
@@ -213,18 +213,20 @@ class _NotificationPageState extends State<NotificationPage> {
                                             Navigator.push(
                                               context,
                                               MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      LeadDetails(
-                                                        widget.token!,
-                                                        widget.editLead,
-                                                        widget.deleteLead,
-                                                        widget.cloudCall,
-                                                        leadNotification!
-                                                            .data[i].id
-                                                            .toString(),
-                                                        pageName:
-                                                            'LeadNotification',
-                                                      )),
+                                                builder: (context) =>
+                                                    LeadDetails(
+                                                      widget.token!,
+                                                      widget.editLead,
+                                                      widget.deleteLead,
+                                                      widget.cloudCall,
+                                                      leadNotification!
+                                                          .data[i]
+                                                          .id
+                                                          .toString(),
+                                                      pageName:
+                                                          'LeadNotification',
+                                                    ),
+                                              ),
                                             ).then((r) {
                                               getData();
                                             });
@@ -232,27 +234,30 @@ class _NotificationPageState extends State<NotificationPage> {
                                         } else {
                                           if (context.mounted) {
                                             Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      ChatScreen(
-                                                    groupId: leadNotification!
-                                                        .data[i].id
-                                                        .toString(),
-                                                    nav: "",
-                                                  ),
-                                                )).then((r) {
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    ChatScreen(
+                                                      groupId: leadNotification!
+                                                          .data[i]
+                                                          .id
+                                                          .toString(),
+                                                      nav: "",
+                                                    ),
+                                              ),
+                                            ).then((r) {
                                               getData();
                                             });
                                           }
                                         }
                                         if (leadNotification!.data[i].isRead ==
                                             false) {
-                                          await HttpService
-                                              .readLeadNotification(
-                                                  widget.token,
-                                                  leadNotification!
-                                                      .data[i].notificationId);
+                                          await HttpService.readLeadNotification(
+                                            widget.token,
+                                            leadNotification!
+                                                .data[i]
+                                                .notificationId,
+                                          );
                                         }
                                       },
                                       child: Row(
@@ -261,23 +266,26 @@ class _NotificationPageState extends State<NotificationPage> {
                                         children: [
                                           CircleAvatar(
                                             radius: 22,
-                                            backgroundColor: leadNotification!
-                                                        .data[i].type ==
+                                            backgroundColor:
+                                                leadNotification!
+                                                        .data[i]
+                                                        .type ==
                                                     "3"
                                                 ? Colors.green
                                                 : Colors.white,
                                             child: Image.asset(
-                                                leadNotification!
-                                                            .data[i].type ==
-                                                        "3"
-                                                    ? "assets/icons/whatsapp_white.png"
-                                                    : "assets/main/logo.png",
-                                                width: 25),
+                                              leadNotification!.data[i].type ==
+                                                      "3"
+                                                  ? "assets/icons/whatsapp_white.png"
+                                                  : "assets/main/logo.png",
+                                              width: 25,
+                                            ),
                                           ),
                                           SizedBox(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
+                                            width:
+                                                MediaQuery.of(
+                                                  context,
+                                                ).size.width *
                                                 .78,
                                             child: Column(
                                               mainAxisAlignment:
@@ -291,29 +299,33 @@ class _NotificationPageState extends State<NotificationPage> {
                                                           .spaceBetween,
                                                   children: [
                                                     Text(
-                                                        leadNotification!
-                                                            .data[i].title
-                                                            .toString(),
-                                                        style: const TextStyle(
-                                                          fontSize: 14,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                        )),
+                                                      leadNotification!
+                                                          .data[i]
+                                                          .title
+                                                          .toString(),
+                                                      style: const TextStyle(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w700,
+                                                      ),
+                                                    ),
                                                     Text(
-                                                        leadNotification!
-                                                            .data[i].dateTime
-                                                            .toString(),
-                                                        style: TextStyle(
-                                                            fontSize: 12,
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                            color: Colors.grey
-                                                                .shade400)),
+                                                      leadNotification!
+                                                          .data[i]
+                                                          .dateTime
+                                                          .toString(),
+                                                      style: TextStyle(
+                                                        fontSize: 12,
+                                                        fontWeight:
+                                                            FontWeight.w700,
+                                                        color: Colors
+                                                            .grey
+                                                            .shade400,
+                                                      ),
+                                                    ),
                                                   ],
                                                 ),
-                                                const SizedBox(
-                                                  height: 6,
-                                                ),
+                                                const SizedBox(height: 6),
                                                 Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -321,33 +333,33 @@ class _NotificationPageState extends State<NotificationPage> {
                                                   children: [
                                                     SizedBox(
                                                       width:
-                                                          MediaQuery.of(context)
-                                                                  .size
-                                                                  .width *
-                                                              0.7,
+                                                          MediaQuery.of(
+                                                            context,
+                                                          ).size.width *
+                                                          0.7,
                                                       child: Text(
-                                                          leadNotification!
-                                                              .data[i].content
-                                                              .toString(),
-                                                          style:
-                                                              const TextStyle(
-                                                            fontSize: 14,
-                                                            fontWeight:
-                                                                FontWeight.w400,
-                                                          )),
+                                                        leadNotification!
+                                                            .data[i]
+                                                            .content
+                                                            .toString(),
+                                                        style: const TextStyle(
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                        ),
+                                                      ),
                                                     ),
-                                                    leadNotification!.data[i]
+                                                    leadNotification!
+                                                                .data[i]
                                                                 .isRead ==
                                                             false
                                                         ? Container(
                                                             height: 15,
                                                             width: 15,
-                                                            decoration:
-                                                                BoxDecoration(
+                                                            decoration: BoxDecoration(
                                                               shape: BoxShape
                                                                   .circle,
-                                                              border:
-                                                                  Border.all(
+                                                              border: Border.all(
                                                                 color: Colors
                                                                     .white,
                                                               ),
@@ -363,10 +375,8 @@ class _NotificationPageState extends State<NotificationPage> {
                                         ],
                                       ),
                                     ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    const Divider()
+                                    const SizedBox(height: 10),
+                                    const Divider(),
                                   ],
                                 ),
                               ),
@@ -385,8 +395,9 @@ class _NotificationPageState extends State<NotificationPage> {
                               height: 300,
                               decoration: const BoxDecoration(
                                 image: DecorationImage(
-                                  image:
-                                      AssetImage('assets/icons/no_alarm.png'),
+                                  image: AssetImage(
+                                    'assets/icons/no_alarm.png',
+                                  ),
                                   fit: BoxFit.cover,
                                 ),
                               ),
@@ -394,11 +405,11 @@ class _NotificationPageState extends State<NotificationPage> {
                             const Text(
                               'No Notification Found !',
                               style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.bold),
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                            const SizedBox(
-                              height: 15,
-                            ),
+                            const SizedBox(height: 15),
                             InkWell(
                               onTap: () {
                                 getData();
@@ -417,9 +428,10 @@ class _NotificationPageState extends State<NotificationPage> {
                                       child: Text(
                                         'Try Again',
                                         style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.bold),
+                                          color: Colors.black,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -429,92 +441,98 @@ class _NotificationPageState extends State<NotificationPage> {
                           ],
                         ),
                       )
-                : Center(
-                    child: Lottie.asset('assets/main/loading.json',
-                        fit: BoxFit.fill),
-                  )),
+              : Center(
+                  child: Lottie.asset(
+                    'assets/main/loading.json',
+                    fit: BoxFit.fill,
+                  ),
+                ),
+        ),
       );
     } else {
       return Scaffold(
-          backgroundColor: Colors.white,
-          body: SizedBox(
-            width: MediaQuery.of(context).size.width * 1,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  width: 300,
-                  height: 300,
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage('assets/icons/noNetwork.jpg'),
-                      fit: BoxFit.cover,
-                    ),
+        backgroundColor: Colors.white,
+        body: SizedBox(
+          width: MediaQuery.of(context).size.width * 1,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 300,
+                height: 300,
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage('assets/icons/noNetwork.jpg'),
+                    fit: BoxFit.cover,
                   ),
                 ),
-                const Text(
-                  'No Network Found !',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(
-                  height: 15,
-                ),
-                InkWell(
-                  onTap: () {
-                    getData();
-                  },
-                  child: SizedBox(
-                    width: 120,
-                    height: 35,
-                    child: Padding(
-                      padding: const EdgeInsets.all(1.5),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade400,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        child: const Center(
-                          child: Text(
-                            'Try Again',
-                            style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
+              ),
+              const Text(
+                'No Network Found !',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 15),
+              InkWell(
+                onTap: () {
+                  getData();
+                },
+                child: SizedBox(
+                  width: 120,
+                  height: 35,
+                  child: Padding(
+                    padding: const EdgeInsets.all(1.5),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade400,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: const Center(
+                        child: Text(
+                          'Try Again',
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ],
-            ),
-          ));
+              ),
+            ],
+          ),
+        ),
+      );
     }
   }
 
   Future<dynamic> deleteDialog(BuildContext context, String notificationId) {
     return showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            scrollable: true,
-            title: const Text('Please Confirm'),
-            content: const Text('Are you sure to Delete?'),
-            actions: [
-              TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text('No')),
-              TextButton(
-                  onPressed: () async {
-                    deleteNotification(notificationId);
-                    Navigator.pop(context);
-                  },
-                  child: const Text('Yes')),
-            ],
-          );
-        });
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          scrollable: true,
+          title: const Text('Please Confirm'),
+          content: const Text('Are you sure to Delete?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('No'),
+            ),
+            TextButton(
+              onPressed: () async {
+                deleteNotification(notificationId);
+                Navigator.pop(context);
+              },
+              child: const Text('Yes'),
+            ),
+          ],
+        );
+      },
+    );
   }
 }

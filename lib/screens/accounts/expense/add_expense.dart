@@ -7,6 +7,7 @@ import 'package:login2/models/expense/expense_post.dart';
 import 'package:login2/service/service.dart';
 import 'package:login2/widgets/accountHeadDialog.dart';
 import 'package:login2/widgets/expenseCategoryDialog.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class AddExpense extends StatefulWidget {
   const AddExpense({super.key});
@@ -72,12 +73,13 @@ class _AddExpenseState extends State<AddExpense> {
 
   postExpense() async {
     postResponse = await HttpService.postExpense(
-        categoryId,
-        amountController.text,
-        fromAcId,
-        toAcId,
-        date.toString(),
-        remarkController.text);
+      categoryId,
+      amountController.text,
+      fromAcId,
+      toAcId,
+      date.toString(),
+      remarkController.text,
+    );
     if (postResponse != null && postResponse!.status == true) {
       Common.toastMessaage(postResponse!.message, Colors.green);
       if (mounted) {
@@ -97,51 +99,53 @@ class _AddExpenseState extends State<AddExpense> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.28),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.28,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 0),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 0,
+            ),
             child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      InkWell(
-                        onTap: () async {
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          height: 25,
-                          width: 25,
-                          decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white),
-                              shape: BoxShape.circle),
-                          child: const Icon(
-                            Icons.arrow_back_ios_outlined,
-                            color: Colors.white,
-                            size: 16,
-                          ),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      onTap: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        height: 25,
+                        width: 25,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back_ios_outlined,
+                          color: Colors.white,
+                          size: 16,
                         ),
                       ),
-                      const SizedBox(
-                        width: 25,
-                      ),
-                      const Text(
-                        "Add Expense",
-                        style: TextStyle(color: Colors.white, fontSize: 18),
-                      ),
-                    ],
-                  ),
-                ]),
+                    ),
+                    const SizedBox(width: 25),
+                    const Text(
+                      "Add Expense",
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -153,11 +157,10 @@ class _AddExpenseState extends State<AddExpense> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Date : ',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w500,
-                      )),
+                  const Text(
+                    'Date : ',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                  ),
                   SizedBox(
                     width: 100,
                     height: 50,
@@ -192,9 +195,7 @@ class _AddExpenseState extends State<AddExpense> {
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -211,30 +212,33 @@ class _AddExpenseState extends State<AddExpense> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Center(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0, vertical: 14.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                              vertical: 14.0,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.35,
                                   child: Text(
                                     fromAcName,
                                     overflow: TextOverflow.ellipsis,
-                                  )),
-                            ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        )),
+                        ),
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
+
               // Column(
               //   crossAxisAlignment: CrossAxisAlignment.start,
               //   children: [
@@ -282,7 +286,6 @@ class _AddExpenseState extends State<AddExpense> {
               //     ),
               //   ],
               // ),
-
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -296,7 +299,9 @@ class _AddExpenseState extends State<AddExpense> {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16.0, vertical: 2.0),
+                          horizontal: 16.0,
+                          vertical: 2.0,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -313,8 +318,10 @@ class _AddExpenseState extends State<AddExpense> {
                               ),
                             ),
                             IconButton(
-                              icon: const Icon(Icons.add_circle,
-                                  color: Colors.green),
+                              icon: const Icon(
+                                Icons.add_circle,
+                                color: Colors.green,
+                              ),
                               onPressed: () async {
                                 final newCategory = await showDialog<String>(
                                   context: context,
@@ -326,15 +333,17 @@ class _AddExpenseState extends State<AddExpense> {
                                     newCategory.isNotEmpty) {
                                   final response =
                                       await HttpService.addCategoryExpense(
-                                    newCategory: newCategory,
-                                  );
+                                        newCategory: newCategory,
+                                      );
 
                                   if (response != null &&
                                       response.status == true) {
-                                    categories.add(ExpenseType(
-                                      expCatName: newCategory,
-                                      expCatId: '',
-                                    ));
+                                    categories.add(
+                                      ExpenseType(
+                                        expCatName: newCategory,
+                                        expCatId: '',
+                                      ),
+                                    );
                                     filteredCategories = List.from(categories);
                                     setState(() {});
                                   }
@@ -349,9 +358,7 @@ class _AddExpenseState extends State<AddExpense> {
                 ],
               ),
 
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -363,24 +370,25 @@ class _AddExpenseState extends State<AddExpense> {
                       keyboardType: TextInputType.number,
                       maxLines: 1,
                       decoration: InputDecoration(
-                          contentPadding:
-                              const EdgeInsets.symmetric(horizontal: 8),
-                          hintText: "Amount",
-                          fillColor: Colors.grey[300],
-                          filled: true,
-                          //prefixIcon: Icon(myIcon, color: prefixIconColor),
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
-                          ),
-                          labelStyle: const TextStyle(color: Colors.black)),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                        ),
+                        hintText: "Amount",
+                        fillColor: Colors.grey[300],
+                        filled: true,
+                        //prefixIcon: Icon(myIcon, color: prefixIconColor),
+                        border: const OutlineInputBorder(
+                          borderSide: BorderSide.none,
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                        labelStyle: const TextStyle(color: Colors.black),
+                      ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
+
               // Column(
               //   crossAxisAlignment: CrossAxisAlignment.start,
               //   children: [
@@ -418,7 +426,6 @@ class _AddExpenseState extends State<AddExpense> {
               //     ),
               //   ],
               // ),
-
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -436,7 +443,9 @@ class _AddExpenseState extends State<AddExpense> {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0, vertical: 1.0),
+                            horizontal: 16.0,
+                            vertical: 1.0,
+                          ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -447,6 +456,7 @@ class _AddExpenseState extends State<AddExpense> {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
+
                               // IconButton(
                               //   icon: const Icon(Icons.add_circle,
                               //       color: Colors.green),
@@ -458,10 +468,11 @@ class _AddExpenseState extends State<AddExpense> {
                               //     );
                               //   },
                               // )
-
                               IconButton(
-                                icon: const Icon(Icons.add_circle,
-                                    color: Colors.green),
+                                icon: const Icon(
+                                  Icons.add_circle,
+                                  color: Colors.green,
+                                ),
                                 onPressed: () async {
                                   final result = await showDialog(
                                     context: context,
@@ -472,10 +483,11 @@ class _AddExpenseState extends State<AddExpense> {
                                   if (result == true) {
                                     expenseMasterData =
                                         await HttpService.expenseMasterData();
-                                    accountHeads = expenseMasterData!.data.accountHead;
-                                     filteredAccounts = List.from(accountHeads);
+                                    accountHeads =
+                                        expenseMasterData!.data.accountHead;
+                                    filteredAccounts = List.from(accountHeads);
 
-                                    setState(() {}); 
+                                    setState(() {});
                                   }
                                 },
                               ),
@@ -488,9 +500,7 @@ class _AddExpenseState extends State<AddExpense> {
                 ],
               ),
 
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -501,15 +511,16 @@ class _AddExpenseState extends State<AddExpense> {
                       controller: remarkController,
                       maxLines: 2,
                       decoration: InputDecoration(
-                          hintText: "Remarks",
-                          fillColor: Colors.grey[300],
-                          filled: true,
-                          //prefixIcon: Icon(myIcon, color: prefixIconColor),
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
-                          ),
-                          labelStyle: const TextStyle(color: Colors.black)),
+                        hintText: "Remarks",
+                        fillColor: Colors.grey[300],
+                        filled: true,
+                        //prefixIcon: Icon(myIcon, color: prefixIconColor),
+                        border: const OutlineInputBorder(
+                          borderSide: BorderSide.none,
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                        labelStyle: const TextStyle(color: Colors.black),
+                      ),
                     ),
                   ),
                   Center(
@@ -519,16 +530,24 @@ class _AddExpenseState extends State<AddExpense> {
                         onTap: () {
                           if (fromAcId == "") {
                             Common.toastMessaage(
-                                'Please select from account', Colors.red);
+                              'Please select from account',
+                              Colors.red,
+                            );
                           } else if (categoryId == "") {
                             Common.toastMessaage(
-                                ' Please select category', Colors.red);
+                              ' Please select category',
+                              Colors.red,
+                            );
                           } else if (amountController.text == "") {
                             Common.toastMessaage(
-                                ' Please enter valid amount', Colors.red);
+                              ' Please enter valid amount',
+                              Colors.red,
+                            );
                           } else if (toAcId == "") {
                             Common.toastMessaage(
-                                'Please select to account', Colors.red);
+                              'Please select to account',
+                              Colors.red,
+                            );
                           } else {
                             if (context.mounted) {
                               Common.showProgressDialog(context, "Loading..");
@@ -544,11 +563,14 @@ class _AddExpenseState extends State<AddExpense> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Center(
-                            child: Text('Submit',
-                                style: TextStyle(
-                                    fontSize: 18,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w500)),
+                            child: Text(
+                              'Submit',
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -567,43 +589,46 @@ class _AddExpenseState extends State<AddExpense> {
     return showDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return AlertDialog(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: TextField(
-                    controller: searchController,
-                    autocorrect: false,
-                    keyboardType: TextInputType.visiblePassword,
-                    autofocus: true,
-                    onChanged: (value) {
-                      setState(() {
-                        filteredAccounts = accountHeads
-                            .where((item) => item.accountName
-                                .toLowerCase()
-                                .contains(value.toLowerCase()))
-                            .toList();
-                      });
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.all(8),
-                      hintText: 'Search',
-                      prefixIcon: Icon(Icons.search),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: TextField(
+                      controller: searchController,
+                      autocorrect: false,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofocus: true,
+                      onChanged: (value) {
+                        setState(() {
+                          filteredAccounts = accountHeads
+                              .where(
+                                (item) => item.accountName
+                                    .toLowerCase()
+                                    .contains(value.toLowerCase()),
+                              )
+                              .toList();
+                        });
+                      },
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.all(8),
+                        hintText: 'Search',
+                        prefixIcon: Icon(Icons.search),
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .3,
-                  width: MediaQuery.of(context).size.width * .8,
-                  child: ListView.builder(
-                    itemCount: filteredAccounts.length,
-                    physics: const ScrollPhysics(),
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return ListTile(
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * .3,
+                    width: MediaQuery.of(context).size.width * .8,
+                    child: ListView.builder(
+                      itemCount: filteredAccounts.length,
+                      physics: const ScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return ListTile(
                           onTap: () {
                             if (type == "from") {
                               fromAcName = filteredAccounts[index].accountName;
@@ -620,14 +645,15 @@ class _AddExpenseState extends State<AddExpense> {
                               Navigator.pop(context);
                             }
                           },
-                          title: Text(filteredAccounts[index].accountName));
-                    },
+                          title: Text(filteredAccounts[index].accountName),
+                        );
+                      },
+                    ),
                   ),
-                )
-              ],
-            ),
-            actions: [
-              TextButton(
+                ],
+              ),
+              actions: [
+                TextButton(
                   onPressed: () {
                     searchController.clear();
                     filteredAccounts.clear();
@@ -636,10 +662,12 @@ class _AddExpenseState extends State<AddExpense> {
                       Navigator.pop(context);
                     }
                   },
-                  child: const Text("Close")),
-            ],
-          );
-        });
+                  child: const Text("Close"),
+                ),
+              ],
+            );
+          },
+        );
       },
     );
   }
@@ -648,89 +676,92 @@ class _AddExpenseState extends State<AddExpense> {
     return showDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return AlertDialog(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: TextField(
-                    controller: searchController,
-                    autocorrect: false,
-                    keyboardType: TextInputType.visiblePassword,
-                    autofocus: true,
-                    onChanged: (value) {
-                      setState(() {
-                        filteredCategories = categories
-                            .where((item) => item.expCatName
-                                .toLowerCase()
-                                .contains(value.toLowerCase()))
-                            .toList();
-                      });
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.all(8),
-                      hintText: 'Search',
-                      prefixIcon: Icon(Icons.search),
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: TextField(
+                      controller: searchController,
+                      autocorrect: false,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofocus: true,
+                      onChanged: (value) {
+                        setState(() {
+                          filteredCategories = categories
+                              .where(
+                                (item) => item.expCatName
+                                    .toLowerCase()
+                                    .contains(value.toLowerCase()),
+                              )
+                              .toList();
+                        });
+                      },
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.all(8),
+                        hintText: 'Search',
+                        prefixIcon: Icon(Icons.search),
+                      ),
                     ),
+
+                    //     TextField(
+                    //   controller: searchController,
+                    //   autocorrect: false,
+                    //   keyboardType: TextInputType.visiblePassword,
+                    //   autofocus: true,
+                    //   onChanged: (value) {
+                    //     setState(() {
+                    //       filteredCategories = categories
+                    //           .where((item) => item.expCatName
+                    //               .toLowerCase()
+                    //               .contains(value.toLowerCase()))
+                    //           .toList();
+                    //     });
+                    //   },
+                    //   decoration: InputDecoration(
+                    //     contentPadding: const EdgeInsets.all(8),
+                    //     hintText: 'Search',
+                    //     prefixIcon: const Icon(Icons.search),
+                    //     suffixIcon: IconButton(
+                    //       icon:
+                    //           const Icon(Icons.add_circle, color: Colors.blue),
+                    //       onPressed: () async {
+                    //         final newCategory = await showDialog<String>(
+                    //           context: context,
+                    //           builder: (context) => const AddCategoryDialog(),
+                    //         );
+
+                    //         if (newCategory != null && newCategory.isNotEmpty) {
+                    //           final response =
+                    //               await HttpService.addCategoryExpense(
+                    //                   newCategory: newCategory);
+                    //           if (response != null && response.status == true) {
+                    //             categories.add(ExpenseType(
+                    //               expCatName: newCategory,
+                    //               expCatId: '',
+                    //             ));
+
+                    //             filteredCategories = List.from(categories);
+                    //             setState(() {});
+                    //           }
+                    //         }
+                    //       },
+                    //     ),
+                    //   ),
+                    // )
                   ),
-
-                  //     TextField(
-                  //   controller: searchController,
-                  //   autocorrect: false,
-                  //   keyboardType: TextInputType.visiblePassword,
-                  //   autofocus: true,
-                  //   onChanged: (value) {
-                  //     setState(() {
-                  //       filteredCategories = categories
-                  //           .where((item) => item.expCatName
-                  //               .toLowerCase()
-                  //               .contains(value.toLowerCase()))
-                  //           .toList();
-                  //     });
-                  //   },
-                  //   decoration: InputDecoration(
-                  //     contentPadding: const EdgeInsets.all(8),
-                  //     hintText: 'Search',
-                  //     prefixIcon: const Icon(Icons.search),
-                  //     suffixIcon: IconButton(
-                  //       icon:
-                  //           const Icon(Icons.add_circle, color: Colors.blue),
-                  //       onPressed: () async {
-                  //         final newCategory = await showDialog<String>(
-                  //           context: context,
-                  //           builder: (context) => const AddCategoryDialog(),
-                  //         );
-
-                  //         if (newCategory != null && newCategory.isNotEmpty) {
-                  //           final response =
-                  //               await HttpService.addCategoryExpense(
-                  //                   newCategory: newCategory);
-                  //           if (response != null && response.status == true) {
-                  //             categories.add(ExpenseType(
-                  //               expCatName: newCategory,
-                  //               expCatId: '',
-                  //             ));
-
-                  //             filteredCategories = List.from(categories);
-                  //             setState(() {});
-                  //           }
-                  //         }
-                  //       },
-                  //     ),
-                  //   ),
-                  // )
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .3,
-                  width: MediaQuery.of(context).size.width * .8,
-                  child: ListView.builder(
-                    itemCount: filteredCategories.length,
-                    physics: const ScrollPhysics(),
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return ListTile(
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * .3,
+                    width: MediaQuery.of(context).size.width * .8,
+                    child: ListView.builder(
+                      itemCount: filteredCategories.length,
+                      physics: const ScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return ListTile(
                           onTap: () {
                             categoryName = filteredCategories[index].expCatName;
                             categoryId = filteredCategories[index].expCatId;
@@ -742,14 +773,15 @@ class _AddExpenseState extends State<AddExpense> {
                               Navigator.pop(context);
                             }
                           },
-                          title: Text(filteredCategories[index].expCatName));
-                    },
+                          title: Text(filteredCategories[index].expCatName),
+                        );
+                      },
+                    ),
                   ),
-                )
-              ],
-            ),
-            actions: [
-              TextButton(
+                ],
+              ),
+              actions: [
+                TextButton(
                   onPressed: () {
                     searchController.clear();
                     filteredCategories.clear();
@@ -758,10 +790,12 @@ class _AddExpenseState extends State<AddExpense> {
                       Navigator.pop(context);
                     }
                   },
-                  child: const Text("Close")),
-            ],
-          );
-        });
+                  child: const Text("Close"),
+                ),
+              ],
+            );
+          },
+        );
       },
     );
   }

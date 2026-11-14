@@ -6,6 +6,7 @@ import 'package:login2/models/product_mannagement/delete_product.dart';
 import 'package:login2/models/product_mannagement/products_by_id_model.dart';
 import 'package:login2/screens/product_mannagement/update_products.dart';
 import 'package:login2/service/service.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class ProductView extends StatefulWidget {
   String productId;
@@ -57,8 +58,7 @@ class _ProductViewState extends State<ProductView> {
           child: Container(
             padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                gradient: AppColors.primaryGradient,
             ),
             child: Padding(
               padding: const EdgeInsets.only(

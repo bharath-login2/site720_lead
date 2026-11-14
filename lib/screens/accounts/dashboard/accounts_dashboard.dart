@@ -13,6 +13,7 @@ import 'package:login2/screens/accounts/dashboard/account_head.dart';
 import 'package:login2/screens/accounts/dashboard/bank_account.dart';
 import 'package:login2/screens/accounts/expense/expense_list.dart';
 import 'package:login2/screens/accounts/expense/advance&expense.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:login2/service/service.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -28,10 +29,12 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
   bool result = true;
   bool isLoading = true;
   AccountDashboardModel? dashboard;
-  String fDate = DateFormat('dd-MM-yyyy')
-      .format(DateTime(DateTime.now().year, DateTime.now().month, 1));
-  String tDate = DateFormat('dd-MM-yyyy')
-      .format(DateTime(DateTime.now().year, DateTime.now().month + 1, 0));
+  String fDate = DateFormat(
+    'dd-MM-yyyy',
+  ).format(DateTime(DateTime.now().year, DateTime.now().month, 1));
+  String tDate = DateFormat(
+    'dd-MM-yyyy',
+  ).format(DateTime(DateTime.now().year, DateTime.now().month + 1, 0));
   bool toggle = false;
   List list = [
     "Invoices",
@@ -39,7 +42,7 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
     "Receipts",
     "Expense",
     "Customers",
-    "Account Head"
+    "Account Head",
   ];
   List tabColors = [
     Colors.green,
@@ -100,53 +103,57 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
     return result == true
         ? Scaffold(
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.28),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.28,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 0),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                    right: 0,
+                  ),
                   child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            InkWell(
-                              onTap: () async {
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                height: 25,
-                                width: 25,
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.white),
-                                    shape: BoxShape.circle),
-                                child: const Icon(
-                                  Icons.arrow_back_ios_outlined,
-                                  color: Colors.white,
-                                  size: 16,
-                                ),
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            onTap: () async {
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              height: 25,
+                              width: 25,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.white),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.arrow_back_ios_outlined,
+                                color: Colors.white,
+                                size: 16,
                               ),
                             ),
-                            const SizedBox(
-                              width: 25,
-                            ),
-                            const Text(
-                              "Account Management",
-                              style:
-                                  TextStyle(color: Colors.white, fontSize: 16),
-                            ),
-                          ],
-                        ),
-                      ]),
+                          ),
+                          const SizedBox(width: 25),
+                          const Text(
+                            "Account Management",
+                            style: TextStyle(color: Colors.white, fontSize: 16),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -162,22 +169,28 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                           children: [
                             Padding(
                               padding: const EdgeInsets.symmetric(
-                                  vertical: 20.0, horizontal: 8),
+                                vertical: 20.0,
+                                horizontal: 8,
+                              ),
                               child: GestureDetector(
                                 onTap: () {
                                   setState(() {
                                     toggle = !toggle;
                                   });
                                   Common.saveSharedPref(
-                                      "acc_toggle", toggle.toString());
+                                    "acc_toggle",
+                                    toggle.toString(),
+                                  );
                                 },
                                 child: Container(
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
-                                    gradient: const LinearGradient(colors: [
-                                      Color(0xFF2a86c9),
-                                      Color(0xFF406dbe)
-                                    ]),
+                                    gradient: const LinearGradient(
+                                      colors: [
+                                        Color(0xFF2a86c9),
+                                        Color(0xFF406dbe),
+                                      ],
+                                    ),
                                   ),
                                   child: Column(
                                     children: [
@@ -188,151 +201,166 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                       //       image: DecorationImage(
                                       //           image: AssetImage("assets/main/logo.png"))),
                                       // ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
+                                      const SizedBox(height: 20),
                                       const Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceEvenly,
                                         children: [
-                                          SizedBox(
-                                            width: 20,
-                                          ),
+                                          SizedBox(width: 20),
                                           Text(
                                             "Account Management",
                                             style: TextStyle(
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 25,
-                                                shadows: [
-                                                  Shadow(
-                                                    offset: Offset(2.0, 2.0),
-                                                    blurRadius: 5.0,
-                                                    color: Colors.grey,
-                                                  ),
-                                                ]),
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 25,
+                                              shadows: [
+                                                Shadow(
+                                                  offset: Offset(2.0, 2.0),
+                                                  blurRadius: 5.0,
+                                                  color: Colors.grey,
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                           Icon(
                                             Icons
                                                 .arrow_drop_down_circle_outlined,
                                             color: Colors.white,
                                             size: 25,
-                                          )
+                                          ),
                                         ],
                                       ),
                                       toggle
                                           ? SizedBox(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
                                                   .95,
-                                              height: MediaQuery.of(context)
-                                                      .size
-                                                      .height *
+                                              height:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.height *
                                                   .3,
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.all(16.0),
+                                                padding: const EdgeInsets.all(
+                                                  16.0,
+                                                ),
                                                 child: GridView.builder(
                                                   physics:
                                                       const NeverScrollableScrollPhysics(),
                                                   itemCount: list.length,
                                                   gridDelegate:
                                                       const SliverGridDelegateWithFixedCrossAxisCount(
-                                                          crossAxisCount: 2,
-                                                          mainAxisSpacing: 15,
-                                                          crossAxisSpacing: 15,
-                                                          childAspectRatio: 3),
+                                                        crossAxisCount: 2,
+                                                        mainAxisSpacing: 15,
+                                                        crossAxisSpacing: 15,
+                                                        childAspectRatio: 3,
+                                                      ),
                                                   itemBuilder: (context, i) {
                                                     return InkWell(
                                                       onTap: () {
                                                         if (list[i] ==
                                                             "Expense") {
                                                           Navigator.push(
-                                                              context,
-                                                              MaterialPageRoute(
-                                                                builder:
-                                                                    (context) =>
-                                                                        ExpenseList(),
-                                                              ));
+                                                            context,
+                                                            MaterialPageRoute(
+                                                              builder: (context) =>
+                                                                  ExpenseList(),
+                                                            ),
+                                                          );
                                                         } else if (list[i] ==
                                                             "Invoices") {
                                                           Navigator.push(
                                                             context,
                                                             MaterialPageRoute(
-                                                                builder: (context) =>
-                                                                    InvoiceList(widget
-                                                                        .token
-                                                                        .toString())),
+                                                              builder: (context) =>
+                                                                  InvoiceList(
+                                                                    widget.token
+                                                                        .toString(),
+                                                                  ),
+                                                            ),
                                                           );
                                                         } else if (list[i] ==
                                                             "Pending Invoices") {
                                                           Navigator.push(
                                                             context,
                                                             MaterialPageRoute(
-                                                                builder: (context) =>
-                                                                    PendingInvoice(widget
-                                                                        .token
-                                                                        .toString())),
+                                                              builder: (context) =>
+                                                                  PendingInvoice(
+                                                                    widget.token
+                                                                        .toString(),
+                                                                  ),
+                                                            ),
                                                           );
                                                         } else if (list[i] ==
                                                             "Receipts") {
                                                           Navigator.push(
                                                             context,
                                                             MaterialPageRoute(
-                                                                builder: (context) =>
-                                                                    ReceiptList(widget
-                                                                        .token
-                                                                        .toString())),
+                                                              builder: (context) =>
+                                                                  ReceiptList(
+                                                                    widget.token
+                                                                        .toString(),
+                                                                  ),
+                                                            ),
                                                           );
                                                         } else if (list[i] ==
                                                             "Account Head") {
-                                                          if (dashboard!.data
+                                                          if (dashboard!
+                                                                  .data
                                                                   .isViewAccHead ==
                                                               true) {
                                                             Navigator.push(
                                                               context,
                                                               MaterialPageRoute(
-                                                                  builder:
-                                                                      (context) =>
-                                                                          const AccountHead()),
+                                                                builder:
+                                                                    (context) =>
+                                                                        const AccountHead(),
+                                                              ),
                                                             );
                                                           } else {
                                                             Common.toastMessaage(
-                                                                "No permission",
-                                                                Colors.red);
+                                                              "No permission",
+                                                              Colors.red,
+                                                            );
                                                           }
                                                         } else {
                                                           Navigator.push(
                                                             context,
                                                             MaterialPageRoute(
-                                                                builder: (context) =>
-                                                                    ClientList(
-                                                                        widget
-                                                                            .token)),
+                                                              builder:
+                                                                  (
+                                                                    context,
+                                                                  ) => ClientList(
+                                                                    widget
+                                                                        .token,
+                                                                  ),
+                                                            ),
                                                           );
                                                         }
                                                       },
                                                       child: Container(
-                                                        decoration:
-                                                            BoxDecoration(
+                                                        decoration: BoxDecoration(
                                                           color: const Color(
-                                                              0xFFf0ebef),
+                                                            0xFFf0ebef,
+                                                          ),
                                                           borderRadius:
-                                                              BorderRadius
-                                                                  .circular(12),
+                                                              BorderRadius.circular(
+                                                                12,
+                                                              ),
                                                         ),
                                                         child: Center(
                                                           child: Text(
                                                             list[i],
                                                             style: TextStyle(
-                                                                color:
-                                                                    tabColors[
-                                                                        i],
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
-                                                                fontSize: 15),
+                                                              color:
+                                                                  tabColors[i],
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              fontSize: 15,
+                                                            ),
                                                           ),
                                                         ),
                                                       ),
@@ -341,9 +369,7 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                                 ),
                                               ),
                                             )
-                                          : const SizedBox(
-                                              height: 20,
-                                            ),
+                                          : const SizedBox(height: 20),
                                     ],
                                   ),
                                 ),
@@ -356,193 +382,225 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                 physics: const NeverScrollableScrollPhysics(),
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
-                                        crossAxisCount: 2,
-                                        mainAxisSpacing: 15,
-                                        crossAxisSpacing: 15,
-                                        childAspectRatio: 1.5),
+                                      crossAxisCount: 2,
+                                      mainAxisSpacing: 15,
+                                      crossAxisSpacing: 15,
+                                      childAspectRatio: 1.5,
+                                    ),
                                 children: [
                                   InkWell(
                                     onTap: () {
                                       if (dashboard!.data.bankAccCount == "1") {
                                         if (dashboard!.data.isViewBankAcc) {
                                           Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    BankAccount(
-                                                  accId: dashboard!
-                                                      .data.bankAccountId,
-                                                  accName: dashboard!
-                                                      .data.bankAccountName,
-                                                ),
-                                              ));
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) => BankAccount(
+                                                accId: dashboard!
+                                                    .data
+                                                    .bankAccountId,
+                                                accName: dashboard!
+                                                    .data
+                                                    .bankAccountName,
+                                              ),
+                                            ),
+                                          );
                                         } else {
                                           Common.toastMessaage(
-                                              "No permission", Colors.red);
+                                            "No permission",
+                                            Colors.red,
+                                          );
                                         }
                                       } else if (dashboard!.data.bankAccCount ==
                                           "0") {
                                         Common.toastMessaage(
-                                            "Please add a 'BANK ACCOUNT'",
-                                            Colors.red);
+                                          "Please add a 'BANK ACCOUNT'",
+                                          Colors.red,
+                                        );
                                       } else {
                                         if (dashboard!
-                                            .data.isViewPendingExpense) {
+                                            .data
+                                            .isViewPendingExpense) {
                                           Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    PendingExpense(
-                                                  status: "1",
-                                                ),
-                                              ));
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  PendingExpense(status: "1"),
+                                            ),
+                                          );
                                         }
                                       }
                                     },
                                     child: gridItem(
-                                        "BANK ACCOUNT",
-                                        dashboard!.data.bankAccount,
-                                        Colors.green,
-                                        colorList[0]),
+                                      "BANK ACCOUNT",
+                                      dashboard!.data.bankAccount,
+                                      Colors.green,
+                                      colorList[0],
+                                    ),
                                   ),
                                   InkWell(
                                     onTap: () {
                                       if (dashboard!
-                                          .data.isViewPendingExpense) {
+                                          .data
+                                          .isViewPendingExpense) {
                                         Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  PendingExpense(
-                                                status: "2",
-                                              ),
-                                            ));
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                PendingExpense(status: "2"),
+                                          ),
+                                        );
                                       } else {
                                         Common.toastMessaage(
-                                            "No permission", Colors.red);
+                                          "No permission",
+                                          Colors.red,
+                                        );
                                       }
                                     },
                                     child: gridItem(
-                                        "PENDING EXPENSE",
-                                        dashboard!.data.pendingExpense,
-                                        Colors.red,
-                                        colorList[1]),
+                                      "PENDING EXPENSE",
+                                      dashboard!.data.pendingExpense,
+                                      Colors.red,
+                                      colorList[1],
+                                    ),
                                   ),
                                   InkWell(
                                     onTap: () {
                                       Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => ReceiptList(
-                                              widget.token,
-                                              fdate: DateFormat('dd-MM-yyyy')
-                                                  .format(DateTime.now()),
-                                              tdate: DateFormat('dd-MM-yyyy')
-                                                  .format(DateTime.now()),
-                                            ),
-                                          ));
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ReceiptList(
+                                            widget.token,
+                                            fdate: DateFormat(
+                                              'dd-MM-yyyy',
+                                            ).format(DateTime.now()),
+                                            tdate: DateFormat(
+                                              'dd-MM-yyyy',
+                                            ).format(DateTime.now()),
+                                          ),
+                                        ),
+                                      );
                                     },
                                     child: gridItem(
-                                        "TODAYS INCOME",
-                                        dashboard!.data.todaysIncome,
-                                        Colors.black,
-                                        colorList[2]),
+                                      "TODAYS INCOME",
+                                      dashboard!.data.todaysIncome,
+                                      Colors.black,
+                                      colorList[2],
+                                    ),
                                   ),
                                   InkWell(
                                     onTap: () {
                                       Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => ExpenseList(
-                                              fdate: DateFormat('dd-MM-yyyy')
-                                                  .format(DateTime.now()),
-                                              tdate: DateFormat('dd-MM-yyyy')
-                                                  .format(DateTime.now()),
-                                            ),
-                                          ));
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ExpenseList(
+                                            fdate: DateFormat(
+                                              'dd-MM-yyyy',
+                                            ).format(DateTime.now()),
+                                            tdate: DateFormat(
+                                              'dd-MM-yyyy',
+                                            ).format(DateTime.now()),
+                                          ),
+                                        ),
+                                      );
                                     },
                                     child: gridItem(
-                                        "TODAYS EXPENSE",
-                                        dashboard!.data.todayExpense,
-                                        Colors.black,
-                                        colorList[3]),
+                                      "TODAYS EXPENSE",
+                                      dashboard!.data.todayExpense,
+                                      Colors.black,
+                                      colorList[3],
+                                    ),
                                   ),
                                   InkWell(
                                     onTap: () {
                                       Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => ReceiptList(
-                                              widget.token,
-                                              fdate: DateFormat('dd-MM-yyyy')
-                                                  .format(DateTime(
-                                                      DateTime.now().year,
-                                                      DateTime.now().month,
-                                                      1)),
-                                              tdate: DateFormat('dd-MM-yyyy')
-                                                  .format(DateTime.now()),
-                                            ),
-                                          ));
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ReceiptList(
+                                            widget.token,
+                                            fdate: DateFormat('dd-MM-yyyy')
+                                                .format(
+                                                  DateTime(
+                                                    DateTime.now().year,
+                                                    DateTime.now().month,
+                                                    1,
+                                                  ),
+                                                ),
+                                            tdate: DateFormat(
+                                              'dd-MM-yyyy',
+                                            ).format(DateTime.now()),
+                                          ),
+                                        ),
+                                      );
                                     },
                                     child: gridItem(
-                                        "THIS MONTH INCOME",
-                                        dashboard!.data.monthlyIncome,
-                                        Colors.black,
-                                        colorList[4]),
+                                      "THIS MONTH INCOME",
+                                      dashboard!.data.monthlyIncome,
+                                      Colors.black,
+                                      colorList[4],
+                                    ),
                                   ),
                                   InkWell(
                                     onTap: () {
                                       Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => ExpenseList(
-                                              fdate: DateFormat('dd-MM-yyyy')
-                                                  .format(DateTime(
-                                                      DateTime.now().year,
-                                                      DateTime.now().month,
-                                                      1)),
-                                              tdate: DateFormat('dd-MM-yyyy')
-                                                  .format(DateTime.now()),
-                                            ),
-                                          ));
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ExpenseList(
+                                            fdate: DateFormat('dd-MM-yyyy')
+                                                .format(
+                                                  DateTime(
+                                                    DateTime.now().year,
+                                                    DateTime.now().month,
+                                                    1,
+                                                  ),
+                                                ),
+                                            tdate: DateFormat(
+                                              'dd-MM-yyyy',
+                                            ).format(DateTime.now()),
+                                          ),
+                                        ),
+                                      );
                                     },
                                     child: gridItem(
-                                        "THIS MONTH EXPENSE",
-                                        dashboard!.data.monthlyExpense,
-                                        Colors.black,
-                                        colorList[5]),
+                                      "THIS MONTH EXPENSE",
+                                      dashboard!.data.monthlyExpense,
+                                      Colors.black,
+                                      colorList[5],
+                                    ),
                                   ),
                                   InkWell(
                                     onTap: () {
                                       Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                PendingInvoice(widget.token),
-                                          ));
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              PendingInvoice(widget.token),
+                                        ),
+                                      );
                                     },
                                     child: gridItem(
-                                        "PENDING INVOICE",
-                                        dashboard!.data.pendingIncome,
-                                        Colors.black,
-                                        colorList[6]),
+                                      "PENDING INVOICE",
+                                      dashboard!.data.pendingIncome,
+                                      Colors.black,
+                                      colorList[6],
+                                    ),
                                   ),
                                   InkWell(
                                     onTap: () {
                                       Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                PendingExpense(
-                                              status: "3",
-                                            ),
-                                          ));
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              PendingExpense(status: "3"),
+                                        ),
+                                      );
                                     },
                                     child: gridItem(
-                                        "ADVANCE AMOUNT",
-                                        dashboard!.data.advanceAmount,
-                                        Colors.green,
-                                        colorList[7]),
+                                      "ADVANCE AMOUNT",
+                                      dashboard!.data.advanceAmount,
+                                      Colors.green,
+                                      colorList[7],
+                                    ),
                                   ),
                                 ],
                               ),
@@ -563,10 +621,11 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.only(
-                                          top: 26.0,
-                                          bottom: 16,
-                                          left: 16.0,
-                                          right: 16.0),
+                                        top: 26.0,
+                                        bottom: 16,
+                                        left: 16.0,
+                                        right: 16.0,
+                                      ),
                                       child: Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
@@ -575,37 +634,43 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                             onTap: () async {
                                               final selctedDatetimetemp =
                                                   await showDatePicker(
-                                                context: context,
-                                                initialDate: DateTime(
-                                                    DateTime.now().year,
-                                                    DateTime.now().month,
-                                                    1),
-                                                firstDate: DateTime(2000),
-                                                lastDate: DateTime.now(),
-                                              );
-                                              fDate = DateFormat('dd-MM-yyyy')
-                                                  .format(selctedDatetimetemp!);
+                                                    context: context,
+                                                    initialDate: DateTime(
+                                                      DateTime.now().year,
+                                                      DateTime.now().month,
+                                                      1,
+                                                    ),
+                                                    firstDate: DateTime(2000),
+                                                    lastDate: DateTime.now(),
+                                                  );
+                                              fDate = DateFormat(
+                                                'dd-MM-yyyy',
+                                              ).format(selctedDatetimetemp!);
                                               getList();
                                               setState(() {});
                                             },
                                             child: Container(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
                                                   0.37,
                                               height: 45,
                                               decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                        blurRadius: 0.5,
-                                                        color: Colors
-                                                            .grey.shade300,
-                                                        offset: const Offset(
-                                                            2.5, 2.5))
-                                                  ],
-                                                  color: Colors.white),
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    blurRadius: 0.5,
+                                                    color: Colors.grey.shade300,
+                                                    offset: const Offset(
+                                                      2.5,
+                                                      2.5,
+                                                    ),
+                                                  ),
+                                                ],
+                                                color: Colors.white,
+                                              ),
                                               child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment
@@ -614,7 +679,8 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                                   Padding(
                                                     padding:
                                                         const EdgeInsets.only(
-                                                            left: 10),
+                                                          left: 10,
+                                                        ),
                                                     child: Text(
                                                       fDate,
                                                       style: const TextStyle(
@@ -631,14 +697,15 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                                     decoration: BoxDecoration(
                                                       borderRadius:
                                                           BorderRadius.circular(
-                                                              2),
+                                                            2,
+                                                          ),
                                                       color: Colors.white,
                                                     ),
                                                     child: const Icon(
                                                       Icons.calendar_month,
                                                       color: Colors.grey,
                                                     ),
-                                                  )
+                                                  ),
                                                 ],
                                               ),
                                             ),
@@ -651,34 +718,39 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                             onTap: () async {
                                               final toDateSelectTemp =
                                                   await showDatePicker(
-                                                context: context,
-                                                initialDate: DateTime.now(),
-                                                firstDate: DateTime(2000),
-                                                lastDate: DateTime(2100),
-                                              );
-                                              tDate = DateFormat('dd-MM-yyyy')
-                                                  .format(toDateSelectTemp!);
+                                                    context: context,
+                                                    initialDate: DateTime.now(),
+                                                    firstDate: DateTime(2000),
+                                                    lastDate: DateTime(2100),
+                                                  );
+                                              tDate = DateFormat(
+                                                'dd-MM-yyyy',
+                                              ).format(toDateSelectTemp!);
                                               getList();
                                               setState(() {});
                                             },
                                             child: Container(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
                                                   0.37,
                                               height: 45,
                                               decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  color: Colors.white,
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                        blurRadius: 0.5,
-                                                        color: Colors
-                                                            .grey.shade300,
-                                                        offset: const Offset(
-                                                            2.5, 2.5))
-                                                  ]),
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                                color: Colors.white,
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    blurRadius: 0.5,
+                                                    color: Colors.grey.shade300,
+                                                    offset: const Offset(
+                                                      2.5,
+                                                      2.5,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
                                               child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment
@@ -687,10 +759,9 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                                   Padding(
                                                     padding:
                                                         const EdgeInsets.only(
-                                                            left: 10),
-                                                    child: Text(
-                                                      tDate,
-                                                    ),
+                                                          left: 10,
+                                                        ),
+                                                    child: Text(tDate),
                                                   ),
                                                   Container(
                                                     width: 40,
@@ -698,14 +769,15 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                                     decoration: BoxDecoration(
                                                       borderRadius:
                                                           BorderRadius.circular(
-                                                              5),
+                                                            5,
+                                                          ),
                                                       color: Colors.white,
                                                     ),
                                                     child: const Icon(
                                                       Icons.calendar_month,
                                                       color: Colors.grey,
                                                     ),
-                                                  )
+                                                  ),
                                                 ],
                                               ),
                                             ),
@@ -719,68 +791,80 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                       children: [
                                         const Padding(
                                           padding: EdgeInsets.only(
-                                              bottom: 16.0,
-                                              left: 16.0,
-                                              right: 16.0),
+                                            bottom: 16.0,
+                                            left: 16.0,
+                                            right: 16.0,
+                                          ),
                                           child: Text(
                                             "Income",
                                             style: TextStyle(
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 25),
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 25,
+                                            ),
                                           ),
                                         ),
                                         if (dashboard!
-                                            .data.incomeGraph.isNotEmpty)
+                                            .data
+                                            .incomeGraph
+                                            .isNotEmpty)
                                           ListView.builder(
-                                              shrinkWrap: true,
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              itemCount: dashboard!
-                                                  .data.incomeGraph.length,
-                                              itemBuilder: (context, i) {
-                                                return GestureDetector(
-                                                  onTap: () {
-                                                    Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              ReceiptList(
-                                                                widget.token
-                                                                    .toString(),
-                                                                type: dashboard!
-                                                                    .data
-                                                                    .incomeGraph[
-                                                                        i]
-                                                                    .type,
-                                                                fdate: fDate,
-                                                                tdate: tDate,
-                                                              )),
-                                                    );
-                                                  },
-                                                  child: progressItem(
-                                                      dashboard!
-                                                          .data
-                                                          .incomeGraph[i]
-                                                          .category,
-                                                      dashboard!
-                                                          .data
-                                                          .incomeGraph[i]
-                                                          .totalExpense,
-                                                      double.parse(dashboard!
-                                                          .data
-                                                          .incomeGraph[i]
-                                                          .perc)),
-                                                );
-                                              })
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount: dashboard!
+                                                .data
+                                                .incomeGraph
+                                                .length,
+                                            itemBuilder: (context, i) {
+                                              return GestureDetector(
+                                                onTap: () {
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          ReceiptList(
+                                                            widget.token
+                                                                .toString(),
+                                                            type: dashboard!
+                                                                .data
+                                                                .incomeGraph[i]
+                                                                .type,
+                                                            fdate: fDate,
+                                                            tdate: tDate,
+                                                          ),
+                                                    ),
+                                                  );
+                                                },
+                                                child: progressItem(
+                                                  dashboard!
+                                                      .data
+                                                      .incomeGraph[i]
+                                                      .category,
+                                                  dashboard!
+                                                      .data
+                                                      .incomeGraph[i]
+                                                      .totalExpense,
+                                                  double.parse(
+                                                    dashboard!
+                                                        .data
+                                                        .incomeGraph[i]
+                                                        .perc,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          )
                                         else
                                           const Padding(
-                                            padding:
-                                                EdgeInsets.only(bottom: 26.0),
+                                            padding: EdgeInsets.only(
+                                              bottom: 26.0,
+                                            ),
                                             child: Text(
                                               "Empty",
-                                              style:
-                                                  TextStyle(color: Colors.red),
+                                              style: TextStyle(
+                                                color: Colors.red,
+                                              ),
                                             ),
                                           ),
                                       ],
@@ -792,30 +876,34 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                         children: [
                                           const Padding(
                                             padding: EdgeInsets.symmetric(
-                                                vertical: 16.0,
-                                                horizontal: 16.0),
+                                              vertical: 16.0,
+                                              horizontal: 16.0,
+                                            ),
                                             child: Text(
                                               "Expense",
                                               style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 25),
+                                                color: Colors.black,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 25,
+                                              ),
                                             ),
                                           ),
                                           ListView.builder(
-                                              shrinkWrap: true,
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              itemCount: dashboard!
-                                                  .data.expenseGraph.length,
-                                              itemBuilder: (context, i) {
-                                                return GestureDetector(
-                                                  onTap: () {
-                                                    Navigator.push(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              ExpenseList(
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount: dashboard!
+                                                .data
+                                                .expenseGraph
+                                                .length,
+                                            itemBuilder: (context, i) {
+                                              return GestureDetector(
+                                                onTap: () {
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          ExpenseList(
                                                             catId: dashboard!
                                                                 .data
                                                                 .expenseGraph[i]
@@ -827,25 +915,30 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                                                             fdate: fDate,
                                                             tdate: tDate,
                                                           ),
-                                                        ));
-                                                  },
-                                                  child: progressItem(
-                                                      dashboard!
-                                                          .data
-                                                          .expenseGraph[i]
-                                                          .expCatName,
-                                                      dashboard!
-                                                          .data
-                                                          .expenseGraph[i]
-                                                          .totalExpense,
-                                                      double.parse(dashboard!
-                                                          .data
-                                                          .expenseGraph[i]
-                                                          .perc)),
-                                                );
-                                              }),
+                                                    ),
+                                                  );
+                                                },
+                                                child: progressItem(
+                                                  dashboard!
+                                                      .data
+                                                      .expenseGraph[i]
+                                                      .expCatName,
+                                                  dashboard!
+                                                      .data
+                                                      .expenseGraph[i]
+                                                      .totalExpense,
+                                                  double.parse(
+                                                    dashboard!
+                                                        .data
+                                                        .expenseGraph[i]
+                                                        .perc,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          ),
                                         ],
-                                      )
+                                      ),
                                   ],
                                 ),
                               ),
@@ -878,9 +971,7 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -899,9 +990,10 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -910,7 +1002,8 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                   ),
                 ],
               ),
-            ));
+            ),
+          );
   }
 
   Container progressItem(String name, String amount, double value) {
@@ -926,16 +1019,18 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
                 Text(
                   name,
                   style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.blue.shade900,
-                      fontWeight: FontWeight.bold),
+                    fontSize: 15,
+                    color: Colors.blue.shade900,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 Text(
                   amount,
                   style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.blue.shade900,
-                      fontWeight: FontWeight.bold),
+                    fontSize: 13,
+                    color: Colors.blue.shade900,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -953,34 +1048,42 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
   }
 
   Container gridItem(
-      String name, String value, Color amountColor, Color backGround) {
+    String name,
+    String value,
+    Color amountColor,
+    Color backGround,
+  ) {
     return Container(
       decoration: BoxDecoration(
-          color: backGround,
-          borderRadius: BorderRadius.circular(5),
-          boxShadow: [
-            BoxShadow(
-                blurRadius: 0.5,
-                color: Colors.grey.shade300,
-                offset: const Offset(2.5, 2.5))
-          ]),
+        color: backGround,
+        borderRadius: BorderRadius.circular(5),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 0.5,
+            color: Colors.grey.shade300,
+            offset: const Offset(2.5, 2.5),
+          ),
+        ],
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             name,
             style: TextStyle(
-                color: Colors.grey.shade600,
-                fontWeight: FontWeight.normal,
-                fontSize: 13),
+              color: Colors.grey.shade600,
+              fontWeight: FontWeight.normal,
+              fontSize: 13,
+            ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
+          const SizedBox(height: 10),
           Text(
             value,
             style: TextStyle(
-                color: amountColor, fontWeight: FontWeight.bold, fontSize: 20),
+              color: amountColor,
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+            ),
           ),
         ],
       ),
@@ -989,50 +1092,55 @@ class _AccountsDashboardState extends State<AccountsDashboard> {
 
   Widget buildLoaderListItem() {
     return Shimmer.fromColors(
-        enabled: true,
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.grey.shade100,
-        child: SingleChildScrollView(
-          physics: const NeverScrollableScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10),
-                child: Container(
-                  width: MediaQuery.of(context).size.width * .95,
-                  height: MediaQuery.of(context).size.height * .25,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: Colors.black),
+      enabled: true,
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: 20.0,
+                horizontal: 10,
+              ),
+              child: Container(
+                width: MediaQuery.of(context).size.width * .95,
+                height: MediaQuery.of(context).size.height * .25,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.black,
                 ),
               ),
-              SizedBox(
-                width: MediaQuery.of(context).size.width * .9,
-                height: MediaQuery.of(context).size.height * .67,
-                child: GridView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 15,
-                      crossAxisSpacing: 15,
-                      childAspectRatio: 1.5),
-                  children: [
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                    gridItem("", "", Colors.black, Colors.black),
-                  ],
+            ),
+            SizedBox(
+              width: MediaQuery.of(context).size.width * .9,
+              height: MediaQuery.of(context).size.height * .67,
+              child: GridView(
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 15,
+                  crossAxisSpacing: 15,
+                  childAspectRatio: 1.5,
                 ),
+                children: [
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                  gridItem("", "", Colors.black, Colors.black),
+                ],
               ),
-            ],
-          ),
-        ));
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

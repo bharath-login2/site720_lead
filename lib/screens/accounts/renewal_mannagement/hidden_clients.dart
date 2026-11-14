@@ -11,6 +11,7 @@ import 'package:login2/models/renewal/rivert_client.dart';
 import 'package:login2/service/service.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class HiddenCilientsScreen extends StatefulWidget {
   const HiddenCilientsScreen({super.key});
@@ -133,8 +134,7 @@ class _HiddenCilientsScreenState extends State<HiddenCilientsScreen> {
             // image: DecorationImage(
             //   fit: BoxFit.cover,
             //   image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxm1-0D3a3KOSC29gIUrre2R8sMnYVr-_6rA&usqp=CAU")),
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+           gradient: AppColors.primaryGradient,
           ),
           child: Padding(
             padding: const EdgeInsets.only(

@@ -5,6 +5,7 @@ import 'package:login2/models/expense/pending_expense.dart';
 import 'package:login2/screens/accounts/dashboard/bank_account.dart';
 import 'package:login2/screens/officialWhatsapp/colorConst.dart';
 import 'package:login2/service/service.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 // ignore: must_be_immutable
 class PendingExpense extends StatefulWidget {
@@ -63,8 +64,10 @@ class _PendingExpenseState extends State<PendingExpense> {
   filterExpense(String value) {
     setState(() {
       filteredExpenses = accountList!.data.lists
-          .where((item) =>
-              item.accountName.toLowerCase().contains(value.toLowerCase()))
+          .where(
+            (item) =>
+                item.accountName.toLowerCase().contains(value.toLowerCase()),
+          )
           .toList();
     });
   }
@@ -74,18 +77,23 @@ class _PendingExpenseState extends State<PendingExpense> {
     return result == true
         ? Scaffold(
             appBar: PreferredSize(
-              preferredSize:
-                  Size.fromHeight(MediaQuery.of(context).size.height * 0.28),
+              preferredSize: Size.fromHeight(
+                MediaQuery.of(context).size.height * 0.28,
+              ),
               child: Container(
-                padding:
-                    EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+                padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).padding.top,
+                ),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 10.0, top: 10.0, bottom: 10.0, right: 0),
+                    left: 10.0,
+                    top: 10.0,
+                    bottom: 10.0,
+                    right: 0,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -98,8 +106,9 @@ class _PendingExpenseState extends State<PendingExpense> {
                           height: 25,
                           width: 25,
                           decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white),
-                              shape: BoxShape.circle),
+                            border: Border.all(color: Colors.white),
+                            shape: BoxShape.circle,
+                          ),
                           child: const Icon(
                             Icons.arrow_back_ios_outlined,
                             color: Colors.white,
@@ -107,17 +116,17 @@ class _PendingExpenseState extends State<PendingExpense> {
                           ),
                         ),
                       ),
-                      const SizedBox(
-                        width: 25,
-                      ),
+                      const SizedBox(width: 25),
                       Text(
                         widget.status == "1"
                             ? "Bank Accounts"
                             : widget.status == "2"
-                                ? "Pending Expense"
-                                : "Advance Amount",
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 18),
+                            ? "Pending Expense"
+                            : "Advance Amount",
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                        ),
                       ),
                     ],
                   ),
@@ -125,93 +134,93 @@ class _PendingExpenseState extends State<PendingExpense> {
               ),
             ),
             body: isLoading == true
-                ? LinearProgressIndicator(
-                    color: Colors.blue.shade900,
-                  )
+                ? LinearProgressIndicator(color: Colors.blue.shade900)
                 : accountList == null
-                    ? noResultWidget(context, "No Result Found")
-                    : SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8.0, vertical: 16),
-                              child: TextField(
-                                controller: search,
-                                autocorrect: false,
-                                keyboardType: TextInputType.visiblePassword,
-                                autofocus: true,
-                                onChanged: (value) {
-                                  filterExpense(value);
-                                },
-                                decoration: InputDecoration(
-                                  contentPadding: const EdgeInsets.all(8),
-                                  hintText: 'Search',
-                                  prefixIcon: const Icon(Icons.search),
-                                  fillColor: ColorConstant.white,
-                                  filled: true,
-                                  border: OutlineInputBorder(
-                                    borderSide: BorderSide.none,
-                                    borderRadius: BorderRadius.circular(10.0),
-                                  ),
-                                ),
+                ? noResultWidget(context, "No Result Found")
+                : SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8.0,
+                            vertical: 16,
+                          ),
+                          child: TextField(
+                            controller: search,
+                            autocorrect: false,
+                            keyboardType: TextInputType.visiblePassword,
+                            autofocus: true,
+                            onChanged: (value) {
+                              filterExpense(value);
+                            },
+                            decoration: InputDecoration(
+                              contentPadding: const EdgeInsets.all(8),
+                              hintText: 'Search',
+                              prefixIcon: const Icon(Icons.search),
+                              fillColor: ColorConstant.white,
+                              filled: true,
+                              border: OutlineInputBorder(
+                                borderSide: BorderSide.none,
+                                borderRadius: BorderRadius.circular(10.0),
                               ),
                             ),
-                            filteredExpenses.isEmpty
-                                ? noResultWidget(context, "No Result Found")
-                                : ListView.builder(
-                                    shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    itemCount: filteredExpenses.length,
-                                    itemBuilder: (context, index) {
-                                      return ListTile(
-                                        onTap: () {
-                                          Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    BankAccount(
-                                                  accId: filteredExpenses[index]
-                                                      .accountId,
-                                                  accName:
-                                                      filteredExpenses[index]
-                                                          .accountName,
-                                                ),
-                                              ));
-                                        },
-                                        shape: const Border(
-                                          bottom:
-                                              BorderSide(color: Colors.grey),
-                                        ),
-                                        leading: CircleAvatar(
-                                          radius: 15,
-                                          backgroundColor: Colors.grey.shade300,
-                                          child: Text(
-                                            (index + 1).toString(),
-                                            style: TextStyle(
-                                                color: Colors.blue.shade900,
-                                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        filteredExpenses.isEmpty
+                            ? noResultWidget(context, "No Result Found")
+                            : ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: filteredExpenses.length,
+                                itemBuilder: (context, index) {
+                                  return ListTile(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => BankAccount(
+                                            accId: filteredExpenses[index]
+                                                .accountId,
+                                            accName: filteredExpenses[index]
+                                                .accountName,
                                           ),
-                                        ),
-                                        title: Text(
-                                          filteredExpenses[index].accountName,
-                                          style: TextStyle(
-                                              color: Colors.blue.shade900,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        subtitle: Text(
-                                          "Balance: ${filteredExpenses[index].balanceAmount}",
-                                          style: const TextStyle(
-                                              color: Colors.teal,
-                                              fontWeight: FontWeight.normal),
                                         ),
                                       );
                                     },
-                                  ),
-                          ],
-                        ),
-                      ),
+                                    shape: const Border(
+                                      bottom: BorderSide(color: Colors.grey),
+                                    ),
+                                    leading: CircleAvatar(
+                                      radius: 15,
+                                      backgroundColor: Colors.grey.shade300,
+                                      child: Text(
+                                        (index + 1).toString(),
+                                        style: TextStyle(
+                                          color: Colors.blue.shade900,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    title: Text(
+                                      filteredExpenses[index].accountName,
+                                      style: TextStyle(
+                                        color: Colors.blue.shade900,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    subtitle: Text(
+                                      "Balance: ${filteredExpenses[index].balanceAmount}",
+                                      style: const TextStyle(
+                                        color: Colors.teal,
+                                        fontWeight: FontWeight.normal,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                      ],
+                    ),
+                  ),
           )
         : Scaffold(
             backgroundColor: Colors.white,
@@ -235,9 +244,7 @@ class _PendingExpenseState extends State<PendingExpense> {
                     'No Network Found !',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   InkWell(
                     onTap: () {
                       getData();
@@ -256,9 +263,10 @@ class _PendingExpenseState extends State<PendingExpense> {
                             child: Text(
                               'Try Again',
                               style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
@@ -267,6 +275,7 @@ class _PendingExpenseState extends State<PendingExpense> {
                   ),
                 ],
               ),
-            ));
+            ),
+          );
   }
 }

@@ -16,6 +16,7 @@ import 'package:login2/screens/accounts/renewal_mannagement/view_history.dart';
 import 'package:login2/service/service.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:timeline_tile/timeline_tile.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class RenewalDetails extends StatefulWidget {
   String id;
@@ -93,13 +94,14 @@ class _RenewalDetailsState extends State<RenewalDetails> {
 
   postReminder(String renewalId, String contactNumber) async {
     postReminderRes = await HttpService.postReminder(
-        renewalId,
-        contactNumber,
-        template!.data.templateType,
-        template!.data.templateName,
-        template!.data.templateId,
-        template!.data.customerId,
-        template!.data.message);
+      renewalId,
+      contactNumber,
+      template!.data.templateType,
+      template!.data.templateName,
+      template!.data.templateId,
+      template!.data.customerId,
+      template!.data.message,
+    );
     if (postReminderRes != null && postReminderRes!.status == true) {
       Common.toastMessaage(postReminderRes!.message, Colors.green);
     } else {
@@ -117,51 +119,53 @@ class _RenewalDetailsState extends State<RenewalDetails> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.28),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.28,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 0),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 0,
+            ),
             child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      InkWell(
-                        onTap: () async {
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          height: 25,
-                          width: 25,
-                          decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white),
-                              shape: BoxShape.circle),
-                          child: const Icon(
-                            Icons.arrow_back_ios_outlined,
-                            color: Colors.white,
-                            size: 16,
-                          ),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      onTap: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        height: 25,
+                        width: 25,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back_ios_outlined,
+                          color: Colors.white,
+                          size: 16,
                         ),
                       ),
-                      const SizedBox(
-                        width: 25,
-                      ),
-                      const Text(
-                        "Renewal Details",
-                        style: TextStyle(color: Colors.white, fontSize: 18),
-                      ),
-                    ],
-                  ),
-                ]),
+                    ),
+                    const SizedBox(width: 25),
+                    const Text(
+                      "Renewal Details",
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -171,11 +175,18 @@ class _RenewalDetailsState extends State<RenewalDetails> {
               child: Column(
                 children: [
                   Padding(
-                    padding:
-                        const EdgeInsets.only(left: 10, right: 10, top: 15),
+                    padding: const EdgeInsets.only(
+                      left: 10,
+                      right: 10,
+                      top: 15,
+                    ),
                     child: Container(
                       padding: const EdgeInsets.only(
-                          left: 10, right: 10, top: 10, bottom: 10),
+                        left: 10,
+                        right: 10,
+                        top: 10,
+                        bottom: 10,
+                      ),
                       width: MediaQuery.of(context).size.width * 1,
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -183,7 +194,7 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                           BoxShadow(
                             color: Colors.grey,
                             offset: Offset(2.0, 2.0),
-                          )
+                          ),
                         ],
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -203,8 +214,9 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                       details!.data.customerName,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold),
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ),
                                   Text(
@@ -217,26 +229,28 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                         Icons.shopping_basket,
                                         size: 16,
                                       ),
-                                      const SizedBox(
-                                        width: 4,
-                                      ),
+                                      const SizedBox(width: 4),
                                       SizedBox(
                                         height: 20,
                                         width:
                                             MediaQuery.of(context).size.width *
-                                                .58,
+                                            .58,
                                         child: ListView.builder(
-                                            scrollDirection: Axis.horizontal,
-                                            itemCount: details!
-                                                .data.productLists.length,
-                                            itemBuilder: (context, i) {
-                                              return Text(
-                                                details!.data.productLists[i]
-                                                    .productName,
-                                                style: const TextStyle(
-                                                    fontSize: 13),
-                                              );
-                                            }),
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount:
+                                              details!.data.productLists.length,
+                                          itemBuilder: (context, i) {
+                                            return Text(
+                                              details!
+                                                  .data
+                                                  .productLists[i]
+                                                  .productName,
+                                              style: const TextStyle(
+                                                fontSize: 13,
+                                              ),
+                                            );
+                                          },
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -261,29 +275,34 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                   Container(
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8),
-                                      color: details!.data.renewalStatus ==
+                                      color:
+                                          details!.data.renewalStatus ==
                                               "Upcoming"
                                           ? Colors.red
                                           : Colors.yellow,
                                       boxShadow: const [
                                         BoxShadow(
-                                            color: Colors.grey,
-                                            blurRadius: 2,
-                                            offset: Offset(.5, .5)),
+                                          color: Colors.grey,
+                                          blurRadius: 2,
+                                          offset: Offset(.5, .5),
+                                        ),
                                       ],
                                     ),
                                     child: Padding(
                                       padding: const EdgeInsets.symmetric(
-                                          vertical: 2.0, horizontal: 8.0),
+                                        vertical: 2.0,
+                                        horizontal: 8.0,
+                                      ),
                                       child: Text(
                                         details!.data.renewalStatus,
                                         style: TextStyle(
-                                            fontSize: 14,
-                                            color:
-                                                details!.data.renewalStatus ==
-                                                        "Upcoming"
-                                                    ? Colors.white
-                                                    : Colors.black),
+                                          fontSize: 14,
+                                          color:
+                                              details!.data.renewalStatus ==
+                                                  "Upcoming"
+                                              ? Colors.white
+                                              : Colors.black,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -294,87 +313,101 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                     onSelected: (value) {
                                       if (value == "0") {
                                         Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    RenewalFollowup(
-                                                        details!.data.renewalId,
-                                                        DateTime.now()))).then(
-                                            (_) {
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                RenewalFollowup(
+                                                  details!.data.renewalId,
+                                                  DateTime.now(),
+                                                ),
+                                          ),
+                                        ).then((_) {
                                           getData();
                                         });
                                       } else if (value == "1") {
                                         Common.showProgressDialog(
-                                            context, "Loading..");
+                                          context,
+                                          "Loading..",
+                                        );
                                         getRenewalReminderMessage(
-                                            details!.data.renewalId,
-                                            details!.data.contactNo);
+                                          details!.data.renewalId,
+                                          details!.data.contactNo,
+                                        );
                                         recieverName.text =
                                             details!.data.customerName;
                                         contactNumber.text =
                                             details!.data.contactNo;
                                       } else if (value == "2") {
                                         Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    EditCustomRenewal(
-                                                      renId: details!
-                                                          .data.renewalId,
-                                                      renewalType: "Cart",
-                                                    ))).then((_) {
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                EditCustomRenewal(
+                                                  renId:
+                                                      details!.data.renewalId,
+                                                  renewalType: "Cart",
+                                                ),
+                                          ),
+                                        ).then((_) {
                                           getData();
                                         });
                                       } else if (value == "3") {
                                         Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  RenewCustomRenewal(
-                                                renId: details!.data.renewalId,
-                                                renewalType: "Cart",
-                                              ),
-                                            )).then((_) {
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                RenewCustomRenewal(
+                                                  renId:
+                                                      details!.data.renewalId,
+                                                  renewalType: "Cart",
+                                                ),
+                                          ),
+                                        ).then((_) {
                                           getData();
                                         });
                                       } else if (value == "4") {
                                         showDialog(
-                                            context: context,
-                                            builder: (BuildContext context) {
-                                              return AlertDialog(
-                                                scrollable: true,
-                                                title: const Text(
-                                                    'Please Confirm'),
-                                                content: const Text(
-                                                    'Are you sure to Hide?'),
-                                                actions: [
-                                                  TextButton(
-                                                      onPressed: () {
-                                                        Navigator.of(context)
-                                                            .pop();
-                                                      },
-                                                      child: const Text('No')),
-                                                  TextButton(
-                                                      onPressed: () async {
-                                                        Navigator.pop(context);
-                                                        await hide(details!
-                                                            .data.renewalId);
-                                                        getData();
-                                                      },
-                                                      child: const Text('Yes')),
-                                                ],
-                                              );
-                                            });
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return AlertDialog(
+                                              scrollable: true,
+                                              title: const Text(
+                                                'Please Confirm',
+                                              ),
+                                              content: const Text(
+                                                'Are you sure to Hide?',
+                                              ),
+                                              actions: [
+                                                TextButton(
+                                                  onPressed: () {
+                                                    Navigator.of(context).pop();
+                                                  },
+                                                  child: const Text('No'),
+                                                ),
+                                                TextButton(
+                                                  onPressed: () async {
+                                                    Navigator.pop(context);
+                                                    await hide(
+                                                      details!.data.renewalId,
+                                                    );
+                                                    getData();
+                                                  },
+                                                  child: const Text('Yes'),
+                                                ),
+                                              ],
+                                            );
+                                          },
+                                        );
                                       } else if (value == "5") {
                                         Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) => ViewHistory(
-                                                id: details!.data.renewalId,
-                                                title:
-                                                    details!.data.customerName,
-                                              ),
-                                            ));
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => ViewHistory(
+                                              id: details!.data.renewalId,
+                                              title: details!.data.customerName,
+                                            ),
+                                          ),
+                                        );
                                       }
                                     },
                                     itemBuilder: (BuildContext context) {
@@ -387,13 +420,12 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                                 Icons.add,
                                                 color: Colors.blue,
                                               ),
-                                              SizedBox(
-                                                width: 5,
-                                              ),
+                                              SizedBox(width: 5),
                                               Text(
                                                 'Add Followup',
                                                 style: TextStyle(
-                                                    color: Colors.blue),
+                                                  color: Colors.blue,
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -406,13 +438,12 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                                 Icons.notification_add,
                                                 color: Colors.green,
                                               ),
-                                              SizedBox(
-                                                width: 5,
-                                              ),
+                                              SizedBox(width: 5),
                                               Text(
                                                 'Remind',
                                                 style: TextStyle(
-                                                    color: Colors.green),
+                                                  color: Colors.green,
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -425,13 +456,12 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                                 Icons.edit,
                                                 color: Colors.blue,
                                               ),
-                                              SizedBox(
-                                                width: 5,
-                                              ),
+                                              SizedBox(width: 5),
                                               Text(
                                                 'Edit',
                                                 style: TextStyle(
-                                                    color: Colors.blue),
+                                                  color: Colors.blue,
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -444,13 +474,12 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                                 Icons.restart_alt,
                                                 color: Colors.green,
                                               ),
-                                              SizedBox(
-                                                width: 5,
-                                              ),
+                                              SizedBox(width: 5),
                                               Text(
                                                 'Renew',
                                                 style: TextStyle(
-                                                    color: Colors.green),
+                                                  color: Colors.green,
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -522,12 +551,14 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                   child: Container(
                                     width:
                                         MediaQuery.of(context).size.width * .18,
-                                    height: MediaQuery.of(context).size.height *
+                                    height:
+                                        MediaQuery.of(context).size.height *
                                         .038,
                                     decoration: BoxDecoration(
                                       color: Colors.green,
                                       border: Border.all(
-                                          color: Colors.grey.shade300),
+                                        color: Colors.grey.shade300,
+                                      ),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: const Center(
@@ -542,44 +573,46 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                             color: Colors.white,
                                             size: 15,
                                           ),
-                                          Text('Call',
-                                              style: TextStyle(
-                                                  fontFamily:
-                                                      "MontserratMedium",
-                                                  fontSize: 14,
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold)),
+                                          Text(
+                                            'Call',
+                                            style: TextStyle(
+                                              fontFamily: "MontserratMedium",
+                                              fontSize: 14,
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
                                         ],
                                       ),
                                     ),
                                   ),
                                 ),
-                                const SizedBox(
-                                  width: 5,
-                                ),
+                                const SizedBox(width: 5),
                                 InkWell(
                                   onTap: () {
                                     Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                EditCustomRenewal(
-                                                  renId:
-                                                      details!.data.renewalId,
-                                                  renewalType: "Cart",
-                                                ))).then((_) {
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => EditCustomRenewal(
+                                          renId: details!.data.renewalId,
+                                          renewalType: "Cart",
+                                        ),
+                                      ),
+                                    ).then((_) {
                                       getData();
                                     });
                                   },
                                   child: Container(
                                     width:
                                         MediaQuery.of(context).size.width * .18,
-                                    height: MediaQuery.of(context).size.height *
+                                    height:
+                                        MediaQuery.of(context).size.height *
                                         .038,
                                     decoration: BoxDecoration(
                                       color: Colors.blue,
                                       border: Border.all(
-                                          color: Colors.grey.shade300),
+                                        color: Colors.grey.shade300,
+                                      ),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: const Center(
@@ -594,36 +627,40 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                             color: Colors.white,
                                             size: 15,
                                           ),
-                                          Text('Edit',
-                                              style: TextStyle(
-                                                  fontFamily:
-                                                      "MontserratMedium",
-                                                  fontSize: 14,
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold)),
+                                          Text(
+                                            'Edit',
+                                            style: TextStyle(
+                                              fontFamily: "MontserratMedium",
+                                              fontSize: 14,
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
                                         ],
                                       ),
                                     ),
                                   ),
                                 ),
-                                const SizedBox(
-                                  width: 5,
-                                ),
+                                const SizedBox(width: 5),
                                 InkWell(
                                   onTap: () {
                                     Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                RenewalFollowup(widget.id,
-                                                    DateTime.now()))).then((_) {
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => RenewalFollowup(
+                                          widget.id,
+                                          DateTime.now(),
+                                        ),
+                                      ),
+                                    ).then((_) {
                                       getData();
                                     });
                                   },
                                   child: Container(
                                     width:
                                         MediaQuery.of(context).size.width * .1,
-                                    height: MediaQuery.of(context).size.height *
+                                    height:
+                                        MediaQuery.of(context).size.height *
                                         .045,
                                     decoration: BoxDecoration(
                                       border: Border.all(color: Colors.green),
@@ -672,13 +709,14 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                             width: MediaQuery.of(context).size.width * .4,
                             height: 30,
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.white, width: 0),
-                                color: selectedIndex == 0
-                                    ? const Color(0xFFd5f5f4)
-                                    : Colors.white,
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(6))),
+                              border: Border.all(color: Colors.white, width: 0),
+                              color: selectedIndex == 0
+                                  ? const Color(0xFFd5f5f4)
+                                  : Colors.white,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(6),
+                              ),
+                            ),
                             child: Center(
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -707,13 +745,14 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                             width: MediaQuery.of(context).size.width * .4,
                             height: 30,
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.white, width: 0),
-                                color: selectedIndex == 1
-                                    ? const Color(0xFFd5f5f4)
-                                    : Colors.white,
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(6))),
+                              border: Border.all(color: Colors.white, width: 0),
+                              color: selectedIndex == 1
+                                  ? const Color(0xFFd5f5f4)
+                                  : Colors.white,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(6),
+                              ),
+                            ),
                             child: Center(
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -741,17 +780,20 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 SizedBox(
-                                    height: 200,
-                                    width: 150,
-                                    child: Image.asset(
-                                        "assets/icons/nodatafound.png")),
-                                const Text("No Followups")
+                                  height: 200,
+                                  width: 150,
+                                  child: Image.asset(
+                                    "assets/icons/nodatafound.png",
+                                  ),
+                                ),
+                                const Text("No Followups"),
                               ],
                             ),
                           )
                         : Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 16.0),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                            ),
                             child: SizedBox(
                               // height: MediaQuery.of(context).size.height*.5,
                               child: ListView.builder(
@@ -761,144 +803,150 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                                 itemBuilder: ((context, index) {
                                   return SizedBox(
                                     child: TimelineTile(
-                                        isFirst: false,
-                                        isLast: index ==
-                                                details!.data.followup.length -
-                                                    1
-                                            ? true
-                                            : false,
-                                        beforeLineStyle:
-                                            const LineStyle(color: Colors.blue),
-                                        indicatorStyle: IndicatorStyle(
-                                            width: 20,
-                                            color: Colors.blue,
-                                            iconStyle: IconStyle(
-                                                iconData: Icons.done,
-                                                color: Colors.blue)),
-                                        endChild: Container(
-                                          decoration: BoxDecoration(
-                                            color: index == 0
-                                                ? Colors.amber.shade100
-                                                : Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(5),
+                                      isFirst: false,
+                                      isLast:
+                                          index ==
+                                              details!.data.followup.length - 1
+                                          ? true
+                                          : false,
+                                      beforeLineStyle: const LineStyle(
+                                        color: Colors.blue,
+                                      ),
+                                      indicatorStyle: IndicatorStyle(
+                                        width: 20,
+                                        color: Colors.blue,
+                                        iconStyle: IconStyle(
+                                          iconData: Icons.done,
+                                          color: Colors.blue,
+                                        ),
+                                      ),
+                                      endChild: Container(
+                                        decoration: BoxDecoration(
+                                          color: index == 0
+                                              ? Colors.amber.shade100
+                                              : Colors.white,
+                                          borderRadius: BorderRadius.circular(
+                                            5,
                                           ),
-                                          margin: const EdgeInsets.all(15),
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(15.0),
-                                            child: Column(
-                                              children: [
-                                                Row(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Padding(
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                              right: 8.0,
-                                                              bottom: 8.0),
-                                                      child: CircleAvatar(
-                                                          backgroundImage:
-                                                              NetworkImage(details!
-                                                                  .data
-                                                                  .followup[
-                                                                      index]
-                                                                  .proPicThumb)),
-                                                    ),
-                                                    Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          details!
-                                                              .data
-                                                              .followup[index]
-                                                              .staffName,
-                                                          style:
-                                                              const TextStyle(
-                                                            color: Colors.black,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            fontSize: 16,
-                                                          ),
+                                        ),
+                                        margin: const EdgeInsets.all(15),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(15.0),
+                                          child: Column(
+                                            children: [
+                                              Row(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                          right: 8.0,
+                                                          bottom: 8.0,
                                                         ),
-                                                        Text(
-                                                          "Scheduled date :${DateFormat('dd-MM-yyyy').format(details!.data.followup[index].nextFollowupDate).toString()}",
-                                                          style:
-                                                              const TextStyle(
-                                                            fontSize: 12,
-                                                            color: Colors.black,
-                                                          ),
-                                                        ),
-
-                                                        if (details!
+                                                    child: CircleAvatar(
+                                                      backgroundImage:
+                                                          NetworkImage(
+                                                            details!
                                                                 .data
                                                                 .followup[index]
-                                                                .leadStatus !=
-                                                            "")
-                                                          Text(
-                                                            "Status : ${details!.data.followup[index].leadStatusName}",
-                                                            style:
-                                                                const TextStyle(
-                                                              fontSize: 12,
-                                                              color:
-                                                                  Colors.black,
-                                                            ),
+                                                                .proPicThumb,
                                                           ),
-                                                        //  if (details!.data.followup[index]
-                                                        //       . !=
-                                                        //   "")
-                                                        // Text(
-                                                        //   "Call response : ${details!.data.followup[index].leadStatusName}",
-                                                        //   style: const TextStyle(
-                                                        //     fontSize: 12,
-                                                        //     color: Colors.black,
-                                                        //   ),
-                                                        // ),
-                                                        if (details!
-                                                                .data
-                                                                .followup[index]
-                                                                .remarks !=
-                                                            "")
-                                                          Text(
-                                                            "Remarks : ${details!.data.followup[index].remarks}",
-                                                            style:
-                                                                const TextStyle(
-                                                              fontSize: 12,
-                                                              color:
-                                                                  Colors.black,
-                                                            ),
-                                                          ),
-                                                      ],
                                                     ),
-                                                  ],
-                                                ),
-                                                if (details!
-                                                        .data
-                                                        .followup[index]
-                                                        .calledDate !=
-                                                    "")
-                                                  Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment.end,
+                                                  ),
+                                                  Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     children: [
                                                       Text(
                                                         details!
                                                             .data
                                                             .followup[index]
-                                                            .calledDate,
+                                                            .staffName,
+                                                        style: const TextStyle(
+                                                          color: Colors.black,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 16,
+                                                        ),
+                                                      ),
+                                                      Text(
+                                                        "Scheduled date :${DateFormat('dd-MM-yyyy').format(details!.data.followup[index].nextFollowupDate).toString()}",
                                                         style: const TextStyle(
                                                           fontSize: 12,
                                                           color: Colors.black,
                                                         ),
                                                       ),
+
+                                                      if (details!
+                                                              .data
+                                                              .followup[index]
+                                                              .leadStatus !=
+                                                          "")
+                                                        Text(
+                                                          "Status : ${details!.data.followup[index].leadStatusName}",
+                                                          style:
+                                                              const TextStyle(
+                                                                fontSize: 12,
+                                                                color: Colors
+                                                                    .black,
+                                                              ),
+                                                        ),
+                                                      //  if (details!.data.followup[index]
+                                                      //       . !=
+                                                      //   "")
+                                                      // Text(
+                                                      //   "Call response : ${details!.data.followup[index].leadStatusName}",
+                                                      //   style: const TextStyle(
+                                                      //     fontSize: 12,
+                                                      //     color: Colors.black,
+                                                      //   ),
+                                                      // ),
+                                                      if (details!
+                                                              .data
+                                                              .followup[index]
+                                                              .remarks !=
+                                                          "")
+                                                        Text(
+                                                          "Remarks : ${details!.data.followup[index].remarks}",
+                                                          style:
+                                                              const TextStyle(
+                                                                fontSize: 12,
+                                                                color: Colors
+                                                                    .black,
+                                                              ),
+                                                        ),
                                                     ],
                                                   ),
-                                              ],
-                                            ),
+                                                ],
+                                              ),
+                                              if (details!
+                                                      .data
+                                                      .followup[index]
+                                                      .calledDate !=
+                                                  "")
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.end,
+                                                  children: [
+                                                    Text(
+                                                      details!
+                                                          .data
+                                                          .followup[index]
+                                                          .calledDate,
+                                                      style: const TextStyle(
+                                                        fontSize: 12,
+                                                        color: Colors.black,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                            ],
                                           ),
-                                        )),
+                                        ),
+                                      ),
+                                    ),
                                   );
                                 }),
                               ),
@@ -908,121 +956,125 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                     historyLoading == true
                         ? buildLoaderListItem()
                         : reminderHistory!.data.isEmpty
-                            ? Center(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    SizedBox(
-                                        height: 200,
-                                        width: 150,
-                                        child: Image.asset(
-                                            "assets/icons/nodatafound.png")),
-                                    const Text("No Reminders Yet")
-                                  ],
+                        ? Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  height: 200,
+                                  width: 150,
+                                  child: Image.asset(
+                                    "assets/icons/nodatafound.png",
+                                  ),
                                 ),
-                              )
-                            : Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16.0),
-                                child: ListView.builder(
-                                  itemCount: reminderHistory!.data.length,
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemBuilder: ((context, index) {
-                                    return SizedBox(
-                                      child: TimelineTile(
-                                          isFirst: false,
-                                          isLast: index ==
-                                                  reminderHistory!.data.length -
-                                                      1
-                                              ? true
-                                              : false,
-                                          beforeLineStyle: const LineStyle(
-                                              color: Colors.blue),
-                                          indicatorStyle: IndicatorStyle(
-                                              width: 20,
-                                              color: Colors.blue,
-                                              iconStyle: IconStyle(
-                                                  iconData: Icons.done,
-                                                  color: Colors.blue)),
-                                          endChild: Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
+                                const Text("No Reminders Yet"),
+                              ],
+                            ),
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                            ),
+                            child: ListView.builder(
+                              itemCount: reminderHistory!.data.length,
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemBuilder: ((context, index) {
+                                return SizedBox(
+                                  child: TimelineTile(
+                                    isFirst: false,
+                                    isLast:
+                                        index ==
+                                            reminderHistory!.data.length - 1
+                                        ? true
+                                        : false,
+                                    beforeLineStyle: const LineStyle(
+                                      color: Colors.blue,
+                                    ),
+                                    indicatorStyle: IndicatorStyle(
+                                      width: 20,
+                                      color: Colors.blue,
+                                      iconStyle: IconStyle(
+                                        iconData: Icons.done,
+                                        color: Colors.blue,
+                                      ),
+                                    ),
+                                    endChild: Container(
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      margin: const EdgeInsets.all(15),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(15.0),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                        right: 8.0,
+                                                        bottom: 8.0,
+                                                      ),
+                                                  child: CircleAvatar(
+                                                    backgroundImage:
+                                                        NetworkImage(
+                                                          reminderHistory!
+                                                              .data[index]
+                                                              .profileImage,
+                                                        ),
+                                                  ),
+                                                ),
+                                                Text(
+                                                  reminderHistory!
+                                                      .data[index]
+                                                      .staffName,
+                                                  style: const TextStyle(
+                                                    color: Colors.black,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                            margin: const EdgeInsets.all(15),
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.all(15.0),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .only(
-                                                                right: 8.0,
-                                                                bottom: 8.0),
-                                                        child: CircleAvatar(
-                                                            backgroundImage: NetworkImage(
-                                                                reminderHistory!
-                                                                    .data[index]
-                                                                    .profileImage)),
-                                                      ),
-                                                      Text(
-                                                        reminderHistory!
-                                                            .data[index]
-                                                            .staffName,
-                                                        style: const TextStyle(
-                                                          color: Colors.black,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: 16,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 10,
-                                                  ),
-                                                  Text(
-                                                    reminderHistory!
-                                                        .data[index].content,
-                                                    style: const TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.black,
-                                                    ),
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 10,
-                                                  ),
-                                                  Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment.end,
-                                                    children: [
-                                                      Text(
-                                                        reminderHistory!
-                                                            .data[index]
-                                                            .createdAt,
-                                                        style: const TextStyle(
-                                                          fontSize: 12,
-                                                          color: Colors.black,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
+                                            const SizedBox(height: 10),
+                                            Text(
+                                              reminderHistory!
+                                                  .data[index]
+                                                  .content,
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                color: Colors.black,
                                               ),
                                             ),
-                                          )),
-                                    );
-                                  }),
-                                ),
-                              )
+                                            const SizedBox(height: 10),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
+                                                Text(
+                                                  reminderHistory!
+                                                      .data[index]
+                                                      .createdAt,
+                                                  style: const TextStyle(
+                                                    fontSize: 12,
+                                                    color: Colors.black,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }),
+                            ),
+                          ),
                 ],
               ),
             ),
@@ -1114,10 +1166,10 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                             width: 100.0,
                             height: 10.0,
                             color: Colors.white,
-                          )
+                          ),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -1179,10 +1231,10 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                             width: 100.0,
                             height: 10.0,
                             color: Colors.white,
-                          )
+                          ),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -1193,11 +1245,7 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: 200,
-                      height: 12.0,
-                      color: Colors.white,
-                    ),
+                    Container(width: 200, height: 12.0, color: Colors.white),
                     const SizedBox(height: 8.0),
                     Container(
                       width: double.infinity,
@@ -1244,10 +1292,10 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                             width: 100.0,
                             height: 10.0,
                             color: Colors.white,
-                          )
+                          ),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -1263,12 +1311,14 @@ class _RenewalDetailsState extends State<RenewalDetails> {
       isScrollControlled: true,
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return Padding(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom),
-            child: SingleChildScrollView(
-              child: Form(
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).viewInsets.bottom,
+              ),
+              child: SingleChildScrollView(
+                child: Form(
                   key: formKey,
                   child: Container(
                     padding: const EdgeInsets.all(20.0),
@@ -1295,14 +1345,14 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                             return null;
                           },
                           decoration: const InputDecoration(
-                              labelText: 'Name',
-                              prefixIcon:
-                                  Icon(Icons.person, color: Colors.grey),
-                              border: OutlineInputBorder(),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey)),
+                            labelText: 'Name',
+                            prefixIcon: Icon(Icons.person, color: Colors.grey),
+                            border: OutlineInputBorder(),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: TextStyle(color: Colors.grey),
+                          ),
                         ),
                         const SizedBox(height: 10.0),
                         TextFormField(
@@ -1315,23 +1365,28 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                             return null;
                           },
                           decoration: const InputDecoration(
-                              labelText: 'Contact No',
-                              prefixIcon: Icon(Icons.phone, color: Colors.grey),
-                              border: OutlineInputBorder(),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey)),
+                            labelText: 'Contact No',
+                            prefixIcon: Icon(Icons.phone, color: Colors.grey),
+                            border: OutlineInputBorder(),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            labelStyle: TextStyle(color: Colors.grey),
+                          ),
                         ),
                         const Padding(
                           padding: EdgeInsets.only(
-                              top: 10.0, left: 4.0, bottom: 4.0),
+                            top: 10.0,
+                            left: 4.0,
+                            bottom: 4.0,
+                          ),
                           child: Text("Reminder Message"),
                         ),
                         Container(
                           decoration: BoxDecoration(
-                              border: Border.all(),
-                              borderRadius: BorderRadius.circular(5)),
+                            border: Border.all(),
+                            borderRadius: BorderRadius.circular(5),
+                          ),
                           child: Padding(
                             padding: const EdgeInsets.all(16.0),
                             child: Text(template!.data.message),
@@ -1350,16 +1405,20 @@ class _RenewalDetailsState extends State<RenewalDetails> {
                               Navigator.pop(context);
                               await postReminder(id, contactNo);
                             },
-                            child: const Text("Send Reminder",
-                                style: TextStyle(color: Colors.white)),
+                            child: const Text(
+                              "Send Reminder",
+                              style: TextStyle(color: Colors.white),
+                            ),
                           ),
-                        )
+                        ),
                       ],
                     ),
-                  )),
-            ),
-          );
-        });
+                  ),
+                ),
+              ),
+            );
+          },
+        );
       },
     );
   }

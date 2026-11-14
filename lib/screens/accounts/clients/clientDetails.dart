@@ -16,7 +16,7 @@ import 'package:login2/screens/accounts/renewal_mannagement/renewal_followup.dar
 import 'package:login2/screens/accounts/renewal_mannagement/view_history.dart';
 import 'package:login2/screens/leadManagement/leadDetails.dart';
 import 'package:lottie/lottie.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../core/common.dart';
 import '../../../models/clients/deleteInvoiceModel.dart';
 import '../../../models/clients/deleteMainClientModel.dart';
@@ -169,8 +169,7 @@ class _ClientDetailsState extends State<ClientDetails> {
                 padding:
                     EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(

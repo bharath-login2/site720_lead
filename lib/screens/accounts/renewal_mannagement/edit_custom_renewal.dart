@@ -10,7 +10,7 @@ import 'package:login2/models/renewal/renewal_by_id_model.dart';
 import 'package:login2/models/renewal/post_renewal.dart';
 import 'package:login2/screens/product_mannagement/add_products.dart';
 import 'package:login2/service/service.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../models/clients/branchListModel.dart';
 
 class EditCustomRenewal extends StatefulWidget {
@@ -198,8 +198,7 @@ class _EditCustomRenewalState extends State<EditCustomRenewal> {
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
           decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+             gradient: AppColors.primaryGradient,
           ),
           child: Padding(
             padding: const EdgeInsets.only(

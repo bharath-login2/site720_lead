@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:login2/models/expense/targetGroupModel.dart';
 import 'package:login2/models/staff_report/staff_details_model.dart';
 import 'package:login2/screens/staff_reports/achievementDetailspage.dart';
@@ -107,10 +108,17 @@ class _ViewAllTargetReportPageState extends State<ViewAllTargetReportPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("All Target Reports"),
-        backgroundColor: const Color(0xFF2a86c9),
-        foregroundColor: Colors.white,
-      ),
+  title: const Text("All Target Reports"),
+  foregroundColor: Colors.white,
+  backgroundColor: Colors.transparent,
+  elevation: 0,
+  scrolledUnderElevation: 0,
+  flexibleSpace: Container(
+    decoration: const BoxDecoration(
+      gradient: AppColors.primaryGradient,
+    ),
+  ),
+),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(

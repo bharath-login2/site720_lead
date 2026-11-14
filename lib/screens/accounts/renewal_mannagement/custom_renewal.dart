@@ -12,6 +12,7 @@ import 'package:login2/models/renewal/post_renewal.dart';
 import 'package:login2/models/renewal/renewal_details.dart';
 import 'package:login2/screens/product_mannagement/add_products.dart';
 import 'package:login2/service/service.dart';
+import 'package:login2/core/theme/app_colors.dart';
 
 class CustomRenewal extends StatefulWidget {
   CustomRenewal({super.key, this.custId, this.custName});
@@ -316,7 +317,7 @@ class _CustomRenewalState extends State<CustomRenewal> {
       length: 2,
       child: Scaffold(
           appBar: AppBar(
-            backgroundColor: const Color(0xFF3375e0),
+            backgroundColor :AppColors.primaryColor,
             foregroundColor: Colors.white,
             title: const Text(
               "Add Renewal",

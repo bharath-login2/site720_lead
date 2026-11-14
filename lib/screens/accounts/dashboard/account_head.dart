@@ -5,6 +5,7 @@ import 'package:login2/screens/accounts/dashboard/bank_account.dart';
 import 'package:login2/screens/officialWhatsapp/colorConst.dart';
 import 'package:login2/service/service.dart';
 import 'package:login2/widgets/accountHeadDialog.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import '../../../models/expense/account_head_model.dart';
 
 class AccountHead extends StatefulWidget {
@@ -79,9 +80,7 @@ class _AccountHeadState extends State<AccountHead> {
                 padding:
                     EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Color(0xFF2a86c9), Color(0xFF406dbe)],
-                  ),
+                  gradient: AppColors.primaryGradient,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.only(

@@ -1,5 +1,5 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
-
+import 'package:login2/core/theme/app_colors.dart';
 import '../../core/common.dart';
 import '../../models/userManagement/changePasswordModel.dart';
 import '../../service/service.dart';
@@ -25,17 +25,19 @@ class _ChangePasswordState extends State<ChangePassword> {
     return Scaffold(
       backgroundColor: Colors.grey.shade200,
       appBar: PreferredSize(
-        preferredSize:
-            Size.fromHeight(MediaQuery.of(context).size.height * 0.08),
+        preferredSize: Size.fromHeight(
+          MediaQuery.of(context).size.height * 0.08,
+        ),
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-          decoration: const BoxDecoration(
-            gradient:
-                LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
-          ),
+          decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
           child: Padding(
             padding: const EdgeInsets.only(
-                left: 10.0, top: 10.0, bottom: 10.0, right: 10),
+              left: 10.0,
+              top: 10.0,
+              bottom: 10.0,
+              right: 10,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -51,8 +53,9 @@ class _ChangePasswordState extends State<ChangePassword> {
                         height: 25,
                         width: 25,
                         decoration: BoxDecoration(
-                            border: Border.all(color: Colors.white),
-                            shape: BoxShape.circle),
+                          border: Border.all(color: Colors.white),
+                          shape: BoxShape.circle,
+                        ),
                         child: const Icon(
                           Icons.arrow_back_ios_outlined,
                           color: Colors.white,
@@ -60,9 +63,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      width: 25,
-                    ),
+                    const SizedBox(width: 25),
                     const Text(
                       'Change Password',
                       style: TextStyle(color: Colors.white, fontSize: 18),
@@ -77,55 +78,59 @@ class _ChangePasswordState extends State<ChangePassword> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(
-              height: 30,
-            ),
+            const SizedBox(height: 30),
             Padding(
-                padding: const EdgeInsets.only(left: 10, right: 10),
-                child: TextFormField(
-                  obscureText: true,
-                  controller: newPassword,
-                  decoration: const InputDecoration(
-                      contentPadding:
-                          EdgeInsets.only(left: 10, top: 10, bottom: 10),
-                      labelText: 'New Password',
-                      fillColor: Colors.white,
-                      filled: true,
-                      prefixIcon: Icon(Icons.lock, color: Colors.grey),
-                      border: OutlineInputBorder(),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.grey),
-                      ),
-                      labelStyle: TextStyle(color: Colors.grey)),
-                )),
-            const SizedBox(
-              height: 15,
+              padding: const EdgeInsets.only(left: 10, right: 10),
+              child: TextFormField(
+                obscureText: true,
+                controller: newPassword,
+                decoration: const InputDecoration(
+                  contentPadding: EdgeInsets.only(
+                    left: 10,
+                    top: 10,
+                    bottom: 10,
+                  ),
+                  labelText: 'New Password',
+                  fillColor: Colors.white,
+                  filled: true,
+                  prefixIcon: Icon(Icons.lock, color: Colors.grey),
+                  border: OutlineInputBorder(),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.grey),
+                  ),
+                  labelStyle: TextStyle(color: Colors.grey),
+                ),
+              ),
             ),
+            const SizedBox(height: 15),
             Padding(
-                padding: const EdgeInsets.only(left: 10, right: 10),
-                child: TextFormField(
-                  obscureText: true,
-                  controller: confirmPassword,
-                  decoration: const InputDecoration(
-                      contentPadding:
-                          EdgeInsets.only(left: 10, top: 10, bottom: 10),
-                      labelText: 'Confirm Password',
-                      fillColor: Colors.white,
-                      filled: true,
-                      prefixIcon: Icon(Icons.lock, color: Colors.grey),
-                      border: OutlineInputBorder(),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.grey),
-                      ),
-                      labelStyle: TextStyle(color: Colors.grey)),
-                )),
-            const SizedBox(
-              height: 20,
+              padding: const EdgeInsets.only(left: 10, right: 10),
+              child: TextFormField(
+                obscureText: true,
+                controller: confirmPassword,
+                decoration: const InputDecoration(
+                  contentPadding: EdgeInsets.only(
+                    left: 10,
+                    top: 10,
+                    bottom: 10,
+                  ),
+                  labelText: 'Confirm Password',
+                  fillColor: Colors.white,
+                  filled: true,
+                  prefixIcon: Icon(Icons.lock, color: Colors.grey),
+                  border: OutlineInputBorder(),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.grey),
+                  ),
+                  labelStyle: TextStyle(color: Colors.grey),
+                ),
+              ),
             ),
+            const SizedBox(height: 20),
             InkWell(
               onTap: () async {
-                final connectivityResult =
-                    await (Connectivity().checkConnectivity());
+                final connectivityResult = await (Connectivity()
+                    .checkConnectivity());
                 if (connectivityResult == ConnectivityResult.mobile ||
                     connectivityResult == ConnectivityResult.wifi) {
                   if (newPassword.text.isEmpty) {
@@ -138,17 +143,24 @@ class _ChangePasswordState extends State<ChangePassword> {
                     }
                     ChangePasswordModel changePassword =
                         await HttpService.changePassword(
-                            widget.token, confirmPassword.text, widget.staffId);
+                          widget.token,
+                          confirmPassword.text,
+                          widget.staffId,
+                        );
                     if (changePassword.data == true) {
                       Common.toastMessaage(
-                          changePassword.message, Colors.green);
+                        changePassword.message,
+                        Colors.green,
+                      );
                       if (context.mounted) {
                         Navigator.pop(context);
                         Navigator.pop(context);
                       }
                     } else {
                       Common.toastMessaage(
-                          changePassword.message, Colors.green);
+                        changePassword.message,
+                        Colors.green,
+                      );
                       if (context.mounted) {
                         Navigator.pop(context, true);
                       }
@@ -176,11 +188,14 @@ class _ChangePasswordState extends State<ChangePassword> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Center(
-                  child: Text('Submit',
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500)),
+                  child: Text(
+                    'Submit',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ),
               ),
             ),
