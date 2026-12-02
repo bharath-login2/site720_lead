@@ -349,14 +349,14 @@ class _SearchState extends State<Search> {
                             height: 45,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(4),
-                              color: const Color(0xff2590cf),
+                              color: AppColors.buttonPrimaryBg,
                             ),
                             child: const Center(
                               child: Text(
                                 "Search",
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: Colors.white,
+                                  color: AppColors.buttonPrimaryFg,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -706,6 +706,10 @@ class _SearchState extends State<Search> {
                                                 ),
                                                 actions: [
                                                   TextButton(
+                                                    style: TextButton.styleFrom(
+                                                      foregroundColor: AppColors
+                                                          .buttonTextFg,
+                                                    ),
                                                     onPressed: () =>
                                                         Navigator.of(
                                                           context,
@@ -713,6 +717,10 @@ class _SearchState extends State<Search> {
                                                     child: const Text('Close'),
                                                   ),
                                                   TextButton(
+                                                    style: TextButton.styleFrom(
+                                                      foregroundColor: AppColors
+                                                          .buttonTextFg,
+                                                    ),
                                                     onPressed: () {
                                                       Navigator.push(
                                                         context,
@@ -1396,12 +1404,20 @@ class _SearchState extends State<Search> {
                                         ),
                                         actions: [
                                           TextButton(
+                                            style: TextButton.styleFrom(
+                                              foregroundColor:
+                                                  AppColors.buttonTextFg,
+                                            ),
                                             onPressed: () {
                                               Navigator.of(context).pop();
                                             },
                                             child: const Text('Close'),
                                           ),
                                           TextButton(
+                                            style: TextButton.styleFrom(
+                                              foregroundColor:
+                                                  AppColors.buttonTextFg,
+                                            ),
                                             onPressed: () {
                                               Navigator.push(
                                                 context,

@@ -1576,7 +1576,8 @@ class _DashboardState extends State<Dashboard> {
                             ),
                             style: ElevatedButton.styleFrom(
                               elevation: 1,
-                              backgroundColor: Colors.blue,
+                              backgroundColor: AppColors.buttonPrimaryBg,
+                              foregroundColor: AppColors.buttonPrimaryFg,
                             ),
                           ),
                         ],
@@ -3917,18 +3918,16 @@ class _DashboardState extends State<Dashboard> {
                                                       Container(
                                                         height: 40,
                                                         width: double.maxFinite,
-                                                        decoration:
-                                                            const BoxDecoration(
-                                                              color: Color(
-                                                                0xFF3375e0,
+                                                        decoration: const BoxDecoration(
+                                                          color: AppColors
+                                                              .buttonPrimaryBg,
+                                                          borderRadius:
+                                                              BorderRadius.all(
+                                                                Radius.circular(
+                                                                  8,
+                                                                ),
                                                               ),
-                                                              borderRadius:
-                                                                  BorderRadius.all(
-                                                                    Radius.circular(
-                                                                      8,
-                                                                    ),
-                                                                  ),
-                                                            ),
+                                                        ),
                                                         child: RawMaterialButton(
                                                           onPressed: () {
                                                             setState(() {
@@ -4728,10 +4727,7 @@ class _DashboardState extends State<Dashboard> {
                                     'The combined count of new leads \n and  unattended leads',
                                 tipKey: _toolTipKey,
                                 value: leadDashboard?.data.newLeads.toString(),
-                                colors: const [
-                                  Color(0xFF6C2C39),
-                                  Color(0xFF8E4A58),
-                                ],
+                                colors: const [AppColors.primaryColor, AppColors.primaryLight],
                                 progressArg: '1',
                                 dialogStatus: "1",
                                 dialogType: "",
@@ -4753,10 +4749,7 @@ class _DashboardState extends State<Dashboard> {
                                 tipKey: _toolTipKey1,
                                 value: leadDashboard?.data.followupLeads
                                     .toString(),
-                                colors: const [
-                                  Color(0xFFB5651D),
-                                  Color(0xFFD68A3C),
-                                ],
+                                colors: const [AppColors.primaryColor, AppColors.primaryLight],
                                 progressArg: '2',
                                 dialogStatus: "2",
                                 dialogType: "",
@@ -4782,10 +4775,7 @@ class _DashboardState extends State<Dashboard> {
                                 tipKey: _toolTipKey2,
                                 value: leadDashboard?.data.closedLeads
                                     .toString(),
-                                colors: const [
-                                  Color(0xFF2F6B5E),
-                                  Color(0xFF4C8F7F),
-                                ],
+                                colors: const [AppColors.primaryColor, AppColors.primaryLight],
                                 progressArg: '4',
                                 dialogStatus: "4",
                                 dialogType: "",
@@ -4807,10 +4797,7 @@ class _DashboardState extends State<Dashboard> {
                                 tipKey: _toolTipKey3,
                                 value: leadDashboard?.data.totalCalled
                                     .toString(),
-                                colors: const [
-                                  Color(0xFFA66A75),
-                                  Color(0xFFC48B96),
-                                ],
+                                colors: const [AppColors.primaryColor, AppColors.primaryLight],
                                 progressArg: '-1',
                                 dialogStatus: "",
                                 dialogType: "-1",
@@ -4834,10 +4821,7 @@ class _DashboardState extends State<Dashboard> {
                                 tipKey: _toolTipKey4,
                                 value: leadDashboard?.data.transferLeads
                                     .toString(),
-                                colors: const [
-                                  Color(0xFF3F4C6B),
-                                  Color(0xFF5E6E94),
-                                ],
+                               colors: const [AppColors.primaryColor, AppColors.primaryLight],
                                 progressArg: '-2',
                                 dialogStatus: "",
                                 dialogType: "2",
@@ -4858,10 +4842,7 @@ class _DashboardState extends State<Dashboard> {
                                 tipKey: _toolTipKey5,
                                 value: leadDashboard?.data.missedLeads
                                     .toString(),
-                                colors: const [
-                                  Color(0xFFA3262F),
-                                  Color(0xFFC8454F),
-                                ],
+                                colors: const [AppColors.primaryColor, AppColors.primaryLight],
                                 progressArg: '-3',
                                 dialogStatus: "",
                                 dialogType: "1",
@@ -6230,7 +6211,7 @@ class _DashboardState extends State<Dashboard> {
                                     offset: Offset(1, 1),
                                   ),
                                 ],
-                                color: Colors.blue,
+                                color: AppColors.buttonPrimaryBg,
                                 borderRadius: const BorderRadius.all(
                                   Radius.circular(5),
                                 ),
@@ -9120,685 +9101,575 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
+  //color for progress bar 
+  static const List<List<Color>> _barPalette = [
+  [Color(0xFF8E1F3A), Color(0xFFE23D66)], // crimson → vivid rose
+  [Color(0xFFC77D1A), Color(0xFFF7B731)], // amber → gold
+  [Color(0xFF7B2D8E), Color(0xFFC04DD1)], // plum → orchid
+  [Color(0xFF2E7D5B), Color(0xFF4FBF8F)], // green (your success color, brightened)
+  [Color(0xFFB5431F), Color(0xFFF0773C)], // burnt orange → coral
+  [Color(0xFF4A6FA5), Color(0xFF6FA8F0)], // blue (your info color, brightened)
+  [Color(0xFFA6264F), Color(0xFFF0658D)], // raspberry → pink
+  [Color(0xFF6C2C39), Color(0xFFC0506A)], // brand maroon → bright rosewood
+];
+
   Future<Object?> leadProgressbarDialog(
-    BuildContext context,
-    String title,
-    String status,
-    String type,
-  ) {
-    return showGeneralDialog(
-      barrierLabel: "showGeneralDialog",
-      barrierDismissible: true,
-      barrierColor: Colors.black.withOpacity(0.6),
-      transitionDuration: const Duration(milliseconds: 400),
-      context: context,
-      pageBuilder: (context, _, __) {
-        return Align(
-          alignment: Alignment.bottomCenter,
-          child: IntrinsicHeight(
-            child: SingleChildScrollView(
-              child: Container(
-                width: double.maxFinite,
-                clipBehavior: Clip.antiAlias,
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16),
-                    topRight: Radius.circular(16),
+  BuildContext context,
+  String title,
+  String status,
+  String type,
+) {
+  return showGeneralDialog(
+    barrierLabel: "showGeneralDialog",
+    barrierDismissible: true,
+    barrierColor: AppColors.onSurface.withOpacity(0.55),
+    transitionDuration: const Duration(milliseconds: 450),
+    context: context,
+    pageBuilder: (dialogContext, _, __) {
+      final media = MediaQuery.of(dialogContext);
+      final data = object1!.data!;
+
+      return Align(
+        alignment: Alignment.bottomCenter,
+        child: Material(
+          color: Colors.transparent,
+          child: Container(
+            width: double.infinity,
+            constraints: BoxConstraints(maxHeight: media.size.height * 0.88),
+            decoration: BoxDecoration(
+              color: AppColors.screenBg,
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(28)),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primaryColor.withOpacity(0.20),
+                  blurRadius: 30,
+                  offset: const Offset(0, -6),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // drag handle
+                Padding(
+                  padding: const EdgeInsets.only(top: 10, bottom: 6),
+                  child: Container(
+                    width: 42,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.outline,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
                   ),
                 ),
-                child: Material(
-                  color: Colors.white,
-                  child: Column(
+                // header
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 16, 12),
+                  child: Row(
                     children: [
-                      const SizedBox(height: 40),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const SizedBox(width: 25),
-                          Text(
-                            title,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.onSurface,
                           ),
-                          InkWell(
-                            onTap: () => {Navigator.pop(context)},
-                            child: Container(
-                              width: 25,
-                              height: 25,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Colors.white,
-                                border: Border.all(),
-                              ),
-                              child: const Center(
-                                child: Icon(
-                                  Icons.close,
-                                  color: Colors.black,
-                                  size: 15,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        object1!.data!.totalCount.toString(),
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.green.shade900,
                         ),
                       ),
-                      object1!.data!.staffLeads!.isNotEmpty
-                          ? const Padding(
-                              padding: EdgeInsets.only(bottom: 20),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    'Staff Wise Lead',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : const SizedBox(),
-                      object1!.data!.staffLeads!.isNotEmpty
-                          ? SizedBox(
-                              height:
-                                  60 *
-                                  double.parse(
-                                    object1!.data!.staffLeads!.length
-                                        .toString(),
-                                  ),
-                              // 70% height
-                              child: MediaQuery.removePadding(
-                                context: context,
-                                removeTop: true,
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: object1!.data!.staffLeads!.length,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemBuilder: (context, i) {
-                                    return InkWell(
-                                      onTap: () {
-                                        Navigator.pop(context);
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => ViewLeads(
-                                              widget.token,
-                                              updateLeadPermission1,
-                                              deleteLeadPermission1,
-                                              cloudCallPermission1,
-                                              pageName: title,
-                                              fromDate: fromdate.toString(),
-                                              toDate: todate.toString(),
-                                              status: status,
-                                              leadType: type,
-                                              staffName: object1!
-                                                  .data!
-                                                  .staffLeads![i]
-                                                  .staffName,
-                                              staff: object1!
-                                                  .data!
-                                                  .staffLeads![i]
-                                                  .staffId,
-                                            ),
-                                          ),
-                                        ).then((r) async {
-                                          // await getLeadProgressbar(widget.token,
-                                          //     fromdate, todate, '1');
-                                          getData(
-                                            widget.token,
-                                            fromdate,
-                                            todate,
-                                          );
-                                          if (loadmore == true) {
-                                            getStaffwise();
-                                          }
-                                          // setState(() {});
-                                        });
-                                      },
-                                      child: Column(
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 15,
-                                              right: 15,
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  object1!
-                                                      .data!
-                                                      .staffLeads![i]
-                                                      .staffName
-                                                      .toString(),
-                                                  style: const TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: Colors.black,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  'Count : ${object1!.data!.staffLeads![i].staffCount}',
-                                                  style: const TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: Colors.black,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 15,
-                                              right: 15,
-                                              top: 5,
-                                            ),
-                                            child: LinearPercentIndicator(
-                                              width:
-                                                  MediaQuery.of(
-                                                    context,
-                                                  ).size.width *
-                                                  0.82,
-                                              animation: true,
-                                              lineHeight: 15.0,
-                                              animationDuration: 2500,
-                                              percent: double.parse(
-                                                object1!
-                                                    .data!
-                                                    .staffLeads![i]
-                                                    .staffPercentage
-                                                    .toString(),
-                                              ),
-                                              progressColor:
-                                                  object1!
-                                                          .data!
-                                                          .staffLeads!
-                                                          .length >
-                                                      _colors.length
-                                                  ? Colors.red
-                                                  : _colors[i],
-                                            ),
-                                          ),
-                                          const SizedBox(height: 15),
-                                        ],
-                                      ),
-                                    );
-                                  },
+                      InkWell(
+                        onTap: () => Navigator.pop(dialogContext),
+                        borderRadius: BorderRadius.circular(20),
+                        child: Container(
+                          width: 34,
+                          height: 34,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.primaryContainer,
+                          ),
+                          child: const Icon(
+                            Icons.close_rounded,
+                            size: 18,
+                            color: AppColors.primaryColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Flexible(
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.fromLTRB(
+                      16,
+                      0,
+                      16,
+                      media.padding.bottom + 20,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _totalHero(data.totalCount.toString()),
+
+                        // ── Staff wise ─────────────────────────
+                        if (data.staffLeads!.isNotEmpty)
+                          _progressSection(
+                            title: 'Staff Wise Lead',
+                            icon: Icons.groups_rounded,
+                            children: List.generate(data.staffLeads!.length, (
+                              i,
+                            ) {
+                              final s = data.staffLeads![i];
+                              return _progressRow(
+                                index: i,
+                                name: s.staffName.toString(),
+                                count: s.staffCount.toString(),
+                                percent: double.parse(
+                                  s.staffPercentage.toString(),
                                 ),
-                              ),
-                            )
-                          : const SizedBox(),
-                      object1!.data!.categoryLeads!.isNotEmpty
-                          ? const Padding(
-                              padding: EdgeInsets.only(bottom: 20),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    'Category Wise Lead',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : const SizedBox(),
-                      object1!.data!.categoryLeads!.isNotEmpty
-                          ? SizedBox(
-                              height:
-                                  60 *
-                                  double.parse(
-                                    object1!.data!.categoryLeads!.length
-                                        .toString(),
-                                  ),
-                              child: MediaQuery.removePadding(
-                                context: context,
-                                removeTop: true,
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount:
-                                      object1!.data!.categoryLeads!.length,
-                                  itemBuilder: (context, i) {
-                                    return InkWell(
-                                      onTap: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => ViewLeads(
-                                              widget.token,
-                                              updateLeadPermission1,
-                                              deleteLeadPermission1,
-                                              cloudCallPermission1,
-                                              pageName: title,
-                                              fromDate: fromdate.toString(),
-                                              toDate: todate.toString(),
-                                              leadType: type,
-                                              status: status,
-                                              categoryName: object1!
-                                                  .data!
-                                                  .categoryLeads![i]
-                                                  .categoryName,
-                                              category: object1!
-                                                  .data!
-                                                  .categoryLeads![i]
-                                                  .categoryId
-                                                  .toString(),
-                                            ),
-                                          ),
-                                        ).then((r) {
-                                          getData(
+                                onTap: () {
+                                  final navigator = Navigator.of(dialogContext);
+                                  navigator.pop();
+                                  navigator
+                                      .push(
+                                        MaterialPageRoute(
+                                          builder: (context) => ViewLeads(
                                             widget.token,
-                                            fromdate,
-                                            todate,
-                                          );
-                                          if (loadmore == true) {
-                                            getStaffwise();
-                                          }
-                                        });
-                                      },
-                                      child: Column(
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 15,
-                                              right: 15,
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  object1!
-                                                      .data!
-                                                      .categoryLeads![i]
-                                                      .categoryName
-                                                      .toString(),
-                                                  style: const TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: Colors.black,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  'Count : ${object1!.data!.categoryLeads![i].categoryCount}',
-                                                  style: const TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: Colors.black,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 15,
-                                              right: 15,
-                                              top: 5,
-                                            ),
-                                            child: LinearPercentIndicator(
-                                              width:
-                                                  MediaQuery.of(
-                                                    context,
-                                                  ).size.width *
-                                                  0.82,
-                                              animation: true,
-                                              lineHeight: 15.0,
-                                              animationDuration: 2500,
-                                              percent: double.parse(
-                                                object1!
-                                                    .data!
-                                                    .categoryLeads![i]
-                                                    .categoryPercentage
-                                                    .toString(),
-                                              ),
-                                              progressColor:
-                                                  object1!
-                                                          .data!
-                                                          .categoryLeads!
-                                                          .length >
-                                                      _colors.length
-                                                  ? Colors.red
-                                                  : _colors[i],
-                                            ),
-                                          ),
-                                          const SizedBox(height: 15),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            )
-                          : const SizedBox(),
-                      object1!.data!.missedLeads!.isNotEmpty
-                          ? const Padding(
-                              padding: EdgeInsets.only(bottom: 20),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    'Missed Leads',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : const SizedBox(),
-                      object1!.data!.missedLeads!.isNotEmpty
-                          ? SizedBox(
-                              height:
-                                  60 *
-                                  double.parse(
-                                    object1!.data!.missedLeads!.length
-                                        .toString(),
-                                  ),
-                              // 70% height
-                              child: MediaQuery.removePadding(
-                                context: context,
-                                removeTop: true,
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: object1!.data!.missedLeads!.length,
-                                  itemBuilder: (context, i) {
-                                    return InkWell(
-                                      onTap: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => ViewLeads(
-                                              widget.token,
-                                              updateLeadPermission1,
-                                              deleteLeadPermission1,
-                                              cloudCallPermission1,
-                                              pageName: title,
-                                              // leadType: type,
-                                              leadType: '1',
-                                              fromDate: fromdate.toString(),
-                                              toDate: DateTime(
-                                                DateTime.now().year,
-                                                DateTime.now().month,
-                                                DateTime.now().day - 1,
-                                              ).toString(),
-                                              status: status,
-                                              staff: object1!
-                                                  .data!
-                                                  .missedLeads![i]
-                                                  .missedstaffId
-                                                  .toString(),
-                                            ),
-                                          ),
-                                        ).then((r) {
-                                          getData(
-                                            widget.token,
-                                            fromdate,
-                                            todate,
-                                          );
-                                          if (loadmore == true) {
-                                            getStaffwise();
-                                          }
-                                        });
-                                      },
-                                      child: Column(
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 15,
-                                              right: 15,
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  object1!
-                                                      .data!
-                                                      .missedLeads![i]
-                                                      .missedstaffName
-                                                      .toString(),
-                                                  style: const TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: Colors.black,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  'Count : ${object1!.data!.missedLeads![i].missedstaffCount}',
-                                                  style: const TextStyle(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: Colors.black,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 15,
-                                              right: 15,
-                                              top: 5,
-                                            ),
-                                            child: LinearPercentIndicator(
-                                              width:
-                                                  MediaQuery.of(
-                                                    context,
-                                                  ).size.width *
-                                                  0.82,
-                                              animation: true,
-                                              lineHeight: 15.0,
-                                              animationDuration: 2500,
-                                              percent: double.parse(
-                                                object1!
-                                                    .data!
-                                                    .missedLeads![i]
-                                                    .missedstaffPercentage
-                                                    .toString(),
-                                              ),
-                                              progressColor:
-                                                  object1!
-                                                          .data!
-                                                          .missedLeads!
-                                                          .length >
-                                                      _colors.length
-                                                  ? Colors.red
-                                                  : _colors[i],
-                                            ),
-                                          ),
-                                          const SizedBox(height: 15),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            )
-                          : const SizedBox(),
-                      object1!.data!.statusLeads!.isNotEmpty
-                          ? const Padding(
-                              padding: EdgeInsets.only(bottom: 20),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    'Status Wise Lead',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : const SizedBox(),
-                      object1!.data!.statusLeads!.isNotEmpty
-                          ? SizedBox(
-                              height:
-                                  60 *
-                                  double.parse(
-                                    object1!.data!.statusLeads!.length
-                                        .toString(),
-                                  ),
-                              // 70% height
-                              child: MediaQuery.removePadding(
-                                context: context,
-                                removeTop: true,
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: object1!.data!.statusLeads!.length,
-                                  itemBuilder: (context, i) {
-                                    return Column(
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 15,
-                                            right: 15,
-                                          ),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text(
-                                                object1!
-                                                    .data!
-                                                    .statusLeads![i]
-                                                    .statusName
-                                                    .toString(),
-                                                style: const TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Colors.black,
-                                                ),
-                                              ),
-                                              Text(
-                                                'Count : ${object1!.data!.statusLeads![i].statusCount}',
-                                                style: const TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Colors.black,
-                                                ),
-                                              ),
-                                            ],
+                                            updateLeadPermission1,
+                                            deleteLeadPermission1,
+                                            cloudCallPermission1,
+                                            pageName: title,
+                                            fromDate: fromdate.toString(),
+                                            toDate: todate.toString(),
+                                            status: status,
+                                            leadType: type,
+                                            staffName: s.staffName,
+                                            staff: s.staffId,
                                           ),
                                         ),
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 15,
-                                            right: 15,
-                                            top: 5,
-                                          ),
-                                          child: InkWell(
-                                            onTap: () {
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      ViewLeads(
-                                                        widget.token,
-                                                        updateLeadPermission1,
-                                                        deleteLeadPermission1,
-                                                        cloudCallPermission1,
-                                                        pageName:
-                                                            'Total Called',
-                                                        fromDate: fromdate
-                                                            .toString(),
-                                                        toDate: todate
-                                                            .toString(),
-                                                        callStatus: "1",
-                                                        status: "0",
-                                                      ),
-                                                ),
-                                              ).then((r) {
-                                                getData(
-                                                  widget.token,
-                                                  fromdate,
-                                                  todate,
-                                                );
-                                                if (loadmore == true) {
-                                                  getStaffwise();
-                                                }
-                                              });
-                                            },
-                                            child: LinearPercentIndicator(
-                                              width:
-                                                  MediaQuery.of(
-                                                    context,
-                                                  ).size.width *
-                                                  0.82,
-                                              animation: true,
-                                              lineHeight: 15.0,
-                                              animationDuration: 2500,
-                                              percent: double.parse(
-                                                object1!
-                                                    .data!
-                                                    .statusLeads![i]
-                                                    .statusPercentage
-                                                    .toString(),
-                                              ),
-                                              progressColor:
-                                                  object1!
-                                                          .data!
-                                                          .statusLeads!
-                                                          .length >
-                                                      _colors.length
-                                                  ? Colors.red
-                                                  : _colors[i],
-                                            ),
-                                          ),
+                                      )
+                                      .then(_afterLeadsReturn);
+                                },
+                              );
+                            }),
+                          ),
+
+                        // ── Category wise ──────────────────────
+                        if (data.categoryLeads!.isNotEmpty)
+                          _progressSection(
+                            title: 'Category Wise Lead',
+                            icon: Icons.category_rounded,
+                            children: List.generate(
+                              data.categoryLeads!.length,
+                              (i) {
+                                final c = data.categoryLeads![i];
+                                return _progressRow(
+                                  index: i,
+                                  name: c.categoryName.toString(),
+                                  count: c.categoryCount.toString(),
+                                  percent: double.parse(
+                                    c.categoryPercentage.toString(),
+                                  ),
+                                  onTap: () {
+                                    Navigator.push(
+                                      dialogContext,
+                                      MaterialPageRoute(
+                                        builder: (context) => ViewLeads(
+                                          widget.token,
+                                          updateLeadPermission1,
+                                          deleteLeadPermission1,
+                                          cloudCallPermission1,
+                                          pageName: title,
+                                          fromDate: fromdate.toString(),
+                                          toDate: todate.toString(),
+                                          leadType: type,
+                                          status: status,
+                                          categoryName: c.categoryName,
+                                          category: c.categoryId.toString(),
                                         ),
-                                        const SizedBox(height: 15),
-                                      ],
-                                    );
+                                      ),
+                                    ).then(_afterLeadsReturn);
                                   },
+                                );
+                              },
+                            ),
+                          ),
+
+                        // ── Missed leads ───────────────────────
+                        if (data.missedLeads!.isNotEmpty)
+                          _progressSection(
+                            title: 'Missed Leads',
+                            icon: Icons.phone_missed_rounded,
+                            children: List.generate(data.missedLeads!.length, (
+                              i,
+                            ) {
+                              final m = data.missedLeads![i];
+                              return _progressRow(
+                                index: i,
+                                name: m.missedstaffName.toString(),
+                                count: m.missedstaffCount.toString(),
+                                percent: double.parse(
+                                  m.missedstaffPercentage.toString(),
                                 ),
-                              ),
-                            )
-                          : const SizedBox(),
+                                onTap: () {
+                                  Navigator.push(
+                                    dialogContext,
+                                    MaterialPageRoute(
+                                      builder: (context) => ViewLeads(
+                                        widget.token,
+                                        updateLeadPermission1,
+                                        deleteLeadPermission1,
+                                        cloudCallPermission1,
+                                        pageName: title,
+                                        leadType: '1',
+                                        fromDate: fromdate.toString(),
+                                        toDate: DateTime(
+                                          DateTime.now().year,
+                                          DateTime.now().month,
+                                          DateTime.now().day - 1,
+                                        ).toString(),
+                                        status: status,
+                                        staff: m.missedstaffId.toString(),
+                                      ),
+                                    ),
+                                  ).then(_afterLeadsReturn);
+                                },
+                              );
+                            }),
+                          ),
+
+                        // ── Status wise ────────────────────────
+                        if (data.statusLeads!.isNotEmpty)
+                          _progressSection(
+                            title: 'Status Wise Lead',
+                            icon: Icons.flag_rounded,
+                            children: List.generate(data.statusLeads!.length, (
+                              i,
+                            ) {
+                              final st = data.statusLeads![i];
+                              return _progressRow(
+                                index: i,
+                                name: st.statusName.toString(),
+                                count: st.statusCount.toString(),
+                                percent: double.parse(
+                                  st.statusPercentage.toString(),
+                                ),
+                                onTap: () {
+                                  Navigator.push(
+                                    dialogContext,
+                                    MaterialPageRoute(
+                                      builder: (context) => ViewLeads(
+                                        widget.token,
+                                        updateLeadPermission1,
+                                        deleteLeadPermission1,
+                                        cloudCallPermission1,
+                                        pageName: 'Total Called',
+                                        fromDate: fromdate.toString(),
+                                        toDate: todate.toString(),
+                                        callStatus: "1",
+                                        status: "0",
+                                      ),
+                                    ),
+                                  ).then(_afterLeadsReturn);
+                                },
+                              );
+                            }),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+    transitionBuilder: (_, animation, __, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 1),
+          end: Offset.zero,
+        ).animate(curved),
+        child: FadeTransition(opacity: curved, child: child),
+      );
+    },
+  );
+}
+void _afterLeadsReturn(Object? _) {
+  getData(widget.token, fromdate, todate);
+  if (loadmore == true) {
+    getStaffwise();
+  }
+}
+
+/// Fade + slide-up entrance, staggered by index
+Widget _animatedIn({required int index, required Widget child}) {
+  final step = index > 10 ? 10 : index;
+  return TweenAnimationBuilder<double>(
+    tween: Tween(begin: 0, end: 1),
+    duration: Duration(milliseconds: 400 + step * 90),
+    curve: Curves.easeOutCubic,
+    builder: (_, v, c) => Opacity(
+      opacity: v,
+      child: Transform.translate(offset: Offset(0, 24 * (1 - v)), child: c),
+    ),
+    child: child,
+  );
+}
+
+/// Maroon gradient card with an animated count-up
+Widget _totalHero(String total) {
+  final n = int.tryParse(total);
+  const style = TextStyle(
+    fontSize: 36,
+    fontWeight: FontWeight.w800,
+    color: Colors.white,
+    height: 1,
+  );
+  return _animatedIn(
+    index: 0,
+    child: Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 22),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      decoration: BoxDecoration(
+        gradient: AppColors.primaryGradient,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryColor.withOpacity(0.30),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Total Leads',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white.withOpacity(0.85),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                n == null
+                    ? Text(total, style: style)
+                    : TweenAnimationBuilder<int>(
+                        tween: IntTween(begin: 0, end: n),
+                        duration: const Duration(milliseconds: 1000),
+                        curve: Curves.easeOutCubic,
+                        builder: (_, v, __) => Text('$v', style: style),
+                      ),
+              ],
+            ),
+          ),
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white.withOpacity(0.18),
+            ),
+            child: const Icon(Icons.insights_rounded, color: Colors.white),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget _progressSection({
+  required String title,
+  required IconData icon,
+  required List<Widget> children,
+}) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12, left: 2),
+          child: Row(
+            children: [
+              Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: AppColors.primaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(icon, size: 17, color: AppColors.primaryColor),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.onSurface,
+                ),
+              ),
+            ],
+          ),
+        ),
+        ...children,
+      ],
+    ),
+  );
+}
+
+Widget _progressRow({
+  required int index,
+  required String name,
+  required String count,
+  required double percent,
+  required VoidCallback onTap,
+}) {
+  return _animatedIn(
+    index: index + 1,
+    child: Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.outlineVariant),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryColor.withOpacity(0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          splashColor: AppColors.primaryContainer,
+          highlightColor: AppColors.primaryContainer.withOpacity(0.5),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 12, 14),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.onSurface,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryContainer,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        count,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primaryColor,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 2),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      size: 20,
+                      color: AppColors.disabledFg,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+               _animatedBar(percent, _barPalette[index % _barPalette.length]),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Widget _animatedBar(double percent, List<Color> colors) {
+  final p = percent.isNaN ? 0.0 : percent.clamp(0.0, 1.0).toDouble();
+  return TweenAnimationBuilder<double>(
+    tween: Tween(begin: 0, end: p),
+    duration: const Duration(milliseconds: 1100),
+    curve: Curves.easeOutCubic,
+    builder: (_, v, __) => Row(
+      children: [
+        Expanded(
+          child: Container(
+            height: 10,
+            decoration: BoxDecoration(
+              color: colors.first.withOpacity(0.14),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: v,
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(colors: colors),
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: colors.first.withOpacity(0.45),
+                        blurRadius: 6,
+                        offset: const Offset(0, 1),
+                      ),
                     ],
                   ),
                 ),
               ),
             ),
           ),
-        );
-      },
-      transitionBuilder: (_, animation1, __, child) {
-        return SlideTransition(
-          position: Tween(
-            begin: const Offset(0, 1),
-            end: const Offset(0, 0),
-          ).animate(animation1),
-          child: child,
-        );
-      },
-    );
-  }
+        ),
+        const SizedBox(width: 10),
+        SizedBox(
+          width: 38,
+          child: Text(
+            '${(v * 100).round()}%',
+            textAlign: TextAlign.right,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
 
   void _dialogue(BuildContext context, title) {
     showDialog(
@@ -9859,12 +9730,20 @@ class _DashboardState extends State<Dashboard> {
         content: const Text("Are you sure to exit app?"),
         actions: <Widget>[
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.buttonSecondaryBg,
+              foregroundColor: AppColors.buttonSecondaryFg,
+            ),
             onPressed: () async {
               Navigator.of(ctx).pop();
             },
             child: const Text("No"),
           ),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.buttonPrimaryBg,
+              foregroundColor: AppColors.buttonPrimaryFg,
+            ),
             onPressed: () {
               SystemNavigator.pop();
             },

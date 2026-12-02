@@ -49,14 +49,16 @@ class _DraweScreenState extends State<DraweScreen> {
     Colors.purple,
   ];
 
-  List supportNames = ["Pradeesh", "Swetha", "Abina", "Unnimaya", "Login2"];
-  List supportPhone = [
-    "8086935814",
-    "9746981138",
-    "9567616533",
-    "9567256533",
-    "9061125533"
-  ];
+  // List supportNames = ["Pradeesh", "Swetha", "Abina", "Unnimaya", "Login2"];
+  // List supportPhone = [
+  //   "8086935814",
+  //   "9746981138",
+  //   "9567616533",
+  //   "9567256533",
+  //   "9061125533"
+  // ];
+  List supportNames = ["Swetha", "Sneha", "Unnimaya", "Login2"];
+  List supportPhone = ["9746981138", "9567616533", "9567256533", "9061125533"];
   int _currentColorIndex = 0;
   PackageInfo _packageInfo = PackageInfo(
     appName: 'Unknown',
@@ -66,8 +68,9 @@ class _DraweScreenState extends State<DraweScreen> {
     buildSignature: 'Unknown',
   );
   UpdateModel? updatedata;
-  final MethodChannel _channel =
-      const MethodChannel('onreBootInitFunctionChannel');
+  final MethodChannel _channel = const MethodChannel(
+    'onreBootInitFunctionChannel',
+  );
 
   @override
   void initState() {
@@ -102,332 +105,366 @@ class _DraweScreenState extends State<DraweScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 60),
       child: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(50),
-        ),
+        borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(50)),
         child: SizedBox(
           width: 250,
           child: Drawer(
-              child: commmon != null
-                  ? Column(
-                      children: <Widget>[
-                        Container(
-                          decoration: const BoxDecoration(
-                              gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                // Colors.purple,
-                                Color(0xFF406dbe),
-                                Colors.white,
-                                Color(0xFF406dbe),
-                              ])),
-                          child: DrawerHeader(
-                              child: Center(
-                            child: Image.asset('assets/main/logo.png',
-                                height: 130, fit: BoxFit.contain),
-                          )),
-                        ),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              ListTile(
-                                leading: SizedBox(
-                                    width: 25,
-                                    child: Center(
-                                      child: Image.asset(
-                                          'assets/icons/home.png',
-                                          height: 100,
-                                          fit: BoxFit.contain),
-                                    )),
-                                title: const Text('Home'),
-                                onTap: () => {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            HomePage(widget.token)),
-                                  ),
-                                },
-                              ),
-                              // ListTile(
-                              //   leading: SizedBox(
-                              //       width: 25,
-                              //       child: Center(
-                              //         child: Image.asset('assets/main/user.png',
-                              //             height: 120, fit: BoxFit.contain),
-                              //       )),
-                              //   title: const Text('Profile'),
-                              //   onTap: () => {
-                              //
-                              //   },
-                              // ),
-                              if (roleId == "2")
-                                ListTile(
-                                  leading: SizedBox(
-                                      width: 25,
-                                      child: Center(
-                                        child: Image.asset(
-                                            'assets/main/padlock.png',
-                                            height: 100,
-                                            fit: BoxFit.contain),
-                                      )),
-                                  title: const Text('Change Password'),
-                                  onTap: () => {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              UserChangePassword(widget.token)),
-                                    ),
-                                  },
-                                ),
-                              ListTile(
-                                leading: SizedBox(
-                                    width: 25,
-                                    child: Center(
-                                      child: Image.asset(
-                                          'assets/main/insurance.png',
-                                          height: 100,
-                                          fit: BoxFit.contain),
-                                    )),
-                                title: const Text('Privacy T&C'),
-                                onTap: () async => {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => const WebViewPage(
-                                            'Privacy T&C',
-                                            'https://login2.co.in/privacypolicy.html')),
-                                  ),
-                                },
-                              ),
-                              ListTile(
-                                leading: SizedBox(
-                                    width: 25,
-                                    child: Center(
-                                      child: Image.asset(
-                                          'assets/icons/notification.png',
-                                          height: 100,
-                                          fit: BoxFit.contain),
-                                    )),
-                                title: const Text('Notification Settings'),
-                                onTap: () {
-                                  AppSettings.openAppSettings(
-                                      type: AppSettingsType.notification);
-                                },
-                              ),
-                              // ListTile(
-                              //   leading: SizedBox(
-                              //       width: 25,
-                              //       child: Center(
-                              //         child: Image.asset(
-                              //             'assets/icons/facebook.png',
-                              //             height: 100,
-                              //             fit: BoxFit.contain),
-                              //       )),
-                              //   title: const Text('Facebook Settings'),
-                              //   onTap: () {
-                              //     Navigator.push(
-                              //       context,
-                              //       MaterialPageRoute(
-                              //           builder: (context) =>
-                              //               FacebookSettings(widget.token)),
-                              //     );
-                              //   },
-                              // ),
-                              ListTile(
-                                leading: SizedBox(
-                                    width: 25,
-                                    child: Center(
-                                      child: Image.asset(
-                                          'assets/icons/logout.png',
-                                          height: 100,
-                                          fit: BoxFit.contain),
-                                    )),
-                                title: const Text('Logout'),
-                                //  onTap: () => logout(context),
-                                onTap: () async {
-                                  try {
-                                    final result =
-                                        await HttpService.getWorkStatus();
-                                    if (result != null &&
-                                        result.data.isNotEmpty) {
-                                      showDialog(
-                                        context: context,
-                                        builder: (context) => AlertDialog(
-                                          title: const Text('Logout Blocked'),
-                                          content: const Text(
-                                              'Work is in progress. Please close all work before logging out.'),
-                                          actions: [
-                                            TextButton(
-                                              onPressed: () =>
-                                                  Navigator.of(context).pop(),
-                                              child: const Text('OK'),
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    } else {
-                                      logout(context);
-                                    }
-                                  } catch (e) {
-                                    print('Error checking work status: $e');
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                          content: Text(
-                                              'Failed to check work status')),
-                                    );
-                                  }
-                                },
-                              ),
+            child: commmon != null
+                ? Column(
+                    children: <Widget>[
+                      Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              // Colors.purple,
+                              Color(0xFF406dbe),
+                              Colors.white,
+                              Color(0xFF406dbe),
                             ],
                           ),
                         ),
-                        Align(
-                            alignment: FractionalOffset.bottomCenter,
-                            child: Column(
-                              children: [
-                                Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          "Version : ${_packageInfo.version}",
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            color: Colors.blue
-                                                .shade900, // Text color when visible
-                                          ),
-                                        ),
-                                      ],
-                                    )),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Divider(
-                                  color: Colors.grey.shade300,
-                                  thickness: 1.0,
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 25, right: 25, bottom: 30, top: 10),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: <Widget>[
-                                      InkWell(
-                                        onTap: () async {
-                                          final whatsappLink =
-                                              "https://wa.me/${commmon!.data!.customerCareWhatsapp}";
-                                          await launch(whatsappLink);
-                                        },
-                                        child: Image.asset(
-                                          'assets/icons/whatsapp.png',
-                                          fit: BoxFit.contain,
-                                          width: 25,
-                                        ),
-                                      ),
-                                      InkWell(
-                                        onTap: () async {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) {
-                                              return AlertDialog(
-                                                title: Text(
-                                                  "Login2 Support",
-                                                  style: TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color:
-                                                          Colors.blue.shade900),
-                                                ),
-                                                content: SizedBox(
-                                                  height: MediaQuery.of(context)
-                                                          .size
-                                                          .height *
-                                                      .45,
-                                                  width: MediaQuery.of(context)
-                                                          .size
-                                                          .width *
-                                                      .7,
-                                                  child: ListView.builder(
-                                                      itemCount:
-                                                          supportNames.length,
-                                                      itemBuilder:
-                                                          (context, index) {
-                                                        return ListTile(
-                                                          onTap: () {
-                                                            Common.dialPad(
-                                                                supportPhone[
-                                                                    index]);
-                                                          },
-                                                          title: Text(
-                                                            supportNames[index],
-                                                            style: const TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold),
-                                                          ),
-                                                          subtitle: Text(
-                                                            supportPhone[index],
-                                                            style: const TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .normal),
-                                                          ),
-                                                        );
-                                                      }),
-                                                ),
-                                                actions: [
-                                                  TextButton(
-                                                      onPressed: () {
-                                                        Navigator.pop(context);
-                                                      },
-                                                      child: const Text(
-                                                        "close",
-                                                        style: TextStyle(
-                                                            color:
-                                                                Colors.black),
-                                                      ))
-                                                ],
-                                              );
-                                            },
-                                          );
-                                        },
-                                        child: Image.asset(
-                                            'assets/icons/telephone.png',
-                                            fit: BoxFit.contain,
-                                            width: 25),
-                                      ),
-                                      InkWell(
-                                        onTap: () async {
-                                          final whatsappLink = commmon!
-                                              .data!.supportUrl
-                                              .toString();
-                                          await launch(whatsappLink);
-                                        },
-                                        child: Image.asset(
-                                            'assets/icons/web.png',
-                                            fit: BoxFit.contain,
-                                            width: 25),
-                                      ),
-                                    ],
+                        child: DrawerHeader(
+                          child: Center(
+                            child: Image.asset(
+                              'assets/main/logo.png',
+                              height: 130,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 10),
+                            ListTile(
+                              leading: SizedBox(
+                                width: 25,
+                                child: Center(
+                                  child: Image.asset(
+                                    'assets/icons/home.png',
+                                    height: 100,
+                                    fit: BoxFit.contain,
                                   ),
                                 ),
-                              ],
-                            )),
-                      ],
-                    )
-                  : Center(
-                      child: Lottie.asset('assets/main/loading.json',
-                          fit: BoxFit.fill),
-                    )),
+                              ),
+                              title: const Text('Home'),
+                              onTap: () => {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        HomePage(widget.token),
+                                  ),
+                                ),
+                              },
+                            ),
+                            // ListTile(
+                            //   leading: SizedBox(
+                            //       width: 25,
+                            //       child: Center(
+                            //         child: Image.asset('assets/main/user.png',
+                            //             height: 120, fit: BoxFit.contain),
+                            //       )),
+                            //   title: const Text('Profile'),
+                            //   onTap: () => {
+                            //
+                            //   },
+                            // ),
+                            if (roleId == "2")
+                              ListTile(
+                                leading: SizedBox(
+                                  width: 25,
+                                  child: Center(
+                                    child: Image.asset(
+                                      'assets/main/padlock.png',
+                                      height: 100,
+                                      fit: BoxFit.contain,
+                                    ),
+                                  ),
+                                ),
+                                title: const Text('Change Password'),
+                                onTap: () => {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          UserChangePassword(widget.token),
+                                    ),
+                                  ),
+                                },
+                              ),
+                            ListTile(
+                              leading: SizedBox(
+                                width: 25,
+                                child: Center(
+                                  child: Image.asset(
+                                    'assets/main/insurance.png',
+                                    height: 100,
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
+                              ),
+                              title: const Text('Privacy T&C'),
+                              onTap: () async => {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const WebViewPage(
+                                      'Privacy T&C',
+                                      'https://login2.co.in/privacypolicy.html',
+                                    ),
+                                  ),
+                                ),
+                              },
+                            ),
+                            ListTile(
+                              leading: SizedBox(
+                                width: 25,
+                                child: Center(
+                                  child: Image.asset(
+                                    'assets/icons/notification.png',
+                                    height: 100,
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
+                              ),
+                              title: const Text('Notification Settings'),
+                              onTap: () {
+                                AppSettings.openAppSettings(
+                                  type: AppSettingsType.notification,
+                                );
+                              },
+                            ),
+                            // ListTile(
+                            //   leading: SizedBox(
+                            //       width: 25,
+                            //       child: Center(
+                            //         child: Image.asset(
+                            //             'assets/icons/facebook.png',
+                            //             height: 100,
+                            //             fit: BoxFit.contain),
+                            //       )),
+                            //   title: const Text('Facebook Settings'),
+                            //   onTap: () {
+                            //     Navigator.push(
+                            //       context,
+                            //       MaterialPageRoute(
+                            //           builder: (context) =>
+                            //               FacebookSettings(widget.token)),
+                            //     );
+                            //   },
+                            // ),
+                            ListTile(
+                              leading: SizedBox(
+                                width: 25,
+                                child: Center(
+                                  child: Image.asset(
+                                    'assets/icons/logout.png',
+                                    height: 100,
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
+                              ),
+                              title: const Text('Logout'),
+                              //  onTap: () => logout(context),
+                              onTap: () async {
+                                try {
+                                  final result =
+                                      await HttpService.getWorkStatus();
+                                  if (result != null &&
+                                      result.data.isNotEmpty) {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) => AlertDialog(
+                                        title: const Text('Logout Blocked'),
+                                        content: const Text(
+                                          'Work is in progress. Please close all work before logging out.',
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () =>
+                                                Navigator.of(context).pop(),
+                                            child: const Text('OK'),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  } else {
+                                    logout(context);
+                                  }
+                                } catch (e) {
+                                  print('Error checking work status: $e');
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Failed to check work status',
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                      Align(
+                        alignment: FractionalOffset.bottomCenter,
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                left: 20,
+                                right: 20,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Version : ${_packageInfo.version}",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: Colors
+                                          .blue
+                                          .shade900, // Text color when visible
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Divider(
+                              color: Colors.grey.shade300,
+                              thickness: 1.0,
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                left: 25,
+                                right: 25,
+                                bottom: 30,
+                                top: 10,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  InkWell(
+                                    onTap: () async {
+                                      final whatsappLink =
+                                          "https://wa.me/${commmon!.data!.customerCareWhatsapp}";
+                                      await launch(whatsappLink);
+                                    },
+                                    child: Image.asset(
+                                      'assets/icons/whatsapp.png',
+                                      fit: BoxFit.contain,
+                                      width: 25,
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: () async {
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return AlertDialog(
+                                            title: Text(
+                                              "Login2 Support",
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.blue.shade900,
+                                              ),
+                                            ),
+                                            content: SizedBox(
+                                              height:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.height *
+                                                  .45,
+                                              width:
+                                                  MediaQuery.of(
+                                                    context,
+                                                  ).size.width *
+                                                  .7,
+                                              child: ListView.builder(
+                                                itemCount: supportNames.length,
+                                                itemBuilder: (context, index) {
+                                                  return ListTile(
+                                                    onTap: () {
+                                                      Common.dialPad(
+                                                        supportPhone[index],
+                                                      );
+                                                    },
+                                                    title: Text(
+                                                      supportNames[index],
+                                                      style: const TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                    subtitle: Text(
+                                                      supportPhone[index],
+                                                      style: const TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.normal,
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () {
+                                                  Navigator.pop(context);
+                                                },
+                                                child: const Text(
+                                                  "close",
+                                                  style: TextStyle(
+                                                    color: Colors.black,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      );
+                                    },
+                                    child: Image.asset(
+                                      'assets/icons/telephone.png',
+                                      fit: BoxFit.contain,
+                                      width: 25,
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: () async {
+                                      final whatsappLink = commmon!
+                                          .data!
+                                          .supportUrl
+                                          .toString();
+                                      await launch(whatsappLink);
+                                    },
+                                    child: Image.asset(
+                                      'assets/icons/web.png',
+                                      fit: BoxFit.contain,
+                                      width: 25,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )
+                : Center(
+                    child: Lottie.asset(
+                      'assets/main/loading.json',
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+          ),
         ),
       ),
     );
@@ -442,79 +479,89 @@ const MethodChannel _channel = MethodChannel('onreBootInitFunctionChannel');
 
 void logout(BuildContext context) {
   showDialog(
-      context: context,
-      builder: (BuildContext ctx) {
-        return AlertDialog(
-          title: const Text('Please Confirm'),
-          content: const Text('Are you sure to Logout?'),
-          actions: [
-            TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: const Text('No')),
-            TextButton(
-                onPressed: () async {
-                  Navigator.of(context).pop();
-                  final isWorkStarted =
-                      await Common.getSharedPref("is_work_started");
-                  if (isWorkStarted == "true") {
-                    final now = DateTime.now();
-                    // final response = await HttpService.stopWork(now);
-                    // if (response != null && response.status == true) {
-                    //   await Common.saveSharedPref("is_work_started", "false");
-                    //   debugPrint("Work stopped on logout at $now");
-                    // } else {
-                    //   debugPrint("Failed to stop work during logout");
-                    try {
-                      final position = await Geolocator.getCurrentPosition(
-                        desiredAccuracy: LocationAccuracy.high,
-                      );
+    context: context,
+    builder: (BuildContext ctx) {
+      return AlertDialog(
+        title: const Text('Please Confirm'),
+        content: const Text('Are you sure to Logout?'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('No'),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.of(context).pop();
+              final isWorkStarted = await Common.getSharedPref(
+                "is_work_started",
+              );
+              if (isWorkStarted == "true") {
+                final now = DateTime.now();
+                // final response = await HttpService.stopWork(now);
+                // if (response != null && response.status == true) {
+                //   await Common.saveSharedPref("is_work_started", "false");
+                //   debugPrint("Work stopped on logout at $now");
+                // } else {
+                //   debugPrint("Failed to stop work during logout");
+                try {
+                  final position = await Geolocator.getCurrentPosition(
+                    desiredAccuracy: LocationAccuracy.high,
+                  );
 
-                      final response = await HttpService.stopWork(
-                        now,
-                        latitude: position.latitude,
-                        longitude: position.longitude,
-                      );
+                  final response = await HttpService.stopWork(
+                    now,
+                    latitude: position.latitude,
+                    longitude: position.longitude,
+                  );
 
-                      if (response != null && response.status == true) {
-                        await Common.saveSharedPref("is_work_started", "false");
-                        debugPrint("Work stopped on logout at $now");
-                      } else {
-                        debugPrint("Failed to stop work during logout");
-                      }
-                    } catch (e) {
-                      debugPrint("Error getting location or stopping work: $e");
-                    }
-                    // }
+                  if (response != null && response.status == true) {
+                    await Common.saveSharedPref("is_work_started", "false");
+                    debugPrint("Work stopped on logout at $now");
+                  } else {
+                    debugPrint("Failed to stop work during logout");
                   }
+                } catch (e) {
+                  debugPrint("Error getting location or stopping work: $e");
+                }
+                // }
+              }
 
-                  // Common.clearSharedPref();
-                  await Common.clearSharedPref(excludeKeys: [
-                    'callTypes',
-                    'callLogsStartingTime',
-                    'callLogPermission'
-                  ]);
-                  HiveUtil.clearAllCallLogs();
-                  final permission =
-                      await Common.getSharedPref("callLogPermission");
-                  debugPrint("callLogPermission after logout: $permission");
-                  Navigator.of(context).pushAndRemoveUntil(
-                      MaterialPageRoute(builder: (context) => const Login()),
-                      (Route<dynamic> route) => false);
-                  if (Platform.isAndroid) {
-                    _channel.setMethodCallHandler((call) async {
-                      if (call.method == 'setAsBackgroundService') {
-                        initService();
-                        FlutterBackgroundService().invoke('setAsBackground');
-                      }
-                    });
-                    Workmanager()
-                        .initialize(callbackDispatcher, isInDebugMode: true);
+              // Common.clearSharedPref();
+              await Common.clearSharedPref(
+                excludeKeys: [
+                  'callTypes',
+                  'callLogsStartingTime',
+                  'callLogPermission',
+                ],
+              );
+              HiveUtil.clearAllCallLogs();
+              final permission = await Common.getSharedPref(
+                "callLogPermission",
+              );
+              debugPrint("callLogPermission after logout: $permission");
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (context) => const Login()),
+                (Route<dynamic> route) => false,
+              );
+              if (Platform.isAndroid) {
+                _channel.setMethodCallHandler((call) async {
+                  if (call.method == 'setAsBackgroundService') {
+                    initService();
+                    FlutterBackgroundService().invoke('setAsBackground');
                   }
-                },
-                child: const Text('Yes')),
-          ],
-        );
-      });
+                });
+                Workmanager().initialize(
+                  callbackDispatcher,
+                  isInDebugMode: true,
+                );
+              }
+            },
+            child: const Text('Yes'),
+          ),
+        ],
+      );
+    },
+  );
 }

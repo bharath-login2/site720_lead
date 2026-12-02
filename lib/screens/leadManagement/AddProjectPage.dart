@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:login2/models/expense/customerListModel.dart';
 import 'package:login2/models/expense/getProjectListModel.dart';
 import 'package:login2/service/service.dart';
@@ -261,10 +262,17 @@ class _AddProjectPageState extends State<AddProjectPage> {
           ),
           actions: [
             TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.buttonTextFg,
+              ),
               onPressed: () => Navigator.pop(ctx),
               child: const Text("Cancel"),
             ),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.buttonPrimaryBg,
+                foregroundColor: AppColors.buttonPrimaryFg,
+              ),
               // onPressed: () async {
               //   if (startDate == null && startDateController.text.isNotEmpty) {
               //     startDate = DateFormat('dd-MM-yyyy')
@@ -388,9 +396,15 @@ class _AddProjectPageState extends State<AddProjectPage> {
         content: const Text("Are you sure you want to delete this project?"),
         actions: [
           TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.buttonTextFg,
+              ),
               onPressed: () => Navigator.pop(ctx, false),
               child: const Text("Cancel")),
           TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.buttonDangerBg,
+              ),
               onPressed: () => Navigator.pop(ctx, true),
               child: const Text("Delete")),
         ],
@@ -419,8 +433,8 @@ class _AddProjectPageState extends State<AddProjectPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Projects"),
-        backgroundColor: const Color.fromARGB(255, 81, 139, 238),
-        foregroundColor: const Color.fromARGB(255, 255, 255, 255),
+        backgroundColor: AppColors.primaryColor,
+        foregroundColor: AppColors.buttonPrimaryFg,
         actions: [
           IconButton(
             icon: const Icon(Icons.add),

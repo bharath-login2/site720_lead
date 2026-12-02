@@ -65,7 +65,7 @@ class _ViewLeadCategoryState extends State<ViewLeadCategory> {
         },
         child: result == true
             ? Scaffold(
-                backgroundColor: Colors.grey.shade200,
+              backgroundColor: AppColors.screenBg,
                 appBar: PreferredSize(
                   preferredSize: Size.fromHeight(
                       MediaQuery.of(context).size.height * 0.08),
@@ -189,8 +189,8 @@ class _ViewLeadCategoryState extends State<ViewLeadCategory> {
                                                               double.maxFinite,
                                                           decoration:
                                                               const BoxDecoration(
-                                                            color: Color(
-                                                                0xFF3375e0),
+                                                            color: AppColors
+                                                                .buttonPrimaryBg,
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .all(Radius
@@ -495,7 +495,7 @@ class _ViewLeadCategoryState extends State<ViewLeadCategory> {
                                                                                 height: 40,
                                                                                 width: double.maxFinite,
                                                                                 decoration: const BoxDecoration(
-                                                                                  color: Color(0xFF3375e0),
+                                                                                  color: AppColors.buttonPrimaryBg,
                                                                                   borderRadius: BorderRadius.all(Radius.circular(8)),
                                                                                 ),
                                                                                 child: RawMaterialButton(

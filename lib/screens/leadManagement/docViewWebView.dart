@@ -9,6 +9,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:http/http.dart' as http;
 
 import '../../core/common.dart';
+import '../../core/theme/app_colors.dart';
 
 class DocumentViewerScreen extends StatefulWidget {
   final String? documentUrl;
@@ -122,7 +123,7 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
         child: Container(
           padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
           decoration: const BoxDecoration(
-            gradient: LinearGradient(colors: [Color(0xFF2a86c9), Color(0xFF406dbe)]),
+            gradient: AppColors.primaryGradient,
           ),
           child: Padding(
             padding: const EdgeInsets.only(left: 10.0, top: 10.0, bottom: 10.0, right: 10),

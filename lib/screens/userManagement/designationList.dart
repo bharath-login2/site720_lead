@@ -57,7 +57,7 @@ class _DesignationListState extends State<DesignationList> {
       },
       child: result == true
           ? Scaffold(
-              backgroundColor: Colors.grey.shade200,
+            backgroundColor: AppColors.screenBg,
               appBar: PreferredSize(
                 preferredSize: Size.fromHeight(
                   MediaQuery.of(context).size.height * 0.08,

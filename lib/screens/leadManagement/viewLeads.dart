@@ -120,7 +120,7 @@ class _ViewLeadsState extends State<ViewLeads> {
       ItemPositionsListener.create();
   List<Detail> items = [];
   int page = 1;
-  int pageSize = 20;
+  int pageSize = 12;
   bool isLoading = false;
   String statusWise = '';
   String statusWiseId = '';
@@ -327,7 +327,7 @@ class _ViewLeadsState extends State<ViewLeads> {
       },
       child: result == true && timeOut == false
           ? Scaffold(
-              backgroundColor: Colors.grey.shade200,
+              backgroundColor: AppColors.screenBg,
               appBar: PreferredSize(
                 preferredSize: Size.fromHeight(
                   MediaQuery.of(context).size.height * 0.08,
@@ -392,15 +392,17 @@ class _ViewLeadsState extends State<ViewLeads> {
                                       filled: true,
                                       prefixIcon: Icon(
                                         Icons.person,
-                                        color: Colors.grey,
-                                      ),
+                                        color: AppColors.primaryColor,
+                                      ), // was Colors.grey
                                       border: OutlineInputBorder(),
                                       focusedBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
-                                          color: Colors.grey,
-                                        ),
+                                          color: AppColors.primaryColor,
+                                        ), // was Colors.grey
                                       ),
-                                      labelStyle: TextStyle(color: Colors.grey),
+                                      labelStyle: TextStyle(
+                                        color: AppColors.onSurfaceVariant,
+                                      ), // was Colors.grey
                                     ),
                                   )
                                 : Text(
@@ -423,8 +425,9 @@ class _ViewLeadsState extends State<ViewLeads> {
                                         child: Text(
                                           selectedIUsers.length.toString(),
                                           style: const TextStyle(
-                                            color: Colors.blue,
+                                            color: AppColors.primaryColor,
                                             fontSize: 17,
+                                            fontWeight: FontWeight.bold,
                                           ),
                                         ),
                                       ),
@@ -594,6 +597,7 @@ class _ViewLeadsState extends State<ViewLeads> {
                                     style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
+                                      color: AppColors.onSurface,
                                     ),
                                   ),
                                   const SizedBox(height: 10),
@@ -607,14 +611,17 @@ class _ViewLeadsState extends State<ViewLeads> {
                                   width: 30,
                                   height: 30,
                                   decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.grey),
-                                    color: const Color(0xFFd5f5f4),
-                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(
+                                      color: AppColors.outline,
+                                    ),
+                                    color: AppColors.primaryContainer,
+                                    borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Center(
                                     child: Image.asset(
                                       "assets/icons/filter.png",
                                       width: 20,
+                                      color: AppColors.primaryColor,
                                     ),
                                   ),
                                 ),
@@ -1213,592 +1220,1056 @@ class _ViewLeadsState extends State<ViewLeads> {
     );
   }
 
-  Padding leadListWidget(BuildContext context, int index) {
+  // Padding leadListWidget(BuildContext context, int index) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
+  //     child: Container(
+  //       width: MediaQuery.of(context).size.width * 1,
+  //       decoration: BoxDecoration(
+  //         color: items[index].isSelected == false
+  //             ? Colors.white
+  //             : Colors.blue.shade100,
+  //         boxShadow: const [
+  //           BoxShadow(color: Colors.grey, offset: Offset(2.0, 2.0)),
+  //         ],
+  //         borderRadius: BorderRadius.circular(10),
+  //       ),
+  //       child: Column(
+  //         children: [
+  //           Padding(
+  //             padding: const EdgeInsets.only(top: 10, right: 10, left: 10),
+  //             child: Column(
+  //               mainAxisAlignment: MainAxisAlignment.start,
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //                 SingleChildScrollView(
+  //                   scrollDirection: Axis.horizontal,
+  //                   child: SizedBox(
+  //                     width: MediaQuery.of(context).size.width * .88,
+  //                     child: Stack(
+  //                       children: [
+  //                         Row(
+  //                           children: [
+  //                             if (items[index].priority == '1')
+  //                               Container(
+  //                                 width: 10.0,
+  //                                 height: 10.0,
+  //                                 decoration: const BoxDecoration(
+  //                                   color: Colors.grey,
+  //                                   shape: BoxShape.circle,
+  //                                 ),
+  //                               ),
+  //                             if (items[index].priority == '2')
+  //                               Container(
+  //                                 width: 10.0,
+  //                                 height: 10.0,
+  //                                 decoration: const BoxDecoration(
+  //                                   color: Colors.green,
+  //                                   shape: BoxShape.circle,
+  //                                 ),
+  //                               ),
+  //                             if (items[index].priority == '3')
+  //                               Container(
+  //                                 width: 10.0,
+  //                                 height: 10.0,
+  //                                 decoration: const BoxDecoration(
+  //                                   color: Colors.red,
+  //                                   shape: BoxShape.circle,
+  //                                 ),
+  //                               ),
+  //                             if (items[index].priority == '4')
+  //                               Container(
+  //                                 width: 10.0,
+  //                                 height: 10.0,
+  //                                 decoration: const BoxDecoration(
+  //                                   color: Colors.black,
+  //                                   shape: BoxShape.circle,
+  //                                 ),
+  //                               ),
+  //                             const SizedBox(width: 5),
+  //                             SizedBox(
+  //                               width: MediaQuery.of(context).size.width * .46,
+  //                               child: Text(
+  //                                 items[index].clientName.toString(),
+  //                                 // items.length.toString(),
+  //                                 style: TextStyle(
+  //                                   fontSize: 16,
+  //                                   decoration: items[index].priority == "4"
+  //                                       ? TextDecoration.lineThrough
+  //                                       : null,
+  //                                   decorationThickness: 1.5,
+  //                                   decorationColor: Colors.red,
+  //                                   color: items[index].isCustomer
+  //                                       ? Colors.green
+  //                                       : Colors.black,
+  //                                   fontWeight: FontWeight.bold,
+  //                                 ),
+  //                                 maxLines: 1,
+  //                                 overflow: TextOverflow.ellipsis,
+  //                               ),
+  //                             ),
+  //                             Align(
+  //                               alignment: Alignment.topRight,
+  //                               child: Container(
+  //                                 decoration: BoxDecoration(
+  //                                   color: Colors.pink.shade100,
+  //                                   borderRadius: BorderRadius.circular(5),
+  //                                 ),
+  //                                 child: Padding(
+  //                                   padding: const EdgeInsets.only(
+  //                                     left: 5,
+  //                                     right: 5,
+  //                                     top: 2,
+  //                                     bottom: 2,
+  //                                   ),
+  //                                   child: Text(
+  //                                     items[index].leadCategory.toString(),
+  //                                     style: const TextStyle(
+  //                                       fontSize: 13,
+  //                                       color: Colors.red,
+  //                                       fontWeight: FontWeight.w500,
+  //                                     ),
+  //                                     maxLines: 1,
+  //                                     overflow: TextOverflow.ellipsis,
+  //                                     softWrap: false,
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                           ],
+  //                         ),
+  //                         Row(
+  //                           mainAxisAlignment: MainAxisAlignment.end,
+  //                           children: [
+  //                             Visibility(
+  //                               visible:
+  //                                   items[index].categoryCount.toString() !=
+  //                                       "1" &&
+  //                                   items[index].categoryCount.toString() != "",
+  //                               child: Container(
+  //                                 height: 20,
+  //                                 width: 20,
+  //                                 decoration: const BoxDecoration(
+  //                                   color: Colors.red,
+  //                                   shape: BoxShape.circle,
+  //                                 ),
+  //                                 child: Center(
+  //                                   child: Text(
+  //                                     items[index].categoryCount.toString(),
+  //                                     // items.length.toString(),
+  //                                     style: const TextStyle(
+  //                                       fontSize: 12,
+  //                                       color: Colors.white,
+  //                                       fontWeight: FontWeight.bold,
+  //                                     ),
+  //                                     maxLines: 1,
+  //                                     overflow: TextOverflow.ellipsis,
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   ),
+  //                 ),
+  //                 const SizedBox(height: 3),
+  //                 Row(
+  //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                   crossAxisAlignment: CrossAxisAlignment.start,
+  //                   children: [
+  //                     Column(
+  //                       mainAxisAlignment: MainAxisAlignment.start,
+  //                       crossAxisAlignment: CrossAxisAlignment.start,
+  //                       children: [
+  //                         SizedBox(
+  //                           width: MediaQuery.of(context).size.width * 0.68,
+  //                           child: Padding(
+  //                             padding: const EdgeInsets.only(left: 10),
+  //                             child: Column(
+  //                               mainAxisAlignment: MainAxisAlignment.start,
+  //                               crossAxisAlignment: CrossAxisAlignment.start,
+  //                               children: [
+  //                                 Text(
+  //                                   items[index].contactNumber1.toString(),
+  //                                   style: const TextStyle(
+  //                                     fontSize: 13,
+  //                                     color: Colors.black54,
+  //                                     fontWeight: FontWeight.w500,
+  //                                   ),
+  //                                 ),
+  //                                 Row(
+  //                                   mainAxisAlignment:
+  //                                       MainAxisAlignment.spaceBetween,
+  //                                   children: [
+  //                                     SizedBox(
+  //                                       width: 150,
+  //                                       child: Text(
+  //                                         'Assigned to : ${items[index].staffName}',
+  //                                         style: const TextStyle(
+  //                                           fontSize: 13,
+  //                                           color: Colors.black54,
+  //                                           fontWeight: FontWeight.w500,
+  //                                         ),
+  //                                         overflow: TextOverflow.ellipsis,
+  //                                       ),
+  //                                     ),
+  //                                     Container(
+  //                                       decoration: BoxDecoration(
+  //                                         // color: _colors[
+  //                                         //     items[index].callResultId],
+  //                                         color:
+  //                                             items[index].callResultId >= 0 &&
+  //                                                 items[index].callResultId <
+  //                                                     _colors.length
+  //                                             ? _colors[items[index]
+  //                                                   .callResultId]
+  //                                             : const Color.fromARGB(
+  //                                                 255,
+  //                                                 245,
+  //                                                 160,
+  //                                                 34,
+  //                                               ),
+  //                                         borderRadius: BorderRadius.circular(
+  //                                           5,
+  //                                         ),
+  //                                       ),
+  //                                       child: Padding(
+  //                                         padding: const EdgeInsets.only(
+  //                                           left: 5,
+  //                                           right: 5,
+  //                                           top: 2,
+  //                                           bottom: 2,
+  //                                         ),
+  //                                         child: Text(
+  //                                           items[index].callResult.toString(),
+  //                                           style: const TextStyle(
+  //                                             fontSize: 13,
+  //                                             color: Colors.white,
+  //                                             fontWeight: FontWeight.w500,
+  //                                           ),
+  //                                         ),
+  //                                       ),
+  //                                     ),
+  //                                   ],
+  //                                 ),
+  //                                 const SizedBox(height: 2),
+  //                                 items[index].callResultId == 1
+  //                                     ? Container(
+  //                                         decoration: BoxDecoration(
+  //                                           color: const Color(0xFFd5f5f4),
+  //                                           borderRadius: BorderRadius.circular(
+  //                                             5,
+  //                                           ),
+  //                                         ),
+  //                                         child: Padding(
+  //                                           padding: const EdgeInsets.only(
+  //                                             left: 5,
+  //                                             right: 5,
+  //                                             top: 5,
+  //                                             bottom: 5,
+  //                                           ),
+  //                                           child: Row(
+  //                                             mainAxisAlignment:
+  //                                                 MainAxisAlignment.start,
+  //                                             crossAxisAlignment:
+  //                                                 CrossAxisAlignment.center,
+  //                                             children: [
+  //                                               Image.asset(
+  //                                                 "assets/icons/calendar.png",
+  //                                                 width: 20,
+  //                                               ),
+  //                                               const SizedBox(width: 15),
+  //                                               Column(
+  //                                                 mainAxisAlignment:
+  //                                                     MainAxisAlignment.start,
+  //                                                 crossAxisAlignment:
+  //                                                     CrossAxisAlignment.start,
+  //                                                 children: [
+  //                                                   const Text(
+  //                                                     'Created Time',
+  //                                                     style: TextStyle(
+  //                                                       fontSize: 13,
+  //                                                       color: Colors.black54,
+  //                                                       fontWeight:
+  //                                                           FontWeight.w500,
+  //                                                     ),
+  //                                                   ),
+  //                                                   const SizedBox(height: 3),
+  //                                                   Text(
+  //                                                     items[index].createdDate
+  //                                                         .toString(),
+  //                                                     style: const TextStyle(
+  //                                                       fontSize: 13,
+  //                                                       color: Colors.black,
+  //                                                       fontWeight:
+  //                                                           FontWeight.w500,
+  //                                                     ),
+  //                                                   ),
+  //                                                 ],
+  //                                               ),
+  //                                             ],
+  //                                           ),
+  //                                         ),
+  //                                       )
+  //                                     : Row(
+  //                                         mainAxisAlignment:
+  //                                             MainAxisAlignment.spaceBetween,
+  //                                         children: [
+  //                                           Container(
+  //                                             decoration: BoxDecoration(
+  //                                               color: const Color(0xFFd5f5f4),
+  //                                               borderRadius:
+  //                                                   BorderRadius.circular(5),
+  //                                             ),
+  //                                             child: Padding(
+  //                                               padding: const EdgeInsets.only(
+  //                                                 left: 5,
+  //                                                 right: 5,
+  //                                                 top: 5,
+  //                                                 bottom: 5,
+  //                                               ),
+  //                                               child: Row(
+  //                                                 mainAxisAlignment:
+  //                                                     MainAxisAlignment.start,
+  //                                                 crossAxisAlignment:
+  //                                                     CrossAxisAlignment.center,
+  //                                                 children: [
+  //                                                   Image.asset(
+  //                                                     "assets/icons/calendar.png",
+  //                                                     width: 20,
+  //                                                   ),
+  //                                                   const SizedBox(width: 5),
+  //                                                   Column(
+  //                                                     children: [
+  //                                                       const Text(
+  //                                                         'Called Date',
+  //                                                         style: TextStyle(
+  //                                                           fontSize: 13,
+  //                                                           color:
+  //                                                               Colors.black54,
+  //                                                           fontWeight:
+  //                                                               FontWeight.w500,
+  //                                                         ),
+  //                                                       ),
+  //                                                       const SizedBox(
+  //                                                         height: 3,
+  //                                                       ),
+  //                                                       Text(
+  //                                                         items[index].isCalled ==
+  //                                                                 false
+  //                                                             ? '--'
+  //                                                             : items[index]
+  //                                                                   .calledDate
+  //                                                                   .toString(),
+  //                                                         style:
+  //                                                             const TextStyle(
+  //                                                               fontSize: 13,
+  //                                                               color: Colors
+  //                                                                   .black,
+  //                                                               fontWeight:
+  //                                                                   FontWeight
+  //                                                                       .w500,
+  //                                                             ),
+  //                                                       ),
+  //                                                     ],
+  //                                                   ),
+  //                                                 ],
+  //                                               ),
+  //                                             ),
+  //                                           ),
+  //                                           Container(
+  //                                             decoration: BoxDecoration(
+  //                                               color: const Color(0xFFd5f5f4),
+  //                                               borderRadius:
+  //                                                   BorderRadius.circular(5),
+  //                                             ),
+  //                                             child: Padding(
+  //                                               padding: const EdgeInsets.only(
+  //                                                 left: 5,
+  //                                                 right: 5,
+  //                                                 top: 5,
+  //                                                 bottom: 5,
+  //                                               ),
+  //                                               child: Row(
+  //                                                 mainAxisAlignment:
+  //                                                     MainAxisAlignment.start,
+  //                                                 crossAxisAlignment:
+  //                                                     CrossAxisAlignment.center,
+  //                                                 children: [
+  //                                                   Image.asset(
+  //                                                     "assets/icons/calendar.png",
+  //                                                     width: 20,
+  //                                                   ),
+  //                                                   const SizedBox(width: 5),
+  //                                                   Column(
+  //                                                     children: [
+  //                                                       const Text(
+  //                                                         'Followup Date',
+  //                                                         style: TextStyle(
+  //                                                           fontSize: 13,
+  //                                                           color:
+  //                                                               Colors.black54,
+  //                                                           fontWeight:
+  //                                                               FontWeight.w500,
+  //                                                         ),
+  //                                                       ),
+  //                                                       const SizedBox(
+  //                                                         height: 3,
+  //                                                       ),
+  //                                                       Text(
+  //                                                         items[index]
+  //                                                             .scheduledDate
+  //                                                             .toString(),
+  //                                                         style:
+  //                                                             const TextStyle(
+  //                                                               fontSize: 13,
+  //                                                               color: Colors
+  //                                                                   .black,
+  //                                                               fontWeight:
+  //                                                                   FontWeight
+  //                                                                       .w500,
+  //                                                             ),
+  //                                                       ),
+  //                                                     ],
+  //                                                   ),
+  //                                                 ],
+  //                                               ),
+  //                                             ),
+  //                                           ),
+  //                                         ],
+  //                                       ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                         ),
+  //                       ],
+  //                     ),
+  //                     Column(
+  //                       children: [
+  //                         Container(
+  //                           constraints: const BoxConstraints(maxHeight: 60),
+  //                           child: Container(
+  //                             constraints: const BoxConstraints(
+  //                               minHeight: 20,
+  //                               minWidth: 20,
+  //                               maxHeight: 50,
+  //                               maxWidth: 50,
+  //                             ),
+  //                             decoration: BoxDecoration(
+  //                               border: Border.all(
+  //                                 color: Colors.white,
+  //                                 width: 0,
+  //                               ),
+  //                               boxShadow: const [
+  //                                 BoxShadow(
+  //                                   color: Colors.grey,
+  //                                   blurRadius: 5,
+  //                                   offset: Offset(1, 1),
+  //                                 ),
+  //                               ],
+  //                               color: Colors.white,
+  //                               shape: BoxShape.circle,
+  //                               image: DecorationImage(
+  //                                 fit: BoxFit.cover,
+  //                                 image: NetworkImage(
+  //                                   items[index].profilePic.toString(),
+  //                                 ),
+  //                               ),
+  //                               // image: AssetImage(
+  //                               //     'assets/images/img.jpeg')),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                         const SizedBox(height: 10),
+  //                         InkWell(
+  //                           onTap: () async {
+  //                             if (viewLeads!.data.callPermission == false) {
+  //                               showDialog(
+  //                                 context: context,
+  //                                 builder: (BuildContext ctx) {
+  //                                   return AlertDialog(
+  //                                     title: const Text('Alert !!!'),
+  //                                     content: Text(
+  //                                       viewLeads!.data.warningMessage
+  //                                           .toString(),
+  //                                     ),
+  //                                     actions: [
+  //                                       TextButton(
+  //                                         onPressed: () {
+  //                                           Navigator.of(context).pop();
+  //                                         },
+  //                                         child: const Text('Close'),
+  //                                       ),
+  //                                       TextButton(
+  //                                         onPressed: () {
+  //                                           Navigator.push(
+  //                                             context,
+  //                                             MaterialPageRoute(
+  //                                               builder: (context) =>
+  //                                                   LeadDetails(
+  //                                                     widget.token!,
+  //                                                     widget.editLead,
+  //                                                     widget.deleteLead,
+  //                                                     widget.cloudCall,
+  //                                                     viewLeads!.data.callLeadId
+  //                                                         .toString(),
+  //                                                     pageName: widget.pageName
+  //                                                         .toString(),
+  //                                                     status: widget.status,
+  //                                                     staff: widget.staff,
+  //                                                     isCalled: widget.isCalled,
+  //                                                     fromDate: widget.fromDate,
+  //                                                     toDate: widget.toDate,
+  //                                                     category: widget.category,
+  //                                                     scrollToIndex: index,
+  //                                                     page: page,
+  //                                                     pageSize: page * pageSize,
+  //                                                     leadType: widget.leadType,
+  //                                                   ),
+  //                                             ),
+  //                                           ).then((r) {
+  //                                             items.clear();
+  //                                             page = 1;
+  //                                             getData('desc', true, status);
+  //                                             // itemPositionsListener.itemPositions.addListener(() {
+  //                                             //   if (itemPositionsListener.itemPositions.value.last.index == items.length - 1) {
+  //                                             //     if (items.length < viewLeads!.data!.totalLeads!) {
+  //                                             //       getData('desc', true);
+  //                                             //     }
+  //                                             //   }
+  //                                             // });
+  //                                           });
+  //                                         },
+  //                                         child: const Text('followup'),
+  //                                       ),
+  //                                     ],
+  //                                   );
+  //                                 },
+  //                               );
+  //                             } else {
+  //                               if (widget.cloudCall == true) {
+  //                                 chooseCallDialog(context, index);
+  //                               } else {
+  //                                 // String
+  //                                 // url =
+  //                                 //     'tel:+${items[index].contactNumber1}';
+  //                                 // await launchUrl(
+  //                                 //     Uri.parse(url));
+  //                                 Common.dialPad(items[index].contactNumber1);
+  //                               }
+  //                             }
+  //                           },
+  //                           child: Container(
+  //                             width: 65,
+  //                             height: 30,
+  //                             decoration: BoxDecoration(
+  //                               color: Colors.green,
+  //                               border: Border.all(color: Colors.grey.shade300),
+  //                               borderRadius: BorderRadius.circular(8),
+  //                             ),
+  //                             child: const Center(
+  //                               child: Row(
+  //                                 mainAxisAlignment: MainAxisAlignment.center,
+  //                                 crossAxisAlignment: CrossAxisAlignment.center,
+  //                                 children: [
+  //                                   Icon(
+  //                                     Icons.call,
+  //                                     color: Colors.white,
+  //                                     size: 15,
+  //                                   ),
+  //                                   SizedBox(width: 5),
+  //                                   Text(
+  //                                     'Call',
+  //                                     style: TextStyle(
+  //                                       fontFamily: "MontserratMedium",
+  //                                       fontSize: 14,
+  //                                       color: Colors.white,
+  //                                       fontWeight: FontWeight.bold,
+  //                                     ),
+  //                                   ),
+  //                                 ],
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   ],
+  //                 ),
+  //                 const SizedBox(height: 8),
+  //               ],
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
+  // ───────────────────────── Lead list card ─────────────────────────
+
+  Widget leadListWidget(BuildContext context, int index) {
+    final item = items[index];
+    final bool selected = item.isSelected == true;
+
     return Padding(
-      padding: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
       child: Container(
-        width: MediaQuery.of(context).size.width * 1,
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: items[index].isSelected == false
-              ? Colors.white
-              : Colors.blue.shade100,
-          boxShadow: const [
-            BoxShadow(color: Colors.grey, offset: Offset(2.0, 2.0)),
+          color: selected ? AppColors.primaryContainer : Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: selected ? AppColors.primaryColor : AppColors.outlineVariant,
+            width: selected ? 1.5 : 1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.primaryColor.withValues(alpha: 0.08),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
           ],
-          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 10, right: 10, left: 10),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width * .88,
-                      child: Stack(
-                        children: [
-                          Row(
-                            children: [
-                              if (items[index].priority == '1')
-                                Container(
-                                  width: 10.0,
-                                  height: 10.0,
-                                  decoration: const BoxDecoration(
-                                    color: Colors.grey,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              if (items[index].priority == '2')
-                                Container(
-                                  width: 10.0,
-                                  height: 10.0,
-                                  decoration: const BoxDecoration(
-                                    color: Colors.green,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              if (items[index].priority == '3')
-                                Container(
-                                  width: 10.0,
-                                  height: 10.0,
-                                  decoration: const BoxDecoration(
-                                    color: Colors.red,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              if (items[index].priority == '4')
-                                Container(
-                                  width: 10.0,
-                                  height: 10.0,
-                                  decoration: const BoxDecoration(
-                                    color: Colors.black,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              const SizedBox(width: 5),
-                              SizedBox(
-                                width: MediaQuery.of(context).size.width * .46,
-                                child: Text(
-                                  items[index].clientName.toString(),
-                                  // items.length.toString(),
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    decoration: items[index].priority == "4"
-                                        ? TextDecoration.lineThrough
-                                        : null,
-                                    decorationThickness: 1.5,
-                                    decorationColor: Colors.red,
-                                    color: items[index].isCustomer
-                                        ? Colors.green
-                                        : Colors.black,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              Align(
-                                alignment: Alignment.topRight,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.pink.shade100,
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                      left: 5,
-                                      right: 5,
-                                      top: 2,
-                                      bottom: 2,
-                                    ),
-                                    child: Text(
-                                      items[index].leadCategory.toString(),
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        color: Colors.red,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      softWrap: false,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Visibility(
-                                visible:
-                                    items[index].categoryCount.toString() !=
-                                        "1" &&
-                                    items[index].categoryCount.toString() != "",
-                                child: Container(
-                                  height: 20,
-                                  width: 20,
-                                  decoration: const BoxDecoration(
-                                    color: Colors.red,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      items[index].categoryCount.toString(),
-                                      // items.length.toString(),
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.68,
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 10),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    items[index].contactNumber1.toString(),
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      color: Colors.black54,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      SizedBox(
-                                        width: 150,
-                                        child: Text(
-                                          'Assigned to : ${items[index].staffName}',
-                                          style: const TextStyle(
-                                            fontSize: 13,
-                                            color: Colors.black54,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          // color: _colors[
-                                          //     items[index].callResultId],
-                                          color:
-                                              items[index].callResultId >= 0 &&
-                                                  items[index].callResultId <
-                                                      _colors.length
-                                              ? _colors[items[index]
-                                                    .callResultId]
-                                              : const Color.fromARGB(
-                                                  255,
-                                                  245,
-                                                  160,
-                                                  34,
-                                                ),
-                                          borderRadius: BorderRadius.circular(
-                                            5,
-                                          ),
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                            left: 5,
-                                            right: 5,
-                                            top: 2,
-                                            bottom: 2,
-                                          ),
-                                          child: Text(
-                                            items[index].callResult.toString(),
-                                            style: const TextStyle(
-                                              fontSize: 13,
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 2),
-                                  items[index].callResultId == 1
-                                      ? Container(
-                                          decoration: BoxDecoration(
-                                            color: const Color(0xFFd5f5f4),
-                                            borderRadius: BorderRadius.circular(
-                                              5,
-                                            ),
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 5,
-                                              right: 5,
-                                              top: 5,
-                                              bottom: 5,
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                Image.asset(
-                                                  "assets/icons/calendar.png",
-                                                  width: 20,
-                                                ),
-                                                const SizedBox(width: 15),
-                                                Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    const Text(
-                                                      'Created Time',
-                                                      style: TextStyle(
-                                                        fontSize: 13,
-                                                        color: Colors.black54,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 3),
-                                                    Text(
-                                                      items[index].createdDate
-                                                          .toString(),
-                                                      style: const TextStyle(
-                                                        fontSize: 13,
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        )
-                                      : Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Container(
-                                              decoration: BoxDecoration(
-                                                color: const Color(0xFFd5f5f4),
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                              ),
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(
-                                                  left: 5,
-                                                  right: 5,
-                                                  top: 5,
-                                                  bottom: 5,
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.center,
-                                                  children: [
-                                                    Image.asset(
-                                                      "assets/icons/calendar.png",
-                                                      width: 20,
-                                                    ),
-                                                    const SizedBox(width: 5),
-                                                    Column(
-                                                      children: [
-                                                        const Text(
-                                                          'Called Date',
-                                                          style: TextStyle(
-                                                            fontSize: 13,
-                                                            color:
-                                                                Colors.black54,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                          ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 3,
-                                                        ),
-                                                        Text(
-                                                          items[index].isCalled ==
-                                                                  false
-                                                              ? '--'
-                                                              : items[index]
-                                                                    .calledDate
-                                                                    .toString(),
-                                                          style:
-                                                              const TextStyle(
-                                                                fontSize: 13,
-                                                                color: Colors
-                                                                    .black,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                              ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              decoration: BoxDecoration(
-                                                color: const Color(0xFFd5f5f4),
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                              ),
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(
-                                                  left: 5,
-                                                  right: 5,
-                                                  top: 5,
-                                                  bottom: 5,
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.center,
-                                                  children: [
-                                                    Image.asset(
-                                                      "assets/icons/calendar.png",
-                                                      width: 20,
-                                                    ),
-                                                    const SizedBox(width: 5),
-                                                    Column(
-                                                      children: [
-                                                        const Text(
-                                                          'Followup Date',
-                                                          style: TextStyle(
-                                                            fontSize: 13,
-                                                            color:
-                                                                Colors.black54,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                          ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 3,
-                                                        ),
-                                                        Text(
-                                                          items[index]
-                                                              .scheduledDate
-                                                              .toString(),
-                                                          style:
-                                                              const TextStyle(
-                                                                fontSize: 13,
-                                                                color: Colors
-                                                                    .black,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                              ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Column(
-                        children: [
-                          Container(
-                            constraints: const BoxConstraints(maxHeight: 60),
-                            child: Container(
-                              constraints: const BoxConstraints(
-                                minHeight: 20,
-                                minWidth: 20,
-                                maxHeight: 50,
-                                maxWidth: 50,
-                              ),
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Colors.white,
-                                  width: 0,
-                                ),
-                                boxShadow: const [
-                                  BoxShadow(
-                                    color: Colors.grey,
-                                    blurRadius: 5,
-                                    offset: Offset(1, 1),
-                                  ),
-                                ],
-                                color: Colors.white,
-                                shape: BoxShape.circle,
-                                image: DecorationImage(
-                                  fit: BoxFit.cover,
-                                  image: NetworkImage(
-                                    items[index].profilePic.toString(),
-                                  ),
-                                ),
-                                // image: AssetImage(
-                                //     'assets/images/img.jpeg')),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          InkWell(
-                            onTap: () async {
-                              if (viewLeads!.data.callPermission == false) {
-                                showDialog(
-                                  context: context,
-                                  builder: (BuildContext ctx) {
-                                    return AlertDialog(
-                                      title: const Text('Alert !!!'),
-                                      content: Text(
-                                        viewLeads!.data.warningMessage
-                                            .toString(),
-                                      ),
-                                      actions: [
-                                        TextButton(
-                                          onPressed: () {
-                                            Navigator.of(context).pop();
-                                          },
-                                          child: const Text('Close'),
-                                        ),
-                                        TextButton(
-                                          onPressed: () {
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    LeadDetails(
-                                                      widget.token!,
-                                                      widget.editLead,
-                                                      widget.deleteLead,
-                                                      widget.cloudCall,
-                                                      viewLeads!.data.callLeadId
-                                                          .toString(),
-                                                      pageName: widget.pageName
-                                                          .toString(),
-                                                      status: widget.status,
-                                                      staff: widget.staff,
-                                                      isCalled: widget.isCalled,
-                                                      fromDate: widget.fromDate,
-                                                      toDate: widget.toDate,
-                                                      category: widget.category,
-                                                      scrollToIndex: index,
-                                                      page: page,
-                                                      pageSize: page * pageSize,
-                                                      leadType: widget.leadType,
-                                                    ),
-                                              ),
-                                            ).then((r) {
-                                              items.clear();
-                                              page = 1;
-                                              getData('desc', true, status);
-                                              // itemPositionsListener.itemPositions.addListener(() {
-                                              //   if (itemPositionsListener.itemPositions.value.last.index == items.length - 1) {
-                                              //     if (items.length < viewLeads!.data!.totalLeads!) {
-                                              //       getData('desc', true);
-                                              //     }
-                                              //   }
-                                              // });
-                                            });
-                                          },
-                                          child: const Text('followup'),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                );
-                              } else {
-                                if (widget.cloudCall == true) {
-                                  chooseCallDialog(context, index);
-                                } else {
-                                  // String
-                                  // url =
-                                  //     'tel:+${items[index].contactNumber1}';
-                                  // await launchUrl(
-                                  //     Uri.parse(url));
-                                  Common.dialPad(items[index].contactNumber1);
-                                }
-                              }
-                            },
-                            child: Container(
-                              width: 65,
-                              height: 30,
-                              decoration: BoxDecoration(
-                                color: Colors.green,
-                                border: Border.all(color: Colors.grey.shade300),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: const Center(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.call,
-                                      color: Colors.white,
-                                      size: 15,
-                                    ),
-                                    SizedBox(width: 5),
-                                    Text(
-                                      'Call',
-                                      style: TextStyle(
-                                        fontFamily: "MontserratMedium",
-                                        fontSize: 14,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                ],
-              ),
+            _leadHeader(context, index),
+            const SizedBox(height: 12),
+            _leadStatusRow(index),
+            const SizedBox(height: 8),
+            _leadAssignedRow(index),
+            const SizedBox(height: 12),
+            const Divider(
+              height: 1,
+              thickness: 1,
+              color: AppColors.outlineVariant,
             ),
+            const SizedBox(height: 12),
+            _leadDates(index),
           ],
         ),
       ),
     );
+  }
+
+  Widget _leadHeader(BuildContext context, int index) {
+    final item = items[index];
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        // Avatar
+        Container(
+          width: 46,
+          height: 46,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.primaryContainer,
+            border: Border.all(color: AppColors.outline, width: 1.5),
+          ),
+          child: ClipOval(
+            child: Image.network(
+              item.profilePic.toString(),
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const Icon(
+                Icons.person,
+                color: AppColors.secondaryColor,
+                size: 26,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+
+        // Priority dot + name, then phone
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: _priorityColor(item.priority),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      item.clientName.toString(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: item.isCustomer
+                            ? AppColors.success
+                            : AppColors.onSurface,
+                        decoration: item.priority == "4"
+                            ? TextDecoration.lineThrough
+                            : null,
+                        decorationColor: AppColors.error,
+                        decorationThickness: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 3),
+              Row(
+                children: [
+                  const Icon(
+                    Icons.phone_outlined,
+                    size: 14,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      item.contactNumber1.toString(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+
+        // Call button
+        Material(
+          color: AppColors.buttonPrimaryBg,
+          borderRadius: BorderRadius.circular(10),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(10),
+            onTap: () => _onCallTap(context, index),
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.call, size: 16, color: AppColors.buttonPrimaryFg),
+                  SizedBox(width: 5),
+                  Text(
+                    'Call',
+                    style: TextStyle(
+                      fontFamily: "MontserratMedium",
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.buttonPrimaryFg,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _leadStatusRow(int index) {
+    final item = items[index];
+    final bool showCount =
+        item.categoryCount.toString() != "1" &&
+        item.categoryCount.toString() != "";
+
+    final Color resultColor =
+        item.callResultId >= 0 && item.callResultId < _colors.length
+        ? _colors[item.callResultId]
+        : AppColors.warning;
+
+    return Row(
+      children: [
+        // Category chip (+ count)
+        Flexible(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(
+              color: AppColors.primaryContainer,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.label_outline,
+                  size: 13,
+                  color: AppColors.primaryColor,
+                ),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    item.leadCategory.toString(),
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primaryColor,
+                    ),
+                  ),
+                ),
+                if (showCount) ...[
+                  const SizedBox(width: 6),
+                  Container(
+                    constraints: const BoxConstraints(minWidth: 18),
+                    height: 18,
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: AppColors.primaryColor,
+                      borderRadius: BorderRadius.all(Radius.circular(9)),
+                    ),
+                    child: Text(
+                      item.categoryCount.toString(),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const Spacer(),
+
+        // Call result chip
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: resultColor,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Text(
+            item.callResult.toString(),
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _leadAssignedRow(int index) {
+    return Row(
+      children: [
+        const Icon(
+          Icons.person_outline,
+          size: 16,
+          color: AppColors.secondaryColor,
+        ),
+        const SizedBox(width: 6),
+        const Text(
+          'Assigned to: ',
+          style: TextStyle(
+            fontSize: 13,
+            color: AppColors.onSurfaceVariant,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        Expanded(
+          child: Text(
+            items[index].staffName.toString(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.onSurface,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _leadDates(int index) {
+    final item = items[index];
+
+    if (item.callResultId == 1) {
+      return _dateTile('Created Time', item.createdDate.toString());
+    }
+
+    return Row(
+      children: [
+        Expanded(
+          child: _dateTile(
+            'Called Date',
+            item.isCalled == false ? '--' : item.calledDate.toString(),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: _dateTile('Followup Date', item.scheduledDate.toString()),
+        ),
+      ],
+    );
+  }
+
+  Widget _dateTile(String label, String value) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.screenBg,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.outlineVariant),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.calendar_today_outlined,
+            size: 16,
+            color: AppColors.primaryColor,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.onSurface,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ───────────────────────── Helpers ─────────────────────────
+
+  Color _priorityColor(dynamic priority) {
+    switch (priority.toString()) {
+      case '1':
+        return AppColors.disabledFg; // low
+      case '2':
+        return AppColors.success; // normal
+      case '3':
+        return AppColors.error; // high
+      case '4':
+        return AppColors.onSurface; // closed / dead
+      default:
+        return AppColors.outline;
+    }
+  }
+
+  Future<void> _onCallTap(BuildContext context, int index) async {
+    if (viewLeads!.data.callPermission == false) {
+      showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return AlertDialog(
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            title: const Text(
+              'Alert !!!',
+              style: TextStyle(
+                color: AppColors.primaryColor,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            content: Text(
+              viewLeads!.data.warningMessage.toString(),
+              style: const TextStyle(color: AppColors.onSurface),
+            ),
+            actions: [
+              TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.buttonTextFg,
+                ),
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('Close'),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.buttonPrimaryBg,
+                  foregroundColor: AppColors.buttonPrimaryFg,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LeadDetails(
+                        widget.token!,
+                        widget.editLead,
+                        widget.deleteLead,
+                        widget.cloudCall,
+                        viewLeads!.data.callLeadId.toString(),
+                        pageName: widget.pageName.toString(),
+                        status: widget.status,
+                        staff: widget.staff,
+                        isCalled: widget.isCalled,
+                        fromDate: widget.fromDate,
+                        toDate: widget.toDate,
+                        category: widget.category,
+                        scrollToIndex: index,
+                        page: page,
+                        pageSize: page * pageSize,
+                        leadType: widget.leadType,
+                      ),
+                    ),
+                  ).then((r) {
+                    items.clear();
+                    page = 1;
+                    getData('desc', true, status);
+                  });
+                },
+                child: const Text('Followup'),
+              ),
+            ],
+          );
+        },
+      );
+    } else {
+      if (widget.cloudCall == true) {
+        chooseCallDialog(context, index);
+      } else {
+        Common.dialPad(items[index].contactNumber1);
+      }
+    }
   }
 
   Future<dynamic> collectedStaffDialog(BuildContext context) {
@@ -3443,7 +3914,7 @@ class _ViewLeadsState extends State<ViewLeads> {
                           height: 40,
                           width: double.maxFinite,
                           decoration: const BoxDecoration(
-                            color: Color(0xFF3375e0),
+                            color: AppColors.buttonPrimaryBg,
                             borderRadius: BorderRadius.all(Radius.circular(8)),
                           ),
                           child: RawMaterialButton(
@@ -3451,7 +3922,7 @@ class _ViewLeadsState extends State<ViewLeads> {
                               setState(() {
                                 items.clear();
                                 page = 1;
-                                pageSize = 20;
+                                pageSize = 12;
                                 getData('desc', true, status);
                                 Navigator.of(
                                   context,
@@ -3576,209 +4047,85 @@ class _ViewLeadsState extends State<ViewLeads> {
   }
 
   Widget _buildLoaderListItem() {
-    return Shimmer.fromColors(
-      enabled: true,
-      baseColor: Colors.grey.shade300,
-      highlightColor: Colors.grey.shade100,
-      child: SingleChildScrollView(
-        physics: const NeverScrollableScrollPhysics(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            const SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
-                    color: Colors.white,
-                  ),
-                  const SizedBox(height: 8.0),
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
-                    color: Colors.white,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 96.0,
-                    height: 72.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: 100.0,
-                          height: 10.0,
-                          color: Colors.white,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
-                    color: Colors.white,
-                  ),
-                  const SizedBox(height: 8.0),
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
-                    color: Colors.white,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 96.0,
-                    height: 72.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 200,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: 100.0,
-                          height: 10.0,
-                          color: Colors.white,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(width: 200, height: 12.0, color: Colors.white),
-                  const SizedBox(height: 8.0),
-                  Container(
-                    width: double.infinity,
-                    height: 12.0,
-                    color: Colors.white,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16.0),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 96.0,
-                    height: 72.0,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 10.0,
-                          color: Colors.white,
-                          margin: const EdgeInsets.only(bottom: 8.0),
-                        ),
-                        Container(
-                          width: 100.0,
-                          height: 10.0,
-                          color: Colors.white,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+    return Column(children: [_skeletonCard(), _skeletonCard()]);
+  }
+
+  Widget _skeletonCard() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.outlineVariant),
         ),
+        child: Shimmer.fromColors(
+          baseColor: AppColors.disabledBg,
+          highlightColor: AppColors.screenBg,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // header: avatar, name/phone, call button
+              Row(
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _skBar(140, 14),
+                        const SizedBox(height: 8),
+                        _skBar(100, 11),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  _skBar(64, 34, radius: 10),
+                ],
+              ),
+              const SizedBox(height: 14),
+              // status row
+              Row(
+                children: [
+                  _skBar(90, 22, radius: 6),
+                  const Spacer(),
+                  _skBar(70, 22, radius: 20),
+                ],
+              ),
+              const SizedBox(height: 10),
+              _skBar(160, 12),
+              const SizedBox(height: 14),
+              // dates
+              Row(
+                children: [
+                  Expanded(child: _skBar(double.infinity, 44, radius: 8)),
+                  const SizedBox(width: 8),
+                  Expanded(child: _skBar(double.infinity, 44, radius: 8)),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _skBar(double w, double h, {double radius = 4}) {
+    return Container(
+      width: w,
+      height: h,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(radius),
       ),
     );
   }

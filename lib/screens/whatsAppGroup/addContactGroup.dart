@@ -52,7 +52,7 @@ class _AddContactGroupState extends State<AddContactGroup> {
   Widget build(BuildContext context) {
     return result == true
         ? Scaffold(
-            backgroundColor: Colors.grey.shade200,
+            backgroundColor: AppColors.screenBg,
             appBar: PreferredSize(
               preferredSize: Size.fromHeight(
                 MediaQuery.of(context).size.height * 0.08,

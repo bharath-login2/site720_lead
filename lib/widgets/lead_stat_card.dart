@@ -7,7 +7,7 @@ class LeadStatCard extends StatelessWidget {
   final String tooltip;
   final GlobalKey<State<Tooltip>> tooltipKey;
   final String? value;
-  final List<Color> colors; // [start, end] of the card gradient
+  final List<Color> colors; // colors.first is used as the accent
   final VoidCallback onTap;
   final VoidCallback onProgressTap;
 
@@ -24,21 +24,27 @@ class LeadStatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const radius = 20.0;
+    const radius = 18.0;
+    const stripWidth = 5.0;
+    final accent = colors.first;
 
     return Container(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: colors,
-        ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: accent.withOpacity(0.12)),
+        // glow
         boxShadow: [
           BoxShadow(
-            color: colors.first.withOpacity(0.18),
-            blurRadius: 10,
+            color: accent.withOpacity(0.28),
+            blurRadius: 18,
+            spreadRadius: 0,
             offset: const Offset(0, 4),
+          ),
+          BoxShadow(
+            color: accent.withOpacity(0.10),
+            blurRadius: 6,
+            offset: const Offset(0, 1),
           ),
         ],
       ),
@@ -50,33 +56,45 @@ class LeadStatCard extends StatelessWidget {
             onTap: onTap,
             child: Stack(
               children: [
-                // decorative circles
-                Positioned(
-                  right: -24,
-                  top: -24,
-                  child: Container(
-                    width: 90,
-                    height: 90,
+                // soft glow wash coming from the left edge
+                Positioned.fill(
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withOpacity(0.10),
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: [
+                          accent.withOpacity(0.10),
+                          accent.withOpacity(0.0),
+                        ],
+                        stops: const [0.0, 0.6],
+                      ),
                     ),
                   ),
                 ),
+                // left border strip
                 Positioned(
-                  right: 18,
-                  bottom: -34,
-                  child: Container(
-                    width: 70,
-                    height: 70,
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: stripWidth,
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withOpacity(0.07),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: colors,
+                      ),
                     ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                  padding: const EdgeInsets.fromLTRB(
+                    stripWidth + 12,
+                    12,
+                    12,
+                    12,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -89,7 +107,7 @@ class LeadStatCard extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Colors.white,
+                                color: AppColors.onSurfaceVariant,
                               ),
                             ),
                           ),
@@ -105,15 +123,15 @@ class LeadStatCard extends StatelessWidget {
                                 height: 20,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Colors.white.withOpacity(0.22),
+                                  color: AppColors.primaryContainer,
                                 ),
-                                child: const Center(
+                                child: Center(
                                   child: Text(
                                     '?',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
-                                      color: Colors.white,
+                                      color: accent,
                                     ),
                                   ),
                                 ),
@@ -128,26 +146,31 @@ class LeadStatCard extends StatelessWidget {
                               width: 52,
                               height: 26,
                               radius: 8,
-                              onDark: true,
                             )
                           : Text(
                               value!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 30,
                                 fontWeight: FontWeight.w800,
-                                color: Colors.white,
+                                color: accent,
                                 height: 1,
+                                shadows: [
+                                  Shadow(
+                                    color: accent.withOpacity(0.25),
+                                    blurRadius: 10,
+                                  ),
+                                ],
                               ),
                             ),
                       const Spacer(),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
+                          const Text(
                             'View Leads',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.white.withOpacity(0.85),
+                              color: AppColors.onSurfaceVariant,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -159,12 +182,12 @@ class LeadStatCard extends StatelessWidget {
                               height: 32,
                               padding: const EdgeInsets.all(7),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.22),
+                                color: AppColors.primaryContainer,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Image.asset(
                                 'assets/icons/lineSegment.png',
-                                color: Colors.white,
+                                color: accent,
                               ),
                             ),
                           ),

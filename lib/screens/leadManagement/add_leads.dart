@@ -368,12 +368,7 @@ class _AddLeadsState extends State<AddLeads> {
                                           height: 45,
                                           width: 60,
                                           decoration: BoxDecoration(
-                                            gradient: const LinearGradient(
-                                              colors: [
-                                                Color(0xFF2a86c9),
-                                                Color(0xFF406dbe),
-                                              ],
-                                            ),
+                                            gradient: AppColors.primaryGradient,
                                             borderRadius: BorderRadius.circular(
                                               7,
                                             ),

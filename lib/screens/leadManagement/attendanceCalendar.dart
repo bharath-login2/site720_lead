@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:login2/models/lead_management/attendanceAllmodel.dart';
 import 'package:login2/models/lead_management/calendarDataModel.dart';
 import 'package:login2/models/lead_management/dailyAllCountModel.dart';
@@ -192,6 +193,10 @@ class _ViewCalendarPageState extends State<ViewCalendarPage>
                           Align(
                             alignment: Alignment.centerRight,
                             child: ElevatedButton.icon(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.buttonPrimaryBg,
+                                foregroundColor: AppColors.buttonPrimaryFg,
+                              ),
                               onPressed: () async {
                                 await HttpService.markHoliday(
                                   date: DateFormat('yyyy-MM-dd').format(date),
@@ -301,6 +306,10 @@ class _ViewCalendarPageState extends State<ViewCalendarPage>
                       const SizedBox(width: 10),
                       if (!showHolidaySection)
                         ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.buttonPrimaryBg,
+                            foregroundColor: AppColors.buttonPrimaryFg,
+                          ),
                           onPressed: () async {
                             if (isMarkingAttendance) {
                               await HttpService.markAttendance(
@@ -358,7 +367,7 @@ class _ViewCalendarPageState extends State<ViewCalendarPage>
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.edit, color: Colors.blue),
+                    icon: const Icon(Icons.edit, color: AppColors.primaryColor),
                     onPressed: () {
                       Navigator.pop(context);
                       _showDayActionDialog(context, date);
@@ -500,6 +509,9 @@ class _ViewCalendarPageState extends State<ViewCalendarPage>
           children: [
             const Text("Select Staffs "),
             TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.buttonTextFg,
+              ),
               onPressed: () => setModalState(() {
                 if (selectedIds.length == _staffList.length) {
                   selectedIds.clear();
@@ -562,7 +574,8 @@ class _ViewCalendarPageState extends State<ViewCalendarPage>
             icon: const Icon(Icons.delete, size: 16),
             label: const Text("Delete"),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color.fromARGB(255, 252, 252, 252),
+              backgroundColor: AppColors.buttonDangerBg,
+              foregroundColor: AppColors.buttonDangerFg,
             ),
           ),
         ],

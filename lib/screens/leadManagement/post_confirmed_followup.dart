@@ -327,16 +327,8 @@ class _PostConfirmedFollowupState extends State<PostConfirmedFollowup> {
                                                         width: 30,
                                                         decoration: BoxDecoration(
                                                           gradient:
-                                                              const LinearGradient(
-                                                                colors: [
-                                                                  Color(
-                                                                    0xFF2a86c9,
-                                                                  ),
-                                                                  Color(
-                                                                    0xFF406dbe,
-                                                                  ),
-                                                                ],
-                                                              ),
+                                                              AppColors
+                                                                  .primaryGradient,
                                                           borderRadius:
                                                               BorderRadius.circular(
                                                                 7,
@@ -2441,7 +2433,8 @@ class _PostConfirmedFollowupState extends State<PostConfirmedFollowup> {
                                                               ),
                                                           child: Icon(
                                                             Icons.edit,
-                                                            color: Colors.blue,
+                                                            color: AppColors
+                                                                .primaryColor,
                                                           ),
                                                         ),
                                                       ),

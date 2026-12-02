@@ -3325,8 +3325,8 @@ class _AddFollowupState extends State<AddFollowup> {
                                                                     ),
                                                                 child: Icon(
                                                                   Icons.edit,
-                                                                  color: Colors
-                                                                      .blue,
+                                                                  color: AppColors
+                                                                      .primaryColor,
                                                                 ),
                                                               ),
                                                             ),
@@ -3816,12 +3816,7 @@ class _AddFollowupState extends State<AddFollowup> {
                               height: 30,
                               width: 30,
                               decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    Color(0xFF2a86c9),
-                                    Color(0xFF406dbe),
-                                  ],
-                                ),
+                                gradient: AppColors.primaryGradient,
                                 borderRadius: BorderRadius.circular(7),
                               ),
                               child: const Icon(Icons.add, color: Colors.white),

@@ -371,7 +371,7 @@ class _LeadDetailsState extends State<LeadDetails> {
         },
         child: result == true && timeOut == false
             ? Scaffold(
-                backgroundColor: Colors.grey.shade200,
+              backgroundColor: AppColors.screenBg,
                 appBar: PreferredSize(
                   preferredSize: Size.fromHeight(
                       MediaQuery.of(context).size.height * 0.08),
@@ -2287,7 +2287,7 @@ class _LeadDetailsState extends State<LeadDetails> {
                                                                                                         height: 40,
                                                                                                         width: double.maxFinite,
                                                                                                         decoration: const BoxDecoration(
-                                                                                                          color: Color(0xFF3375e0),
+                                                                                                          color: AppColors.buttonPrimaryBg,
                                                                                                           borderRadius: BorderRadius.all(Radius.circular(8)),
                                                                                                         ),
                                                                                                         child: RawMaterialButton(
@@ -2431,7 +2431,7 @@ class _LeadDetailsState extends State<LeadDetails> {
                                                                                 },
                                                                                 child: const Icon(
                                                                                   Icons.edit,
-                                                                                  color: Colors.blue,
+                                                                                  color: AppColors.primaryColor,
                                                                                   size: 20,
                                                                                 ))
                                                                             : const SizedBox(),
@@ -4410,7 +4410,7 @@ class _LeadDetailsState extends State<LeadDetails> {
                                                                                                   height: 40,
                                                                                                   width: double.maxFinite,
                                                                                                   decoration: const BoxDecoration(
-                                                                                                    color: Color(0xFF3375e0),
+                                                                                                    color: AppColors.buttonPrimaryBg,
                                                                                                     borderRadius: BorderRadius.all(Radius.circular(8)),
                                                                                                   ),
                                                                                                   child: RawMaterialButton(
@@ -7135,7 +7135,7 @@ class _LeadDetailsState extends State<LeadDetails> {
                           height: 40,
                           width: double.maxFinite,
                           decoration: const BoxDecoration(
-                            color: Color(0xFF3375e0),
+                            color: AppColors.buttonPrimaryBg,
                             borderRadius: BorderRadius.all(Radius.circular(8)),
                           ),
                           child: RawMaterialButton(
@@ -7405,7 +7405,7 @@ class _LeadDetailsState extends State<LeadDetails> {
                             height: 40,
                             width: double.maxFinite,
                             decoration: const BoxDecoration(
-                              color: Color(0xFF3375e0),
+                              color: AppColors.buttonPrimaryBg,
                               borderRadius:
                                   BorderRadius.all(Radius.circular(8)),
                             ),

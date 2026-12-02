@@ -220,7 +220,7 @@ class _TransferLeadReportState extends State<TransferLeadReport> {
         return true;
       },
       child: Scaffold(
-        backgroundColor: Colors.grey.shade200,
+       backgroundColor: AppColors.screenBg,
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(
             MediaQuery.of(context).size.height * 0.08,
@@ -1878,7 +1878,7 @@ class _TransferLeadReportState extends State<TransferLeadReport> {
                                                 height: 40,
                                                 width: double.maxFinite,
                                                 decoration: const BoxDecoration(
-                                                  color: Color(0xFF3375e0),
+                                                  color: AppColors.buttonPrimaryBg,
                                                   borderRadius:
                                                       BorderRadius.all(
                                                         Radius.circular(8),

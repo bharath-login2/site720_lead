@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:login2/models/lead_management/attendnceListModel.dart';
 import 'package:login2/models/lead_management/workDetailsCompanyModel.dart';
 import 'package:login2/screens/leadManagement/viewwork_page.dart';
@@ -442,6 +443,10 @@ class _StaffCalendarPageState extends State<StaffCalendarPage> {
                     const SizedBox(height: 16),
                     Center(
                       child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.buttonPrimaryBg,
+                          foregroundColor: AppColors.buttonPrimaryFg,
+                        ),
                         onPressed: () async {
                           final dateStr =
                               "${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}";
@@ -515,6 +520,10 @@ class _StaffCalendarPageState extends State<StaffCalendarPage> {
                         //   child: const Text("View Works"),
                         // ),
                         ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.buttonPrimaryBg,
+                            foregroundColor: AppColors.buttonPrimaryFg,
+                          ),
                           onPressed: () {
                             Navigator.pop(context);
                             final filteredList = workStatusDetails?.data

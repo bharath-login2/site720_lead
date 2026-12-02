@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:login2/core/theme/app_colors.dart';
 import 'package:login2/models/lead_management/salaryListModel.dart';
 import 'package:login2/screens/leadManagement/salaryDetailPage.dart';
 import 'package:login2/service/service.dart';
@@ -137,10 +138,17 @@ class _SalaryReportPageState extends State<SalaryReportPage> {
             ),
             actions: [
               TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.buttonTextFg,
+                ),
                 onPressed: () => Navigator.pop(context),
                 child: const Text("Cancel"),
               ),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.buttonPrimaryBg,
+                  foregroundColor: AppColors.buttonPrimaryFg,
+                ),
                 onPressed: () {
                   setState(() {
                     selectedDate = DateTime(tempYear, months.indexOf(tempMonth) + 1);

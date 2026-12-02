@@ -140,7 +140,7 @@ class _HomePageState extends State<HomePage> {
         child: result == true
             ? Scaffold(
                 key: _scaffoldKey,
-                backgroundColor: Colors.grey.shade200,
+              backgroundColor: AppColors.screenBg,
                 appBar: PreferredSize(
                   preferredSize: Size.fromHeight(
                     MediaQuery.of(context).size.height * 0.08,

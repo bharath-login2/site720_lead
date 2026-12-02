@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:login2/screens/leadManagement/dashboard.dart';
 
 import '../../core/common.dart';
+import '../../core/theme/app_colors.dart';
 import '../../models/lead_management/projectList_model.dart';
 import '../../models/lead_management/titleListModel.dart';
 import '../../models/lead_management/workstatus_model.dart';
@@ -1346,12 +1347,19 @@ class _AddWorkPageState extends State<AddWorkPage> {
               ),
               actions: [
                 TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.buttonTextFg,
+                  ),
                   onPressed: () {
                     Navigator.pop(context);
                   },
                   child: const Text('Cancel'),
                 ),
                 ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.buttonPrimaryBg,
+                    foregroundColor: AppColors.buttonPrimaryFg,
+                  ),
                   onPressed: () async {
                     if (selectedProjectId == null ||
                         titleController.text.isEmpty) {
