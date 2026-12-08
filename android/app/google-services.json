@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "483110935745",
-    "project_id": "login2-pro",
-    "storage_bucket": "login2-pro.firebasestorage.app"
+    "project_number": "69361796758",
+    "project_id": "site720-lead",
+    "storage_bucket": "site720-lead.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:483110935745:android:a7208f0ee57894b8358840",
+        "mobilesdk_app_id": "1:69361796758:android:cb777c2cdbd24c558ae4b7",
         "android_client_info": {
-          "package_name": "com.login2Pro"
+          "package_name": "com.site720.leads"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBATUtql4ZBTi4FfwDCD1iLAXER8ev0EsE"
+          "current_key": "AIzaSyCUX608xvxZNLfLhqZg_63XABR18UCpNyo"
         }
       ],
       "services": {
