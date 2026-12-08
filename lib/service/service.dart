@@ -234,14 +234,13 @@ class HttpService {
   static final Dio _dio = Dio();
 
   static Future configure(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}check_package_expired",
-          // options: Options(receiveTimeout: const Duration(microseconds: 30)),
-          queryParameters: params);
+        "${await Config.getUrl()}check_package_expired",
+        // options: Options(receiveTimeout: const Duration(microseconds: 30)),
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       CommonConfigureModel model = CommonConfigureModel.fromJson(result.data);
       return model;
@@ -280,9 +279,7 @@ class HttpService {
 
   static Future commonSettings() async {
     try {
-      var result = await _dio.get(
-        "${await Config.getUrl()}contact_us",
-      );
+      var result = await _dio.get("${await Config.getUrl()}contact_us");
       CommonSettingsModel model = CommonSettingsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -291,17 +288,22 @@ class HttpService {
   }
 
   static Future login(
-      String username, String pass, String firebaseToken) async {
+    String username,
+    String pass,
+    String firebaseToken,
+  ) async {
     log("${await Config.getUrl()}login");
     var params = {
       "phoneNumber": username,
       "password": pass,
-      "firebaseId": firebaseToken
+      "firebaseId": firebaseToken,
     };
     log("Firebase Token: $firebaseToken");
     try {
-      var result = await _dio.get("${await Config.getUrl()}login",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}login",
+        queryParameters: params,
+      );
       if (result.statusCode == 200) {
         LoginModel model = LoginModel.fromJson(result.data);
         return model;
@@ -325,7 +327,9 @@ class HttpService {
   // }
 
   static Future<LoginCheckModel?> loginCheck(
-      String? token, String firebaseToken) async {
+    String? token,
+    String firebaseToken,
+  ) async {
     var params = {
       if (token != null && token.isNotEmpty) "token": token,
       "firebaseId": firebaseToken,
@@ -341,8 +345,10 @@ class HttpService {
       log("🔗 Calling: ${baseUrl}if_token_expired");
       log("📦 Params: $params");
 
-      var result =
-          await _dio.get("${baseUrl}if_token_expired", queryParameters: params);
+      var result = await _dio.get(
+        "${baseUrl}if_token_expired",
+        queryParameters: params,
+      );
 
       if (result.data != null) {
         log("✅ API Response: ${result.data}");
@@ -361,8 +367,10 @@ class HttpService {
   static Future sendOtp(phoneNumber, otp, String type) async {
     var params = {"phoneNumber": phoneNumber, "otp": otp, "type": type};
     try {
-      var result = await _dio.get("${await Config.getUrl()}send_otp",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}send_otp",
+        queryParameters: params,
+      );
       SendOtpModel model = SendOtpModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -370,9 +378,14 @@ class HttpService {
     }
   }
 
-/* Lead Management  Starts Here..*/
+  /* Lead Management  Starts Here..*/
   static Future leadDashboard(
-      token, fromDate, toDate, fromDate1, toDate1) async {
+    token,
+    fromDate,
+    toDate,
+    fromDate1,
+    toDate1,
+  ) async {
     log(token);
     var params = {
       "token": token,
@@ -382,9 +395,11 @@ class HttpService {
       "toDate1": toDate1,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}lead_dashboard",
-          options: Options(receiveTimeout: const Duration(seconds: 30)),
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}lead_dashboard",
+        options: Options(receiveTimeout: const Duration(seconds: 30)),
+        queryParameters: params,
+      );
       LeadDashboardModel model = LeadDashboardModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -393,7 +408,12 @@ class HttpService {
   }
 
   static Future leadDashboard1(
-      token, fromDate, toDate, fromDate1, toDate1) async {
+    token,
+    fromDate,
+    toDate,
+    fromDate1,
+    toDate1,
+  ) async {
     var params = {
       "token": token,
       "fromDate": fromDate,
@@ -403,10 +423,12 @@ class HttpService {
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}lead_category_staff_wise",
-          queryParameters: params);
-      LeadCategoryStaffWiseModel model =
-          LeadCategoryStaffWiseModel.fromJson(result.data);
+        "${await Config.getUrl()}lead_category_staff_wise",
+        queryParameters: params,
+      );
+      LeadCategoryStaffWiseModel model = LeadCategoryStaffWiseModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -414,7 +436,13 @@ class HttpService {
   }
 
   static Future leadDashboardStaff(
-      token, fromDate, toDate, fromDate1, toDate1, staffId) async {
+    token,
+    fromDate,
+    toDate,
+    fromDate1,
+    toDate1,
+    staffId,
+  ) async {
     var params = {
       "token": token,
       "fromDate": fromDate,
@@ -424,8 +452,10 @@ class HttpService {
       "staffId": staffId,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}staff_dashboard",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}staff_dashboard",
+        queryParameters: params,
+      );
       StaffDashboardModel model = StaffDashboardModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -434,21 +464,29 @@ class HttpService {
   }
 
   static Future leadDashboard1Staff(
-      token, fromDate, toDate, fromDate1, toDate1, staffId) async {
+    token,
+    fromDate,
+    toDate,
+    fromDate1,
+    toDate1,
+    staffId,
+  ) async {
     var params = {
       "token": token,
       "fromDate": fromDate,
       "toDate": toDate,
       "fromDate1": fromDate1,
       "toDate1": toDate1,
-      "staffId": staffId
+      "staffId": staffId,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}staff_lead_category_wise",
-          queryParameters: params);
-      LeadCategoryStaffWiseModel model =
-          LeadCategoryStaffWiseModel.fromJson(result.data);
+        "${await Config.getUrl()}staff_lead_category_wise",
+        queryParameters: params,
+      );
+      LeadCategoryStaffWiseModel model = LeadCategoryStaffWiseModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -458,8 +496,9 @@ class HttpService {
   static Future allViewLeads(body) async {
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}view_total_lead_report",
-          data: jsonEncode(body));
+        "${await Config.getUrl()}view_total_lead_report",
+        data: jsonEncode(body),
+      );
       ViewLeadsModel model = ViewLeadsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -470,8 +509,9 @@ class HttpService {
   static Future transferLeadReport(body) async {
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}view_transfer_lead_history",
-          data: jsonEncode(body));
+        "${await Config.getUrl()}view_transfer_lead_history",
+        data: jsonEncode(body),
+      );
       TransferLeadModel model = TransferLeadModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -481,9 +521,11 @@ class HttpService {
 
   static Future viewLeads(body) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}view_lead_report",
-          options: Options(receiveTimeout: const Duration(seconds: 30)),
-          data: jsonEncode(body));
+      var result = await _dio.post(
+        "${await Config.getUrl()}view_lead_report",
+        options: Options(receiveTimeout: const Duration(seconds: 30)),
+        data: jsonEncode(body),
+      );
       if (result.statusCode == 200) {
         ViewLeadsModel model = ViewLeadsModel.fromJson(result.data);
         return model;
@@ -493,8 +535,19 @@ class HttpService {
     }
   }
 
-  static Future viewLeadsSts(token, fromdate, todate, type, id, status, sort,
-      page, pageSize, isFirst, branchId) async {
+  static Future viewLeadsSts(
+    token,
+    fromdate,
+    todate,
+    type,
+    id,
+    status,
+    sort,
+    page,
+    pageSize,
+    isFirst,
+    branchId,
+  ) async {
     var params = {
       "token": token,
       "fromDate": fromdate,
@@ -510,9 +563,10 @@ class HttpService {
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}view_category_staff_wise_lead_report",
-          options: Options(receiveTimeout: const Duration(seconds: 30)),
-          queryParameters: params);
+        "${await Config.getUrl()}view_category_staff_wise_lead_report",
+        options: Options(receiveTimeout: const Duration(seconds: 30)),
+        queryParameters: params,
+      );
       ViewLeadsModel model = ViewLeadsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -525,13 +579,15 @@ class HttpService {
 
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}lead_management_master_data",
-          options: Options(receiveTimeout: const Duration(seconds: 30)),
-          queryParameters: params);
+        "${await Config.getUrl()}lead_management_master_data",
+        options: Options(receiveTimeout: const Duration(seconds: 30)),
+        queryParameters: params,
+      );
 
       if (result.statusCode == 200) {
-        AddLeadCommonDataModel model =
-            AddLeadCommonDataModel.fromJson(result.data);
+        AddLeadCommonDataModel model = AddLeadCommonDataModel.fromJson(
+          result.data,
+        );
         return model;
       }
     } catch (e) {
@@ -540,24 +596,25 @@ class HttpService {
   }
 
   static Future addLeads(
-      token,
-      branchId,
-      clientName,
-      leadType,
-      leadSubType,
-      contactNo,
-      staffId,
-      cost,
-      priorityId,
-      address,
-      remark,
-      callResultId,
-      nextFollowupDate,
-      descriptions,
-      code,
-      checked,
-      timeBefore,
-      leadSource) async {
+    token,
+    branchId,
+    clientName,
+    leadType,
+    leadSubType,
+    contactNo,
+    staffId,
+    cost,
+    priorityId,
+    address,
+    remark,
+    callResultId,
+    nextFollowupDate,
+    descriptions,
+    code,
+    checked,
+    timeBefore,
+    leadSource,
+  ) async {
     var formData = FormData.fromMap({
       'token': token,
       'branchId': branchId,
@@ -576,12 +633,14 @@ class HttpService {
       "additionalFields": jsonEncode(descriptions),
       "reminder": checked,
       "time_before": timeBefore,
-      "lead_source_id": leadSource
+      "lead_source_id": leadSource,
     });
 
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}add_leads", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}add_leads",
+        data: formData,
+      );
       AddLeadModel model = AddLeadModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -590,12 +649,12 @@ class HttpService {
   }
 
   static Future viewLeadsCategory(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     try {
-      var result = await _dio.get("${await Config.getUrl()}lead_category",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}lead_category",
+        queryParameters: params,
+      );
       ViewLeadCategoryModel model = ViewLeadCategoryModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -604,13 +663,12 @@ class HttpService {
   }
 
   static Future addLeadCategory(token, categoryName) async {
-    var params = {
-      "token": token,
-      "leadCategory": categoryName,
-    };
+    var params = {"token": token, "leadCategory": categoryName};
     try {
-      var result = await _dio.get("${await Config.getUrl()}add_lead_category",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}add_lead_category",
+        queryParameters: params,
+      );
       AddLeadCategoryModel model = AddLeadCategoryModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -622,11 +680,13 @@ class HttpService {
     var params = {
       "token": token,
       "leadCategory": categoryName,
-      'leadCategoryId': categoryId
+      'leadCategoryId': categoryId,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}edit_lead_category",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}edit_lead_category",
+        queryParameters: params,
+      );
       EditLeadCategoryModel model = EditLeadCategoryModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -635,16 +695,15 @@ class HttpService {
   }
 
   static Future deleteLeadCategory(token, categoryId) async {
-    var params = {
-      "token": token,
-      "leadCategoryId": categoryId,
-    };
+    var params = {"token": token, "leadCategoryId": categoryId};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}delete_lead_category",
-          queryParameters: params);
-      LeadCategoryDeleteModel model =
-          LeadCategoryDeleteModel.fromJson(result.data);
+        "${await Config.getUrl()}delete_lead_category",
+        queryParameters: params,
+      );
+      LeadCategoryDeleteModel model = LeadCategoryDeleteModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -654,10 +713,13 @@ class HttpService {
   static Future viewLeadsSubCategory(token, categoryId) async {
     var params = {"token": token, "leadCategoryId": categoryId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}lead_sub_category",
-          queryParameters: params);
-      ViewLeadSubCategoryModel model =
-          ViewLeadSubCategoryModel.fromJson(result.data);
+      var result = await _dio.get(
+        "${await Config.getUrl()}lead_sub_category",
+        queryParameters: params,
+      );
+      ViewLeadSubCategoryModel model = ViewLeadSubCategoryModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -668,14 +730,16 @@ class HttpService {
     var params = {
       "token": token,
       "leadSubCategory": categoryName,
-      "leadCategoryId": categoryId
+      "leadCategoryId": categoryId,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}add_lead_sub_category",
-          queryParameters: params);
-      AddLeadSubCategoryModel model =
-          AddLeadSubCategoryModel.fromJson(result.data);
+        "${await Config.getUrl()}add_lead_sub_category",
+        queryParameters: params,
+      );
+      AddLeadSubCategoryModel model = AddLeadSubCategoryModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -683,18 +747,23 @@ class HttpService {
   }
 
   static Future editLeadSubCategory(
-      token, subCategoryName, subCategoryId) async {
+    token,
+    subCategoryName,
+    subCategoryId,
+  ) async {
     var params = {
       "token": token,
       "leadSubCategory": subCategoryName,
-      'leadSubCategoryId': subCategoryId
+      'leadSubCategoryId': subCategoryId,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}edit_lead_sub_category",
-          queryParameters: params);
-      EditLeadSubCategoryModel model =
-          EditLeadSubCategoryModel.fromJson(result.data);
+        "${await Config.getUrl()}edit_lead_sub_category",
+        queryParameters: params,
+      );
+      EditLeadSubCategoryModel model = EditLeadSubCategoryModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -702,16 +771,15 @@ class HttpService {
   }
 
   static Future deleteLeadSubCategory(token, subCategoryId) async {
-    var params = {
-      "token": token,
-      "leadSubCategoryId": subCategoryId,
-    };
+    var params = {"token": token, "leadSubCategoryId": subCategoryId};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}delete_lead_sub_category",
-          queryParameters: params);
-      LeadSubCategoryDeleteModel model =
-          LeadSubCategoryDeleteModel.fromJson(result.data);
+        "${await Config.getUrl()}delete_lead_sub_category",
+        queryParameters: params,
+      );
+      LeadSubCategoryDeleteModel model = LeadSubCategoryDeleteModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -719,12 +787,12 @@ class HttpService {
   }
 
   static Future leadSubType(categoryId) async {
-    var params = {
-      "leadCategoryId": categoryId,
-    };
+    var params = {"leadCategoryId": categoryId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}get_sub_categories",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}get_sub_categories",
+        queryParameters: params,
+      );
       LeadSubTypeModel model = LeadSubTypeModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -733,14 +801,13 @@ class HttpService {
   }
 
   static Future leadDetails(token, callMasterId) async {
-    var params = {
-      "token": token,
-      "call_master_id": callMasterId,
-    };
+    var params = {"token": token, "call_master_id": callMasterId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}lead_details",
-          options: Options(receiveTimeout: const Duration(seconds: 30)),
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}lead_details",
+        options: Options(receiveTimeout: const Duration(seconds: 30)),
+        queryParameters: params,
+      );
 
       if (result.statusCode == 200) {
         LeadDeatailsModel model = LeadDeatailsModel.fromJson(result.data);
@@ -752,42 +819,43 @@ class HttpService {
   }
 
   static Future addLeadsFollowup(
-      token,
-      callResultId,
-      nextFollowupDate,
-      cost,
-      address,
-      leadTypeId,
-      leadSubType,
-      remarks,
-      callMasterId,
-      calledDate,
-      callHistoryId,
-      priorityId,
-      checked,
-      timeBefore,
-      callResponseId,
-      reasonId,
-      createSales,
-      createType,
-      checkIdVal,
-      invoiceDate,
-      productList,
-      reminderTemplate,
-      totalAmount,
-      startDate,
-      endDate,
-      paymentStatus,
-      subTotal,
-      estimatedTax,
-      discountAmount,
-      shippingAmount,
-      paymentMethod,
-      paidAmount,
-      collectedStaff,
-      isDiff,
-      renProducts,
-      targetGroup) async {
+    token,
+    callResultId,
+    nextFollowupDate,
+    cost,
+    address,
+    leadTypeId,
+    leadSubType,
+    remarks,
+    callMasterId,
+    calledDate,
+    callHistoryId,
+    priorityId,
+    checked,
+    timeBefore,
+    callResponseId,
+    reasonId,
+    createSales,
+    createType,
+    checkIdVal,
+    invoiceDate,
+    productList,
+    reminderTemplate,
+    totalAmount,
+    startDate,
+    endDate,
+    paymentStatus,
+    subTotal,
+    estimatedTax,
+    discountAmount,
+    shippingAmount,
+    paymentMethod,
+    paidAmount,
+    collectedStaff,
+    isDiff,
+    renProducts,
+    targetGroup,
+  ) async {
     var formData = FormData.fromMap({
       "token": token,
       "next_followup_date": nextFollowupDate,
@@ -824,11 +892,13 @@ class HttpService {
       "collected_staff": collectedStaff,
       "next_cost_diff": isDiff,
       "next_renewal_product": jsonEncode(renProducts),
-      "target_group": jsonEncode(targetGroup)
+      "target_group": jsonEncode(targetGroup),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}add_lead_followup",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}add_lead_followup",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         AddLeadFollowupModel model = AddLeadFollowupModel.fromJson(result.data);
         return model;
@@ -839,28 +909,29 @@ class HttpService {
   }
 
   static Future postConfirmedFollowup(
-      callMasterId,
-      invoiceRemarks,
-      renewalRemarks,
-      createType,
-      checkIdVal,
-      invoiceDate,
-      productList,
-      reminderTemplate,
-      totalAmount,
-      startDate,
-      endDate,
-      paymentStatus,
-      subTotal,
-      estimatedTax,
-      discountAmount,
-      shippingAmount,
-      paymentMethod,
-      paidAmount,
-      collectedStaff,
-      isDiff,
-      renProducts,
-      targetGroup) async {
+    callMasterId,
+    invoiceRemarks,
+    renewalRemarks,
+    createType,
+    checkIdVal,
+    invoiceDate,
+    productList,
+    reminderTemplate,
+    totalAmount,
+    startDate,
+    endDate,
+    paymentStatus,
+    subTotal,
+    estimatedTax,
+    discountAmount,
+    shippingAmount,
+    paymentMethod,
+    paidAmount,
+    collectedStaff,
+    isDiff,
+    renProducts,
+    targetGroup,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "invoice_remarks": invoiceRemarks,
@@ -884,12 +955,13 @@ class HttpService {
       "collected_staff": collectedStaff,
       "next_cost_diff": isDiff,
       "next_renewal_product": jsonEncode(renProducts),
-      "target_group": jsonEncode(targetGroup)
+      "target_group": jsonEncode(targetGroup),
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}postConfirmedFollowup",
-          data: formData);
+        "${await Config.getUrl()}postConfirmedFollowup",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         AddLeadFollowupModel model = AddLeadFollowupModel.fromJson(result.data);
         return model;
@@ -900,18 +972,19 @@ class HttpService {
   }
 
   static Future editLeadsFollowup(
-      token,
-      callFollowupId,
-      callResultId,
-      nextFollowupDate,
-      cost,
-      leadTypeId,
-      leadSubTypeId,
-      remarks,
-      calledDate,
-      callMasterId,
-      callResponseId,
-      reasonId) async {
+    token,
+    callFollowupId,
+    callResultId,
+    nextFollowupDate,
+    cost,
+    leadTypeId,
+    leadSubTypeId,
+    remarks,
+    calledDate,
+    callMasterId,
+    callResponseId,
+    reasonId,
+  ) async {
     var formData = FormData.fromMap({
       "token": token,
       "next_followup_date": nextFollowupDate,
@@ -928,8 +1001,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}edit_lead_followup",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}edit_lead_followup",
+        data: formData,
+      );
       EditLeadFollowupModel model = EditLeadFollowupModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -945,8 +1020,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}delete_lead_followup", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}delete_lead_followup",
+        data: formData,
+      );
       DeleteLeadFollowModel model = DeleteLeadFollowModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -955,21 +1032,22 @@ class HttpService {
   }
 
   static Future editLeads(
-      token,
-      callMasterId,
-      branchId,
-      clientName,
-      leadType,
-      leadSubTypeId,
-      contactNo,
-      staffId,
-      cost,
-      priorityId,
-      address,
-      remark,
-      descriptions,
-      code,
-      leadSource) async {
+    token,
+    callMasterId,
+    branchId,
+    clientName,
+    leadType,
+    leadSubTypeId,
+    contactNo,
+    staffId,
+    cost,
+    priorityId,
+    address,
+    remark,
+    descriptions,
+    code,
+    leadSource,
+  ) async {
     var formData = FormData.fromMap({
       'token': token,
       'branchId': branchId,
@@ -985,11 +1063,13 @@ class HttpService {
       'call_master_id': callMasterId,
       'country_code': code,
       "additionalFields": jsonEncode(descriptions),
-      "lead_source_id": leadSource
+      "lead_source_id": leadSource,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}edit_lead_data",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}edit_lead_data",
+        data: formData,
+      );
 
       EditLeadModel model = EditLeadModel.fromJson(result.data);
       return model;
@@ -1007,8 +1087,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}transfer_leads",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}transfer_leads",
+        data: formData,
+      );
       LeadTransferModel model = LeadTransferModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1024,8 +1106,9 @@ class HttpService {
 
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}get_lead_followup_details",
-          data: formData);
+        "${await Config.getUrl()}get_lead_followup_details",
+        data: formData,
+      );
       FollowupDetailsModel model = FollowupDetailsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1043,8 +1126,9 @@ class HttpService {
 
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}lead_progressbar_data",
-          data: formData);
+        "${await Config.getUrl()}lead_progressbar_data",
+        data: formData,
+      );
       LeadProgressbarModel model = LeadProgressbarModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1053,7 +1137,12 @@ class HttpService {
   }
 
   static Future leadProgressbarStaff(
-      token, fromDate, toDate, callStatus, staffId) async {
+    token,
+    fromDate,
+    toDate,
+    callStatus,
+    staffId,
+  ) async {
     var formData = FormData.fromMap({
       "token": token,
       "fromDate": fromDate,
@@ -1064,8 +1153,9 @@ class HttpService {
 
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}staff_lead_progressbar_data",
-          data: formData);
+        "${await Config.getUrl()}staff_lead_progressbar_data",
+        data: formData,
+      );
       LeadProgressbarModel model = LeadProgressbarModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1080,8 +1170,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}delete_lead_master",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}delete_lead_master",
+        data: formData,
+      );
       DeleteLeadModel model = DeleteLeadModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1091,8 +1183,10 @@ class HttpService {
 
   static Future bulkDeleteLead(body) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}lead_bulk_delete",
-          data: jsonEncode(body));
+      var result = await _dio.post(
+        "${await Config.getUrl()}lead_bulk_delete",
+        data: jsonEncode(body),
+      );
 
       BulkDeleteLeadModel model = BulkDeleteLeadModel.fromJson(result.data);
 
@@ -1105,8 +1199,9 @@ class HttpService {
   static Future bulkTransferLead(body) async {
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}bulk_transfer_leads",
-          data: jsonEncode(body));
+        "${await Config.getUrl()}bulk_transfer_leads",
+        data: jsonEncode(body),
+      );
 
       BulkTransferLeadModel model = BulkTransferLeadModel.fromJson(result.data);
 
@@ -1118,11 +1213,14 @@ class HttpService {
 
   static Future addBulkContactGroup(body) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}lead_bulk_message",
-          data: jsonEncode(body));
+      var result = await _dio.post(
+        "${await Config.getUrl()}lead_bulk_message",
+        data: jsonEncode(body),
+      );
 
-      AddBulkContactGroupModel model =
-          AddBulkContactGroupModel.fromJson(result.data);
+      AddBulkContactGroupModel model = AddBulkContactGroupModel.fromJson(
+        result.data,
+      );
 
       return model;
     } catch (e) {
@@ -1138,8 +1236,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}add_cloud_call",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}add_cloud_call",
+        data: formData,
+      );
       // t(result);
       CloudCallModel model = CloudCallModel.fromJson(result.data);
       return model;
@@ -1158,8 +1258,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}call_history",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}call_history",
+        data: formData,
+      );
       //t(result);
       CallHistoryModel model = CallHistoryModel.fromJson(result.data);
       return model;
@@ -1169,13 +1271,12 @@ class HttpService {
   }
 
   static Future searchLead(token, search) async {
-    var params = {
-      "token": token,
-      "searchKey": search,
-    };
+    var params = {"token": token, "searchKey": search};
     try {
-      var result = await _dio.get("${await Config.getUrl()}search_lead_clients",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}search_lead_clients",
+        queryParameters: params,
+      );
       //  t(params);
       //t(result);
 
@@ -1187,16 +1288,16 @@ class HttpService {
     }
   }
 
-/* Lead Management  Ends Here..*/
-/* User Management Starts Here..*/
+  /* Lead Management  Ends Here..*/
+  /* User Management Starts Here..*/
   static Future menuList(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     //t(params);
     try {
-      var result = await _dio.get("${await Config.getUrl()}get_package_menus",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}get_package_menus",
+        queryParameters: params,
+      );
 
       MenuModel model = MenuModel.fromJson(result.data);
       // t(result);
@@ -1214,11 +1315,14 @@ class HttpService {
     });
 
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}designation_details", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}designation_details",
+        data: formData,
+      );
       //t(result);
-      EditDesignationDetailsModel model =
-          EditDesignationDetailsModel.fromJson(result.data);
+      EditDesignationDetailsModel model = EditDesignationDetailsModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1228,8 +1332,10 @@ class HttpService {
   static Future postSubMenu(body) async {
     //t(body);
     try {
-      var result = await _dio.post("${await Config.getUrl()}post_designation",
-          data: jsonEncode(body));
+      var result = await _dio.post(
+        "${await Config.getUrl()}post_designation",
+        data: jsonEncode(body),
+      );
 
       PostSubmenuModel model = PostSubmenuModel.fromJson(result.data);
 
@@ -1241,8 +1347,10 @@ class HttpService {
 
   static Future postEditSubMenu(body) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}edit_designation",
-          data: jsonEncode(body));
+      var result = await _dio.post(
+        "${await Config.getUrl()}edit_designation",
+        data: jsonEncode(body),
+      );
 
       PostEditSubmenuModel model = PostEditSubmenuModel.fromJson(result.data);
 
@@ -1254,11 +1362,14 @@ class HttpService {
 
   static Future postEditStaffSubMenu(body) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}edit_staff_modules",
-          data: jsonEncode(body));
+      var result = await _dio.post(
+        "${await Config.getUrl()}edit_staff_modules",
+        data: jsonEncode(body),
+      );
 
-      PostEditStaffSubmenuModel model =
-          PostEditStaffSubmenuModel.fromJson(result.data);
+      PostEditStaffSubmenuModel model = PostEditStaffSubmenuModel.fromJson(
+        result.data,
+      );
 
       return model;
     } catch (e) {
@@ -1269,8 +1380,9 @@ class HttpService {
   static Future postEditStaffPermission(body) async {
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}edit_staff_permissions",
-          data: jsonEncode(body));
+        "${await Config.getUrl()}edit_staff_permissions",
+        data: jsonEncode(body),
+      );
 
       PostEditStaffPermissionModel model =
           PostEditStaffPermissionModel.fromJson(result.data);
@@ -1282,14 +1394,13 @@ class HttpService {
   }
 
   static Future designationList(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
 
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}get_designation_list",
-          queryParameters: params);
+        "${await Config.getUrl()}get_designation_list",
+        queryParameters: params,
+      );
 
       DesignationListModel model = DesignationListModel.fromJson(result.data);
       return model;
@@ -1299,13 +1410,13 @@ class HttpService {
   }
 
   static Future viewStaffs(token) async {
-    var formData = FormData.fromMap({
-      "token": token,
-    });
+    var formData = FormData.fromMap({"token": token});
 
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}staff_list", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}staff_list",
+        data: formData,
+      );
       ViewStaffModel model = ViewStaffModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1314,15 +1425,16 @@ class HttpService {
   }
 
   static Future addUserCommonData(token) async {
-    var formData = FormData.fromMap({
-      "token": token,
-    });
+    var formData = FormData.fromMap({"token": token});
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}userDetailsData",
-          data: formData);
-      AddUserCommonDataModel model =
-          AddUserCommonDataModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}userDetailsData",
+        data: formData,
+      );
+      AddUserCommonDataModel model = AddUserCommonDataModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1331,8 +1443,10 @@ class HttpService {
 
   static Future postUserData(body) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}add_staff",
-          data: jsonEncode(body));
+      var result = await _dio.post(
+        "${await Config.getUrl()}add_staff",
+        data: jsonEncode(body),
+      );
       AddUserModel model = AddUserModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1342,10 +1456,13 @@ class HttpService {
 
   static Future editUserBasicData(body) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}update_staff",
-          data: jsonEncode(body));
-      EditUserBasicDetailsModel model =
-          EditUserBasicDetailsModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}update_staff",
+        data: jsonEncode(body),
+      );
+      EditUserBasicDetailsModel model = EditUserBasicDetailsModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1354,8 +1471,10 @@ class HttpService {
 
   static Future uploadImages(formData) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}add_staff_image",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}add_staff_image",
+        data: formData,
+      );
 
       AddUserImageModel model = AddUserImageModel.fromJson(result.data);
       return model;
@@ -1366,8 +1485,10 @@ class HttpService {
 
   static Future updateStaffImage(formData) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}update_staff_image",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}update_staff_image",
+        data: formData,
+      );
 
       AddUserImageModel model = AddUserImageModel.fromJson(result.data);
       return model;
@@ -1383,8 +1504,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}delete_staff",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}delete_staff",
+        data: formData,
+      );
 
       DeleteStaffModel model = DeleteStaffModel.fromJson(result.data);
       return model;
@@ -1402,8 +1525,9 @@ class HttpService {
 
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}change_staff_password",
-          data: formData);
+        "${await Config.getUrl()}change_staff_password",
+        data: formData,
+      );
       ChangePasswordModel model = ChangePasswordModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1414,8 +1538,10 @@ class HttpService {
   static Future staffDetails(token, staffId) async {
     var params = {"token": token, "staff_id": staffId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}staff_details",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}staff_details",
+        queryParameters: params,
+      );
       StaffDetailsModel model = StaffDetailsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1423,16 +1549,15 @@ class HttpService {
     }
   }
 
-/* User Management Ends Here..*/
-/* Settings Starts Hers */
+  /* User Management Ends Here..*/
+  /* Settings Starts Hers */
   static Future whatsappSettings(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}get_whatsapp_settings",
-          queryParameters: params);
+        "${await Config.getUrl()}get_whatsapp_settings",
+        queryParameters: params,
+      );
 
       WhatsappSettingsModel model = WhatsappSettingsModel.fromJson(result.data);
 
@@ -1443,20 +1568,26 @@ class HttpService {
   }
 
   static Future addWhatsappSettings(
-      accessToken, instanceId, token, phoneNumber) async {
+    accessToken,
+    instanceId,
+    token,
+    phoneNumber,
+  ) async {
     var params = {
       "accessToken": accessToken,
       "instanceId": instanceId,
       "token": token,
-      "phoneNumber": phoneNumber
+      "phoneNumber": phoneNumber,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}update_unofficial_whatsapp",
-          queryParameters: params);
+        "${await Config.getUrl()}update_unofficial_whatsapp",
+        queryParameters: params,
+      );
 
-      AddWhatsappSettingsModel model =
-          AddWhatsappSettingsModel.fromJson(result.data);
+      AddWhatsappSettingsModel model = AddWhatsappSettingsModel.fromJson(
+        result.data,
+      );
 
       return model;
     } catch (e) {
@@ -1465,20 +1596,26 @@ class HttpService {
   }
 
   static Future addWhatsappSettingsOffical(
-      phoneNumberId, accountId, token, permanentToken) async {
+    phoneNumberId,
+    accountId,
+    token,
+    permanentToken,
+  ) async {
     var params = {
       "accountId": accountId,
       "permanentToken": permanentToken,
       "token": token,
-      "phoneNumberId": phoneNumberId
+      "phoneNumberId": phoneNumberId,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}update_official_whatsapp",
-          queryParameters: params);
+        "${await Config.getUrl()}update_official_whatsapp",
+        queryParameters: params,
+      );
 
-      AddWhatsappSettingsOffModel model =
-          AddWhatsappSettingsOffModel.fromJson(result.data);
+      AddWhatsappSettingsOffModel model = AddWhatsappSettingsOffModel.fromJson(
+        result.data,
+      );
 
       return model;
     } catch (e) {
@@ -1486,17 +1623,17 @@ class HttpService {
     }
   }
 
-/* Settings Ends Here */
+  /* Settings Ends Here */
 
-/* Main User Starts Here.. */
+  /* Main User Starts Here.. */
   static Future mainDashboard(token) async {
-    var formData = FormData.fromMap({
-      "token": token,
-    });
+    var formData = FormData.fromMap({"token": token});
     try {
       log("${await Config.getUrl()}get_active_package");
-      var result = await _dio.post("${await Config.getUrl()}get_active_package",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}get_active_package",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         DashboardModel model = DashboardModel.fromJson(result.data);
         return model;
@@ -1507,30 +1644,30 @@ class HttpService {
   }
 
   static Future changeUserPassword(token, password) async {
-    var formData = FormData.fromMap({
-      "token": token,
-      "password": password,
-    });
+    var formData = FormData.fromMap({"token": token, "password": password});
     try {
-      var result = await _dio.post("${await Config.getUrl()}reset_password",
-          data: formData);
-      UserChangePasswordModel model =
-          UserChangePasswordModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}reset_password",
+        data: formData,
+      );
+      UserChangePasswordModel model = UserChangePasswordModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
     }
   }
 
-/* Main Users Ends Here..*/
-/* Contact Group Starts Here..*/
+  /* Main Users Ends Here..*/
+  /* Contact Group Starts Here..*/
   static Future contactGroup(token) async {
-    var formData = FormData.fromMap({
-      "token": token,
-    });
+    var formData = FormData.fromMap({"token": token});
     try {
-      var result = await _dio.post("${await Config.getUrl()}get_contact_group",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}get_contact_group",
+        data: formData,
+      );
 
       ContactGroupModel model = ContactGroupModel.fromJson(result.data);
       return model;
@@ -1540,15 +1677,15 @@ class HttpService {
   }
 
   static Future contactGroupDetails(token, id) async {
-    var formData = FormData.fromMap({
-      "token": token,
-      "group_id": id,
-    });
+    var formData = FormData.fromMap({"token": token, "group_id": id});
     try {
-      var result = await _dio.post("${await Config.getUrl()}get_group_messages",
-          data: formData);
-      ContactGroupDeatailsModel model =
-          ContactGroupDeatailsModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}get_group_messages",
+        data: formData,
+      );
+      ContactGroupDeatailsModel model = ContactGroupDeatailsModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1557,8 +1694,10 @@ class HttpService {
 
   static Future sendWhatsappBulkMessage(formData) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}send_bulk_message",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}send_bulk_message",
+        data: formData,
+      );
 
       SendMessageModel model = SendMessageModel.fromJson(result.data);
       return model;
@@ -1575,8 +1714,9 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}add_new_contact_group",
-          data: formData);
+        "${await Config.getUrl()}add_new_contact_group",
+        data: formData,
+      );
 
       AddContactGroupModel model = AddContactGroupModel.fromJson(result.data);
       return model;
@@ -1586,13 +1726,12 @@ class HttpService {
   }
 
   static Future groupInfo(token, groupId) async {
-    var formData = FormData.fromMap({
-      "token": token,
-      "group_id": groupId,
-    });
+    var formData = FormData.fromMap({"token": token, "group_id": groupId});
     try {
-      var result = await _dio.post("${await Config.getUrl()}get_group_details",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}get_group_details",
+        data: formData,
+      );
       GroupInfoModel model = GroupInfoModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1607,8 +1746,10 @@ class HttpService {
       "contact_group_id": groupId,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}update_group_name",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}update_group_name",
+        data: formData,
+      );
       EditContactGroupModel model = EditContactGroupModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1622,10 +1763,13 @@ class HttpService {
       "contact_group_id": groupId,
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}delete_contact_group", data: formData);
-      DeleteContactGroupModel model =
-          DeleteContactGroupModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}delete_contact_group",
+        data: formData,
+      );
+      DeleteContactGroupModel model = DeleteContactGroupModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1639,8 +1783,10 @@ class HttpService {
       "contact_numbers": numbers,
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}add_contact_numbers", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}add_contact_numbers",
+        data: formData,
+      );
       AddContactNumberModel model = AddContactNumberModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1655,10 +1801,13 @@ class HttpService {
       "contact_number": number,
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}edit_contact_number", data: formData);
-      EditContactNumberModel model =
-          EditContactNumberModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}edit_contact_number",
+        data: formData,
+      );
+      EditContactNumberModel model = EditContactNumberModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1666,33 +1815,32 @@ class HttpService {
   }
 
   static Future deleteContactNumber(token, id) async {
-    var formData = FormData.fromMap({
-      "token": token,
-      "contct_number_id": id,
-    });
+    var formData = FormData.fromMap({"token": token, "contct_number_id": id});
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}delete_contact_number",
-          data: formData);
+        "${await Config.getUrl()}delete_contact_number",
+        data: formData,
+      );
 
-      DeleteContactNumberModel model =
-          DeleteContactNumberModel.fromJson(result.data);
+      DeleteContactNumberModel model = DeleteContactNumberModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
     }
   }
 
-/* Contact Group Ends Here...*/
+  /* Contact Group Ends Here...*/
 
   static Future verifyPhone(phoneNumber) async {
-    var params = {
-      "phoneNumber": phoneNumber,
-    };
+    var params = {"phoneNumber": phoneNumber};
     try {
       log("${await Config.getUrl()}verify_phone");
-      var result = await _dio.get("${await Config.getUrl()}verify_phone",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}verify_phone",
+        queryParameters: params,
+      );
       if (result.statusCode == 200) {
         VerifyPhoneModel model = VerifyPhoneModel.fromJson(result.data);
         return model;
@@ -1704,13 +1852,12 @@ class HttpService {
   }
 
   static Future resetPassword(phoneNumber, password) async {
-    var params = {
-      "phoneNumber": phoneNumber,
-      "password": password,
-    };
+    var params = {"phoneNumber": phoneNumber, "password": password};
     try {
-      var result = await _dio.get("${await Config.getUrl()}forgot_password",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}forgot_password",
+        queryParameters: params,
+      );
       ResetPasswordModel model = ResetPasswordModel.fromJson(result.data);
 
       return model;
@@ -1720,12 +1867,12 @@ class HttpService {
   }
 
   static Future removeUser(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     try {
-      var result = await _dio.get("${await Config.getUrl()}delete_user",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}delete_user",
+        queryParameters: params,
+      );
       RemoveUserModel model = RemoveUserModel.fromJson(result.data);
 
       return model;
@@ -1741,8 +1888,10 @@ class HttpService {
       "path": path,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}createFolder",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}createFolder",
+        data: formData,
+      );
       CreateFolderModel model = CreateFolderModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1751,7 +1900,12 @@ class HttpService {
   }
 
   static Future uploadRecord(
-      token, callMaterId, path, uploadFile, fileName) async {
+    token,
+    callMaterId,
+    path,
+    uploadFile,
+    fileName,
+  ) async {
     var formData = FormData.fromMap({
       "token": token,
       "call_master_id": callMaterId,
@@ -1760,8 +1914,10 @@ class HttpService {
       "uploadFile": await MultipartFile.fromFile(uploadFile),
     });
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}uploadFile", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}uploadFile",
+        data: formData,
+      );
       UploadAudioRecord model = UploadAudioRecord.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1776,8 +1932,10 @@ class HttpService {
       "path": path,
     });
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}getUploads", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getUploads",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         ListFolderNameModel model = ListFolderNameModel.fromJson(result.data);
         return model;
@@ -1788,7 +1946,11 @@ class HttpService {
   }
 
   static Future deleteLeadFolderAndFiles(
-      token, callMasterId, path, rawId) async {
+    token,
+    callMasterId,
+    path,
+    rawId,
+  ) async {
     var formData = FormData.fromMap({
       "token": token,
       'call_master_id': callMasterId,
@@ -1796,10 +1958,13 @@ class HttpService {
       "row_id": rawId,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}deleteUploads",
-          data: formData);
-      DeleteFolderAndFileModel model =
-          DeleteFolderAndFileModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}deleteUploads",
+        data: formData,
+      );
+      DeleteFolderAndFileModel model = DeleteFolderAndFileModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1807,18 +1972,26 @@ class HttpService {
   }
 
   static Future renameFolder(
-      token, callMaterId, path, prevName, newName, rawId) async {
+    token,
+    callMaterId,
+    path,
+    prevName,
+    newName,
+    rawId,
+  ) async {
     var formData = FormData.fromMap({
       "token": token,
       "call_master_id": callMaterId,
       "path": path,
       "prev_name": prevName,
       "new_name": newName,
-      "row_id": rawId
+      "row_id": rawId,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}renameUploadedFile",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}renameUploadedFile",
+        data: formData,
+      );
       RenameFolderModel model = RenameFolderModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1830,8 +2003,10 @@ class HttpService {
     var params = {"page": page, "pageSize": pageSize};
 
     try {
-      var result = await _dio.get("${await Config.getUrl()}view_leads_test",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}view_leads_test",
+        queryParameters: params,
+      );
       TestListApiModel model = TestListApiModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1843,9 +2018,11 @@ class HttpService {
     var params = {"token": token, "call_master_id": callMaterId};
 
     try {
-      var result = await _dio.get("${await Config.getUrl()}lead_details_data",
-          options: Options(receiveTimeout: const Duration(seconds: 30)),
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}lead_details_data",
+        options: Options(receiveTimeout: const Duration(seconds: 30)),
+        queryParameters: params,
+      );
       if (result.statusCode == 200) {
         LeadDeatailsModelAdd model = LeadDeatailsModelAdd.fromJson(result.data);
         return model;
@@ -1856,15 +2033,16 @@ class HttpService {
   }
 
   static Future fileManagerPermission(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     try {
-      var result = await _dio.get("${await Config.getUrl()}file_manager_data",
-          options: Options(receiveTimeout: const Duration(seconds: 30)),
-          queryParameters: params);
-      FileManagerPermissionModel model =
-          FileManagerPermissionModel.fromJson(result.data);
+      var result = await _dio.get(
+        "${await Config.getUrl()}file_manager_data",
+        options: Options(receiveTimeout: const Duration(seconds: 30)),
+        queryParameters: params,
+      );
+      FileManagerPermissionModel model = FileManagerPermissionModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1881,8 +2059,9 @@ class HttpService {
 
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}update_followup_reminder",
-          data: formData);
+        "${await Config.getUrl()}update_followup_reminder",
+        data: formData,
+      );
       UpdateReminderSetting model = UpdateReminderSetting.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1891,15 +2070,15 @@ class HttpService {
   }
 
   static Future deleteDesignation(token, designationId) async {
-    var params = {
-      "token": token,
-      "designation_id": designationId,
-    };
+    var params = {"token": token, "designation_id": designationId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}delete_designation",
-          queryParameters: params);
-      DeleteDesignationModel model =
-          DeleteDesignationModel.fromJson(result.data);
+      var result = await _dio.get(
+        "${await Config.getUrl()}delete_designation",
+        queryParameters: params,
+      );
+      DeleteDesignationModel model = DeleteDesignationModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -1907,13 +2086,12 @@ class HttpService {
   }
 
   static Future fileManagerPermissionMain(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}file_manager_permission",
-          queryParameters: params);
+        "${await Config.getUrl()}file_manager_permission",
+        queryParameters: params,
+      );
       MainFileManagerPermissionModel model =
           MainFileManagerPermissionModel.fromJson(result.data);
       return model;
@@ -1923,13 +2101,12 @@ class HttpService {
   }
 
   static Future mainListFolderAndFiles(token, path) async {
-    var formData = FormData.fromMap({
-      "token": token,
-      "folderName": path,
-    });
+    var formData = FormData.fromMap({"token": token, "folderName": path});
     try {
-      var result = await _dio.post("${await Config.getUrl()}getUploadsData",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getUploadsData",
+        data: formData,
+      );
       FileManagerModel model = FileManagerModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1945,8 +2122,10 @@ class HttpService {
       "uploadFile": await MultipartFile.fromFile(uploadFile),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}uploadNewFile",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}uploadNewFile",
+        data: formData,
+      );
       UploadAudioRecord model = UploadAudioRecord.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1960,11 +2139,13 @@ class HttpService {
       "folderName": folderName,
       "prev_name": prevName,
       "new_name": newName,
-      "row_id": rawId
+      "row_id": rawId,
     });
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}renameFile", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}renameFile",
+        data: formData,
+      );
       RenameFileModel model = RenameFileModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1980,8 +2161,10 @@ class HttpService {
       "row_id": rawId,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}deleteUploadFile",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}deleteUploadFile",
+        data: formData,
+      );
       DeleteFileModel model = DeleteFileModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -1990,13 +2173,12 @@ class HttpService {
   }
 
   static Future unsetReminder(token, callDetailsId) async {
-    var params = {
-      "token": token,
-      "call_details_id": callDetailsId,
-    };
+    var params = {"token": token, "call_details_id": callDetailsId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}unset_reminder",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}unset_reminder",
+        queryParameters: params,
+      );
       UnsetReminderModel model = UnsetReminderModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2005,12 +2187,12 @@ class HttpService {
   }
 
   static Future fbDetails(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     try {
-      var result = await _dio.get("${await Config.getUrl()}fbSettingDetails",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}fbSettingDetails",
+        queryParameters: params,
+      );
       FacebookSettingsModel model = FacebookSettingsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2021,10 +2203,12 @@ class HttpService {
   static Future updateAssignStaffFbLead(body) async {
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}update_fb_lead_assigned_staff",
-          data: jsonEncode(body));
-      UpdateFbLeadAssignStaff model =
-          UpdateFbLeadAssignStaff.fromJson(result.data);
+        "${await Config.getUrl()}update_fb_lead_assigned_staff",
+        data: jsonEncode(body),
+      );
+      UpdateFbLeadAssignStaff model = UpdateFbLeadAssignStaff.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2032,13 +2216,12 @@ class HttpService {
   }
 
   static Future deleteFbLeads(token, fbLeadId) async {
-    var params = {
-      "token": token,
-      "fb_settings_id": fbLeadId,
-    };
+    var params = {"token": token, "fb_settings_id": fbLeadId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}delete_fb_settings",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}delete_fb_settings",
+        queryParameters: params,
+      );
       DeleteFbLeadsModel model = DeleteFbLeadsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2049,8 +2232,9 @@ class HttpService {
   static Future sendLeadNotification(body) async {
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}update_push_notification_staff",
-          data: jsonEncode(body));
+        "${await Config.getUrl()}update_push_notification_staff",
+        data: jsonEncode(body),
+      );
       SendNotificationModel model = SendNotificationModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2060,8 +2244,10 @@ class HttpService {
 
   static Future callLogUpload(body) async {
     try {
-      var result = await _dio.post("${await Config.getUrl()}add_phone_call_log",
-          data: jsonEncode(body));
+      var result = await _dio.post(
+        "${await Config.getUrl()}add_phone_call_log",
+        data: jsonEncode(body),
+      );
       if (result.statusCode == 200) {
         CallLogUploadModel model = CallLogUploadModel.fromJson(result.data);
         return model;
@@ -2079,8 +2265,10 @@ class HttpService {
       "staffId": staffId,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}get_phone_call_log",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}get_phone_call_log",
+        queryParameters: params,
+      );
       CallLogHistoryModel model = CallLogHistoryModel.fromJson(result.data);
       if (result.statusCode == 200) {
         return model;
@@ -2093,11 +2281,13 @@ class HttpService {
   static Future deleteCallHistoryLogs(body) async {
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}delete_phone_call_log",
-          data: jsonEncode(body));
+        "${await Config.getUrl()}delete_phone_call_log",
+        data: jsonEncode(body),
+      );
 
-      DeleteCallHistoryModel model =
-          DeleteCallHistoryModel.fromJson(result.data);
+      DeleteCallHistoryModel model = DeleteCallHistoryModel.fromJson(
+        result.data,
+      );
 
       return model;
     } catch (e) {
@@ -2106,18 +2296,26 @@ class HttpService {
   }
 
   static Future mainClients(
-      token, searchKey, fromDate, toDate, page, pageSize) async {
+    token,
+    searchKey,
+    fromDate,
+    toDate,
+    page,
+    pageSize,
+  ) async {
     var params = {
       "token": token,
       "search_key": searchKey,
       "from_date": fromDate == "From Date" ? "" : fromDate,
       "to_date": toDate == "To Date" ? "" : toDate,
       "page": page,
-      "page_size": pageSize
+      "page_size": pageSize,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}mainClientList",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}mainClientList",
+        queryParameters: params,
+      );
       if (result.statusCode == 200) {
         MainClientListModel model = MainClientListModel.fromJson(result.data);
         return model;
@@ -2130,11 +2328,14 @@ class HttpService {
   static Future mainClientDetails(token, clientId) async {
     var params = {"token": token, "clientId": clientId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}mainClientDetails",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}mainClientDetails",
+        queryParameters: params,
+      );
       if (result.statusCode == 200) {
-        MainClientDetailsModel model =
-            MainClientDetailsModel.fromJson(result.data);
+        MainClientDetailsModel model = MainClientDetailsModel.fromJson(
+          result.data,
+        );
         return model;
       }
     } catch (e) {
@@ -2145,11 +2346,14 @@ class HttpService {
   static Future deleteMainClients(token, clientId) async {
     var params = {"token": token, "client_id": clientId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}deleteMainClients",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}deleteMainClients",
+        queryParameters: params,
+      );
       if (result.statusCode == 200) {
-        DeleteMainClientModel model =
-            DeleteMainClientModel.fromJson(result.data);
+        DeleteMainClientModel model = DeleteMainClientModel.fromJson(
+          result.data,
+        );
         return model;
       }
     } catch (e) {
@@ -2161,13 +2365,16 @@ class HttpService {
     var params = {
       "token": token,
       "lead_id": leadId,
-      "add_custom_fields": addCustomField
+      "add_custom_fields": addCustomField,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}convert_lead",
-          queryParameters: params);
-      LeadConvertToClientModel model =
-          LeadConvertToClientModel.fromJson(result.data);
+      var result = await _dio.get(
+        "${await Config.getUrl()}convert_lead",
+        queryParameters: params,
+      );
+      LeadConvertToClientModel model = LeadConvertToClientModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2176,8 +2383,10 @@ class HttpService {
 
   static Future addClients(body) async {
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}postClient", data: body);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postClient",
+        data: body,
+      );
       AddClientsModel model = AddClientsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2186,13 +2395,12 @@ class HttpService {
   }
 
   static Future invoiceCommonDetails(token, clientId) async {
-    var params = {
-      "token": token,
-      "client_id": clientId,
-    };
+    var params = {"token": token, "client_id": clientId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}getInvoiceDetails",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}getInvoiceDetails",
+        queryParameters: params,
+      );
       InvoiceAddCommonDetailsModel model =
           InvoiceAddCommonDetailsModel.fromJson(result.data);
       return model;
@@ -2203,8 +2411,10 @@ class HttpService {
 
   static Future addInvoice(body) async {
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}postInvoice", data: body);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postInvoice",
+        data: body,
+      );
 
       if (result.statusCode == 200) {
         AddInvoiceModel model = AddInvoiceModel.fromJson(result.data);
@@ -2217,8 +2427,10 @@ class HttpService {
 
   static Future editInvoice(body) async {
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}updateInvoice", data: body);
+      var result = await _dio.post(
+        "${await Config.getUrl()}updateInvoice",
+        data: body,
+      );
 
       EditInvoiceModel model = EditInvoiceModel.fromJson(result.data);
       return model;
@@ -2228,18 +2440,26 @@ class HttpService {
   }
 
   static Future invoiceList(
-      token, fromDate, toDate, clientId, staff, type) async {
+    token,
+    fromDate,
+    toDate,
+    clientId,
+    staff,
+    type,
+  ) async {
     var formData = FormData.fromMap({
       'token': token,
       'from_date': fromDate,
       'to_date': toDate,
       'client_id': clientId,
       'collected_by': staff,
-      'invoice_type': type
+      'invoice_type': type,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getInvoiceLists",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getInvoiceLists",
+        data: formData,
+      );
       InvoiceListModel model = InvoiceListModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2248,15 +2468,15 @@ class HttpService {
   }
 
   static Future pendingInvoiceList(token) async {
-    var formData = FormData.fromMap({
-      'token': token,
-    });
+    var formData = FormData.fromMap({'token': token});
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getPendingInvoiceLists",
-          data: formData);
-      PendingInvoiceListModel model =
-          PendingInvoiceListModel.fromJson(result.data);
+        "${await Config.getUrl()}getPendingInvoiceLists",
+        data: formData,
+      );
+      PendingInvoiceListModel model = PendingInvoiceListModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2266,8 +2486,10 @@ class HttpService {
   static Future deleteInvoice(token, invoiceId) async {
     var params = {"token": token, "invoice_id": invoiceId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}deleteInvoice",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}deleteInvoice",
+        queryParameters: params,
+      );
       if (result.statusCode == 200) {
         DeleteInvoiceModel model = DeleteInvoiceModel.fromJson(result.data);
         return model;
@@ -2277,15 +2499,13 @@ class HttpService {
     }
   }
 
-  static Future customerList(
-    token,
-  ) async {
-    var params = {
-      "token": token,
-    };
+  static Future customerList(token) async {
+    var params = {"token": token};
     try {
-      var result = await _dio.get("${await Config.getUrl()}getCustomerLists",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}getCustomerLists",
+        queryParameters: params,
+      );
       CustomerListModel model = CustomerListModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2293,14 +2513,14 @@ class HttpService {
     }
   }
 
-  static Future getInvoiceSearch(
-    token,
-  ) async {
+  static Future getInvoiceSearch(token) async {
     var formData = FormData.fromMap({"token": token});
 
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}getInvoiceSearchData", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getInvoiceSearchData",
+        data: formData,
+      );
       GetInvoiceSearchData model = GetInvoiceSearchData.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2309,7 +2529,15 @@ class HttpService {
   }
 
   static Future receptList(
-      token, fromDate, toDate, page, pageSize, headId, searchKey, type) async {
+    token,
+    fromDate,
+    toDate,
+    page,
+    pageSize,
+    headId,
+    searchKey,
+    type,
+  ) async {
     var formData = FormData.fromMap({
       'token': token,
       'from_date': fromDate == "From Date" ? "" : fromDate,
@@ -2318,11 +2546,13 @@ class HttpService {
       'page_size': pageSize,
       'head_id': headId,
       'search_key': searchKey,
-      "type": type
+      "type": type,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getReceiptLists",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getReceiptLists",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         ReceiptListModel model = ReceiptListModel.fromJson(result.data);
         return model;
@@ -2336,8 +2566,9 @@ class HttpService {
     var formData = FormData.fromMap({'token': token, 'invoice_id': invoiceId});
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getInvoiceReceiptLists",
-          data: formData);
+        "${await Config.getUrl()}getInvoiceReceiptLists",
+        data: formData,
+      );
       ReceiptByInvModel model = ReceiptByInvModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2346,13 +2577,12 @@ class HttpService {
   }
 
   static Future deleteReceipt(token, receiptId) async {
-    var formData = FormData.fromMap({
-      'token': token,
-      'receipt_id': receiptId,
-    });
+    var formData = FormData.fromMap({'token': token, 'receipt_id': receiptId});
     try {
-      var result = await _dio.post("${await Config.getUrl()}deleteReceipt",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}deleteReceipt",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         ReceiptDeleteModel model = ReceiptDeleteModel.fromJson(result.data);
         return model;
@@ -2369,8 +2599,10 @@ class HttpService {
       "invoice_id": invoiceId,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}getReceiptDetails",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}getReceiptDetails",
+        queryParameters: params,
+      );
       ReceiptAddCommonDetailsModel model =
           ReceiptAddCommonDetailsModel.fromJson(result.data);
       return model;
@@ -2383,10 +2615,13 @@ class HttpService {
     var params = {"token": token, "clientId": clientId};
 
     try {
-      var result = await _dio.get("${await Config.getUrl()}getClientById",
-          queryParameters: params);
-      EditClientDetailsModel model =
-          EditClientDetailsModel.fromJson(result.data);
+      var result = await _dio.get(
+        "${await Config.getUrl()}getClientById",
+        queryParameters: params,
+      );
+      EditClientDetailsModel model = EditClientDetailsModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2395,8 +2630,10 @@ class HttpService {
 
   static Future editClients(body) async {
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}updateClient", data: body);
+      var result = await _dio.post(
+        "${await Config.getUrl()}updateClient",
+        data: body,
+      );
       EditClientsModel model = EditClientsModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2417,16 +2654,17 @@ class HttpService {
   }
 
   static Future addReceipt(
-      token,
-      invoiceId,
-      clientId,
-      receiptNumber,
-      receiptDate,
-      paidAmount,
-      collectedBy,
-      paymentMethod,
-      templateImage,
-      targetGroup) async {
+    token,
+    invoiceId,
+    clientId,
+    receiptNumber,
+    receiptDate,
+    paidAmount,
+    collectedBy,
+    paymentMethod,
+    templateImage,
+    targetGroup,
+  ) async {
     var formData = FormData.fromMap({
       'token': token,
       'invoice_id': invoiceId,
@@ -2442,8 +2680,10 @@ class HttpService {
       "target_group": jsonEncode(targetGroup),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}postReceipt",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postReceipt",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         ReceiptAddModel model = ReceiptAddModel.fromJson(result.data);
         return model;
@@ -2454,13 +2694,12 @@ class HttpService {
   }
 
   static Future editReceiptDetails(token, receiptId) async {
-    var params = {
-      "token": token,
-      "receipt_id": receiptId,
-    };
+    var params = {"token": token, "receipt_id": receiptId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}getReceiptById",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}getReceiptById",
+        queryParameters: params,
+      );
       EditReceiptModelDetailsModel model =
           EditReceiptModelDetailsModel.fromJson(result.data);
       return model;
@@ -2469,24 +2708,35 @@ class HttpService {
     }
   }
 
-  static Future editReceipt(token, receiptId, receiptDate, paidAmount,
-      collectedBy, paymentMethod, templateImage, targetGroup) async {
+  static Future editReceipt(
+    token,
+    receiptId,
+    receiptDate,
+    paidAmount,
+    collectedBy,
+    paymentMethod,
+    templateImage,
+    targetGroup,
+  ) async {
     var formData = FormData.fromMap({
       'token': token,
       'receipt_id': receiptId,
-      'receipt_date': DateFormat("dd-MM-yyyy")
-          .format(DateTime.parse(receiptDate.toString())),
+      'receipt_date': DateFormat(
+        "dd-MM-yyyy",
+      ).format(DateTime.parse(receiptDate.toString())),
       'paid_amount': paidAmount,
       'collected_staff': collectedBy,
       'payment_method': paymentMethod,
       'upload_file': templateImage != null
           ? await MultipartFile.fromFile(templateImage.toString())
           : '',
-      "target_group": jsonEncode(targetGroup)
+      "target_group": jsonEncode(targetGroup),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}updateReceipt",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}updateReceipt",
+        data: formData,
+      );
       EditReceiptModel model = EditReceiptModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2495,17 +2745,17 @@ class HttpService {
   }
 
   static Future leadMileStone(token, subCategoryId) async {
-    var params = {
-      "token": token,
-      "leadMasterId": subCategoryId,
-    };
+    var params = {"token": token, "leadMasterId": subCategoryId};
 
     try {
-      var result = await _dio.get("${await Config.getUrl()}get_milestones",
-          options: Options(receiveTimeout: const Duration(seconds: 30)),
-          queryParameters: params);
-      LeadMileStoneListModel model =
-          LeadMileStoneListModel.fromJson(result.data);
+      var result = await _dio.get(
+        "${await Config.getUrl()}get_milestones",
+        options: Options(receiveTimeout: const Duration(seconds: 30)),
+        queryParameters: params,
+      );
+      LeadMileStoneListModel model = LeadMileStoneListModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2515,8 +2765,9 @@ class HttpService {
   static Future addMileStone(body) async {
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}add_lead_milestones",
-          data: jsonEncode(body));
+        "${await Config.getUrl()}add_lead_milestones",
+        data: jsonEncode(body),
+      );
       AddMileStoneModel model = AddMileStoneModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2525,16 +2776,16 @@ class HttpService {
   }
 
   static Future leadNotificationList(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
 
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}get_all_lead_milestones",
-          queryParameters: params);
-      LeadNotificationListModel model =
-          LeadNotificationListModel.fromJson(result.data);
+        "${await Config.getUrl()}get_all_lead_milestones",
+        queryParameters: params,
+      );
+      LeadNotificationListModel model = LeadNotificationListModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2542,14 +2793,13 @@ class HttpService {
   }
 
   static Future deleteNotification(token, String notificaionId) async {
-    var params = {
-      "token": token,
-      "notification_id": notificaionId,
-    };
+    var params = {"token": token, "notification_id": notificaionId};
 
     try {
-      var result = await _dio.get("${await Config.getUrl()}delete_notification",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}delete_notification",
+        queryParameters: params,
+      );
       if (result.statusCode == 200) {
         DeleteNotification model = DeleteNotification.fromJson(result.data);
         return model;
@@ -2560,16 +2810,15 @@ class HttpService {
   }
 
   static Future readLeadNotification(token, notificationId) async {
-    var params = {
-      "token": token,
-      "notification_id": notificationId,
-    };
+    var params = {"token": token, "notification_id": notificationId};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}update_notification_read_status",
-          queryParameters: params);
-      ReadLeadNotificationModel model =
-          ReadLeadNotificationModel.fromJson(result.data);
+        "${await Config.getUrl()}update_notification_read_status",
+        queryParameters: params,
+      );
+      ReadLeadNotificationModel model = ReadLeadNotificationModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2577,16 +2826,15 @@ class HttpService {
   }
 
   static Future deleteMileStoneLeads(token, leadMileStoneId) async {
-    var params = {
-      "token": token,
-      "lead_milestone_id": leadMileStoneId,
-    };
+    var params = {"token": token, "lead_milestone_id": leadMileStoneId};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}delete_lead_milestones",
-          queryParameters: params);
-      DeleteLeadMileStoneModel model =
-          DeleteLeadMileStoneModel.fromJson(result.data);
+        "${await Config.getUrl()}delete_lead_milestones",
+        queryParameters: params,
+      );
+      DeleteLeadMileStoneModel model = DeleteLeadMileStoneModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2594,16 +2842,15 @@ class HttpService {
   }
 
   static Future checkLeadPhoneNumber(token, contactNumber, code) async {
-    var params = {
-      "token": token,
-      "contactNumber": code + contactNumber,
-    };
+    var params = {"token": token, "contactNumber": code + contactNumber};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}check_lead_contact_exist",
-          queryParameters: params);
-      CheckLeadPhoneNumberModel model =
-          CheckLeadPhoneNumberModel.fromJson(result.data);
+        "${await Config.getUrl()}check_lead_contact_exist",
+        queryParameters: params,
+      );
+      CheckLeadPhoneNumberModel model = CheckLeadPhoneNumberModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2611,12 +2858,12 @@ class HttpService {
   }
 
   static Future getBranchList(token) async {
-    var formData = FormData.fromMap({
-      "token": token,
-    });
+    var formData = FormData.fromMap({"token": token});
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}getBranch", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getBranch",
+        data: formData,
+      );
       // ${await Config.getUrl()}getBranch
       BranchListModel model = BranchListModel.fromJson(result.data);
       return model;
@@ -2626,15 +2873,15 @@ class HttpService {
   }
 
   static Future invoiceEditDetails(token, invId) async {
-    var formData = FormData.fromMap({
-      "token": token,
-      "invoice_id": invId,
-    });
+    var formData = FormData.fromMap({"token": token, "invoice_id": invId});
     try {
-      var result = await _dio.post("${await Config.getUrl()}getInvoiceById",
-          data: formData);
-      EditInvoiceDetailsModel model =
-          EditInvoiceDetailsModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getInvoiceById",
+        data: formData,
+      );
+      EditInvoiceDetailsModel model = EditInvoiceDetailsModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2642,7 +2889,11 @@ class HttpService {
   }
 
   static Future leadVoiceUpload(
-      token, leadMasterId, leadDetailsId, uploadFile) async {
+    token,
+    leadMasterId,
+    leadDetailsId,
+    uploadFile,
+  ) async {
     var formData = FormData.fromMap({
       "token": token,
       "call_master_id": leadMasterId,
@@ -2651,8 +2902,9 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}add_follow_up_voice_note",
-          data: formData);
+        "${await Config.getUrl()}add_follow_up_voice_note",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         UploadAudioRecord model = UploadAudioRecord.fromJson(result.data);
         return model;
@@ -2669,8 +2921,10 @@ class HttpService {
       "call_details_id": leadDetailsId,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}deleteVoiceNote",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}deleteVoiceNote",
+        data: formData,
+      );
       DeleteLeadVoiceModel model = DeleteLeadVoiceModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2682,8 +2936,9 @@ class HttpService {
     var params = {"token": token, "callResultId": callResultId};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}get_lead_result_reasons",
-          queryParameters: params);
+        "${await Config.getUrl()}get_lead_result_reasons",
+        queryParameters: params,
+      );
       CallResultResonModel model = CallResultResonModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2692,12 +2947,12 @@ class HttpService {
   }
 
   static Future userPermissionCheck(token) async {
-    var params = {
-      "token": token,
-    };
+    var params = {"token": token};
     try {
-      var result = await _dio.get("${await Config.getUrl()}user_permissions",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}user_permissions",
+        queryParameters: params,
+      );
       UserPermissionModel model = UserPermissionModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2706,15 +2961,15 @@ class HttpService {
   }
 
   static Future deleteReceiptFile(token, receiptId) async {
-    var formData = FormData.fromMap({
-      'token': token,
-      'receipt_id': receiptId,
-    });
+    var formData = FormData.fromMap({'token': token, 'receipt_id': receiptId});
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}deleteFile", data: formData);
-      ReceiptFileDeleteModel model =
-          ReceiptFileDeleteModel.fromJson(result.data);
+      var result = await _dio.post(
+        "${await Config.getUrl()}deleteFile",
+        data: formData,
+      );
+      ReceiptFileDeleteModel model = ReceiptFileDeleteModel.fromJson(
+        result.data,
+      );
       return model;
     } catch (e) {
       log("error: $e");
@@ -2722,13 +2977,12 @@ class HttpService {
   }
 
   static Future viewReceiptPdf(token, receiptId) async {
-    var params = {
-      "token": token,
-      "receipt_id": receiptId,
-    };
+    var params = {"token": token, "receipt_id": receiptId};
     try {
-      var result = await _dio.get("${await Config.getUrl()}viewReceiptById",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}viewReceiptById",
+        queryParameters: params,
+      );
       ViewReceiptPdfModel model = ViewReceiptPdfModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -2738,13 +2992,15 @@ class HttpService {
 
   static fetchChatList(searchKey, page, pageSize) async {
     try {
-      var response = await _dio
-          .get("${await Config.getUrl()}official_whatsapp", queryParameters: {
-        "searchKey": searchKey,
-        "token": await Common.getSharedPref("token"),
-        "pageNo": page,
-        "pageSize": pageSize,
-      });
+      var response = await _dio.get(
+        "${await Config.getUrl()}official_whatsapp",
+        queryParameters: {
+          "searchKey": searchKey,
+          "token": await Common.getSharedPref("token"),
+          "pageNo": page,
+          "pageSize": pageSize,
+        },
+      );
       if (response.statusCode == 200) {
         ChatListModel chatListModel = ChatListModel.fromJson(response.data);
         return chatListModel;
@@ -2759,9 +3015,7 @@ class HttpService {
     try {
       var response = await _dio.post(
         "${await Config.getUrl()}getLoginorNot",
-        data: {
-          "token": await Common.getSharedPref("token"),
-        },
+        data: {"token": await Common.getSharedPref("token")},
       );
       if (response.statusCode == 200) {
         var commonResponse = CommonResponse.fromJson(response.data);
@@ -2773,12 +3027,12 @@ class HttpService {
   }
 
   static Future getLoginorNot(token) async {
-    var formData = FormData.fromMap({
-      'token': token,
-    });
+    var formData = FormData.fromMap({'token': token});
     try {
-      var response = await _dio.post("${await Config.getUrl()}getLoginorNot",
-          data: formData);
+      var response = await _dio.post(
+        "${await Config.getUrl()}getLoginorNot",
+        data: formData,
+      );
       if (response.statusCode == 200) {
         var commonResponse = CommonResponse.fromJson(response.data);
         return commonResponse;
@@ -2789,12 +3043,12 @@ class HttpService {
   }
 
   static Future getStaffid(token) async {
-    var formData = FormData.fromMap({
-      'token': token,
-    });
+    var formData = FormData.fromMap({'token': token});
     try {
-      var response =
-          await _dio.post("${await Config.getUrl()}getStaffid", data: formData);
+      var response = await _dio.post(
+        "${await Config.getUrl()}getStaffid",
+        data: formData,
+      );
       if (response.statusCode == 200) {
         var commonResponse = SubmitResponse.fromJson(response.data);
         return commonResponse;
@@ -2806,13 +3060,14 @@ class HttpService {
 
   static fetchCampaignsList(searchKey) async {
     try {
-      var response = await _dio
-          .get("${await Config.getUrl()}get_campaigns", queryParameters: {
-        "token": await Common.getSharedPref("token"),
-      });
+      var response = await _dio.get(
+        "${await Config.getUrl()}get_campaigns",
+        queryParameters: {"token": await Common.getSharedPref("token")},
+      );
 
-      CampaignsListModel campaignsListModel =
-          CampaignsListModel.fromJson(response.data);
+      CampaignsListModel campaignsListModel = CampaignsListModel.fromJson(
+        response.data,
+      );
 
       return campaignsListModel;
     } catch (e) {
@@ -2820,11 +3075,7 @@ class HttpService {
     }
   }
 
-  static addContact(
-    contactName,
-    contryCode,
-    contaCtNumber,
-  ) async {
+  static addContact(contactName, contryCode, contaCtNumber) async {
     var formData = FormData.fromMap({
       "contact_name": contactName,
       'country_code': contryCode,
@@ -2833,11 +3084,13 @@ class HttpService {
     });
     try {
       var response = await _dio.post(
-          "${await Config.getUrl()}add_new_whatsapp_contact",
-          data: formData);
+        "${await Config.getUrl()}add_new_whatsapp_contact",
+        data: formData,
+      );
       if (response.statusCode == 200) {
-        AddContactModel addContactModel =
-            AddContactModel.fromJson(response.data);
+        AddContactModel addContactModel = AddContactModel.fromJson(
+          response.data,
+        );
         return addContactModel;
       } else if (response.statusCode == 500) {
       } else {}
@@ -2849,13 +3102,14 @@ class HttpService {
   static officialMessage(groupId, page, pageSize) async {
     try {
       var response = await _dio.get(
-          "${await Config.getUrl()}official_whatsapp_messages",
-          queryParameters: {
-            "group_id": groupId,
-            "token": await Common.getSharedPref("token"),
-            "pageNo": page,
-            "pageSize": pageSize,
-          });
+        "${await Config.getUrl()}official_whatsapp_messages",
+        queryParameters: {
+          "group_id": groupId,
+          "token": await Common.getSharedPref("token"),
+          "pageNo": page,
+          "pageSize": pageSize,
+        },
+      );
       if (response.statusCode == 200) {
         OfficialMessageModel officialMessageModel =
             OfficialMessageModel.fromJson(response.data);
@@ -2870,13 +3124,14 @@ class HttpService {
   static officialMessageCampaigns(groupId, page, pageSize) async {
     try {
       var response = await _dio.get(
-          "${await Config.getUrl()}get_campaigns_messages",
-          queryParameters: {
-            "group_id": groupId,
-            "token": await Common.getSharedPref("token"),
-            "pageNo": page,
-            "pageSize": pageSize,
-          });
+        "${await Config.getUrl()}get_campaigns_messages",
+        queryParameters: {
+          "group_id": groupId,
+          "token": await Common.getSharedPref("token"),
+          "pageNo": page,
+          "pageSize": pageSize,
+        },
+      );
       if (response.statusCode == 200) {
         CampaignsOfficialMessageModel officialMessageModel =
             CampaignsOfficialMessageModel.fromJson(response.data);
@@ -2894,8 +3149,10 @@ class HttpService {
         "group_id": groupId,
         "token": await Common.getSharedPref("token"),
       });
-      var response = await _dio
-          .post("${await Config.getUrl()}getWhatsappMessage", data: formData);
+      var response = await _dio.post(
+        "${await Config.getUrl()}getWhatsappMessage",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
         return response.data;
@@ -2909,11 +3166,12 @@ class HttpService {
   static socketCampaign(String groupId) async {
     try {
       var response = await _dio.get(
-          "${await Config.getUrl()}official_whatsapp_messages",
-          queryParameters: {
-            "group_id": groupId,
-            "token": await Common.getSharedPref("token"),
-          });
+        "${await Config.getUrl()}official_whatsapp_messages",
+        queryParameters: {
+          "group_id": groupId,
+          "token": await Common.getSharedPref("token"),
+        },
+      );
       if (response.statusCode == 200) {
         List<CampaignMessage> socket =
             CampaignMessage.fromJson(response.data) as List<CampaignMessage>;
@@ -2928,10 +3186,9 @@ class HttpService {
   static getTemplate() async {
     try {
       var response = await _dio.get(
-          "${await Config.getUrl()}get_official_whatsapp_templates",
-          queryParameters: {
-            "token": await Common.getSharedPref("token"),
-          });
+        "${await Config.getUrl()}get_official_whatsapp_templates",
+        queryParameters: {"token": await Common.getSharedPref("token")},
+      );
       if (response.statusCode == 200) {
         TemplateModel templateModel = TemplateModel.fromJson(response.data);
         return templateModel;
@@ -2943,11 +3200,12 @@ class HttpService {
   static getTemplateContent(templateId) async {
     try {
       var response = await _dio.get(
-          "${await Config.getUrl()}get_whatsapp_template_message_data",
-          queryParameters: {
-            "template_id": templateId,
-            "token": await Common.getSharedPref("token"),
-          });
+        "${await Config.getUrl()}get_whatsapp_template_message_data",
+        queryParameters: {
+          "template_id": templateId,
+          "token": await Common.getSharedPref("token"),
+        },
+      );
 
       if (response.statusCode == 200) {
         TemplateContentModel templateContentMoel =
@@ -2958,8 +3216,17 @@ class HttpService {
     } finally {}
   }
 
-  static sendTemplateMessage(groupId, format, templateName, language, template,
-      fileName, isFile, type, List argList) async {
+  static sendTemplateMessage(
+    groupId,
+    format,
+    templateName,
+    language,
+    template,
+    fileName,
+    isFile,
+    type,
+    List argList,
+  ) async {
     try {
       // log(jsonEncode(argList).toString());
       var formData = FormData.fromMap({
@@ -2974,11 +3241,12 @@ class HttpService {
         'type': type,
         'is_file': isFile.toString(),
         "token": await Common.getSharedPref("token"),
-        "arg_list": jsonEncode(argList)
+        "arg_list": jsonEncode(argList),
       });
       var response = await _dio.post(
-          "${await Config.getUrl()}sendTemplatewhatsappMessage",
-          data: formData);
+        "${await Config.getUrl()}sendTemplatewhatsappMessage",
+        data: formData,
+      );
       if (response.statusCode == 200) {
         SendTemplateMesaageModel sendTemplateMesaageModel =
             SendTemplateMesaageModel.fromJson(response.data);
@@ -2990,12 +3258,7 @@ class HttpService {
     }
   }
 
-  static sendMessage(
-    groupId,
-    messageData,
-    fileName,
-    isImage,
-  ) async {
+  static sendMessage(groupId, messageData, fileName, isImage) async {
     var formData = FormData.fromMap({
       "group_id": groupId,
       'message_data': messageData,
@@ -3005,12 +3268,15 @@ class HttpService {
     });
 
     try {
-      var response = await _dio.post("${await Config.getUrl()}sendMessage",
-          data: formData);
+      var response = await _dio.post(
+        "${await Config.getUrl()}sendMessage",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
-        SendMesaageModel sendMesaageModel =
-            SendMesaageModel.fromJson(response.data);
+        SendMesaageModel sendMesaageModel = SendMesaageModel.fromJson(
+          response.data,
+        );
         return sendMesaageModel;
       } else if (response.statusCode == 500) {
       } else {}
@@ -3028,12 +3294,15 @@ class HttpService {
     });
 
     try {
-      var response = await _dio.post("${await Config.getUrl()}sendMessageFiles",
-          data: formData);
+      var response = await _dio.post(
+        "${await Config.getUrl()}sendMessageFiles",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
-        SendMesaageModel sendMesaageModel =
-            SendMesaageModel.fromJson(response.data);
+        SendMesaageModel sendMesaageModel = SendMesaageModel.fromJson(
+          response.data,
+        );
         return sendMesaageModel;
       } else if (response.statusCode == 500) {
       } else {}
@@ -3045,11 +3314,13 @@ class HttpService {
   static Future getTemplateMedia(format) async {
     var params = {
       "token": await Common.getSharedPref("token"),
-      "fileType": format
+      "fileType": format,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}getMediaFiles",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}getMediaFiles",
+        queryParameters: params,
+      );
       MediaModel model = MediaModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -3059,8 +3330,10 @@ class HttpService {
 
   static Future callLogUploadPermission(body) async {
     try {
-      var result = await _dio.get("${await Config.getUrl()}call_log_checking",
-          queryParameters: body);
+      var result = await _dio.get(
+        "${await Config.getUrl()}call_log_checking",
+        queryParameters: body,
+      );
 
       CallLogUploadPermissionModel model =
           CallLogUploadPermissionModel.fromJson(result.data);
@@ -3073,8 +3346,9 @@ class HttpService {
   static Future callLogUploadPermissionUpdate(body) async {
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}update_user_call_permission",
-          queryParameters: body);
+        "${await Config.getUrl()}update_user_call_permission",
+        queryParameters: body,
+      );
 
       CallLogUploadPermissionUpdateModel model =
           CallLogUploadPermissionUpdateModel.fromJson(result.data);
@@ -3085,13 +3359,12 @@ class HttpService {
   }
 
   static Future officialWhatsAppConfigure() async {
-    var params = {
-      "token": await Common.getSharedPref("token"),
-    };
+    var params = {"token": await Common.getSharedPref("token")};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}official_whatsapp_config",
-          queryParameters: params);
+        "${await Config.getUrl()}official_whatsapp_config",
+        queryParameters: params,
+      );
       OfficialWhatsappConfigeModel model =
           OfficialWhatsappConfigeModel.fromJson(result.data);
       return model;
@@ -3107,8 +3380,10 @@ class HttpService {
       "token": await Common.getSharedPref("token"),
     });
     try {
-      final response = await _dio
-          .post("${await Config.getUrl()}getComplaintDetails", data: formData);
+      final response = await _dio.post(
+        "${await Config.getUrl()}getComplaintDetails",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
         GetModel getModel = GetModel.fromJson(response.data);
@@ -3152,8 +3427,10 @@ class HttpService {
     });
 
     try {
-      final response = await _dio.post("${await Config.getUrl()}postComplaint",
-          data: formData);
+      final response = await _dio.post(
+        "${await Config.getUrl()}postComplaint",
+        data: formData,
+      );
       if (response.statusCode == 200) {
         PostModel postModel = PostModel.fromJson(response.data);
         return postModel;
@@ -3167,8 +3444,13 @@ class HttpService {
     }
   }
 
-  static Future<ListModel?> getList(String fDate, String tDate, String compType,
-      String repBy, String comNature) async {
+  static Future<ListModel?> getList(
+    String fDate,
+    String tDate,
+    String compType,
+    String repBy,
+    String comNature,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "from_date": fDate,
@@ -3180,8 +3462,10 @@ class HttpService {
 
     try {
       //log("${await Config.getUrl()}");
-      final response = await _dio.post("${await Config.getUrl()}getComplaints",
-          data: formData);
+      final response = await _dio.post(
+        "${await Config.getUrl()}getComplaints",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
         ListModel listModel = ListModel.fromJson(response.data);
@@ -3200,11 +3484,13 @@ class HttpService {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "status": status,
-      "field_val": value
+      "field_val": value,
     });
     try {
-      final response = await _dio
-          .post("${await Config.getUrl()}postComplaintStatus", data: formData);
+      final response = await _dio.post(
+        "${await Config.getUrl()}postComplaintStatus",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
         AddItemModel addItemModel = AddItemModel.fromJson(response.data);
@@ -3225,8 +3511,10 @@ class HttpService {
       "complaint_id": compId,
     });
     try {
-      final response = await _dio
-          .post("${await Config.getUrl()}getComplaintById", data: formData);
+      final response = await _dio.post(
+        "${await Config.getUrl()}getComplaintById",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
         DetailsModel detailsModel = DetailsModel.fromJson(response.data);
@@ -3242,19 +3530,24 @@ class HttpService {
   }
 
   static Future<PostRemarkModel?> postRemark(
-      String compId, String remark) async {
+    String compId,
+    String remark,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "complaint_id": compId,
-      "remarks": remark
+      "remarks": remark,
     });
     try {
-      final response = await _dio
-          .post("${await Config.getUrl()}postComplaintRemarks", data: formData);
+      final response = await _dio.post(
+        "${await Config.getUrl()}postComplaintRemarks",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
-        PostRemarkModel postRemarkModel =
-            PostRemarkModel.fromJson(response.data);
+        PostRemarkModel postRemarkModel = PostRemarkModel.fromJson(
+          response.data,
+        );
         return postRemarkModel;
       } else if (response.statusCode == 401) {
         return null;
@@ -3272,8 +3565,10 @@ class HttpService {
       "complaint_id": compId,
     });
     try {
-      final response = await _dio
-          .post("${await Config.getUrl()}deleteComplaint", data: formData);
+      final response = await _dio.post(
+        "${await Config.getUrl()}deleteComplaint",
+        data: formData,
+      );
 
       if (response.statusCode == 200) {
         DeleteModel deleteModel = DeleteModel.fromJson(response.data);
@@ -3289,18 +3584,19 @@ class HttpService {
   }
 
   static Future<UpdateComplaintModel?> updateComplaint(
-      List type,
-      String compBy,
-      String custName,
-      String custPhone,
-      String custEmail,
-      String date,
-      String description,
-      // List compAgainst,
-      remark,
-      String status,
-      List nature,
-      String compId) async {
+    List type,
+    String compBy,
+    String custName,
+    String custPhone,
+    String custEmail,
+    String date,
+    String description,
+    // List compAgainst,
+    remark,
+    String status,
+    List nature,
+    String compId,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "complaint_type": jsonEncode(type),
@@ -3314,12 +3610,14 @@ class HttpService {
       "employee_remarks": jsonEncode(remark),
       "complaint_status": status,
       "complaint_nature": jsonEncode(nature),
-      "complaint_id": compId
+      "complaint_id": compId,
     });
 
     try {
-      final response = await _dio
-          .post("${await Config.getUrl()}updateComplaint", data: formData);
+      final response = await _dio.post(
+        "${await Config.getUrl()}updateComplaint",
+        data: formData,
+      );
       if (response.statusCode == 200) {
         UpdateComplaintModel complaintUpdateModel =
             UpdateComplaintModel.fromJson(response.data);
@@ -3339,21 +3637,26 @@ class HttpService {
   ///// Staff Dashboard //////
 
   static Future<UserDashboardModel?> getStaffDashboard(
-      String userId, String fDate, String tDate) async {
+    String userId,
+    String fDate,
+    String tDate,
+  ) async {
     var params = {
       "token": await Common.getSharedPref('token'),
       "from_date": fDate,
       "to_date": tDate,
-      "user_id": userId
+      "user_id": userId,
     };
     try {
       final response = await _dio.get(
-          "${await Config.getUrl()}view_staff_dashboard",
-          queryParameters: params);
+        "${await Config.getUrl()}view_staff_dashboard",
+        queryParameters: params,
+      );
 
       if (response.statusCode == 200) {
-        UserDashboardModel? userDashboardModel =
-            UserDashboardModel.fromJson(response.data);
+        UserDashboardModel? userDashboardModel = UserDashboardModel.fromJson(
+          response.data,
+        );
         return userDashboardModel;
       } else {
         return null;
@@ -3365,7 +3668,9 @@ class HttpService {
   }
 
   static Future<StaffCallDuration?> getStaffCallDuration(
-      String staffId, String date) async {
+    String staffId,
+    String date,
+  ) async {
     try {
       final response = await _dio.post(
         "${await Config.getUrl()}get_call_details",
@@ -3387,17 +3692,21 @@ class HttpService {
   }
 
   static Future<StaffCalldetailsModel?> getStaffCallDetails(
-      String userId, String fDate, String tDate) async {
+    String userId,
+    String fDate,
+    String tDate,
+  ) async {
     var params = {
       "token": await Common.getSharedPref('token'),
       "from_date": fDate,
       "to_date": tDate,
-      "user_id": userId
+      "user_id": userId,
     };
     try {
       final response = await _dio.get(
-          "${await Config.getUrl()}view_staff_call_details",
-          queryParameters: params);
+        "${await Config.getUrl()}view_staff_call_details",
+        queryParameters: params,
+      );
 
       if (response.statusCode == 200) {
         StaffCalldetailsModel? staffCalldetailsModel =
@@ -3419,11 +3728,14 @@ class HttpService {
       "token": await Common.getSharedPref('token'),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}renewalDashboard",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}renewalDashboard",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        RenewalDashboardModel response =
-            RenewalDashboardModel.fromJson(result.data);
+        RenewalDashboardModel response = RenewalDashboardModel.fromJson(
+          result.data,
+        );
         return response;
       }
     } catch (e) {
@@ -3437,8 +3749,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}get_projects",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}get_projects",
+        data: formData,
+      );
 
       if (result.statusCode == 200) {
         return ProjectList.fromJson(result.data);
@@ -3456,8 +3770,10 @@ class HttpService {
       "project_id": selectedProjectId,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}get_title_list",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}get_title_list",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         return TitleList.fromJson(result.data);
       }
@@ -3474,8 +3790,10 @@ class HttpService {
     });
 
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}get_works", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}get_works",
+        data: formData,
+      );
 
       if (result.statusCode == 200) {
         return WorkStatusModel.fromJson(result.data);
@@ -3494,8 +3812,10 @@ class HttpService {
     });
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}get_paused_works",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}get_paused_works",
+        data: formData,
+      );
 
       if (result.statusCode == 200) {
         return WorkStatusModel.fromJson(result.data);
@@ -3514,8 +3834,9 @@ class HttpService {
 
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}get_workstatus_summary",
-          data: formData);
+        "${await Config.getUrl()}get_workstatus_summary",
+        data: formData,
+      );
 
       if (result.statusCode == 200) {
         return TimeDetailsModel.fromJson(result.data);
@@ -3527,8 +3848,10 @@ class HttpService {
     return null;
   }
 
-  static Future<WorkDetailsModel?> getWorkStatusDetails(String date,
-      {String? staffId}) async {
+  static Future<WorkDetailsModel?> getWorkStatusDetails(
+    String date, {
+    String? staffId,
+  }) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "date": date,
@@ -3536,8 +3859,9 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}get_workstatus_details",
-          data: formData);
+        "${await Config.getUrl()}get_workstatus_details",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         return WorkDetailsModel.fromJson(result.data);
       }
@@ -3548,7 +3872,8 @@ class HttpService {
   }
 
   static Future<SubmitResponse> updateWorkData(
-      Map<String, dynamic> workData) async {
+    Map<String, dynamic> workData,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "work_id": workData['work_id'],
@@ -3574,33 +3899,34 @@ class HttpService {
     }
   }
 
-// static Future<SubmitResponse> saveWorkData(Map<String, dynamic> workData) async {
-//   var formData = FormData.fromMap({
-//     "token": await Common.getSharedPref('token'),
-//     "work_id": workData['work_id'],
-//     "project_id": workData['project_id'],
-//     "title": workData['title'],
-//     "tasks": jsonEncode(workData['tasks']),
-//   });
+  // static Future<SubmitResponse> saveWorkData(Map<String, dynamic> workData) async {
+  //   var formData = FormData.fromMap({
+  //     "token": await Common.getSharedPref('token'),
+  //     "work_id": workData['work_id'],
+  //     "project_id": workData['project_id'],
+  //     "title": workData['title'],
+  //     "tasks": jsonEncode(workData['tasks']),
+  //   });
 
-//   try {
-//     var result = await _dio.post(
-//       "${await Config.getUrl()}save_work",
-//       data: formData,
-//     );
+  //   try {
+  //     var result = await _dio.post(
+  //       "${await Config.getUrl()}save_work",
+  //       data: formData,
+  //     );
 
-//     if (result.statusCode == 200) {
-//       return SubmitResponse.fromJson(json.decode(result.data));
-//     }
-//     throw Exception("Failed to update work");
-//   } catch (e) {
-//     log("Update work error: $e");
-//     rethrow;
-//   }
-// }
+  //     if (result.statusCode == 200) {
+  //       return SubmitResponse.fromJson(json.decode(result.data));
+  //     }
+  //     throw Exception("Failed to update work");
+  //   } catch (e) {
+  //     log("Update work error: $e");
+  //     rethrow;
+  //   }
+  // }
 
   static Future<SubmitResponse> saveWorkData(
-      Map<String, dynamic> workData) async {
+    Map<String, dynamic> workData,
+  ) async {
     final data = {
       "token": await Common.getSharedPref('token'),
       "work_id": workData['work_id'],
@@ -3617,11 +3943,7 @@ class HttpService {
       var result = await _dio.post(
         "${await Config.getUrl()}save_work",
         data: jsonEncode(data),
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        ),
+        options: Options(headers: {'Content-Type': 'application/json'}),
       );
       if (result.statusCode == 200) {
         return SubmitResponse.fromJson(json.decode(result.data));
@@ -3634,7 +3956,8 @@ class HttpService {
   }
 
   static Future<SubmitResponse> submitWorkData(
-      Map<String, dynamic> workData) async {
+    Map<String, dynamic> workData,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "project_id": workData['project_id'],
@@ -3663,7 +3986,8 @@ class HttpService {
   }
 
   static Future<SubmitResponse> pauseWorkData(
-      Map<String, dynamic> workData) async {
+    Map<String, dynamic> workData,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "work_id": workData['work_id'],
@@ -3693,7 +4017,8 @@ class HttpService {
   }
 
   static Future<SubmitResponse> restartWork(
-      Map<String, dynamic> workData) async {
+    Map<String, dynamic> workData,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "work_id": workData['work_id'],
@@ -3727,11 +4052,14 @@ class HttpService {
       "token": await Common.getSharedPref('token'),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getAddRenewalData",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getAddRenewalData",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        RenewalDetailslModel response =
-            RenewalDetailslModel.fromJson(result.data);
+        RenewalDetailslModel response = RenewalDetailslModel.fromJson(
+          result.data,
+        );
         return response;
       }
     } catch (e) {
@@ -3746,8 +4074,9 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getAddRenewalFollowUpDetails",
-          data: formData);
+        "${await Config.getUrl()}getAddRenewalFollowUpDetails",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         RenewalFollowupDetailsModel response =
             RenewalFollowupDetailsModel.fromJson(result.data);
@@ -3762,11 +4091,13 @@ class HttpService {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "renewal_type": type,
-      "renewal_id": id
+      "renewal_id": id,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getRenewalById",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getRenewalById",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         RenewalByIdModel response = RenewalByIdModel.fromJson(result.data);
         return response;
@@ -3777,18 +4108,19 @@ class HttpService {
   }
 
   static Future postExistingQuick(
-      renewalProducts,
-      clientId,
-      cost,
-      templateId,
-      startDate,
-      endDate,
-      remarks,
-      branchId,
-      isPaid,
-      actualCost,
-      createInvoice,
-      checkIdVal) async {
+    renewalProducts,
+    clientId,
+    cost,
+    templateId,
+    startDate,
+    endDate,
+    remarks,
+    branchId,
+    isPaid,
+    actualCost,
+    createInvoice,
+    checkIdVal,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "renewal_product": jsonEncode(renewalProducts),
@@ -3802,13 +4134,14 @@ class HttpService {
       "is_paid": isPaid,
       "actual_cost": actualCost,
       "create_invoice": createInvoice,
-      "check_id_val": checkIdVal
+      "check_id_val": checkIdVal,
     });
 
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}postexistingCustomerRenewal",
-          data: formData);
+        "${await Config.getUrl()}postexistingCustomerRenewal",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostRenewalModel response = PostRenewalModel.fromJson(result.data);
         return response;
@@ -3819,29 +4152,30 @@ class HttpService {
   }
 
   static Future postNewQuick(
-      isPaid,
-      branchId,
-      countryCode,
-      contactNo,
-      whatsappCountryCode,
-      whatsappContactNo,
-      clientName,
-      address1,
-      address2,
-      address3,
-      postOffice,
-      pincode,
-      gstNum,
-      remarks,
-      products,
-      startDate,
-      endDate,
-      cost,
-      email,
-      actualCost,
-      createInvoice,
-      templateId,
-      checkIdVal) async {
+    isPaid,
+    branchId,
+    countryCode,
+    contactNo,
+    whatsappCountryCode,
+    whatsappContactNo,
+    clientName,
+    address1,
+    address2,
+    address3,
+    postOffice,
+    pincode,
+    gstNum,
+    remarks,
+    products,
+    startDate,
+    endDate,
+    cost,
+    email,
+    actualCost,
+    createInvoice,
+    templateId,
+    checkIdVal,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "is_paid": isPaid,
@@ -3866,12 +4200,13 @@ class HttpService {
       "email_id ": email,
       "actual_cost": actualCost,
       "create_invoice": createInvoice,
-      "check_id_val": checkIdVal
+      "check_id_val": checkIdVal,
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}postNewCustomerRenewal",
-          data: formData);
+        "${await Config.getUrl()}postNewCustomerRenewal",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         AddCustomerModel response = AddCustomerModel.fromJson(result.data);
         return response;
@@ -3882,29 +4217,30 @@ class HttpService {
   }
 
   static Future postExistingCustom(
-      renewalProducts,
-      clientId,
-      templateId,
-      startDate,
-      endDate,
-      remarks,
-      branchId,
-      actualCost,
-      checkIdVal,
-      invoiceNum,
-      invoiceDate,
-      invoiceSl,
-      subTotal,
-      tax,
-      discount,
-      shipping,
-      totalAmount,
-      paidAmount,
-      payStatus,
-      payMethod,
-      collectedStaff,
-      createInvoice,
-      targetGroup) async {
+    renewalProducts,
+    clientId,
+    templateId,
+    startDate,
+    endDate,
+    remarks,
+    branchId,
+    actualCost,
+    checkIdVal,
+    invoiceNum,
+    invoiceDate,
+    invoiceSl,
+    subTotal,
+    tax,
+    discount,
+    shipping,
+    totalAmount,
+    paidAmount,
+    payStatus,
+    payMethod,
+    collectedStaff,
+    createInvoice,
+    targetGroup,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "product_details": jsonEncode(renewalProducts),
@@ -3929,12 +4265,13 @@ class HttpService {
       "payment_method": payMethod,
       "collected_staff": collectedStaff,
       "create_invoice": createInvoice,
-      "target_group": jsonEncode(targetGroup)
+      "target_group": jsonEncode(targetGroup),
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}postExistingCustomRenewal",
-          data: formData);
+        "${await Config.getUrl()}postExistingCustomRenewal",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostRenewalModel response = PostRenewalModel.fromJson(result.data);
         return response;
@@ -3945,41 +4282,42 @@ class HttpService {
   }
 
   static Future postNewCustom(
-      branchId,
-      countryCode,
-      contactNo,
-      whatsappCountryCode,
-      whatsappContactNo,
-      clientName,
-      address1,
-      address2,
-      address3,
-      postOffice,
-      pincode,
-      gstNum,
-      remarks,
-      renewalProducts,
-      startDate,
-      endDate,
-      cost,
-      email,
-      actualCost,
-      templateId,
-      checkIdVal,
-      invoiceNum,
-      invoiceDate,
-      invoiceSl,
-      subTotal,
-      tax,
-      discount,
-      shipping,
-      totalAmount,
-      paidAmount,
-      payStatus,
-      payMethod,
-      collectedStaff,
-      createInvoice,
-      targetGroup) async {
+    branchId,
+    countryCode,
+    contactNo,
+    whatsappCountryCode,
+    whatsappContactNo,
+    clientName,
+    address1,
+    address2,
+    address3,
+    postOffice,
+    pincode,
+    gstNum,
+    remarks,
+    renewalProducts,
+    startDate,
+    endDate,
+    cost,
+    email,
+    actualCost,
+    templateId,
+    checkIdVal,
+    invoiceNum,
+    invoiceDate,
+    invoiceSl,
+    subTotal,
+    tax,
+    discount,
+    shipping,
+    totalAmount,
+    paidAmount,
+    payStatus,
+    payMethod,
+    collectedStaff,
+    createInvoice,
+    targetGroup,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "branch_id": branchId ?? "",
@@ -4015,11 +4353,13 @@ class HttpService {
       "payment_method": payMethod,
       "collected_staff": collectedStaff,
       "create_invoice": createInvoice,
-      "target_group": jsonEncode(targetGroup)
+      "target_group": jsonEncode(targetGroup),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}postCustomRenewal",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postCustomRenewal",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         AddCustomerModel response = AddCustomerModel.fromJson(result.data);
         return response;
@@ -4030,16 +4370,17 @@ class HttpService {
   }
 
   static Future renewalList(
-      page,
-      pageSize,
-      clientId,
-      fromDate,
-      toDate,
-      daysToExpire,
-      String searchKey,
-      searchMonth,
-      String expireIn,
-      String search) async {
+    page,
+    pageSize,
+    clientId,
+    fromDate,
+    toDate,
+    daysToExpire,
+    String searchKey,
+    searchMonth,
+    String expireIn,
+    String search,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "page": page,
@@ -4051,11 +4392,13 @@ class HttpService {
       "search_key": searchKey,
       "search_month": searchMonth,
       "expiry_in_days": expireIn,
-      "renewal_customer": search
+      "renewal_customer": search,
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}getAllRenewalReports", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getAllRenewalReports",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         RenewalListModel response = RenewalListModel.fromJson(result.data);
         return response;
@@ -4103,8 +4446,10 @@ class HttpService {
       "cost": totalAmount,
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}updateRenewalDetails", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}updateRenewalDetails",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostRenewalModel response = PostRenewalModel.fromJson(result.data);
         return response;
@@ -4149,8 +4494,10 @@ class HttpService {
       "invoice_id": invoiceId,
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}updateRenewalDetails", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}updateRenewalDetails",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostRenewalModel response = PostRenewalModel.fromJson(result.data);
         return response;
@@ -4161,11 +4508,15 @@ class HttpService {
   }
 
   static Future hideRenewal(String recordId) async {
-    var formData = FormData.fromMap(
-        {"token": await Common.getSharedPref('token'), "record_id": recordId});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "record_id": recordId,
+    });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}hideRenewalCustomer", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}hideRenewalCustomer",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         HideModel response = HideModel.fromJson(result.data);
         return response;
@@ -4176,29 +4527,13 @@ class HttpService {
   }
 
   static Future hiddenList(
-      page, pageSize, clientId, fromDate, toDate, daysToExpire) async {
-    var formData = FormData.fromMap({
-      "token": await Common.getSharedPref('token'),
-      "page": page,
-      "page_size": pageSize,
-      "client_id": clientId,
-      "from_date": fromDate ?? "",
-      "to_date": toDate ?? "",
-    });
-    try {
-      var result = await _dio.post("${await Config.getUrl()}getRenewalHidden",
-          data: formData);
-      if (result.statusCode == 200) {
-        HiddenListModel response = HiddenListModel.fromJson(result.data);
-        return response;
-      }
-    } catch (e) {
-      log("error: $e");
-    }
-  }
-
-  static Future paymentReport(
-      page, pageSize, clientId, fromDate, toDate, daysToExpire) async {
+    page,
+    pageSize,
+    clientId,
+    fromDate,
+    toDate,
+    daysToExpire,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "page": page,
@@ -4209,8 +4544,39 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getRenewalPaymentReport",
-          data: formData);
+        "${await Config.getUrl()}getRenewalHidden",
+        data: formData,
+      );
+      if (result.statusCode == 200) {
+        HiddenListModel response = HiddenListModel.fromJson(result.data);
+        return response;
+      }
+    } catch (e) {
+      log("error: $e");
+    }
+  }
+
+  static Future paymentReport(
+    page,
+    pageSize,
+    clientId,
+    fromDate,
+    toDate,
+    daysToExpire,
+  ) async {
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "page": page,
+      "page_size": pageSize,
+      "client_id": clientId,
+      "from_date": fromDate ?? "",
+      "to_date": toDate ?? "",
+    });
+    try {
+      var result = await _dio.post(
+        "${await Config.getUrl()}getRenewalPaymentReport",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PaymentReportModel response = PaymentReportModel.fromJson(result.data);
         return response;
@@ -4253,8 +4619,10 @@ class HttpService {
     log(jsonEncode(renewalProduct));
 
     try {
-      var result = await _dio.post("${await Config.getUrl()}postRenewDetails",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postRenewDetails",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostRenewalModel response = PostRenewalModel.fromJson(result.data);
         return response;
@@ -4265,28 +4633,29 @@ class HttpService {
   }
 
   static Future postRenewCustom(
-      rowId,
-      customerId,
-      branchId,
-      startDate,
-      endDate,
-      renewalType,
-      renewalProduct,
-      templateId,
-      remarks,
-      invoiceId,
-      paymentStatus,
-      paymentMethod,
-      cartId,
-      subTotal,
-      estimatedTax,
-      discountAmount,
-      shippingAmount,
-      totalAmount,
-      paidAmount,
-      invoiceDate,
-      collectedStaff,
-      targetGroup) async {
+    rowId,
+    customerId,
+    branchId,
+    startDate,
+    endDate,
+    renewalType,
+    renewalProduct,
+    templateId,
+    remarks,
+    invoiceId,
+    paymentStatus,
+    paymentMethod,
+    cartId,
+    subTotal,
+    estimatedTax,
+    discountAmount,
+    shippingAmount,
+    totalAmount,
+    paidAmount,
+    invoiceDate,
+    collectedStaff,
+    targetGroup,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "renewal_type": renewalType,
@@ -4310,11 +4679,13 @@ class HttpService {
       "payment_status": paymentStatus ?? "",
       "payment_method": paymentMethod ?? "",
       "collected_staff": collectedStaff ?? "",
-      "target_group": jsonEncode(targetGroup)
+      "target_group": jsonEncode(targetGroup),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}postRenewDetails",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postRenewDetails",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostRenewalModel response = PostRenewalModel.fromJson(result.data);
         return response;
@@ -4325,11 +4696,15 @@ class HttpService {
   }
 
   static Future rivertRenewal(String recordId) async {
-    var formData = FormData.fromMap(
-        {"token": await Common.getSharedPref('token'), "record_id": recordId});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "record_id": recordId,
+    });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}revertRenewalClient", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}revertRenewalClient",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         RivertModel response = RivertModel.fromJson(result.data);
         return response;
@@ -4340,11 +4715,15 @@ class HttpService {
   }
 
   static Future deleteRenewalClient(String recordId) async {
-    var formData = FormData.fromMap(
-        {"token": await Common.getSharedPref('token'), "record_id": recordId});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "record_id": recordId,
+    });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}deleteRenewalClient", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}deleteRenewalClient",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         DeleteRenewalModel response = DeleteRenewalModel.fromJson(result.data);
         return response;
@@ -4361,11 +4740,13 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getRenewalReminderHistory",
-          data: formData);
+        "${await Config.getUrl()}getRenewalReminderHistory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        ReminderHistoryModel response =
-            ReminderHistoryModel.fromJson(result.data);
+        ReminderHistoryModel response = ReminderHistoryModel.fromJson(
+          result.data,
+        );
         return response;
       }
     } catch (e) {
@@ -4380,11 +4761,13 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getRenewalFollowUpDashboard",
-          data: formData);
+        "${await Config.getUrl()}getRenewalFollowUpDashboard",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        FollowupDashboardModel response =
-            FollowupDashboardModel.fromJson(result.data);
+        FollowupDashboardModel response = FollowupDashboardModel.fromJson(
+          result.data,
+        );
         return response;
       }
     } catch (e) {
@@ -4396,14 +4779,17 @@ class HttpService {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "customer_id": id,
-      "phone_number": "91$phoneNumber"
+      "phone_number": "91$phoneNumber",
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}isCustomerExists",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}isCustomerExists",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        IsCustomerExistModel response =
-            IsCustomerExistModel.fromJson(result.data);
+        IsCustomerExistModel response = IsCustomerExistModel.fromJson(
+          result.data,
+        );
         return response;
       }
     } catch (e) {
@@ -4418,11 +4804,13 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getRenewalReminderMessage",
-          data: formData);
+        "${await Config.getUrl()}getRenewalReminderMessage",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        RenewalTemplateModel response =
-            RenewalTemplateModel.fromJson(result.data);
+        RenewalTemplateModel response = RenewalTemplateModel.fromJson(
+          result.data,
+        );
         return response;
       }
     } catch (e) {
@@ -4430,8 +4818,15 @@ class HttpService {
     }
   }
 
-  static Future postReminder(String renId, String contactNumber, templateType,
-      templateName, templateId, customerId, messageContent) async {
+  static Future postReminder(
+    String renId,
+    String contactNumber,
+    templateType,
+    templateName,
+    templateId,
+    customerId,
+    messageContent,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "row_id": renId,
@@ -4441,11 +4836,13 @@ class HttpService {
       "template_id": templateId,
       "medium": "official",
       "customer_id": customerId,
-      "message_content": messageContent
+      "message_content": messageContent,
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}sendRenewalReminder", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}sendRenewalReminder",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostReminderModel response = PostReminderModel.fromJson(result.data);
         return response;
@@ -4461,8 +4858,10 @@ class HttpService {
       "renewal_id": jsonEncode(recordId),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}sendBulkReminder",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}sendBulkReminder",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         BulkRemindModel response = BulkRemindModel.fromJson(result.data);
         return response;
@@ -4473,34 +4872,35 @@ class HttpService {
   }
 
   static Future postRenewalFollowup(
-      token,
-      leadStatusId,
-      nextFollowupDate,
-      cost,
-      leadId,
-      remarks,
-      callMasterId,
-      calledDate,
-      customerId,
-      checked,
-      timeBefore,
-      callResponseId,
-      reasonId,
-      invoiceDate,
-      productList,
-      reminderTemplate,
-      totalAmount,
-      startDate,
-      endDate,
-      paymentStatus,
-      subTotal,
-      estimatedTax,
-      discountAmount,
-      shippingAmount,
-      paymentMethod,
-      paidAmount,
-      collectedStaff,
-      targetGroup) async {
+    token,
+    leadStatusId,
+    nextFollowupDate,
+    cost,
+    leadId,
+    remarks,
+    callMasterId,
+    calledDate,
+    customerId,
+    checked,
+    timeBefore,
+    callResponseId,
+    reasonId,
+    invoiceDate,
+    productList,
+    reminderTemplate,
+    totalAmount,
+    startDate,
+    endDate,
+    paymentStatus,
+    subTotal,
+    estimatedTax,
+    discountAmount,
+    shippingAmount,
+    paymentMethod,
+    paidAmount,
+    collectedStaff,
+    targetGroup,
+  ) async {
     var formData = FormData.fromMap({
       "token": token,
       "next_followup_date": nextFollowupDate,
@@ -4530,12 +4930,14 @@ class HttpService {
       "payment_method": paymentMethod,
       "amount_paid_customer": paidAmount,
       "collected_staff": collectedStaff,
-      "target_group": jsonEncode(targetGroup)
+      "target_group": jsonEncode(targetGroup),
     });
 
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}postRenewalFollowup", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postRenewalFollowup",
+        data: formData,
+      );
       AddLeadFollowupModel model = AddLeadFollowupModel.fromJson(result.data);
       return model;
     } catch (e) {
@@ -4546,14 +4948,18 @@ class HttpService {
   /// product mannagement ///
 
   static Future getProductCategory() async {
-    var formData =
-        FormData.fromMap({"token": await Common.getSharedPref('token')});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+    });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getProductCategory",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getProductCategory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        ProductCategoriesModel response =
-            ProductCategoriesModel.fromJson(result.data);
+        ProductCategoriesModel response = ProductCategoriesModel.fromJson(
+          result.data,
+        );
         return response;
       }
     } catch (e) {
@@ -4562,12 +4968,15 @@ class HttpService {
   }
 
   static Future getProductSubCategory(String id) async {
-    var formData = FormData.fromMap(
-        {"token": await Common.getSharedPref('token'), "category_id": id});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "category_id": id,
+    });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getProductSubCategory",
-          data: formData);
+        "${await Config.getUrl()}getProductSubCategory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         SubCategoriesModel response = SubCategoriesModel.fromJson(result.data);
         return response;
@@ -4583,8 +4992,10 @@ class HttpService {
       // "sub_category_id": subId
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getProductLists",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getProductLists",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         ProductListModel response = ProductListModel.fromJson(result.data);
         return response;
@@ -4625,11 +5036,13 @@ class HttpService {
       "description": description,
       "product_image": productImage == null
           ? ""
-          : await MultipartFile.fromFile(productImage.toString())
+          : await MultipartFile.fromFile(productImage.toString()),
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}postProduct",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postProduct",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostProductModel response = PostProductModel.fromJson(result.data);
         return response;
@@ -4640,11 +5053,15 @@ class HttpService {
   }
 
   static Future getProductById(String id) async {
-    var formData = FormData.fromMap(
-        {"token": await Common.getSharedPref('token'), "row_id": id});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "row_id": id,
+    });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getProductById",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getProductById",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         ProdectsByIdModel response = ProdectsByIdModel.fromJson(result.data);
         return response;
@@ -4655,20 +5072,21 @@ class HttpService {
   }
 
   static Future updateProduct(
-      String contentId,
-      String categoryId,
-      String subCategoryId,
-      String productName,
-      String productCode,
-      String productMrp,
-      String noOfDays,
-      String remindBefore,
-      String sellingPrice,
-      String taxPercent,
-      String totalAmount,
-      String description,
-      productImage,
-      String productId) async {
+    String contentId,
+    String categoryId,
+    String subCategoryId,
+    String productName,
+    String productCode,
+    String productMrp,
+    String noOfDays,
+    String remindBefore,
+    String sellingPrice,
+    String taxPercent,
+    String totalAmount,
+    String description,
+    productImage,
+    String productId,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "content_id": contentId,
@@ -4686,11 +5104,13 @@ class HttpService {
       "product_image": productImage == null
           ? ""
           : await MultipartFile.fromFile(productImage.toString()),
-      "row_id": productId
+      "row_id": productId,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}updateProduct",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}updateProduct",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostProductModel response = PostProductModel.fromJson(result.data);
         return response;
@@ -4701,11 +5121,15 @@ class HttpService {
   }
 
   static Future deleteProduct(String id) async {
-    var formData = FormData.fromMap(
-        {"token": await Common.getSharedPref('token'), "row_id": id});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "row_id": id,
+    });
     try {
-      var result = await _dio.post("${await Config.getUrl()}deleteProduct",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}deleteProduct",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         DeleteProductModel response = DeleteProductModel.fromJson(result.data);
         return response;
@@ -4718,14 +5142,17 @@ class HttpService {
   static Future postProductCategory(String categoryName) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
-      "category_name": categoryName
+      "category_name": categoryName,
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}postProductCategory", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}postProductCategory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        PostProductCategoryModel response =
-            PostProductCategoryModel.fromJson(result.data);
+        PostProductCategoryModel response = PostProductCategoryModel.fromJson(
+          result.data,
+        );
         return response;
       }
     } catch (e) {
@@ -4737,12 +5164,13 @@ class HttpService {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "category_name": categoryName,
-      "row_id": rowId
+      "row_id": rowId,
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}updateProductCategory",
-          data: formData);
+        "${await Config.getUrl()}updateProductCategory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         UpdateProductCategoryModel response =
             UpdateProductCategoryModel.fromJson(result.data);
@@ -4754,12 +5182,15 @@ class HttpService {
   }
 
   static Future deleteProductCategory(String rowId) async {
-    var formData = FormData.fromMap(
-        {"token": await Common.getSharedPref('token'), "row_id": rowId});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "row_id": rowId,
+    });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}deleteProductCategory",
-          data: formData);
+        "${await Config.getUrl()}deleteProductCategory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         DeleteProductCategoryModel response =
             DeleteProductCategoryModel.fromJson(result.data);
@@ -4771,16 +5202,19 @@ class HttpService {
   }
 
   static Future postProductSubCategory(
-      String categoryId, String subCategory) async {
+    String categoryId,
+    String subCategory,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "category_id": categoryId,
-      "sub_category": subCategory
+      "sub_category": subCategory,
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}postProductSubCategory",
-          data: formData);
+        "${await Config.getUrl()}postProductSubCategory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         PostProductSubCategoryModel response =
             PostProductSubCategoryModel.fromJson(result.data);
@@ -4792,17 +5226,21 @@ class HttpService {
   }
 
   static Future updateProductSubCategory(
-      String subCategory, String rowId, String catId) async {
+    String subCategory,
+    String rowId,
+    String catId,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "category_id": catId,
       "sub_category": subCategory,
-      "row_id": rowId
+      "row_id": rowId,
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}updateProductSubCategory",
-          data: formData);
+        "${await Config.getUrl()}updateProductSubCategory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         UpdateProductSubCategoryModel response =
             UpdateProductSubCategoryModel.fromJson(result.data);
@@ -4814,12 +5252,15 @@ class HttpService {
   }
 
   static Future deleteProductSubCategory(String rowId) async {
-    var formData = FormData.fromMap(
-        {"token": await Common.getSharedPref('token'), "row_id": rowId});
+    var formData = FormData.fromMap({
+      "token": await Common.getSharedPref('token'),
+      "row_id": rowId,
+    });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}deleteProductSubCategory",
-          data: formData);
+        "${await Config.getUrl()}deleteProductSubCategory",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         DeleteProductSubCategoryModel response =
             DeleteProductSubCategoryModel.fromJson(result.data);
@@ -4849,11 +5290,13 @@ class HttpService {
         "contact_number": contactNumber,
       });
       var response = await _dio.post(
-          "${await Config.getUrl()}add_contact_to_campaign",
-          data: formData);
+        "${await Config.getUrl()}add_contact_to_campaign",
+        data: formData,
+      );
       if (response.statusCode == 200) {
-        CampaignSampleModel addContact =
-            CampaignSampleModel.fromJson(response.data);
+        CampaignSampleModel addContact = CampaignSampleModel.fromJson(
+          response.data,
+        );
         return addContact;
       } else if (response.statusCode == 500) {
       } else {}
@@ -4862,21 +5305,21 @@ class HttpService {
     }
   }
 
-  static editGroupName(
-    String groupId,
-    String groupName,
-  ) async {
+  static editGroupName(String groupId, String groupName) async {
     try {
       var formData = FormData.fromMap({
         "token": await Common.getSharedPref('token'),
         "group_id": groupId,
         "group_name": groupName,
       });
-      var response = await _dio.post("${await Config.getUrl()}edit_campaign",
-          data: formData);
+      var response = await _dio.post(
+        "${await Config.getUrl()}edit_campaign",
+        data: formData,
+      );
       if (response.statusCode == 200) {
-        CampaignSampleModel campaignEdit =
-            CampaignSampleModel.fromJson(response.data);
+        CampaignSampleModel campaignEdit = CampaignSampleModel.fromJson(
+          response.data,
+        );
         return campaignEdit;
       } else if (response.statusCode == 500) {
       } else {}
@@ -4885,20 +5328,20 @@ class HttpService {
     }
   }
 
-  static removeContactCampaign(
-    String id,
-  ) async {
+  static removeContactCampaign(String id) async {
     try {
       var formData = FormData.fromMap({
         "token": await Common.getSharedPref('token'),
         "id": id,
       });
       var response = await _dio.post(
-          "${await Config.getUrl()}remove_contact_from_campaign",
-          data: formData);
+        "${await Config.getUrl()}remove_contact_from_campaign",
+        data: formData,
+      );
       if (response.statusCode == 200) {
-        CampaignSampleModel removeContact =
-            CampaignSampleModel.fromJson(response.data);
+        CampaignSampleModel removeContact = CampaignSampleModel.fromJson(
+          response.data,
+        );
         return removeContact;
       } else if (response.statusCode == 500) {
       } else {}
@@ -4907,19 +5350,20 @@ class HttpService {
     }
   }
 
-  static deleteWhatsAppGroup(
-    String id,
-  ) async {
+  static deleteWhatsAppGroup(String id) async {
     try {
       var formData = FormData.fromMap({
         "token": await Common.getSharedPref('token'),
         "group_id": id,
       });
-      var response = await _dio.post("${await Config.getUrl()}delete_group",
-          data: formData);
+      var response = await _dio.post(
+        "${await Config.getUrl()}delete_group",
+        data: formData,
+      );
       if (response.statusCode == 200) {
-        CampaignSampleModel deleteGroup =
-            CampaignSampleModel.fromJson(response.data);
+        CampaignSampleModel deleteGroup = CampaignSampleModel.fromJson(
+          response.data,
+        );
         return deleteGroup;
       } else if (response.statusCode == 500) {
       } else {}
@@ -4933,13 +5377,16 @@ class HttpService {
       var formData = FormData.fromMap({
         "token": await Common.getSharedPref('token'),
         "group_id": id,
-        "message_id": messageId
+        "message_id": messageId,
       });
-      var response = await _dio
-          .post("${await Config.getUrl()}view_message_status", data: formData);
+      var response = await _dio.post(
+        "${await Config.getUrl()}view_message_status",
+        data: formData,
+      );
       if (response.statusCode == 200) {
-        MessageViewStatusModel getResponse =
-            MessageViewStatusModel.fromJson(response.data);
+        MessageViewStatusModel getResponse = MessageViewStatusModel.fromJson(
+          response.data,
+        );
         return getResponse;
       } else if (response.statusCode == 500) {
       } else {}
@@ -4950,7 +5397,15 @@ class HttpService {
 
   ///------ Expense ------///
   static Future expenseList(
-      fdate, tdate, page, pageSize, catId, headId, staffId, searchKey) async {
+    fdate,
+    tdate,
+    page,
+    pageSize,
+    catId,
+    headId,
+    staffId,
+    searchKey,
+  ) async {
     var params = {
       "token": await Common.getSharedPref('token'),
       "from_date": fdate == "Tap to select" ? "" : fdate,
@@ -4960,11 +5415,13 @@ class HttpService {
       "category_id": catId,
       "head_id": headId,
       "staff_id": staffId,
-      "search_key": searchKey
+      "search_key": searchKey,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}expense_list",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}expense_list",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         ExpenseListModel model = ExpenseListModel.fromJson(result.data);
@@ -4976,12 +5433,12 @@ class HttpService {
   }
 
   static Future expenseMasterData() async {
-    var params = {
-      "token": await Common.getSharedPref('token'),
-    };
+    var params = {"token": await Common.getSharedPref('token')};
     try {
-      var result = await _dio.get("${await Config.getUrl()}expense_master_data",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}expense_master_data",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         ExpenseMasterData model = ExpenseMasterData.fromJson(result.data);
@@ -5010,8 +5467,10 @@ class HttpService {
       "remarks": remarks,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}add_expense",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}add_expense",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CommonResponse model = CommonResponse.fromJson(result.data);
@@ -5042,8 +5501,10 @@ class HttpService {
       "remarks": remarks,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}edit_expense",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}edit_expense",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CommonResponse model = CommonResponse.fromJson(result.data);
@@ -5054,16 +5515,16 @@ class HttpService {
     }
   }
 
-  static Future deleteExpense(
-    String expId,
-  ) async {
+  static Future deleteExpense(String expId) async {
     var params = {
       "token": await Common.getSharedPref('token'),
       "cmpnyExId": expId,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}delete_expense",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}delete_expense",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CommonResponse model = CommonResponse.fromJson(result.data);
@@ -5075,13 +5536,12 @@ class HttpService {
   }
 
   static Future expenseCategoryList() async {
-    var params = {
-      "token": await Common.getSharedPref('token'),
-    };
+    var params = {"token": await Common.getSharedPref('token')};
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}list_expense_category",
-          queryParameters: params);
+        "${await Config.getUrl()}list_expense_category",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         ExpenseCategoryList model = ExpenseCategoryList.fromJson(result.data);
@@ -5097,12 +5557,13 @@ class HttpService {
       "token": await Common.getSharedPref('token'),
       "staff": staff,
       "from_date": fdate,
-      "to_date": tdate
+      "to_date": tdate,
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getBankAccountDetails",
-          data: formData);
+        "${await Config.getUrl()}getBankAccountDetails",
+        data: formData,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         BankAccountList model = BankAccountList.fromJson(result.data);
@@ -5120,8 +5581,9 @@ class HttpService {
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}getCustomerLogHistory",
-          data: formData);
+        "${await Config.getUrl()}getCustomerLogHistory",
+        data: formData,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CustomerLogModel model = CustomerLogModel.fromJson(result.data);
@@ -5138,8 +5600,10 @@ class HttpService {
       "status": status,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getPendingExpense",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getPendingExpense",
+        data: formData,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         PendingExpenseModel model = PendingExpenseModel.fromJson(result.data);
@@ -5155,8 +5619,10 @@ class HttpService {
       "token": await Common.getSharedPref('token'),
     });
     try {
-      var result = await _dio
-          .post("${await Config.getUrl()}getAccountHeadLists", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getAccountHeadLists",
+        data: formData,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         AccountHeadModel model = AccountHeadModel.fromJson(result.data);
@@ -5167,17 +5633,16 @@ class HttpService {
     }
   }
 
-  static Future addExpenseCategory(
-    String cat,
-  ) async {
+  static Future addExpenseCategory(String cat) async {
     var params = {
       "token": await Common.getSharedPref('token'),
       "categoryName": cat,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}expense_category_add",
-          queryParameters: params);
+        "${await Config.getUrl()}expense_category_add",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CommonResponse model = CommonResponse.fromJson(result.data);
@@ -5192,12 +5657,13 @@ class HttpService {
     var params = {
       "token": await Common.getSharedPref('token'),
       "categoryName": cat,
-      "categoryId": catId
+      "categoryId": catId,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}expense_category_edit",
-          queryParameters: params);
+        "${await Config.getUrl()}expense_category_edit",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CommonResponse model = CommonResponse.fromJson(result.data);
@@ -5211,12 +5677,13 @@ class HttpService {
   static Future deleteExpenseCategory(String catId) async {
     var params = {
       "token": await Common.getSharedPref('token'),
-      "categoryId": catId
+      "categoryId": catId,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}expense_category_delete",
-          queryParameters: params);
+        "${await Config.getUrl()}expense_category_delete",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CommonResponse model = CommonResponse.fromJson(result.data);
@@ -5230,11 +5697,13 @@ class HttpService {
   static Future expenseHistory(String expId) async {
     var params = {
       "token": await Common.getSharedPref('token'),
-      "expense_id": expId
+      "expense_id": expId,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}expense_history",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}expense_history",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         ExpensehistoryModel model = ExpensehistoryModel.fromJson(result.data);
@@ -5249,14 +5718,17 @@ class HttpService {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "fromDate": fDate,
-      "toDate": tdate
+      "toDate": tdate,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}expense_dashboard",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}expense_dashboard",
+        data: formData,
+      );
       if (result.statusCode == 200) {
-        AccountDashboardModel model =
-            AccountDashboardModel.fromJson(result.data);
+        AccountDashboardModel model = AccountDashboardModel.fromJson(
+          result.data,
+        );
         return model;
       }
     } catch (e) {
@@ -5270,8 +5742,10 @@ class HttpService {
       "searchKey": searchKey,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getSearchData",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getSearchData",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         SearchDataModel model = SearchDataModel.fromJson(result.data);
         return model;
@@ -5282,7 +5756,14 @@ class HttpService {
   }
 
   static Future getRenewalFollowUp(
-      fdate, tdate, page, pageSize, products, clientId, status) async {
+    fdate,
+    tdate,
+    page,
+    pageSize,
+    products,
+    clientId,
+    status,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "from_date": fdate == "Tap to select" ? "" : fdate,
@@ -5291,16 +5772,19 @@ class HttpService {
       "page_size": pageSize,
       "product_id": jsonEncode(products),
       "client_id": clientId,
-      "renewal_status": status
+      "renewal_status": status,
     });
     try {
       log(products.toString());
-      var result = await _dio.post("${await Config.getUrl()}getRenewalFollowUp",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getRenewalFollowUp",
+        data: formData,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
-        RenewalFollowupListModel model =
-            RenewalFollowupListModel.fromJson(result.data);
+        RenewalFollowupListModel model = RenewalFollowupListModel.fromJson(
+          result.data,
+        );
         return model;
       }
     } catch (e) {
@@ -5308,16 +5792,16 @@ class HttpService {
     }
   }
 
-  static Future postBranch(
-    String branch,
-  ) async {
+  static Future postBranch(String branch) async {
     var params = {
       "token": await Common.getSharedPref('token'),
       "branch_name": branch,
     };
     try {
-      var result = await _dio.get("${await Config.getUrl()}postBranch",
-          queryParameters: params);
+      var result = await _dio.get(
+        "${await Config.getUrl()}postBranch",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CommonResponse model = CommonResponse.fromJson(result.data);
@@ -5332,12 +5816,13 @@ class HttpService {
     var params = {
       "token": await Common.getSharedPref('token'),
       "branch_name": branch,
-      "branch_id": branchId
+      "branch_id": branchId,
     };
     try {
       var result = await _dio.get(
-          "${await Config.getUrl()}expense_category_edit",
-          queryParameters: params);
+        "${await Config.getUrl()}expense_category_edit",
+        queryParameters: params,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         CommonResponse model = CommonResponse.fromJson(result.data);
@@ -5349,16 +5834,21 @@ class HttpService {
   }
 
   static Future getWhatsappGroupid(
-      String name, String countryCode, String phoneNumber) async {
+    String name,
+    String countryCode,
+    String phoneNumber,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "client_name": name,
       "country_code": countryCode,
-      "phone_number": phoneNumber
+      "phone_number": phoneNumber,
     });
     try {
-      var result =
-          await _dio.post("${await Config.getUrl()}getChatId", data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getChatId",
+        data: formData,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         GetWhatsappChat model = GetWhatsappChat.fromJson(result.data);
@@ -5370,16 +5860,21 @@ class HttpService {
   }
 
   static Future getWhatsappContacts(
-      int page, int pageSize, String searchKey) async {
+    int page,
+    int pageSize,
+    String searchKey,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "page": page,
       "page_size": pageSize,
-      "search_key": searchKey
+      "search_key": searchKey,
     });
     try {
-      var result = await _dio.post("${await Config.getUrl()}getContacts",
-          data: formData);
+      var result = await _dio.post(
+        "${await Config.getUrl()}getContacts",
+        data: formData,
+      );
       if (kDebugMode) {}
       if (result.statusCode == 200) {
         WhatsappContacts model = WhatsappContacts.fromJson(result.data);
@@ -5391,15 +5886,17 @@ class HttpService {
   }
 
   static Future<WorkCompanyDetailsModel?> getWorkCompanyStatusDetails(
-      String date) async {
+    String date,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref('token'),
       "date": date,
     });
     try {
       var result = await _dio.post(
-          "${await Config.getUrl()}get_companyworkstatus_details",
-          data: formData);
+        "${await Config.getUrl()}get_companyworkstatus_details",
+        data: formData,
+      );
       if (result.statusCode == 200) {
         return WorkCompanyDetailsModel.fromJson(result.data);
       }
@@ -5409,85 +5906,98 @@ class HttpService {
     return null;
   }
 
-// static Future<void> submitTitle({
-//   required BuildContext context,
-//   required String projectId,
-//   required String title,
-// }) async {
-//   var response = await _dio.post("${await Config.getUrl()}submitttitle", data: {
-//     'project_id': projectId,
-//     'title': title,
-//   });
+  // static Future<void> submitTitle({
+  //   required BuildContext context,
+  //   required String projectId,
+  //   required String title,
+  // }) async {
+  //   var response = await _dio.post("${await Config.getUrl()}submitttitle", data: {
+  //     'project_id': projectId,
+  //     'title': title,
+  //   });
 
-//   if (response.statusCode == 200) {
-//     ScaffoldMessenger.of(context).showSnackBar(
-//       const SnackBar(
-//         content: Text(
-//           'Title Added Successfully',
-//           style: TextStyle(color: Colors.white),
-//         ),
-//         backgroundColor: Colors.green,
-//       ),
-//     );
-//   } else {
-//     ScaffoldMessenger.of(context).showSnackBar(
-//       const SnackBar(
-//         content: Text(
-//           'Failed to submit title',
-//           style: TextStyle(color: Colors.white),
-//         ),
-//         backgroundColor: Colors.red,
-//       ),
-//     );
-//   }
-// }
+  //   if (response.statusCode == 200) {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       const SnackBar(
+  //         content: Text(
+  //           'Title Added Successfully',
+  //           style: TextStyle(color: Colors.white),
+  //         ),
+  //         backgroundColor: Colors.green,
+  //       ),
+  //     );
+  //   } else {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       const SnackBar(
+  //         content: Text(
+  //           'Failed to submit title',
+  //           style: TextStyle(color: Colors.white),
+  //         ),
+  //         backgroundColor: Colors.red,
+  //       ),
+  //     );
+  //   }
+  // }
 
   static Future<TitleListDet?> submitTitle({
-  required BuildContext context,
-  required String projectId,
-  required String title,
-}) async {
-  try {
-    FormData formData = FormData.fromMap({
-      'project_id': projectId,
-      'title': title,
-    });
+    required BuildContext context,
+    required String projectId,
+    required String title,
+  }) async {
+    try {
+      FormData formData = FormData.fromMap({
+        'project_id': projectId,
+        'title': title,
+      });
 
-    var response = await _dio.post(
-      "${await Config.getUrl()}submitttitle",
-      data: formData,
-      options: Options(
-        contentType: 'multipart/form-data', // important
-      ),
-    );
-
-    final responseData =
-        response.data is String ? json.decode(response.data) : response.data;
-
-    print("RESPONSE DATA: $responseData");
-
-    if (response.statusCode == 200 && responseData['status'] == true) {
-      final data = responseData["data"];
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Title Added Successfully',
-            style: TextStyle(color: Colors.white),
-          ),
-          backgroundColor: Colors.green,
+      var response = await _dio.post(
+        "${await Config.getUrl()}submitttitle",
+        data: formData,
+        options: Options(
+          contentType: 'multipart/form-data', // important
         ),
       );
 
-      return TitleListDet(
-        id: data["id"].toString(),
-        name: data["name"].toString(),
-      );
-    } else {
+      final responseData = response.data is String
+          ? json.decode(response.data)
+          : response.data;
+
+      print("RESPONSE DATA: $responseData");
+
+      if (response.statusCode == 200 && responseData['status'] == true) {
+        final data = responseData["data"];
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Title Added Successfully',
+              style: TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.green,
+          ),
+        );
+
+        return TitleListDet(
+          id: data["id"].toString(),
+          name: data["name"].toString(),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              responseData["message"] ?? 'Failed to submit title',
+              style: const TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return null;
+      }
+    } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            responseData["message"] ?? 'Failed to submit title',
+            'Error: $e',
             style: const TextStyle(color: Colors.white),
           ),
           backgroundColor: Colors.red,
@@ -5495,20 +6005,7 @@ class HttpService {
       );
       return null;
     }
-  } catch (e) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Error: $e',
-          style: const TextStyle(color: Colors.white),
-        ),
-        backgroundColor: Colors.red,
-      ),
-    );
-    return null;
   }
-}
-
 
   static Future<CommonResponse?> startWork(
     DateTime startTime, {
@@ -5560,7 +6057,9 @@ class HttpService {
   }
 
   static Future<WorkLoginAndOutModel?> getLoginAndLogout(
-      String staffId, String date) async {
+    String staffId,
+    String date,
+  ) async {
     var formData = FormData.fromMap({
       "token": await Common.getSharedPref("token"),
       "staff_id": staffId,
@@ -5583,7 +6082,10 @@ class HttpService {
   }
 
   static Future<CommonResponse?> postLeadCategory(
-      String leadName, String cost, String? subcategory) async {
+    String leadName,
+    String cost,
+    String? subcategory,
+  ) async {
     final token = await Common.getSharedPref('token');
     final data = {
       "token": token,
@@ -5608,14 +6110,9 @@ class HttpService {
     return null;
   }
 
-  static Future<CommonResponse?> postLeadSource(
-    String leadSourceName,
-  ) async {
+  static Future<CommonResponse?> postLeadSource(String leadSourceName) async {
     final token = await Common.getSharedPref('token');
-    final data = {
-      "token": token,
-      "lead_source": leadSourceName,
-    };
+    final data = {"token": token, "lead_source": leadSourceName};
 
     try {
       final result = await _dio.post(
@@ -5637,10 +6134,7 @@ class HttpService {
     required String staffId,
   }) async {
     final token = await Common.getSharedPref('token');
-    final data = {
-      "token": token,
-      "staff_id": staffId,
-    };
+    final data = {"token": token, "staff_id": staffId};
 
     try {
       final result = await _dio.post(
@@ -5662,10 +6156,7 @@ class HttpService {
     required String newCategory,
   }) async {
     final token = await Common.getSharedPref('token');
-    final data = {
-      "token": token,
-      "new_catgeory": newCategory,
-    };
+    final data = {"token": token, "new_catgeory": newCategory};
 
     try {
       final result = await _dio.post(
@@ -5731,9 +6222,7 @@ class HttpService {
   static Future<StaffListModel?> getStaffs() async {
     var token = await Common.getSharedPref('token');
     try {
-      FormData formData = FormData.fromMap({
-        'token': token,
-      });
+      FormData formData = FormData.fromMap({'token': token});
 
       final response = await _dio.post(
         "${await Config.getUrl()}get_staffs",
@@ -5751,56 +6240,53 @@ class HttpService {
     return null;
   }
 
-static Future<CustomerExpenseListModel?> getCustomers() async {
-  var token = await Common.getSharedPref('token');
-  try {
-    FormData formData = FormData.fromMap({
-      'token': token,
-    });
+  static Future<CustomerExpenseListModel?> getCustomers() async {
+    var token = await Common.getSharedPref('token');
+    try {
+      FormData formData = FormData.fromMap({'token': token});
 
-    final response = await _dio.post(
-      "${await Config.getUrl()}get_customers",
-      data: formData,
-    );
+      final response = await _dio.post(
+        "${await Config.getUrl()}get_customers",
+        data: formData,
+      );
 
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return CustomerExpenseListModel.fromJson(response.data);
-    } else {
-      log("getCustomers failed: ${response.data}");
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return CustomerExpenseListModel.fromJson(response.data);
+      } else {
+        log("getCustomers failed: ${response.data}");
+      }
+    } catch (e) {
+      log("getCustomers error: $e");
     }
-  } catch (e) {
-    log("getCustomers error: $e");
+    return null;
   }
-  return null;
-}
 
+  static Future<ProjectListCustModel?> getProjectsLists() async {
+    var token = await Common.getSharedPref('token');
+    try {
+      FormData formData = FormData.fromMap({'token': token});
 
-static Future<ProjectListCustModel?> getProjectsLists() async {
-  var token = await Common.getSharedPref('token');
-  try {
-    FormData formData = FormData.fromMap({
-      'token': token,
-    });
+      final response = await _dio.post(
+        "${await Config.getUrl()}get_projects_customers",
+        data: formData,
+      );
 
-    final response = await _dio.post(
-      "${await Config.getUrl()}get_projects_customers",
-      data: formData,
-    );
-
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return ProjectListCustModel.fromJson(response.data);
-    } else {
-      log("getCustomers failed: ${response.data}");
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return ProjectListCustModel.fromJson(response.data);
+      } else {
+        log("getCustomers failed: ${response.data}");
+      }
+    } catch (e) {
+      log("getCustomers error: $e");
     }
-  } catch (e) {
-    log("getCustomers error: $e");
+    return null;
   }
-  return null;
-}
-
 
   static Future<AttendanceDataModel?> getAttendanceData(
-      String staffId, String yearMonth, {required String monthYear}) async {
+    String staffId,
+    String yearMonth, {
+    required String monthYear,
+  }) async {
     var token = await Common.getSharedPref('token');
     try {
       FormData formData = FormData.fromMap({
@@ -5811,9 +6297,7 @@ static Future<ProjectListCustModel?> getProjectsLists() async {
       final response = await _dio.post(
         "${await Config.getUrl()}get_staff_calendar_data",
         data: formData,
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-        ),
+        options: Options(contentType: Headers.formUrlEncodedContentType),
       );
       if (response.statusCode == 200 && response.data['status'] == "success") {
         return AttendanceDataModel.fromJson(response.data);
@@ -5886,7 +6370,10 @@ static Future<ProjectListCustModel?> getProjectsLists() async {
   }
 
   static Future<TargetDetails?> getTargetDetails(
-      String groupId, String fromDate, String toDate) async {
+    String groupId,
+    String fromDate,
+    String toDate,
+  ) async {
     var token = await Common.getSharedPref('token');
     try {
       // FormData formData = FormData.fromMap({
@@ -5903,9 +6390,7 @@ static Future<ProjectListCustModel?> getProjectsLists() async {
       final response = await _dio.post(
         "${await Config.getUrl()}get_target_details",
         data: formData,
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-        ),
+        options: Options(contentType: Headers.formUrlEncodedContentType),
       );
       if (response.statusCode == 200 && response.data['status'] == true) {
         return TargetDetails.fromJson(response.data);
@@ -5922,17 +6407,12 @@ static Future<ProjectListCustModel?> getProjectsLists() async {
   static Future<StaffWorkSummery?> getAllDoneworks(String date) async {
     var token = await Common.getSharedPref('token');
     try {
-      FormData formData = FormData.fromMap({
-        'token': token,
-        'date': date,
-      });
+      FormData formData = FormData.fromMap({'token': token, 'date': date});
 
       final response = await _dio.post(
         "${await Config.getUrl()}staff_work_summary",
         data: formData,
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-        ),
+        options: Options(contentType: Headers.formUrlEncodedContentType),
       );
 
       if (response.statusCode == 200) {
@@ -5955,17 +6435,12 @@ static Future<ProjectListCustModel?> getProjectsLists() async {
   static Future<StaffCallSummery?> getAllDonecalls(String date) async {
     var token = await Common.getSharedPref('token');
     try {
-      FormData formData = FormData.fromMap({
-        'token': token,
-        'date': date,
-      });
+      FormData formData = FormData.fromMap({'token': token, 'date': date});
 
       final response = await _dio.post(
         "${await Config.getUrl()}staff_call_summary",
         data: formData,
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-        ),
+        options: Options(contentType: Headers.formUrlEncodedContentType),
       );
 
       if (response.statusCode == 200) {
@@ -5984,41 +6459,42 @@ static Future<ProjectListCustModel?> getProjectsLists() async {
 
     return null;
   }
-static Future<TargetGroupModel?> getAllTargetReport(String fromDate, String toDate) async {
-  var token = await Common.getSharedPref('token');
 
-  try {
-    FormData formData = FormData.fromMap({
-      'token': token,
-      'from_date': fromDate,
-      'to_date': toDate,
-    });
+  static Future<TargetGroupModel?> getAllTargetReport(
+    String fromDate,
+    String toDate,
+  ) async {
+    var token = await Common.getSharedPref('token');
 
-    final response = await _dio.post(
-      "${await Config.getUrl()}get_target_group_report",
-      data: formData,
-      options: Options(
-        contentType: Headers.formUrlEncodedContentType,
-      ),
-    );
+    try {
+      FormData formData = FormData.fromMap({
+        'token': token,
+        'from_date': fromDate,
+        'to_date': toDate,
+      });
 
-    if (response.statusCode == 200) {
-      if (response.data['status'] == true) {
-        return TargetGroupModel.fromJson(response.data);
+      final response = await _dio.post(
+        "${await Config.getUrl()}get_target_group_report",
+        data: formData,
+        options: Options(contentType: Headers.formUrlEncodedContentType),
+      );
+
+      if (response.statusCode == 200) {
+        if (response.data['status'] == true) {
+          return TargetGroupModel.fromJson(response.data);
+        } else {
+          log("API returned failure status: ${response.data['message']}");
+        }
       } else {
-        log("API returned failure status: ${response.data['message']}");
+        log("Unexpected status code: ${response.statusCode}");
       }
-    } else {
-      log("Unexpected status code: ${response.statusCode}");
+    } catch (e, stacktrace) {
+      log("getAllTargetReport error: $e");
+      log("Stacktrace: $stacktrace");
     }
-  } catch (e, stacktrace) {
-    log("getAllTargetReport error: $e");
-    log("Stacktrace: $stacktrace");
+
+    return null;
   }
-
-  return null;
-}
-
 
   static Future<bool> addProjectsCustomers({
     required String customerId,
@@ -6056,348 +6532,314 @@ static Future<TargetGroupModel?> getAllTargetReport(String fromDate, String toDa
     }
   }
 
-
   static Future<bool> updateProject({
-  required String id,
-  required String customerId,
-  required String projectName,
-  DateTime? startDate,
-  DateTime? endDate,
-}) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final formMap = {
-      'token': token,
-      'id': id,
-      'customer_id': customerId,
-      'project_name': projectName,
-    };
-
-    if (startDate != null) {
-      formMap['from_date'] = DateFormat('yyyy-MM-dd').format(startDate);
-    }
-    if (endDate != null) {
-      formMap['to_date'] = DateFormat('yyyy-MM-dd').format(endDate);
-    }
-
-    final response = await _dio.post(
-      "${await Config.getUrl()}update_project",
-      data: FormData.fromMap(formMap),
-    );
-
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return true;
-    } else {
-      log("❌ Update failed: ${response.data}");
-      return false;
-    }
-  } catch (e) {
-    log("🔥 Error updating project: $e");
-    return false;
-  }
-}
-
-
-
-static Future<bool> deleteProject(String id) async {
-  final token = await Common.getSharedPref('token');
-
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}delete_project_customer",
-      data: FormData.fromMap({
+    required String id,
+    required String customerId,
+    required String projectName,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final formMap = {
         'token': token,
         'id': id,
-      }),
-    );
+        'customer_id': customerId,
+        'project_name': projectName,
+      };
 
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return true;
-    } else {
-      log("❌ Delete failed: ${response.data}");
+      if (startDate != null) {
+        formMap['from_date'] = DateFormat('yyyy-MM-dd').format(startDate);
+      }
+      if (endDate != null) {
+        formMap['to_date'] = DateFormat('yyyy-MM-dd').format(endDate);
+      }
+
+      final response = await _dio.post(
+        "${await Config.getUrl()}update_project",
+        data: FormData.fromMap(formMap),
+      );
+
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return true;
+      } else {
+        log("❌ Update failed: ${response.data}");
+        return false;
+      }
+    } catch (e) {
+      log("🔥 Error updating project: $e");
       return false;
     }
-  } catch (e) {
-    log("🔥 Error deleting project: $e");
-    return false;
   }
-}
 
- static Future<bool> markHoliday({
-  required String date,
-  required String name,
-  String? description,
-}) async {
-  final token = await Common.getSharedPref('token');
+  static Future<bool> deleteProject(String id) async {
+    final token = await Common.getSharedPref('token');
 
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}mark_holiday",
-      data: FormData.fromMap({
-        'token': token,
-        'date': date,
-        'name': name,
-        'description': description ?? '',
-      }),
-    );
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}delete_project_customer",
+        data: FormData.fromMap({'token': token, 'id': id}),
+      );
 
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return true;
-    } else {
-      log("❌ Mark holiday failed: ${response.data}");
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return true;
+      } else {
+        log("❌ Delete failed: ${response.data}");
+        return false;
+      }
+    } catch (e) {
+      log("🔥 Error deleting project: $e");
       return false;
     }
-  } catch (e) {
-    log("🔥 Error in markHoliday: $e");
-    return false;
   }
-}
 
+  static Future<bool> markHoliday({
+    required String date,
+    required String name,
+    String? description,
+  }) async {
+    final token = await Common.getSharedPref('token');
 
-static Future<bool> markLeave({
-  required String date,
-  required List<String> staffIds,
-  required String leaveType,
-  required String reason,
-  required bool isHalfDay,
-}) async {
-  final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}mark_holiday",
+        data: FormData.fromMap({
+          'token': token,
+          'date': date,
+          'name': name,
+          'description': description ?? '',
+        }),
+      );
 
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}mark_leave",
-      data: FormData.fromMap({
-        'token': token,
-        'date': date,
-        'staff_ids': staffIds.join(','), 
-        'leave_type': leaveType,
-        'reason': reason,
-        'half_day': isHalfDay ? '1' : '0',
-      }),
-    );
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return true;
-    } else {
-      log("❌ Mark leave failed: ${response.data}");
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return true;
+      } else {
+        log("❌ Mark holiday failed: ${response.data}");
+        return false;
+      }
+    } catch (e) {
+      log("🔥 Error in markHoliday: $e");
       return false;
     }
-  } catch (e) {
-    log("🔥 Error in markLeave: $e");
-    return false;
   }
-}
 
-static Future<bool> markAttendance({
-  required String date,
-  required List<String> staffIds,
-  required bool isHalfDay, 
-}) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}mark_attendance",
-      data: FormData.fromMap({
-        'token': token,
-        'date': date,
-        'staff_ids': staffIds.join(','),
-        'half_day': isHalfDay ? '1' : '0', 
-      }),
-    );
-    return response.statusCode == 200 && response.data['status'] == true;
-  } catch (e) {
-    log("🔥 Error in markAttendance: $e");
-    return false;
+  static Future<bool> markLeave({
+    required String date,
+    required List<String> staffIds,
+    required String leaveType,
+    required String reason,
+    required bool isHalfDay,
+  }) async {
+    final token = await Common.getSharedPref('token');
+
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}mark_leave",
+        data: FormData.fromMap({
+          'token': token,
+          'date': date,
+          'staff_ids': staffIds.join(','),
+          'leave_type': leaveType,
+          'reason': reason,
+          'half_day': isHalfDay ? '1' : '0',
+        }),
+      );
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return true;
+      } else {
+        log("❌ Mark leave failed: ${response.data}");
+        return false;
+      }
+    } catch (e) {
+      log("🔥 Error in markLeave: $e");
+      return false;
+    }
   }
-}
 
+  static Future<bool> markAttendance({
+    required String date,
+    required List<String> staffIds,
+    required bool isHalfDay,
+  }) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}mark_attendance",
+        data: FormData.fromMap({
+          'token': token,
+          'date': date,
+          'staff_ids': staffIds.join(','),
+          'half_day': isHalfDay ? '1' : '0',
+        }),
+      );
+      return response.statusCode == 200 && response.data['status'] == true;
+    } catch (e) {
+      log("🔥 Error in markAttendance: $e");
+      return false;
+    }
+  }
 
-static Future<AttendanceDataAllModel?> getAttendanceAllData({required String date}) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}get_totalattendance",
-      data: FormData.fromMap({
-        'token': token,
-        'date': date,
-      }),
-    );
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return AttendanceDataAllModel.fromJson(response.data);
-    } else {
-      log("❌ Invalid response: ${response.data}");
+  static Future<AttendanceDataAllModel?> getAttendanceAllData({
+    required String date,
+  }) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}get_totalattendance",
+        data: FormData.fromMap({'token': token, 'date': date}),
+      );
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return AttendanceDataAllModel.fromJson(response.data);
+      } else {
+        log("❌ Invalid response: ${response.data}");
+        return null;
+      }
+    } catch (e) {
+      log("🔥 Error fetching attendance data: $e");
       return null;
     }
-  } catch (e) {
-    log("🔥 Error fetching attendance data: $e");
-    return null;
   }
-}
 
-static Future<CalendarDataAllModel?> getMonthyearWork({required String monthyear}) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}get_monthly_calendar_data",
-      data: FormData.fromMap({
-        'token': token,
-        'monthyear': monthyear,
-      }),
-    );
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return CalendarDataAllModel.fromJson(response.data);
-    } else {
-      log("❌ Invalid response: ${response.data}");
+  static Future<CalendarDataAllModel?> getMonthyearWork({
+    required String monthyear,
+  }) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}get_monthly_calendar_data",
+        data: FormData.fromMap({'token': token, 'monthyear': monthyear}),
+      );
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return CalendarDataAllModel.fromJson(response.data);
+      } else {
+        log("❌ Invalid response: ${response.data}");
+        return null;
+      }
+    } catch (e) {
+      log("🔥 Error fetching attendance data: $e");
       return null;
     }
-  } catch (e) {
-    log("🔥 Error fetching attendance data: $e");
-    return null;
   }
-}
 
-
-
-static Future<bool> deleteHoliday({
-  required String date,
- 
-}) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}delete_holiday",
-      data: FormData.fromMap({
-        'token': token,
-        'date': date,
-       
-      }),
-    );
-    return response.statusCode == 200 && response.data['status'] == true;
-  } catch (e) {
-    log("🔥 Error in markAttendance: $e");
-    return false;
+  static Future<bool> deleteHoliday({required String date}) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}delete_holiday",
+        data: FormData.fromMap({'token': token, 'date': date}),
+      );
+      return response.statusCode == 200 && response.data['status'] == true;
+    } catch (e) {
+      log("🔥 Error in markAttendance: $e");
+      return false;
+    }
   }
-}
 
-static Future<DailyDataModel?> getDailyCount({required String date}) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}get_dailycount",
-      data: FormData.fromMap({
-        'token': token,
-        'date': date,
-      }),
-    );
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return DailyDataModel.fromJson(response.data);
-    } else {
-      log("❌ Invalid response: ${response.data}");
+  static Future<DailyDataModel?> getDailyCount({required String date}) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}get_dailycount",
+        data: FormData.fromMap({'token': token, 'date': date}),
+      );
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return DailyDataModel.fromJson(response.data);
+      } else {
+        log("❌ Invalid response: ${response.data}");
+        return null;
+      }
+    } catch (e) {
+      log("🔥 Error fetching attendance data: $e");
       return null;
     }
-  } catch (e) {
-    log("🔥 Error fetching attendance data: $e");
-    return null;
   }
-}
 
-
-static Future<SalaryList?> getSalaryList({required String monthYear}) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}get_salary_report",
-      data: FormData.fromMap({
-        'token': token,
-        'monthyear': monthYear,
-      }),
-    );
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return SalaryList.fromJson(response.data);
-    } else {
-      log("❌ Invalid response: ${response.data}");
+  static Future<SalaryList?> getSalaryList({required String monthYear}) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}get_salary_report",
+        data: FormData.fromMap({'token': token, 'monthyear': monthYear}),
+      );
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return SalaryList.fromJson(response.data);
+      } else {
+        log("❌ Invalid response: ${response.data}");
+        return null;
+      }
+    } catch (e) {
+      log("🔥 Error fetching salary list: $e");
       return null;
     }
-  } catch (e) {
-    log("🔥 Error fetching salary list: $e");
-    return null;
   }
-}
 
-
-static Future<SalaryDetailsModel?> getSalaryDetails(String id) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}get_salary_summary",
-      data: FormData.fromMap({
-        "token": token,
-        "id": id,
-      }),
-    );
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return SalaryDetailsModel.fromJson(response.data);
-    } else {
-      debugPrint("❌ Failed response: ${response.data}");
+  static Future<SalaryDetailsModel?> getSalaryDetails(String id) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}get_salary_summary",
+        data: FormData.fromMap({"token": token, "id": id}),
+      );
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return SalaryDetailsModel.fromJson(response.data);
+      } else {
+        debugPrint("❌ Failed response: ${response.data}");
+        return null;
+      }
+    } catch (e) {
+      debugPrint("🔥 Error fetching salary details: $e");
       return null;
     }
-  } catch (e) {
-    debugPrint("🔥 Error fetching salary details: $e");
-    return null;
   }
-}
 
-static Future<StaffSummaryReport?> pendingStaffWorks({String? date}) async {
-  final token = await Common.getSharedPref('token');
-  debugPrint("📤 Sending token: $token, date: $date");
+  static Future<StaffSummaryReport?> pendingStaffWorks({String? date}) async {
+    final token = await Common.getSharedPref('token');
+    debugPrint("📤 Sending token: $token, date: $date");
 
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}staffwise_pending_works",
-      data: FormData.fromMap({
-        "token": token,
-        if (date != null) "date": date,
-      }),
-    );
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}staffwise_pending_works",
+        data: FormData.fromMap({
+          "token": token,
+          if (date != null) "date": date,
+        }),
+      );
 
-    debugPrint("📥 Raw response: ${response.data}");
+      debugPrint("📥 Raw response: ${response.data}");
 
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return StaffSummaryReport.fromJson(response.data);
-    } else {
-      debugPrint("❌ API error or status false: ${response.data}");
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return StaffSummaryReport.fromJson(response.data);
+      } else {
+        debugPrint("❌ API error or status false: ${response.data}");
+        return null;
+      }
+    } catch (e) {
+      debugPrint("🔥 Exception in pendingStaffWorks: $e");
       return null;
     }
-  } catch (e) {
-    debugPrint("🔥 Exception in pendingStaffWorks: $e");
-    return null;
   }
-}
 
-
-
-static Future<ProjectPendingReport?> pendingProjectWorks({String? date}) async {
-  final token = await Common.getSharedPref('token');
-  try {
-    final response = await _dio.post(
-      "${await Config.getUrl()}projectwise_pending",
-      data: FormData.fromMap({
-        "token": token,
-        if (date != null) "date": date,
-      }),
-    );
-    if (response.statusCode == 200 && response.data['status'] == true) {
-      return ProjectPendingReport.fromJson(response.data);
-    } else {
-      debugPrint("❌ Project Pending Error: ${response.data}");
+  static Future<ProjectPendingReport?> pendingProjectWorks({
+    String? date,
+  }) async {
+    final token = await Common.getSharedPref('token');
+    try {
+      final response = await _dio.post(
+        "${await Config.getUrl()}projectwise_pending",
+        data: FormData.fromMap({
+          "token": token,
+          if (date != null) "date": date,
+        }),
+      );
+      if (response.statusCode == 200 && response.data['status'] == true) {
+        return ProjectPendingReport.fromJson(response.data);
+      } else {
+        debugPrint("❌ Project Pending Error: ${response.data}");
+        return null;
+      }
+    } catch (e) {
+      debugPrint("🔥 Exception in pendingProjectWorks: $e");
       return null;
     }
-  } catch (e) {
-    debugPrint("🔥 Exception in pendingProjectWorks: $e");
-    return null;
   }
-}
-
-
-
-
 }

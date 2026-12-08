@@ -3645,339 +3645,280 @@ class _DashboardState extends State<Dashboard> {
                                   ActionIconButton(
                                     // was: InkWell(
                                     onTap: () {
-                                      showGeneralDialog(
-                                        barrierLabel: "showGeneralDialog",
-                                        barrierDismissible: true,
-                                        barrierColor: Colors.black.withOpacity(
-                                          0.6,
-                                        ),
-                                        transitionDuration: const Duration(
-                                          milliseconds: 400,
-                                        ),
-                                        context: context,
-                                        pageBuilder: (context, _, __) {
-                                          return Align(
-                                            alignment: Alignment.bottomCenter,
-                                            child: IntrinsicHeight(
-                                              child: Container(
-                                                width: double.maxFinite,
-                                                clipBehavior: Clip.antiAlias,
-                                                padding: const EdgeInsets.all(
-                                                  16,
-                                                ),
-                                                decoration: const BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.only(
-                                                        topLeft:
-                                                            Radius.circular(16),
-                                                        topRight:
-                                                            Radius.circular(16),
-                                                      ),
-                                                ),
-                                                child: Material(
-                                                  child: Column(
-                                                    children: [
-                                                      const SizedBox(
-                                                        height: 20,
-                                                      ),
-                                                      const Text(
-                                                        'Filter By Date Range',
-                                                        style: TextStyle(
-                                                          fontSize: 18,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                        ),
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 20,
-                                                      ),
-                                                      Row(
-                                                        children: [
-                                                          SizedBox(
-                                                            width:
-                                                                MediaQuery.of(
-                                                                  context,
-                                                                ).size.width *
-                                                                0.25,
-                                                            child: const Text(
-                                                              'From Date',
-                                                              style: TextStyle(
-                                                                fontSize: 15,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          const SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          SizedBox(
-                                                            height: 50,
-                                                            width:
-                                                                MediaQuery.of(
-                                                                  context,
-                                                                ).size.width *
-                                                                0.6,
-                                                            child: Center(
-                                                              child: DateTimePicker(
-                                                                decoration: InputDecoration(
-                                                                  filled: true,
-                                                                  //<-- SEE HERE
-                                                                  fillColor:
-                                                                      Colors
-                                                                          .white,
-                                                                  prefixIcon: const Icon(
-                                                                    Icons
-                                                                        .arrow_right,
-                                                                    color: Colors
-                                                                        .grey,
-                                                                  ),
-                                                                  counterText:
-                                                                      "",
-                                                                  hintText:
-                                                                      'From Date',
-                                                                  isDense: true,
-                                                                  border: OutlineInputBorder(
-                                                                    borderSide: BorderSide(
-                                                                      color: Colors
-                                                                          .purple
-                                                                          .shade100,
-                                                                    ),
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                          5,
-                                                                        ),
-                                                                  ),
-                                                                ),
-                                                                initialValue:
-                                                                    fromdate
-                                                                        .toString(),
-                                                                type:
-                                                                    DateTimePickerType
-                                                                        .date,
+  showGeneralDialog(
+    barrierLabel: "showGeneralDialog",
+    barrierDismissible: true,
+    barrierColor: Colors.black.withOpacity(0.6),
+    transitionDuration: const Duration(milliseconds: 400),
+    context: context,
+    pageBuilder: (context, _, __) {
+      return StatefulBuilder(
+        builder: (context, setState) {
+          InputDecoration dateFieldDecoration(String hint) {
+            return InputDecoration(
+              filled: true,
+              fillColor: AppColors.screenBg,
+              prefixIcon: const Icon(
+                Icons.calendar_today_outlined,
+                size: 18,
+                color: AppColors.secondaryColor,
+              ),
+              counterText: "",
+              hintText: hint,
+              hintStyle: const TextStyle(
+                fontSize: 13,
+                color: AppColors.onSurfaceVariant,
+              ),
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 11,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderSide: const BorderSide(color: AppColors.outlineVariant),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderSide: const BorderSide(
+                  color: AppColors.primaryColor,
+                  width: 1.4,
+                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+            );
+          }
 
-                                                                //controller: fromDate,
-                                                                firstDate:
-                                                                    DateTime(
-                                                                      1995,
-                                                                    ),
-                                                                lastDate:
-                                                                    DateTime.now().add(
-                                                                      const Duration(
-                                                                        days:
-                                                                            365,
-                                                                      ),
-                                                                    ),
-                                                                // This will add one year from current date
-                                                                validator:
-                                                                    (value) {
-                                                                      return null;
-                                                                    },
-                                                                onChanged: (value) {
-                                                                  if (value
-                                                                      .isNotEmpty) {
-                                                                    setState(() {
-                                                                      fromdate =
-                                                                          DateTime.parse(
-                                                                            value,
-                                                                          );
-                                                                    });
-                                                                  }
-                                                                },
-                                                                // We can also use onSaved
-                                                                onSaved: (value) {
-                                                                  if (value!
-                                                                      .isNotEmpty) {
-                                                                    fromdate =
-                                                                        DateTime.parse(
-                                                                          value,
-                                                                        );
-                                                                  }
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 10,
-                                                      ),
-                                                      Row(
-                                                        children: [
-                                                          SizedBox(
-                                                            width:
-                                                                MediaQuery.of(
-                                                                  context,
-                                                                ).size.width *
-                                                                0.25,
-                                                            child: const Text(
-                                                              'To Date',
-                                                              style: TextStyle(
-                                                                fontSize: 15,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          const SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          SizedBox(
-                                                            height: 50,
-                                                            width:
-                                                                MediaQuery.of(
-                                                                  context,
-                                                                ).size.width *
-                                                                0.6,
-                                                            child: Center(
-                                                              child: DateTimePicker(
-                                                                decoration: InputDecoration(
-                                                                  filled: true,
-                                                                  //<-- SEE HERE
-                                                                  fillColor:
-                                                                      Colors
-                                                                          .white,
-                                                                  prefixIcon: const Icon(
-                                                                    Icons
-                                                                        .arrow_right,
-                                                                    color: Colors
-                                                                        .grey,
-                                                                  ),
-                                                                  counterText:
-                                                                      "",
-                                                                  hintText:
-                                                                      'To date',
-                                                                  isDense: true,
-                                                                  border: OutlineInputBorder(
-                                                                    borderSide: BorderSide(
-                                                                      color: Colors
-                                                                          .purple
-                                                                          .shade100,
-                                                                    ),
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                          5,
-                                                                        ),
-                                                                  ),
-                                                                ),
-                                                                initialValue: todate
-                                                                    .toString(),
-                                                                type:
-                                                                    DateTimePickerType
-                                                                        .date,
+          return Align(
+            alignment: Alignment.bottomCenter,
+            child: IntrinsicHeight(
+              child: Material(
+                color: Colors.white,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                  ),
+                  side: BorderSide(color: AppColors.outlineVariant),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 18),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Top drag handle
+                      Container(
+                        width: 38,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: AppColors.outlineVariant,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
 
-                                                                //controller: fromDate,
-                                                                firstDate:
-                                                                    DateTime(
-                                                                      1995,
-                                                                    ),
-                                                                lastDate:
-                                                                    DateTime.now().add(
-                                                                      const Duration(
-                                                                        days:
-                                                                            365,
-                                                                      ),
-                                                                    ),
-                                                                // This will add one year from current date
-                                                                validator:
-                                                                    (value) {
-                                                                      return null;
-                                                                    },
-                                                                onChanged: (value) {
-                                                                  if (value
-                                                                      .isNotEmpty) {
-                                                                    setState(() {
-                                                                      todate =
-                                                                          DateTime.parse(
-                                                                            value,
-                                                                          );
-                                                                    });
-                                                                  }
-                                                                },
-                                                                // We can also use onSaved
-                                                                onSaved: (value) {
-                                                                  if (value!
-                                                                      .isNotEmpty) {
-                                                                    todate =
-                                                                        DateTime.parse(
-                                                                          value,
-                                                                        );
-                                                                  }
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 16,
-                                                      ),
-                                                      Container(
-                                                        height: 40,
-                                                        width: double.maxFinite,
-                                                        decoration: const BoxDecoration(
-                                                          color: AppColors
-                                                              .buttonPrimaryBg,
-                                                          borderRadius:
-                                                              BorderRadius.all(
-                                                                Radius.circular(
-                                                                  8,
-                                                                ),
-                                                              ),
-                                                        ),
-                                                        child: RawMaterialButton(
-                                                          onPressed: () {
-                                                            setState(() {
-                                                              data.remove(data);
-                                                            });
-                                                            getStaffwise();
-                                                            getData(
-                                                              widget.token,
-                                                              fromdate,
-                                                              todate,
-                                                            );
-                                                            Navigator.of(
-                                                              context,
-                                                              rootNavigator:
-                                                                  true,
-                                                            ).pop();
-                                                          },
-                                                          child: const Center(
-                                                            child: Text(
-                                                              'Continue',
-                                                              style: TextStyle(
-                                                                color: Colors
-                                                                    .white,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                        transitionBuilder:
-                                            (_, animation1, __, child) {
-                                              return SlideTransition(
-                                                position: Tween(
-                                                  begin: const Offset(0, 1),
-                                                  end: const Offset(0, 0),
-                                                ).animate(animation1),
-                                                child: child,
-                                              );
-                                            },
-                                      );
-                                    },
+                      // Header row
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryContainer,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(
+                              Icons.date_range_outlined,
+                              size: 18,
+                              color: AppColors.primaryColor,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            child: Text(
+                              'Filter By Date Range',
+                              style: TextStyle(
+                                fontSize: 16.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.onSurface,
+                              ),
+                            ),
+                          ),
+                          InkWell(
+                            borderRadius: BorderRadius.circular(20),
+                            onTap: () => Navigator.of(context).pop(),
+                            child: const Padding(
+                              padding: EdgeInsets.all(4),
+                              child: Icon(
+                                Icons.close_rounded,
+                                size: 20,
+                                color: AppColors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+
+                      // From Date Row
+                      Row(
+                        children: [
+                          const SizedBox(
+                            width: 86,
+                            child: Text(
+                              'From Date',
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onSurface,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: DateTimePicker(
+                              style: const TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onSurface,
+                              ),
+                              decoration: dateFieldDecoration('From Date'),
+                              initialValue: fromdate.toString(),
+                              type: DateTimePickerType.date,
+                              //controller: fromDate,
+                              firstDate: DateTime(1995),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
+                              validator: (value) {
+                                return null;
+                              },
+                              onChanged: (value) {
+                                if (value.isNotEmpty) {
+                                  setState(() {
+                                    fromdate = DateTime.parse(value);
+                                  });
+                                }
+                              },
+                              onSaved: (value) {
+                                if (value!.isNotEmpty) {
+                                  fromdate = DateTime.parse(value);
+                                }
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+
+                      // To Date Row
+                      Row(
+                        children: [
+                          const SizedBox(
+                            width: 86,
+                            child: Text(
+                              'To Date',
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onSurface,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: DateTimePicker(
+                              style: const TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onSurface,
+                              ),
+                              decoration: dateFieldDecoration('To date'),
+                              initialValue: todate.toString(),
+                              type: DateTimePickerType.date,
+                              //controller: fromDate,
+                              firstDate: DateTime(1995),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
+                              validator: (value) {
+                                return null;
+                              },
+                              onChanged: (value) {
+                                if (value.isNotEmpty) {
+                                  setState(() {
+                                    todate = DateTime.parse(value);
+                                  });
+                                }
+                              },
+                              onSaved: (value) {
+                                if (value!.isNotEmpty) {
+                                  todate = DateTime.parse(value);
+                                }
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 18),
+
+                      // Continue Button
+                      SizedBox(
+                        height: 44,
+                        width: double.maxFinite,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.buttonPrimaryBg,
+                            foregroundColor: AppColors.buttonPrimaryFg,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              data.remove(data);
+                            });
+                            getStaffwise();
+                            getData(
+                              widget.token,
+                              fromdate,
+                              todate,
+                            );
+                            Navigator.of(
+                              context,
+                              rootNavigator: true,
+                            ).pop();
+                          },
+                          child: const Text(
+                            'Continue',
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    },
+    transitionBuilder: (_, animation1, __, child) {
+      return SlideTransition(
+        position: Tween(
+          begin: const Offset(0, 1),
+          end: const Offset(0, 0),
+        ).animate(animation1),
+        child: child,
+      );
+    },
+  );
+},
                                     child: Image.asset(
                                       // was: child: Container(...)
                                       "assets/icons/calendar.png",
